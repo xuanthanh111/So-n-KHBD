@@ -1,0 +1,678 @@
+%---------------------------------------------------------------------
+\subsection{Bài tập tự luyện}
+%---------------------------------------------------------------------
+\begin{bt}
+	Trong mặt phẳng $Oxy$, hãy tính khoảng cách từ $M(3;-5)$ đến các trục tọa độ.
+	\loigiai{
+		$d(M,Ox)=|-5|=5$; $d(M,Oy)=|3|=3$.
+	}
+\end{bt}
+
+\begin{bt}
+	Tính khoảng cách từ điểm $M(3;5)$ đến đường thẳng $\Delta\colon x+y+1=0$.
+	\loigiai{
+		$d(M,\Delta)=\dfrac{|3+5+1|}{\sqrt{2}}=\dfrac{9\sqrt{2}}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Tính khoảng cách từ điểm $M(4;-5)$ đến đường thẳng $\Delta\colon\heva{&x=2t\\&y=2+3t.}$
+	\loigiai{
+		$\Delta$ qua $(0;2)$, vtpt $(3;-2)$: $\Delta\colon3x-2y+4=0$. $d(M,\Delta)=\dfrac{|12+10+4|}{\sqrt{13}}=\dfrac{26}{\sqrt{13}}=2\sqrt{13}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Xét vị trí tương đối của mỗi cặp đường thẳng sau
+	\begin{enumerate}[a)]
+		\item $\Delta_1\colon2x-y+1=0$ và $\Delta_2\colon-x+2y+2=0$.
+		\item $\Delta_3\colon x-y-1=0$ và $\Delta_4\colon\heva{&x=1+2t\\&y=3+2t.}$
+		\item $\Delta_1\colon\heva{&x=1+t_1\\&y=-2+t_1}$ và $\Delta_2\colon\heva{&x=2t_2\\&y=-3+2t_2.}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\dfrac{2}{-1}\neq\dfrac{-1}{2}$ nên $\Delta_1$ cắt $\Delta_2$; giải hệ được giao điểm $\left(-\dfrac{4}{3};-\dfrac{5}{3}\right)$.
+			\item Thay $\Delta_4$ vào $\Delta_3$: $(1+2t)-(3+2t)-1=-3\neq0$ (vô nghiệm) nên $\Delta_3\parallel\Delta_4$.
+			\item Hai vtcp $(1;1)$ và $(2;2)$ cùng phương. Điểm $(1;-2)\in\Delta_1$; với $t_2=\dfrac{1}{2}$ thì $\Delta_2$ đi qua $(1;-2)$. Vậy $\Delta_1\equiv\Delta_2$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tính góc giữa hai đường thẳng
+	\begin{enumerate}[a)]
+		\item $d_1\colon x+2y+4=0$ và $d_2\colon x-3y+6=0$.
+		\item $\Delta_1\colon6x-5y+15=0$ và $\Delta_2\colon\heva{&x=10+5t\\&y=1+6t.}$
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\cos\left(d_1,d_2\right)=\dfrac{|1-6|}{\sqrt{5}\cdot\sqrt{10}}=\dfrac{\sqrt{2}}{2}$ nên góc bằng $45^\circ$.
+			\item $\Delta_2$ có vtcp $(5;6)$ nên vtpt $(6;-5)$, cùng phương với vtpt của $\Delta_1$. Do đó $\Delta_1\parallel\Delta_2$ (điểm $(10;1)\notin\Delta_1$), góc giữa chúng bằng $0^\circ$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tìm $m$ sao cho hai đường thẳng $\Delta\colon x+5my-4=0$ và $\Delta'\colon2x+3y-2=0$ song song với nhau.
+	\loigiai{
+		$\Delta\parallel\Delta'\Leftrightarrow\dfrac{1}{2}=\dfrac{5m}{3}\neq\dfrac{-4}{-2}\Leftrightarrow m=\dfrac{3}{10}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Xác định tất cả các giá trị của tham số $m$ để hai đường thẳng $d\colon2x-3y+4=0$ và $d'\colon\heva{&x=2-3t\\&y=1-4mt}$ vuông góc với nhau.
+	\loigiai{
+		$d$ có vtcp $\vec{u}=(3;2)$, $d'$ có vtcp $\vec{u'}=(-3;-4m)$.\\
+		$d\perp d'\Leftrightarrow\vec{u}\cdot\vec{u'}=0\Leftrightarrow-9-8m=0\Leftrightarrow m=-\dfrac{9}{8}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng $Oxy$, cho điểm $A(3;5)$ và đường thẳng $d\colon2x-y-2=0$. Viết phương trình đường thẳng $\Delta$ qua $A$ và thỏa mãn
+	\begin{enumerate}[a)]
+		\item $\Delta$ song song với $d$.
+		\item $\Delta$ vuông góc với $d$.
+		\item $\Delta$ tạo với $d$ một góc bằng $45^\circ$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $2(x-3)-(y-5)=0\Leftrightarrow2x-y-1=0$.
+			\item $(x-3)+2(y-5)=0\Leftrightarrow x+2y-13=0$.
+			\item Gọi vtpt $(a;b)$: $\dfrac{|2a-b|}{\sqrt{5}\sqrt{a^2+b^2}}=\dfrac{\sqrt{2}}{2}\Leftrightarrow3a^2-8ab-3b^2=0\Leftrightarrow(3a+b)(a-3b)=0$.\\
+			Với $b=-3a$: $\Delta\colon x-3y+12=0$; với $a=3b$: $\Delta\colon3x+y-14=0$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng $Oxy$, viết phương trình đường thẳng $d$ song song với đường thẳng $\Delta\colon\heva{&x=3t\\&y=2+4t}$, $t\in\mathbb{R}$ và cách đường thẳng $\Delta$ một khoảng bằng $3$.
+	\loigiai{
+		$\Delta\colon4x-3y+6=0$. $d\parallel\Delta$ nên $d\colon4x-3y+c=0$ ($c\neq6$).\\
+		Lấy $(0;2)\in\Delta$: $\dfrac{|-6+c|}{5}=3\Leftrightarrow\hoac{&c=21\\&c=-9.}$ Vậy $d\colon4x-3y+21=0$ hoặc $d\colon4x-3y-9=0$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng $Oxy$, cho điểm $M(4;4)$ và đường thẳng $d\colon3x-y+2=0$.
+	\begin{enumerate}[a)]
+		\item Tìm tọa độ điểm $H$ là hình chiếu vuông góc của $M$ trên $d$.
+		\item Tìm tọa độ điểm $N$ đối xứng với $M$ qua $d$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Đường thẳng qua $M$ vuông góc $d$: $x+3y-16=0$. $H$: $\heva{&3x-y+2=0\\&x+3y-16=0}\Leftrightarrow H(1;5)$.
+			\item $N=2H-M=(-2;6)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng $Oxy$, cho tam giác $ABC$ có $A(4;-13)$, $B(4;12)$, $C(-8;3)$. Viết phương trình đường phân giác trong góc $B$.
+	\loigiai{
+		$BA\colon x-4=0$; $BC$: $\vec{BC}=(-12;-9)\parallel(4;3)$, vtpt $(3;-4)$: $3x-4y+36=0$.\\
+		Hai đường phân giác góc $B$: $\dfrac{x-4}{1}=\pm\dfrac{3x-4y+36}{5}$, tức $x+2y-28=0$ hoặc $2x-y+4=0$.\\
+		Với $2x-y+4$: thay $A$ được $25>0$, thay $C$ được $-15<0$, $A$ và $C$ khác phía nên đây là phân giác trong.\\
+		Vậy phân giác trong góc $B$ là $2x-y+4=0$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng $Oxy$, cho $A\left(2;-3\right)$, $B\left(3;-2\right)$. Trọng tâm G của $\triangle ABC$ nằm trên đường thẳng $d\colon3x-y-8=0$, diện tích $\triangle ABC$ bằng $\dfrac{3}{2}$. Tìm tọa độ điểm $C$.
+	\loigiai{
+		$AB=\sqrt{2}$, $AB\colon x-y-5=0$. $S_{GAB}=\dfrac{1}{3}S_{ABC}=\dfrac{1}{2}\Rightarrow d(G,AB)=\dfrac{2\cdot\frac{1}{2}}{\sqrt{2}}=\dfrac{1}{\sqrt{2}}$.\\
+		$G(t;3t-8)$: $\dfrac{|t-3t+8-5|}{\sqrt{2}}=\dfrac{1}{\sqrt{2}}\Leftrightarrow|3-2t|=1\Leftrightarrow\hoac{&t=1\\&t=2.}$
+		\begin{itemize}
+			\item $t=1$: $G(1;-5)$, $C=3G-A-B=(-2;-10)$.
+			\item $t=2$: $G(2;-2)$, $C=3G-A-B=(1;-1)$.
+		\end{itemize}
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng $Oxy$, cho $\triangle ABC$. Cạnh $BC$ có trung điểm $M(0;4)$, còn hai cạnh kia có phương trình là $2x+y-11=0$ và $x+4y-2=0$.
+	\begin{enumerate}[a)]
+		\item Xác định đỉnh $A$.
+		\item Gọi $C$ là đỉnh nằm trên đường thẳng $x+4y-2=0$ và $N$ là trung điểm $AC$. Tìm tọa độ điểm $N$ rồi tính tọa độ $B,C$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A$: $\heva{&2x+y-11=0\\&x+4y-2=0}\Leftrightarrow A(6;-1)$.
+			\item $AC\colon x+4y-2=0$, $AB\colon2x+y-11=0$. $MN$ là đường trung bình nên $MN\parallel AB$: $MN\colon2x+y-4=0$.\\
+			$N=MN\cap AC$: $\heva{&2x+y-4=0\\&x+4y-2=0}\Leftrightarrow N(2;0)$.\\
+			$C=2N-A=(-2;1)$, $B=2M-C=(2;7)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng $Oxy$, cho hai điểm $A(1;4)$ và $B(3;5)$. Viết phương trình đường thẳng $d$ đi qua $A$ và cách $B$ một khoảng lớn nhất.
+	\loigiai{
+		$d(B,d)\le AB$, dấu bằng khi $d\perp AB$. Vậy $d$ qua $A$, nhận $\vec{AB}=(2;1)$ làm vtpt: $2x+y-6=0$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng với hệ tọa độ $Oxy$, cho đường thẳng $d\colon x-2y-2=0$ và hai điểm $A(3;4)$, $B(-1;2)$. Tìm điểm $M$ thuộc $d$ sao cho $MA^2-2MB^2$ lớn nhất.
+	\loigiai{
+		Gọi $I$ thỏa $\vec{IA}-2\vec{IB}=\vec{0}\Rightarrow I=2B-A=(-5;0)$. Khi đó $MA^2-2MB^2=-MI^2+IA^2-2IB^2$.\\
+		Biểu thức lớn nhất khi $MI$ nhỏ nhất, tức $M$ là hình chiếu của $I$ trên $d$.\\
+		Đường thẳng qua $I$ vuông góc $d$: $2x+y+10=0$. $M$: $\heva{&x-2y-2=0\\&2x+y+10=0}\Leftrightarrow M\left(-\dfrac{18}{5};-\dfrac{14}{5}\right)$.
+	}
+\end{bt}
+%---------------------------------------------------------------------
+\subsection{Bài tập trắc nghiệm}
+%---------------------------------------------------------------------
+\cautn
+\par\noindent\textit{Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+
+\begin{ex}
+	Khoảng cách từ điểm $M\left(3;-4\right)$ đến đường thẳng $\Delta\colon3x-4y-1=0$ bằng
+	\choice
+	{$\dfrac{8}{5}$}
+	{$5$}
+	{$\dfrac{7}{5}$}
+	{\True $\dfrac{24}{5}$}
+	\loigiai{
+		$d(M,\Delta)=\dfrac{|9+16-1|}{5}=\dfrac{24}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tính khoảng cách từ điểm $M\left(2;0\right)$ đến đường thẳng $\Delta\colon\heva{&x=1+3t\\&y=2+4t.}$
+	\choice
+	{$\dfrac{10}{\sqrt{5}}$}
+	{$\dfrac{2}{5}$}
+	{\True $2$}
+	{$\dfrac{\sqrt{5}}{2}$}
+	\loigiai{
+		$\Delta\colon4x-3y+2=0$. $d(M,\Delta)=\dfrac{|8+2|}{5}=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tính khoảng cách $d$ giữa hai đường thẳng $\Delta_1\colon7x+y-3=0$ và $\Delta_2\colon7x+y+12=0$.
+	\choice
+	{$d=9$}
+	{\True $d=\dfrac{3\sqrt{2}}{2}$}
+	{$d=15$}
+	{$d=\dfrac{9}{\sqrt{50}}$}
+	\loigiai{
+		$d=\dfrac{|-3-12|}{\sqrt{50}}=\dfrac{15}{5\sqrt{2}}=\dfrac{3\sqrt{2}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hai đường thẳng song song $d_1\colon5x-7y+4=0$, $d_2\colon5x-7y+6=0$. Khoảng cách giữa $d_1$ và $d_2$ là
+	\choice
+	{$\dfrac{4}{\sqrt{74}}$}
+	{$\dfrac{10}{\sqrt{74}}$}
+	{$\dfrac{6}{\sqrt{74}}$}
+	{\True $\dfrac{2}{\sqrt{74}}$}
+	\loigiai{
+		$d=\dfrac{|4-6|}{\sqrt{25+49}}=\dfrac{2}{\sqrt{74}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, cho đường thẳng $d\colon21x-11y-10=0$. Trong các điểm $M(21;-3)$, $N(0;4)$, $P(-19;5)$ và $Q(1;5)$ điểm nào gần đường thẳng $d$ nhất?
+	\choice
+	{\True $Q$}
+	{$P$}
+	{$N$}
+	{$M$}
+	\loigiai{
+		Khoảng cách tỉ lệ với $|21x-11y-10|$: tại $M$: $464$; tại $N$: $54$; tại $P$: $464$; tại $Q$: $44$. Vậy $Q$ gần $d$ nhất.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tọa độ giao điểm của hai đường thẳng $\Delta_1\colon\heva{&x=22+2t\\&y=55+5t}$ và $\Delta_2\colon2x+3y-19=0$.
+	\choice
+	{$(5;3)$}
+	{\True $(2;5)$}
+	{$(10;25)$}
+	{$(-1;7)$}
+	\loigiai{
+		$2(22+2t)+3(55+5t)-19=0\Leftrightarrow19t=-190\Leftrightarrow t=-10$. Giao điểm $(2;5)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tính khoảng cách từ giao điểm của hai đường thẳng $x-3y+4=0$ và $2x+3y-1=0$ đến đường thẳng $\Delta\colon3x+y+4=0$.
+	\choice
+	{\True $\dfrac{\sqrt{10}}{5}$}
+	{$2\sqrt{10}$}
+	{$\dfrac{3\sqrt{10}}{5}$}
+	{$2$}
+	\loigiai{
+		Giao điểm $I(-1;1)$. $d(I,\Delta)=\dfrac{|-3+1+4|}{\sqrt{10}}=\dfrac{2}{\sqrt{10}}=\dfrac{\sqrt{10}}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, tính góc giữa đường thẳng $\sqrt{3}x-y+1=0$ và trục hoành.
+	\choice
+	{$45^\circ$}
+	{$135^\circ$}
+	{\True $60^\circ$}
+	{$120^\circ$}
+	\loigiai{
+		Đường thẳng có hệ số góc $\sqrt{3}=\tan60^\circ$ nên tạo với trục hoành góc $60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm góc giữa hai đường thẳng $\Delta_1\colon x+\sqrt{3}y=0$ và $\Delta_2\colon x+10=0$.
+	\choice
+	{$30^\circ$}
+	{\True $60^\circ$}
+	{$45^\circ$}
+	{$125^\circ$}
+	\loigiai{
+		$\cos\varphi=\dfrac{|1\cdot1+\sqrt{3}\cdot0|}{2\cdot1}=\dfrac{1}{2}\Rightarrow\varphi=60^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tính góc tạo bởi hai đường thẳng $d_1\colon2x-y-10=0$ và $d_2\colon x-3y+9=0$
+	\choice
+	{$60^\circ$}
+	{$30^\circ$}
+	{$135^\circ$}
+	{\True $45^\circ$}
+	\loigiai{
+		$\cos\varphi=\dfrac{|2+3|}{\sqrt{5}\cdot\sqrt{10}}=\dfrac{\sqrt{2}}{2}\Rightarrow\varphi=45^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm côsin góc giữa $2$ đường thẳng $\Delta_1\colon10x+5y-1=0$ và $\Delta_2\colon\heva{&x=2+t\\&y=1-t.}$
+	\choice
+	{$\dfrac{3}{10}$}
+	{$\dfrac{3}{5}$}
+	{$\dfrac{\sqrt{10}}{10}$}
+	{\True $\dfrac{3\sqrt{10}}{10}$}
+	\loigiai{
+		$\vec{n_1}=(10;5)\parallel(2;1)$, $\Delta_2$ có vtcp $(1;-1)$ nên vtpt $(1;1)$.\\
+		$\cos\varphi=\dfrac{|2+1|}{\sqrt{5}\cdot\sqrt{2}}=\dfrac{3}{\sqrt{10}}=\dfrac{3\sqrt{10}}{10}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng với hệ trục tọa độ $Oxy$, cho hai đường thẳng $\Delta_1\colon2x-3y+1=0$, $\Delta_2\colon-4x+6y+5=0$. Xác định vị trí tương đối của hai đường thẳng $\Delta_1$, $\Delta_2$.
+	\choice
+	{$\Delta_1,\Delta_2$ vuông góc}
+	{$\Delta_1,\Delta_2$ trùng nhau}
+	{\True $\Delta_1,\Delta_2$ song song}
+	{$\Delta_1,\Delta_2$ cắt nhau nhưng không vuông góc}
+	\loigiai{
+		$\dfrac{2}{-4}=\dfrac{-3}{6}=-\dfrac{1}{2}\neq\dfrac{1}{5}$ nên $\Delta_1\parallel\Delta_2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho đường thẳng $d_1\colon2x+y+15=0$ và $d_2\colon x-2y-3=0$. Khẳng định nào sau đây đúng?
+	\choice
+	{$d_1$ và $d_2$ song song với nhau}
+	{$d_1$ và $d_2$ cắt nhau và không vuông góc với nhau}
+	{\True $d_1$ và $d_2$ vuông góc với nhau}
+	{$d_1$ và $d_2$ trùng nhau với nhau}
+	\loigiai{
+		$\vec{n_1}\cdot\vec{n_2}=2\cdot1+1\cdot(-2)=0$ nên $d_1\perp d_2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, đường thẳng $\Delta\colon3x-2y-7=0$ cắt đường thẳng nào sau đây?
+	\choice
+	{$d_4\colon6x-4y-14=0$}
+	{$d_2\colon3x-2y=0$}
+	{\True $d_1\colon3x+2y=0$}
+	{$d_3\colon-3x+2y-7=0$}
+	\loigiai{
+		$d_4$ trùng $\Delta$; $d_2$, $d_3$ song song với $\Delta$. Chỉ có $d_1$ cắt $\Delta$ vì $\dfrac{3}{3}\neq\dfrac{-2}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, đường thẳng nào sau đây song song với đường thẳng $2x+3y-1=0$?
+	\choice
+	{$4x-6y-2=0$}
+	{$x-2y+5=0$}
+	{$2x-3y+3=0$}
+	{\True $2x+3y+1=0$}
+	\loigiai{
+		$2x+3y+1=0$ có cùng vtpt $(2;3)$ và $1\neq-1$ nên song song với đường thẳng đã cho.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, véc-tơ nào dưới đây là một véc-tơ pháp tuyến của đường thẳng song song với trục $Oy$?
+	\choice
+	{\True $\vec{n_4}=(1;0)$}
+	{$\vec{n_2}=(0;1)$}
+	{$\vec{n_3}=(-1;1)$}
+	{$\vec{n_1}=(1;1)$}
+	\loigiai{
+		Đường thẳng song song với $Oy$ có dạng $x+c=0$ nên có vtpt $(1;0)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, viết phương trình tham số của đường thẳng $d$ đi qua điểm $M(4;-7)$ và song song với trục $Ox$.
+	\choice
+	{$\heva{&x=-7+t\\&y=4}$}
+	{\True $\heva{&x=t\\&y=-7}$}
+	{$\heva{&x=4\\&y=-7+t}$}
+	{$\heva{&x=1+4t\\&y=-7t}$}
+	\loigiai{
+		$d$ có vtcp $\vec{i}=(1;0)$, đi qua $M(4;-7)$ nên mọi điểm có tung độ $-7$: $\heva{&x=t\\&y=-7.}$
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, phương trình tham số của đường thẳng đi qua $M(-2;3)$ và song song với đường thẳng $\heva{&x=7-t\\&y=-5+5t}$ là
+	\choice
+	{$\heva{&x=-t\\&y=5t}$}
+	{\True $\heva{&x=-2-t\\&y=3+5t}$}
+	{$\heva{&x=5-2t\\&y=-1+3t}$}
+	{$\heva{&x=3+5t\\&y=-2-t}$}
+	\loigiai{
+		Vtcp $(-1;5)$, qua $M(-2;3)$: $\heva{&x=-2-t\\&y=3+5t.}$
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, phương trình tổng quát của đường thẳng $d$ đi qua $O$ và song song với đường thẳng $\Delta\colon6x-4x+1=0$ là
+	\choice
+	{$3x+12y-1=0$}
+	{$6x-4y-1=0$}
+	{\True $3x-2y=0$}
+	{$4x+6y=0$}
+	\loigiai{
+		\textit{Ghi chú: Đề gốc viết $\Delta\colon6x-4x+1=0$, đây là lỗi đánh máy, phải là $6x-4y+1=0$.}\\
+		$d\parallel\Delta$ và đi qua $O$: $6x-4y=0\Leftrightarrow3x-2y=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, viết phương trình đường thẳng $d$ đi qua điểm $I(4;-1)$ và vuông góc với đường thẳng $\Delta\colon x+y-2017=0$.
+	\choice
+	{$4x-y+5=0$}
+	{$x-y+5=0$}
+	{\True $x-y-5=0$}
+	{$4x-y-5=0$}
+	\loigiai{
+		$d$ có vtpt $(1;-1)$: $(x-4)-(y+1)=0\Leftrightarrow x-y-5=0$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tất cả các giá trị của tham số $m$ sao cho hai đường thẳng $d\colon m^2x-6y+m+6=0$ và $d'\colon3x-2y+1=0$ song song với nhau.
+	\choice
+	{$m\in\varnothing$}
+	{$m=-3$}
+	{$\hoac{&m=-3\\&m=3}$}
+	{\True $m=3$}
+	\loigiai{
+		$d\parallel d'\Leftrightarrow\dfrac{m^2}{3}=\dfrac{-6}{-2}\neq\dfrac{m+6}{1}\Leftrightarrow\heva{&m^2=9\\&m+6\neq3}\Leftrightarrow m=3$.\\
+		(Với $m=-3$ thì $d\equiv d'$.)
+	}
+\end{ex}
+
+\begin{ex}
+	Với giá trị nào của $m$ thì hai đường thẳng $d_1\colon2x-3y-10=0$ và $d_2\colon\heva{&x=2-3t\\&y=1-4mt}$ vuông góc?
+	\choice
+	{$m=-\dfrac{5}{4}$}
+	{$m=\dfrac{9}{8}$}
+	{\True $m=-\dfrac{9}{8}$}
+	{$m=\dfrac{1}{2}$}
+	\loigiai{
+		$d_1$ có vtcp $(3;2)$, $d_2$ có vtcp $(-3;-4m)$. $d_1\perp d_2\Leftrightarrow-9-8m=0\Leftrightarrow m=-\dfrac{9}{8}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Xác định tất cả các giá trị của tham số $m$ để hai đường thẳng $d\colon2x-3y+4=0$ và $d'\colon\heva{&x=2-3t\\&y=1-4mt}$ vuông góc với nhau.
+	\choice
+	{\True $m=-\dfrac{9}{8}$}
+	{$m=-\dfrac{1}{2}$}
+	{$m=\dfrac{1}{2}$}
+	{$m=\pm\dfrac{9}{8}$}
+	\loigiai{
+		Tương tự câu trên: $3\cdot(-3)+2\cdot(-4m)=0\Leftrightarrow m=-\dfrac{9}{8}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Có hai giá trị của tham số $m$ để đường thẳng $x+my-3=0$ hợp với đường thẳng $x+y=0$ một góc $60^\circ$. Tổng của hai giá trị ấy bằng
+	\choice
+	{$4$}
+	{$1$}
+	{$-1$}
+	{\True $-4$}
+	\loigiai{
+		$\dfrac{|1+m|}{\sqrt{1+m^2}\cdot\sqrt{2}}=\dfrac{1}{2}\Leftrightarrow2(1+m)^2=1+m^2\Leftrightarrow m^2+4m+1=0$.\\
+		Phương trình có hai nghiệm phân biệt, tổng bằng $-4$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho điểm $A(2;1)$ trên đường thẳng $d\colon2x+y-7=0$. Gọi $H(a;b)$ là hình chiếu vuông góc của $A$ trên $d$. Tính $a+b$.
+	\choice
+	{$3$}
+	{\True $\dfrac{21}{5}$}
+	{$\dfrac{7}{5}$}
+	{$\dfrac{14}{5}$}
+	\loigiai{
+		\textit{Ghi chú: Điểm $A(2;1)$ không nằm trên $d$ (vì $4+1-7\neq0$); cụm từ ``trên đường thẳng $d$'' trong đề gốc cần hiểu là ``và đường thẳng $d$''.}\\
+		Đường thẳng qua $A$ vuông góc $d$: $x-2y=0$. $H$: $\heva{&2x+y-7=0\\&x-2y=0}\Leftrightarrow H\left(\dfrac{14}{5};\dfrac{7}{5}\right)$. Vậy $a+b=\dfrac{21}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho điểm $M(1;2)$ và đường thẳng $d\colon2x+y-5=0$. Tọa độ của điểm đối xứng với điểm $M$ qua $d$ là
+	\choice
+	{$(-2;6)$}
+	{$\left(0;\dfrac{3}{2}\right)$}
+	{\True $\left(\dfrac{9}{5};\dfrac{12}{5}\right)$}
+	{$(3;-5)$}
+	\loigiai{
+		Hình chiếu của $M$ trên $d$ là $H\left(\dfrac{7}{5};\dfrac{11}{5}\right)$. Điểm đối xứng $M'=2H-M=\left(\dfrac{9}{5};\dfrac{12}{5}\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, cho hai điểm $A\left(3;-1\right)$ và $B(0;3)$. Tìm điểm $M$ thuộc trục hoành sao cho khoảng cách từ $M$ đến đường thẳng $AB$ bằng $1$.
+	\choice
+	{\True $\hoac{&M\left(\dfrac{7}{2};0\right)\\&M(1;0)}$}
+	{$\hoac{&M\left(\dfrac{14}{3};0\right)\\&M\left(\dfrac{4}{3};0\right)}$}
+	{$\hoac{&M\left(-\dfrac{7}{2};0\right)\\&M(-1;0)}$}
+	{$\hoac{&M\left(-\dfrac{14}{3};0\right)\\&M\left(-\dfrac{4}{3};0\right)}$}
+	\loigiai{
+		$AB\colon4x+3y-9=0$. $M(m;0)$: $\dfrac{|4m-9|}{5}=1\Leftrightarrow\hoac{&m=\dfrac{7}{2}\\&m=1.}$
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, cho hai điểm $A\left(1;1\right)$, $B\left(4;-3\right)$ và đường thẳng $d\colon x-2y-1=0$. Tìm điểm $M$ thuộc $d$ có tọa độ nguyên và thỏa mãn khoảng cách từ $M$ đến đường thẳng $AB$ bằng $6$.
+	\choice
+	{$M\left(3;-\dfrac{27}{11}\right)$}
+	{$M(3;7)$}
+	{$M(-43;-27)$}
+	{\True $M(7;3)$}
+	\loigiai{
+		$AB\colon4x+3y-7=0$. $M(2t+1;t)$: $\dfrac{|11t-3|}{5}=6\Leftrightarrow\hoac{&t=3\\&t=-\dfrac{27}{11}.}$ $M$ có tọa độ nguyên nên $t=3$, $M(7;3)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, cho đường thẳng $\Delta\colon\heva{&x=1-t\\&y=2+3t}$ và điểm $A(1;-7)$. Gọi $M(a;b)$ là điểm thuộc đường thẳng $\Delta$ sao cho khoảng cách từ điểm $M$ đến điểm $A$ là nhỏ nhất. Tính tổng $a+b$.
+	\choice
+	{$-\dfrac{42}{5}$}
+	{$\dfrac{12}{5}$}
+	{$\dfrac{42}{5}$}
+	{\True $-\dfrac{12}{5}$}
+	\loigiai{
+		$M(1-t;2+3t)$, $\vec{AM}=(-t;9+3t)$. $AM$ nhỏ nhất khi $\vec{AM}\perp\vec{u}=(-1;3)\Leftrightarrow t+27+9t=0\Leftrightarrow t=-\dfrac{27}{10}$.\\
+		$M\left(\dfrac{37}{10};-\dfrac{61}{10}\right)$, $a+b=-\dfrac{12}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, cho đường thẳng $d\colon x+2y-4=0$ và hai điểm $A(1;4)$, $B(9;0)$. Biết điểm $M(a,b)$ thuộc $d$ thỏa mãn $\left|\vec{MA}+3\vec{MB}\right|$ nhỏ nhất. Tính $a+b$.
+	\choice
+	{$a+b=4$}
+	{\True $a+b=5$}
+	{$a+b=10$}
+	{$a+b=-4$}
+	\loigiai{
+		Gọi $I$ thỏa $\vec{IA}+3\vec{IB}=\vec{0}\Rightarrow I=\dfrac{A+3B}{4}=(7;1)$. Khi đó $\left|\vec{MA}+3\vec{MB}\right|=4MI$, nhỏ nhất khi $M$ là hình chiếu của $I$ trên $d$.\\
+		Đường thẳng qua $I$ vuông góc $d$: $2x-y-13=0$. $M$: $\heva{&x+2y-4=0\\&2x-y-13=0}\Leftrightarrow M(6;-1)$. Vậy $a+b=5$.
+	}
+\end{ex}
+
+\cauds
+\par\noindent\textit{Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai đường thẳng $d_1\colon2x+3y+15=0$ và $d_2\colon x-2y-3=0$. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True $d_1$ có một véc-tơ pháp tuyến là $\vec{n}=(2;3)$}
+	{\True $d_1$ và $d_2$ cắt nhau}
+	{Góc giữa $d_1$ và $d_2$ bằng $30^\circ$}
+	{$d_2$ vuông góc với trục $Ox$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Hệ số của $x$, $y$ trong $d_1$ là $(2;3)$. Mệnh đề đúng.
+			\itemch $\dfrac{2}{1}\neq\dfrac{3}{-2}$ nên $d_1$ cắt $d_2$. Mệnh đề đúng.
+			\itemch $\cos\varphi=\dfrac{|2-6|}{\sqrt{13}\cdot\sqrt{5}}=\dfrac{4}{\sqrt{65}}\neq\dfrac{\sqrt{3}}{2}$ ($\varphi\approx60{,}3^\circ$). Mệnh đề sai.
+			\itemch $d_2$ có vtpt $(1;-2)$ không cùng phương với $\vec{i}=(1;0)$ nên $d_2$ không vuông góc với $Ox$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng toạ độ $Oxy$, cho đường thẳng $d\colon\heva{&x=1+t\\&y=-3+3t}$. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True $d$ có một véc-tơ chỉ phương là $\vec{u}=(2;6)$}
+	{\True $d$ vuông góc với đường thẳng $\Delta\colon x+3y-1=0$}
+	{\True Đường thẳng $d_1\colon mx-3y+5=0$ cắt đường thẳng $d$ khi $m\neq9$}
+	{Khoảng cách từ giao điểm của đường thẳng $d$ và đường thẳng $\Delta$ đến trục $Oy$ bằng $0{,}3$}
+	\loigiai{
+		$d$ có vtcp $(1;3)$, phương trình tổng quát $d\colon3x-y-6=0$.
+		\begin{itemchoice}
+			\itemch $(2;6)=2(1;3)$. Mệnh đề đúng.
+			\itemch $\Delta$ có vtpt $(1;3)$ cùng phương với vtcp của $d$ nên $d\perp\Delta$. Mệnh đề đúng.
+			\itemch $d_1$ cắt $d\Leftrightarrow\dfrac{m}{3}\neq\dfrac{-3}{-1}\Leftrightarrow m\neq9$. Mệnh đề đúng.
+			\itemch Giao điểm: $\heva{&3x-y-6=0\\&x+3y-1=0}\Leftrightarrow(1{,}9;-0{,}3)$. Khoảng cách đến $Oy$ bằng $|x|=1{,}9$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $(Oxy)$, cho điểm $N(6;0)$ và đường thẳng $\Delta\colon6x+8y-64=0$. Xét tính đúng-sai của các khẳng định sau:
+	\choiceTF
+	{\True Khoảng cách từ gốc tọa độ $O$ đến điểm $N$ bằng $6$}
+	{\True Khoảng cách từ gốc tọa độ $O$ đến đường thẳng $\Delta$ bằng $\dfrac{32}{5}$}
+	{Khoảng cách từ điểm $N(6;0)$ đến đường thẳng $\Delta$ bằng $2\sqrt{14}$}
+	{\True Hình chiếu vuông góc của điểm $N$ trên đường thẳng $\Delta$ là điểm $H\left(\frac{192}{25};\frac{56}{25}\right)$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $ON=6$. Mệnh đề đúng.
+			\itemch $d(O,\Delta)=\dfrac{64}{10}=\dfrac{32}{5}$. Mệnh đề đúng.
+			\itemch $d(N,\Delta)=\dfrac{|36-64|}{10}=\dfrac{14}{5}$. Mệnh đề sai.
+			\itemch $H=N+t(6;8)\in\Delta\Leftrightarrow6(6+6t)+64t-64=0\Leftrightarrow t=\dfrac{7}{25}$. $H\left(\dfrac{192}{25};\dfrac{56}{25}\right)$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng với hệ toạ độ $Oxy$, cho đường thẳng $d_1\colon3x+4y+1=0$ và $d_2\colon5x-12y+3=0$. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{Đường thẳng $d_1,d_2$ cắt nhau tại điểm $M\left(0;\dfrac{1}{4}\right)$}
+	{\True Cosin của góc tạo bởi $d_1,d_2$ bằng $\dfrac{33}{65}$}
+	{\True Đường thẳng $\Delta\colon mx-8y-n=0$ song song với đường thẳng $d_1$ khi $m=-6;n=-2$}
+	{Đường thẳng $d\colon y=kx$ tạo bởi đường thẳng $d_2$ một góc bằng $60^\circ$ thì tổng các giá trị của $k=-408$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Thay $M$ vào $d_1$: $0+1+1=2\neq0$. Giao điểm thực sự là $\left(-\dfrac{3}{7};\dfrac{1}{14}\right)$. Mệnh đề sai.
+			\itemch $\cos\varphi=\dfrac{|15-48|}{5\cdot13}=\dfrac{33}{65}$. Mệnh đề đúng.
+			\itemch Với $m=-6$, $n=-2$: $\Delta\colon-6x-8y+2=0\Leftrightarrow3x+4y-1=0$, song song với $d_1$. Mệnh đề đúng.
+			\itemch $d\colon kx-y=0$. $\dfrac{|5k+12|}{13\sqrt{k^2+1}}=\dfrac{1}{2}\Leftrightarrow4(5k+12)^2=169\left(k^2+1\right)\Leftrightarrow69k^2-480k-407=0$.\\
+			Tổng các giá trị của $k$ bằng $\dfrac{480}{69}=\dfrac{160}{23}\neq-408$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln
+
+\begin{ex}
+	Trong mặt phẳng với hệ tọa độ $Oxy$ giả sử điểm $A(a;b)$ thuộc đường thẳng $d\colon x-y-3=0$ và cách $\Delta\colon2x-y+1=0$ một khoảng bằng $\sqrt{5}$. Tính $P=ab$ biết $a>0$.
+	\shortans{-2}
+	\loigiai{
+		$A(a;a-3)$. $d(A,\Delta)=\dfrac{|2a-a+3+1|}{\sqrt{5}}=\sqrt{5}\Leftrightarrow|a+4|=5\Leftrightarrow\hoac{&a=1\\&a=-9.}$\\
+		Vì $a>0$ nên $a=1$, $b=-2$, $P=-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho điểm $A(-2;3)$ và đường thẳng $\Delta\colon x-y+1=0$. Điểm $A'(m;n)$ đối xứng với điểm $A$ qua đường thẳng $\Delta$. Tính $m^3+2n^2$.
+	\shortans{10}
+	\loigiai{
+		Đường thẳng qua $A$ vuông góc $\Delta$: $x+y-1=0$. Hình chiếu $H$: $\heva{&x-y+1=0\\&x+y-1=0}\Leftrightarrow H(0;1)$.\\
+		$A'=2H-A=(2;-1)$. Vậy $m^3+2n^2=8+2=10$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một trạm viễn thông $S$ có tọa độ $(5;1)$. Một người đang ngồi trên chiếc xe khách chạy trển đoạn cao tốc có dạng một đường thẳng $\Delta$ có phương trình $12x+5y-20=0$. Tính khoảng cách ngắn nhất giữa người đó và trạm viễn thông $S$. Biết rằng mỗi đơn vị độ dài tương ứng với $1$ km. (kết quả làm tròn đến hàng phần trăm)
+	\shortans{3,46}
+	\loigiai{
+		$d(S,\Delta)=\dfrac{|60+5-20|}{13}=\dfrac{45}{13}\approx3{,}46$ (km).
+	}
+\end{ex}
+
+\begin{ex}
+	Trong một khu vực bằng phẳng, ta lấy hai xa lộ vuông góc với nhau làm hai trục tọa độ và mỗi đơn vị độ dài trên trục tương ứng với $1$km. Với hệ trục vừa chọn, người ta đặt một trạm viễn thông tại vị trí có tọa độ $M(5;10)$. Một xe khách di chuyển trên cao tốc có dạng phương trình đường thẳng $d\colon x-2y+5=0$ sẽ bắt được sóng tốt nhất tại vị trí $S(a;b)$ trên cao tốc. Tính $P=a+b$ ?
+	\shortans{13}
+	\loigiai{
+		Sóng tốt nhất khi khoảng cách đến trạm ngắn nhất, tức $S$ là hình chiếu của $M$ trên $d$.\\
+		Đường thẳng qua $M$ vuông góc $d$: $2x+y-20=0$. $S$: $\heva{&x-2y+5=0\\&2x+y-20=0}\Leftrightarrow S(7;6)$. Vậy $P=13$.
+	}
+\end{ex}
+
+\begin{ex}
+	Có hai con tàu cùng chuyển động đều theo đường thẳng ngoài biển. Trên màn hình rađa của trạm điều khiển (được coi như mặt phẳng tọa độ $Oxy$ với đơn bị trên hai trục tính theo km), tàu số $1$ chuyển động đều theo hướng đường thẳng $\Delta$ từ vị trí $A$ đến vị trí $C$. Tàu số $2$ sắp hết nhiên liệu, đang ở vị trí $B$ muốn gặp tàu số $1$ để tiếp nhiên liệu. Hỏi tàu số $2$ phải đi đoạn ngắn nhất là bao nhiêu?
+	\shortans{4,6}
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,font=\footnotesize,line join=round,line cap=round,scale=0.55]
+			\draw[->] (-7,0)--(6,0) node[below left]{$x$};
+			\draw[->] (0,-3)--(0,5.5) node[below left]{$y$};
+			\node[below left] at (0,0){$O$};
+			\draw (-6,4.75)--(4.4,-3.05);
+			\node at (-3,3.2){$\Delta$};
+			\path (-5,4) coordinate (A) (3,-2) coordinate (C) (4,3) coordinate (B);
+			\draw[dashed] (-5,0) node[below]{$-5$}--(A)--(0,4) node[right]{$4$};
+			\draw[dashed] (0,3) node[left]{$3$}--(B)--(4,0) node[below]{$4$};
+			\draw[dashed] (3,0) node[above]{$3$}--(C)--(0,-2) node[left]{$-2$};
+			\foreach \p/\g in {A/150,B/60,C/-90} {\fill (\p) circle(2pt); \node at ($(\p)+(\g:4mm)$){$\p$};}
+		\end{tikzpicture}
+	\end{center}
+	\loigiai{
+		Từ hình vẽ: $A(-5;4)$, $C(3;-2)$, $B(4;3)$. $\vec{AC}=(8;-6)$, $\Delta\colon3x+4y-1=0$.\\
+		Đoạn đường ngắn nhất tàu $2$ phải đi bằng khoảng cách từ $B$ đến $\Delta$ (\textit{giả thiết: chỉ xét quãng đường, không xét thời điểm hai tàu gặp nhau}):
+		\[d(B,\Delta)=\dfrac{|12+12-1|}{5}=\dfrac{23}{5}=4{,}6\text{ (km)}.\]
+		Hình chiếu của $B$ trên $\Delta$ là $\left(\dfrac{31}{25};-\dfrac{17}{25}\right)$, nằm giữa $A$ và $C$ nên thỏa mãn.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hình vuông $ABCD$ có diện tích là $20$, tâm $I$ thuộc đường thẳng $d\colon3x-y-6=0$, cạnh $AB$ nằm trên đường thẳng $d'\colon2x+y-4=0$. Giả sử $I(x_0;y_0)$ và $y_0>0$. Tính $x_0+y_0$.
+	\shortans{6}
+	\loigiai{
+		Cạnh hình vuông bằng $2\sqrt{5}$ nên $d(I,AB)=\sqrt{5}$. $I(t;3t-6)$:
+		\[\dfrac{|2t+3t-6-4|}{\sqrt{5}}=\sqrt{5}\Leftrightarrow|5t-10|=5\Leftrightarrow\hoac{&t=3\\&t=1.}\]
+		Vì $y_0=3t-6>0$ nên $t=3$, $I(3;3)$. Vậy $x_0+y_0=6$.
+	}
+\end{ex}

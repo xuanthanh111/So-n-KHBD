@@ -1,0 +1,454 @@
+%---------------------------------------------------------------------
+\subsection{Bài tập tự luyện}
+%---------------------------------------------------------------------
+\begin{bt}
+	Cho $\vec{u}=(2;-1)$, $\vec{v}=(4;5)$. Tính tọa độ các véc-tơ $\vec{u}+\vec{v}$, $\vec{u}-\vec{v}$, $3\vec{u}$, $5\vec{u}-4\vec{v}$.
+	\loigiai{
+		$\vec{u}+\vec{v}=(6;4)$; $\vec{u}-\vec{v}=(-2;-6)$; $3\vec{u}=(6;-3)$; $5\vec{u}-4\vec{v}=(10-16;-5-20)=(-6;-25)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $\vec{a}=(1;2)$, $\vec{b}=(3;-1)$. Hãy phân tích véc-tơ $\vec{c}=(-1;5)$ theo hai véc-tơ $\vec{a}$ và $\vec{b}$.
+	\loigiai{
+		Giả sử $\vec{c}=m\vec{a}+n\vec{b}$. Khi đó $\heva{&m+3n=-1\\&2m-n=5}\Leftrightarrow\heva{&m=2\\&n=-1.}$ Vậy $\vec{c}=2\vec{a}-\vec{b}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $A(1;2)$, $B(-2;1)$, $C(2;-1)$.
+	\begin{enumerate}[a)]
+		\item Chứng minh tam giác $ABC$ vuông tại $A$.
+		\item Tính diện tích tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AB}=(-3;-1)$, $\vec{AC}=(1;-3)$, $\vec{AB}\cdot\vec{AC}=-3+3=0$ nên tam giác $ABC$ vuông tại $A$.
+			\item $AB=AC=\sqrt{10}$ nên $S_{ABC}=\dfrac{1}{2}AB\cdot AC=5$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho ba điểm $A(1;-1)$, $B(3;5)$, $C(2;2)$.
+	\begin{enumerate}[a)]
+		\item Chứng minh rằng ba điểm $A$, $B$, $C$ thẳng hàng.
+		\item Tìm tọa độ điểm $D$ trên $Ox$ sao cho $A$, $B$, $D$ thẳng hàng.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AB}=(2;6)$, $\vec{AC}=(1;3)$ nên $\vec{AB}=2\vec{AC}$. Vậy $A$, $B$, $C$ thẳng hàng.
+			\item $D(x;0)$, $\vec{AD}=(x-1;1)$. $A$, $B$, $D$ thẳng hàng $\Leftrightarrow\vec{AD}$ cùng phương $\vec{AC}=(1;3)\Leftrightarrow3(x-1)-1=0\Leftrightarrow x=\dfrac{4}{3}$.\\
+			Vậy $D\left(\dfrac{4}{3};0\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng $Oxy$ cho ba điểm $A(3;4)$, $B(2;1)$, $C(6;3)$. Tìm tọa độ điểm $N$ thỏa mãn $2\vec{NB}+\vec{NC}-\vec{NA}=\vec{0}$.
+	\loigiai{
+		$2\vec{NB}+\vec{NC}-\vec{NA}=\vec{0}\Leftrightarrow2(B-N)+(C-N)-(A-N)=\vec{0}\Leftrightarrow N=\dfrac{2B+C-A}{2}$.\\
+		Vậy $N\left(\dfrac{4+6-3}{2};\dfrac{2+3-4}{2}\right)=\left(\dfrac{7}{2};\dfrac{1}{2}\right)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho điểm $A(-3;5)$, $B(-4;-3)$, $C(1;1)$.
+	\begin{enumerate}[a)]
+		\item Tìm tọa độ điểm $D$ sao cho tứ giác $ABCD$ là hình bình hành.
+		\item Tìm tọa độ điểm $K$ thuộc trục hoành sao cho $KA+KB$ nhỏ nhất.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $ABCD$ là hình bình hành $\Leftrightarrow\vec{AD}=\vec{BC}=(5;4)\Leftrightarrow D(2;9)$.
+			\item $y_A\cdot y_B=5\cdot(-3)<0$ nên $A$, $B$ nằm khác phía đối với $Ox$. Do đó $KA+KB\ge AB$, dấu bằng khi $K=AB\cap Ox$.\\
+			$K(x;0)$, $\vec{AK}=(x+3;-5)$ cùng phương $\vec{AB}=(-1;-8)\Leftrightarrow-8(x+3)-(-5)(-1)=0\Leftrightarrow x=-\dfrac{29}{8}$.\\
+			Vậy $K\left(-\dfrac{29}{8};0\right)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho hình bình hành $ABCF$ có $A(-4;1)$, $B(2;4)$, $C(2;-2)$. Gọi $M$ là điểm nằm trên đoạn $FB$ sao cho $2FM=3MB$. Tính tọa độ véc-tơ $\vec{MB}$.
+	\loigiai{
+		$ABCF$ là hình bình hành $\Leftrightarrow\vec{AF}=\vec{BC}=(0;-6)\Rightarrow F(-4;-5)$.\\
+		$M$ thuộc đoạn $FB$ và $2FM=3MB$ nên $MB=\dfrac{2}{5}FB$ và $\vec{MB}$ cùng hướng $\vec{FB}$.\\
+		Suy ra $\vec{MB}=\dfrac{2}{5}\vec{FB}=\dfrac{2}{5}(6;9)=\left(\dfrac{12}{5};\dfrac{18}{5}\right)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ với $A(3;4)$, $B(4;1)$, $C(2;-3)$. Tìm tọa độ tâm $I$ của đường tròn ngoại tiếp tam giác $ABC$.
+	\loigiai{
+		Gọi $I(a;b)$. $\heva{&IA^2=IB^2\\&IA^2=IC^2}\Leftrightarrow\heva{&(a-3)^2+(b-4)^2=(a-4)^2+(b-1)^2\\&(a-3)^2+(b-4)^2=(a-2)^2+(b+3)^2}\Leftrightarrow\heva{&a-3b=-4\\&a+7b=6}\Leftrightarrow\heva{&a=-1\\&b=1.}$\\
+		Vậy $I(-1;1)$.
+	}
+\end{bt}
+%---------------------------------------------------------------------
+\subsection{Bài tập trắc nghiệm}
+%---------------------------------------------------------------------
+\cautn
+\par\noindent\textit{Học sinh trả lời từ câu 1 đến câu 16. Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(-8;-8)$ và $H(-6;-1)$. Tìm tọa độ véctơ $\vec{AH}$.
+	\choice
+	{$\vec{AH}=\left(-7;-\dfrac{9}{2}\right)$}
+	{$\vec{AH}=(-2;-7)$}
+	{$\vec{AH}=(-14;-9)$}
+	{\True $\vec{AH}=(2;7)$}
+	\loigiai{
+		$\vec{AH}=(-6+8;-1+8)=(2;7)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai véctơ $\vec{u}=(6;1)$ và $\vec{c}=(-7;-9)$. Tìm tọa độ véctơ $\vec{u}+\vec{c}$.
+	\choice
+	{$\vec{u}+\vec{c}=(7;-16)$}
+	{$\vec{u}+\vec{c}=(-13;-10)$}
+	{\True $\vec{u}+\vec{c}=(-1;-8)$}
+	{$\vec{u}+\vec{c}=(-42;-9)$}
+	\loigiai{
+		$\vec{u}+\vec{c}=(6-7;1-9)=(-1;-8)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho véctơ $\vec{a}=(-9;-5)$. Tính độ dài của véctơ $\vec{a}$.
+	\choice
+	{\True $\left|\vec{a}\right|=\sqrt{106}$}
+	{$\left|\vec{a}\right|=2$}
+	{$\left|\vec{a}\right|=106$}
+	{$\left|\vec{a}\right|=\sqrt{14}$}
+	\loigiai{
+		$\left|\vec{a}\right|=\sqrt{(-9)^2+(-5)^2}=\sqrt{106}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai véctơ $\vec{d}=(-4;6m)$ và $\vec{b}=(-10;10-m)$. Tìm các giá trị của $m$ để véctơ $\vec{d}$ và véctơ $\vec{b}$ cùng phương.
+	\choice
+	{$m=\dfrac{29}{8}$}
+	{\True $m=\dfrac{5}{8}$}
+	{$m=\dfrac{4}{7}$}
+	{$m=0$}
+	\loigiai{
+		$\vec{d}$, $\vec{b}$ cùng phương $\Leftrightarrow(-4)(10-m)-6m\cdot(-10)=0\Leftrightarrow64m-40=0\Leftrightarrow m=\dfrac{5}{8}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $N(-1;-3)$ và $H(-2;-3)$. Tìm độ dài đoạn thẳng $NH$.
+	\choice
+	{\True $NH=1$}
+	{$NH=1$}
+	{$NH=9$}
+	{$NH=1$}
+	\loigiai{
+		$\vec{NH}=(-1;0)\Rightarrow NH=1$.\\
+		\textit{Ghi chú: Đề gốc có ba phương án A, B, D trùng nhau ($NH=1$), cả ba đều đúng; tạm chọn A làm đáp án.}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $E(-2;-8)$ và $C(-4;-4)$. Tìm tọa độ trung điểm của đoạn thẳng $EC$.
+	\choice
+	{$(1;-2)$}
+	{\True $(-3;-6)$}
+	{$(-6;-12)$}
+	{$(-5;-4)$}
+	\loigiai{
+		Trung điểm của $EC$ là $\left(\dfrac{-2-4}{2};\dfrac{-8-4}{2}\right)=(-3;-6)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, cho tam giác $DBC$ có $D(-3;-3)$, $B(0;1)$ và $C(-7;-5)$. Tìm tọa độ trọng tâm của tam giác $DBC$.
+	\choice
+	{$\left(-\dfrac{5}{2};-\dfrac{7}{4}\right)$}
+	{$(-10;-7)$}
+	{\True $\left(-\dfrac{10}{3};-\dfrac{7}{3}\right)$}
+	{$\left(-5;-\dfrac{7}{2}\right)$}
+	\loigiai{
+		Trọng tâm $G\left(\dfrac{-3+0-7}{3};\dfrac{-3+1-5}{3}\right)=\left(-\dfrac{10}{3};-\dfrac{7}{3}\right)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(3;1)$ và $H(-6;-2)$. Tìm tọa độ điểm $P$ sao cho $A$ và $P$ đối xứng nhau qua $H$.
+	\choice
+	{$P(-11;-10)$}
+	{$P(15;5)$}
+	{$P(-22;3)$}
+	{\True $P(-15;-5)$}
+	\loigiai{
+		$H$ là trung điểm $AP$ nên $P=(2x_H-x_A;2y_H-y_A)=(-15;-5)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(3;1)$, $N(4;10)$ và $H(6;-9)$. Tìm tọa độ điểm $K$ sao cho tam giác $ANK$ nhận $H(6;-9)$ làm trọng tâm.
+	\choice
+	{\True $K(11;-38)$}
+	{$K(-11;38)$}
+	{$K(2;-30)$}
+	{$K(14;-43)$}
+	\loigiai{
+		$K=(3x_H-x_A-x_N;3y_H-y_A-y_N)=(18-3-4;-27-1-10)=(11;-38)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai véctơ $\vec{m}=(-6;5)$ và $\vec{b}=(-1;0)$. Tính tích vô hướng $\vec{m}.\vec{b}$.
+	\choice
+	{$\vec{m}.\vec{b}=-35$}
+	{$\vec{m}.\vec{b}=-30$}
+	{\True $\vec{m}.\vec{b}=6$}
+	{$\vec{m}.\vec{b}=-5$}
+	\loigiai{
+		$\vec{m}\cdot\vec{b}=(-6)(-1)+5\cdot0=6$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai véc-tơ $\vec{a}=(-1;1)$ và $\vec{b}=(2;0)$. Tính cosin của góc giữa hai véc-tơ $\vec{a}$ và $\vec{b}$
+	\choice
+	{$\cos(\vec{a},\vec{b})=\dfrac{1}{\sqrt{2}}$}
+	{$\cos(\vec{a},\vec{b})=\dfrac{1}{2}$}
+	{\True $\cos(\vec{a},\vec{b})=-\dfrac{\sqrt{2}}{2}$}
+	{$\cos(\vec{a},\vec{b})=-\dfrac{1}{2\sqrt{2}}$}
+	\loigiai{
+		$\cos(\vec{a},\vec{b})=\dfrac{-2+0}{\sqrt{2}\cdot2}=-\dfrac{\sqrt{2}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai véctơ $\vec{a}=(5;2)$ và $\vec{w}=(-3m;-4m-5)$. Tìm các giá trị của $m$ để véctơ $\vec{a}$ và véctơ $\vec{w}$ vuông góc.
+	\choice
+	{$m=\dfrac{82}{23}$}
+	{$m=0$}
+	{\True $m=-\dfrac{10}{23}$}
+	{$m=-8$}
+	\loigiai{
+		$\vec{a}\perp\vec{w}\Leftrightarrow5(-3m)+2(-4m-5)=0\Leftrightarrow-23m-10=0\Leftrightarrow m=-\dfrac{10}{23}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A(2;2)$, $B(5;-2)$. Tìm điểm $M$ thuộc trục hoành sao cho $\widehat{AMB}=90^\circ$.
+	\choice
+	{$M(1;6)$}
+	{\True $M(6;0)$}
+	{$M(0;6)$}
+	{$M(0;1)$}
+	\loigiai{
+		$M(x;0)$. $\widehat{AMB}=90^\circ\Leftrightarrow\vec{MA}\cdot\vec{MB}=0\Leftrightarrow(2-x)(5-x)+2\cdot(-2)=0\Leftrightarrow x^2-7x+6=0\Leftrightarrow\hoac{&x=1\\&x=6.}$\\
+		Có hai điểm $M(1;0)$ và $M(6;0)$; trong các phương án chỉ có $M(6;0)$ thỏa mãn.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, tìm điểm $M$ thuộc trục hoành để khoảng cách từ đó đến điểm $N(-1;4)$ bằng $2\sqrt{5}$.
+	\choice
+	{\True $M(1;0),M(-3;0)$}
+	{$M(1;0)$}
+	{$M(3;0)$}
+	{$M(1;0),M(3;0)$}
+	\loigiai{
+		$M(x;0)$. $MN=2\sqrt{5}\Leftrightarrow(x+1)^2+16=20\Leftrightarrow(x+1)^2=4\Leftrightarrow\hoac{&x=1\\&x=-3.}$
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(6;0)$, $B(3;1)$, $C(-1;-1)$. Tính số đo góc $B$ của tam giác đã cho
+	\choice
+	{$\widehat{B}=15^\circ$}
+	{$\widehat{B}=60^\circ$}
+	{$\widehat{B}=120^\circ$}
+	{\True $\widehat{B}=135^\circ$}
+	\loigiai{
+		$\vec{BA}=(3;-1)$, $\vec{BC}=(-4;-2)$. $\cos B=\dfrac{-12+2}{\sqrt{10}\cdot\sqrt{20}}=-\dfrac{\sqrt{2}}{2}\Rightarrow\widehat{B}=135^\circ$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(-4;1)$, $B(2;4)$, $C(2;-2)$. Tìm tọa độ tâm $I$ của đường tròn ngoại tiếp tam giác đã cho.
+	\choice
+	{$I\left(\dfrac{1}{4};1\right)$}
+	{$I\left(1;\dfrac{1}{4}\right)$}
+	{\True $I\left(-\dfrac{1}{4};1\right)$}
+	{$I\left(1;-\dfrac{1}{4}\right)$}
+	\loigiai{
+		Gọi $I(a;b)$. $IB=IC\Leftrightarrow(b-4)^2=(b+2)^2\Leftrightarrow b=1$.\\
+		$IA=IB\Leftrightarrow(a+4)^2=(a-2)^2+9\Leftrightarrow12a=-3\Leftrightarrow a=-\dfrac{1}{4}$. Vậy $I\left(-\dfrac{1}{4};1\right)$.
+	}
+\end{ex}
+
+\cauds
+% GHI CHÚ: Đề gốc ghi "từ câu 17 đến câu 28" nhưng Phần II chỉ có các câu 17 -- 22.
+\par\noindent\textit{Học sinh trả lời từ câu 17 đến câu 28. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$ cho bốn điểm $A(3;-2)$, $B(7;1)$, $C(0;1)$, $D(-8;-5)$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Hai véc-tơ $\vec{AB}$ và $\vec{CD}$ ngược hướng}
+	{Bốn điểm $A$, $B$, $C$, $D$ thẳng hàng}
+	{Hai véc-tơ $\vec{AB}$ và $\vec{CD}$ cùng hướng}
+	{$\vec{AB}$ và $\vec{CD}$ là hai véc-tơ đối}
+	\loigiai{
+		Ta có $\vec{AB}=(4;3)$, $\vec{CD}=(-8;-6)=-2\vec{AB}$.
+		\begin{itemchoice}
+			\itemch $\vec{CD}=-2\vec{AB}$ nên hai véc-tơ ngược hướng. Mệnh đề đúng.
+			\itemch $\vec{AC}=(-3;3)$, $4\cdot3-3\cdot(-3)=21\neq0$ nên $A$, $B$, $C$ không thẳng hàng. Mệnh đề sai.
+			\itemch Hai véc-tơ ngược hướng nên mệnh đề sai.
+			\itemch $\vec{CD}=-2\vec{AB}\neq-\vec{AB}$ nên chúng không phải hai véc-tơ đối. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, cho hai véc-tơ $\vec{a}=4\vec{i}+3\vec{j}$ và $\vec{b}=\vec{i}+7\vec{j}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$\left|\vec{a}\right|=7$}
+	{\True $\left|\vec{b}\right|=5\sqrt{2}$}
+	{$\vec{a}\cdot\vec{b}=14$}
+	{\True $\left(\vec{a},\vec{b}\right)=45^\circ$}
+	\loigiai{
+		Ta có $\vec{a}=(4;3)$, $\vec{b}=(1;7)$.
+		\begin{itemchoice}
+			\itemch $\left|\vec{a}\right|=\sqrt{16+9}=5$. Mệnh đề sai.
+			\itemch $\left|\vec{b}\right|=\sqrt{1+49}=5\sqrt{2}$. Mệnh đề đúng.
+			\itemch $\vec{a}\cdot\vec{b}=4+21=25$. Mệnh đề sai.
+			\itemch $\cos\left(\vec{a},\vec{b}\right)=\dfrac{25}{5\cdot5\sqrt{2}}=\dfrac{\sqrt{2}}{2}\Rightarrow\left(\vec{a},\vec{b}\right)=45^\circ$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai vectơ $\vec{n}=(-5;-3)$, $\vec{a}=(8;-4)$.
+	\choiceTF
+	{$\vec{n}-\vec{a}=(-13;3)$}
+	{\True $2\vec{n}-4\vec{a}=(-42;10)$}
+	{\True $\left|\vec{a}\right|=4\sqrt{5}$}
+	{\True $\cos(\vec{n};\vec{a})=-\dfrac{7\sqrt{170}}{170}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\vec{n}-\vec{a}=(-13;1)$. Mệnh đề sai.
+			\itemch $2\vec{n}-4\vec{a}=(-10-32;-6+16)=(-42;10)$. Mệnh đề đúng.
+			\itemch $\left|\vec{a}\right|=\sqrt{64+16}=4\sqrt{5}$. Mệnh đề đúng.
+			\itemch $\cos(\vec{n};\vec{a})=\dfrac{-40+12}{\sqrt{34}\cdot4\sqrt{5}}=\dfrac{-7}{\sqrt{170}}=-\dfrac{7\sqrt{170}}{170}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng $Oxy$, cho tam giác $ABC$ với $A(2;-1)$, $B(1;4)$, $C(7;0)$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $AB=\sqrt{26}$}
+	{\True Chu vi tam giác $ABC$ bằng $17{,}4$ (làm tròn đến hàng phần chục)}
+	{Tam giác $ABC$ là tam giác đều}
+	{Diện tích tam giác $ABC$ bằng $26$}
+	\loigiai{
+		$\vec{AB}=(-1;5)$, $\vec{AC}=(5;1)$, $\vec{BC}=(6;-4)$.
+		\begin{itemchoice}
+			\itemch $AB=\sqrt{1+25}=\sqrt{26}$. Mệnh đề đúng.
+			\itemch $AC=\sqrt{26}$, $BC=\sqrt{52}=2\sqrt{13}$. Chu vi $=2\sqrt{26}+2\sqrt{13}\approx17{,}4$. Mệnh đề đúng.
+			\itemch $AB=AC\neq BC$ nên tam giác không đều. Mệnh đề sai.
+			\itemch $\vec{AB}\cdot\vec{AC}=-5+5=0$ nên tam giác vuông tại $A$, $S=\dfrac{1}{2}\sqrt{26}\cdot\sqrt{26}=13$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, Cho tam giác $ABC$ với $A(5,-2)$, $B(0,0)$, $C(-3,3)$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\vec{AB}=(-5;2)$}
+	{\True Toạ độ trọng tâm tam giác $ABC$ là $\left(\dfrac{2}{3};\dfrac{1}{3}\right)$}
+	{\True $\widehat{A}$ là góc nhọn}
+	{Toạ độ trực tâm tam giác là $H\left(-\dfrac{32}{3},-\dfrac{53}{3}\right)$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\vec{AB}=(0-5;0+2)=(-5;2)$. Mệnh đề đúng.
+			\itemch $G\left(\dfrac{5+0-3}{3};\dfrac{-2+0+3}{3}\right)=\left(\dfrac{2}{3};\dfrac{1}{3}\right)$. Mệnh đề đúng.
+			\itemch $\vec{AB}=(-5;2)$, $\vec{AC}=(-8;5)$, $\vec{AB}\cdot\vec{AC}=40+10=50>0$ nên $\widehat{A}$ nhọn. Mệnh đề đúng.
+			\itemch Gọi $H(a;b)$. $\heva{&\vec{AH}\cdot\vec{BC}=0\\&\vec{BH}\cdot\vec{AC}=0}\Leftrightarrow\heva{&-3(a-5)+3(b+2)=0\\&-8a+5b=0}\Leftrightarrow\heva{&a=-\dfrac{35}{3}\\&b=-\dfrac{56}{3}.}$\\
+			Vậy $H\left(-\dfrac{35}{3};-\dfrac{56}{3}\right)$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tam giác $ABC$ với $A(-4,4)$, $B(2,-3)$, $C(5,3)$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$\vec{BA}=(6;-7)$}
+	{\True Toạ độ trọng tâm tam giác $ABC$ là $\left(1;\dfrac{4}{3}\right)$}
+	{$\widehat{A}$ là góc tù}
+	{Toạ độ trực tâm tam giác là $H\left(\dfrac{94}{19},-\dfrac{9}{19}\right)$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\vec{BA}=(-4-2;4+3)=(-6;7)$. Mệnh đề sai.
+			\itemch $G\left(\dfrac{-4+2+5}{3};\dfrac{4-3+3}{3}\right)=\left(1;\dfrac{4}{3}\right)$. Mệnh đề đúng.
+			\itemch $\vec{AB}=(6;-7)$, $\vec{AC}=(9;-1)$, $\vec{AB}\cdot\vec{AC}=54+7=61>0$ nên $\widehat{A}$ nhọn. Mệnh đề sai.
+			\itemch Gọi $H(a;b)$. $\heva{&\vec{AH}\cdot\vec{BC}=0\\&\vec{BH}\cdot\vec{AC}=0}\Leftrightarrow\heva{&3(a+4)+6(b-4)=0\\&9(a-2)-(b+3)=0}\Leftrightarrow\heva{&a=\dfrac{46}{19}\\&b=\dfrac{15}{19}.}$\\
+			Vậy $H\left(\dfrac{46}{19};\dfrac{15}{19}\right)$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln
+% GHI CHÚ: Đề gốc ghi "từ câu 23 đến câu 25" nhưng Phần III có các câu 23 -- 28.
+\par\noindent\textit{Học sinh trả lời từ câu 23 đến câu 25 vào ô kết quả.}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1;4)$, $B(3;2)$, $C(5;4)$. Tính chu vi $P$ của tam giác đã cho (làm tròn kết quả đến hàng phần trăm).
+	\shortans{9,66}
+	\loigiai{
+		$AB=\sqrt{4+4}=2\sqrt{2}$, $BC=\sqrt{4+4}=2\sqrt{2}$, $AC=4$.\\
+		$P=4+4\sqrt{2}\approx9{,}66$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(-3;0)$, $B(3;0)$ và $C(2;6)$. Gọi $H(a;b)$ là tọa độ trực tâm của tam giác đã cho. Tính $a+6b$.
+	\shortans{7}
+	\loigiai{
+		$\vec{BC}=(-1;6)$, $\vec{AC}=(5;6)$.\\
+		$\heva{&\vec{AH}\cdot\vec{BC}=0\\&\vec{BH}\cdot\vec{AC}=0}\Leftrightarrow\heva{&-(a+3)+6b=0\\&5(a-3)+6b=0}\Leftrightarrow\heva{&a=2\\&b=\dfrac{5}{6}.}$ Vậy $a+6b=2+5=7$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai vectơ $\vec{u}=(8;3)$, $\vec{m}=(-6;3)$. Biết vectơ $\vec{x}=(a;b)$ thỏa mãn $2\vec{u}-\vec{x}=\vec{m}$. Tính $a+b$.
+	\shortans{25}
+	\loigiai{
+		$\vec{x}=2\vec{u}-\vec{m}=(16+6;6-3)=(22;3)$. Vậy $a+b=25$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $N(3;-2)$, $M(-4;-4)$, $E(4;-1)$. Điểm $C(a;b)$ thỏa mãn $3\vec{NC}-2\vec{NM}=-2\vec{NE}$. Tính $a+b$ (kết quả làm tròn đến hàng phần mười).
+	\shortans{-6,3}
+	\loigiai{
+		$3\vec{NC}=2\vec{NM}-2\vec{NE}=2\vec{EM}=2(-8;-3)=(-16;-6)\Rightarrow\vec{NC}=\left(-\dfrac{16}{3};-2\right)$.\\
+		Suy ra $C\left(3-\dfrac{16}{3};-2-2\right)=\left(-\dfrac{7}{3};-4\right)$. Vậy $a+b=-\dfrac{19}{3}\approx-6{,}3$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $F(-6;-1)$, $N(6;-6)$. Điểm $C(a;b)$ thuộc trục hoành thỏa mãn cách đều hai điểm $F$ và $N$. Tính $3a+2b$ (kết quả làm tròn đến hàng phần mười).
+	\shortans{4,4}
+	\loigiai{
+		$C\in Ox$ nên $b=0$. $CF=CN\Leftrightarrow(a+6)^2+1=(a-6)^2+36\Leftrightarrow24a=35\Leftrightarrow a=\dfrac{35}{24}$.\\
+		Vậy $3a+2b=\dfrac{35}{8}=4{,}375\approx4{,}4$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trên màn hình ra đa của đài kiểm soát (được coi như mặt phẳng tọa độ $Oxy$) với đơn vị trên các trục (tính theo ki-lô-mét), một xe thiết giáp chuyển động thẳng đều từ mục tiêu $A$ có tọa độ $(60;20)$ đến mục tiểu $B$ có tọa độ $(20;50)$ và thời gian đi quãng đường $AB$ là $3$ giờ. Gọi $M\left(x_M;y_M\right)$ là tọa độ của xe thiết giáp tại thời điểm sau khi xuất phát $1$ giờ. Hỏi $y_M$ bằng bao nhiêu?
+	\shortans{30}
+	\loigiai{
+		Xe chuyển động thẳng đều nên sau $1$ giờ xe đi được $\dfrac{1}{3}$ quãng đường: $\vec{AM}=\dfrac{1}{3}\vec{AB}=\dfrac{1}{3}(-40;30)=\left(-\dfrac{40}{3};10\right)$.\\
+		Suy ra $M\left(\dfrac{140}{3};30\right)$. Vậy $y_M=30$.
+	}
+\end{ex}
