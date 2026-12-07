@@ -1,0 +1,2344 @@
+% Chương 7 - Đại số tổ hợp. Nội dung để \input vào Main (thư mục Data).
+\chapter{Đại số tổ hợp}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+\section{Quy tắc cộng và quy tắc nhân}
+\subsection{Lý thuyết cần nhớ}
+%=====================================================================
+\subsubsection{Quy tắc cộng và sơ đồ hình cây}
+\begin{dl}
+	\textbf{Quy tắc cộng:} Giả sử một công việc được hoàn thành bởi một trong \textbf{hai} phương án khác nhau:
+	\begin{itemize}
+		\item Phương án $1$ có $n_1$ cách thực hiện;
+		\item Phương án $2$ có $n_2$ cách thực hiện không trùng với bất kỳ cách nào của hành động thứ nhất.
+	\end{itemize}
+	Khi đó, số cách thực hiện công việc là $n_1+n_2$ cách.
+\end{dl}
+
+\begin{dn}
+	\textbf{Sơ đồ hình cây:}\\
+	\immini{Là sơ đồ bắt đầu tại một nút duy nhất với các nhánh tỏa ra các nút bổ sung. Trong các bài toán đếm, ta thường dùng sơ đồ hình cây để minh họa, giúp cho việc đếm thuận tiện và không bỏ sót trường hợp.}
+	{\begin{tikzpicture}[scale=.8,>=stealth,line join=round]
+			\tikzset{o/.style={draw,minimum size=6pt,inner sep=0pt}}
+			\node[o,fill=purple] (R) at (0,0) {};
+			\foreach \j/\yy in {1/1.2,2/-1.2}{
+				\node[o,fill=yellow] (Y\j) at (1.4,\yy) {};
+				\draw[->] (R.east)--(0.5,0)--(0.5,\yy)--(Y\j.west);
+				\foreach \k/\dy in {1/0.6,2/0,3/-0.6}{
+					\node[o,fill=green] (G\j\k) at (2.8,\yy+\dy) {};
+					\draw[->] (Y\j.east)--(1.9,\yy)--(1.9,\yy+\dy)--(G\j\k.west);
+				}
+			}
+	\end{tikzpicture}}
+\end{dn}
+
+\begin{dang}{Quy tắc cộng và sơ đồ hình cây}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Xác định công việc được thực hiện theo những \textbf{phương án} nào (các phương án không có cách nào trùng nhau).
+	\begin{itemize}
+		\item Đếm số cách của từng phương án rồi \textbf{cộng} lại.
+		\item Khi cần liệt kê hoặc kiểm tra kết quả, vẽ sơ đồ hình cây: mỗi tầng nhánh ứng với một lựa chọn, mỗi nút lá ứng với một kết quả.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Bạn Hương có $3$ chiếc quần khác màu lần lượt là xám, đen, nâu nhạt và $4$ chiếc áo sơ mi cũng khác màu lần lượt là hồng, vàng, xanh, tím. Hãy vẽ sơ đồ hình cây biểu thị số cách chọn:
+	\begin{tasks}(3)
+		\task $1$ chiếc quần;
+		\task $1$ chiếc áo sơ mi;
+		\task $1$ bộ quần áo.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item Chọn $1$ chiếc quần: sơ đồ có $3$ nhánh, nên có $3$ cách chọn.
+			\begin{center}
+				\begin{tikzpicture}[grow'=right,level distance=2.2cm,sibling distance=7mm,font=\small,
+					every node/.style={draw,rounded corners=2pt,inner sep=2pt,fill=white}]
+					\node {Quần}
+					child foreach \x in {Xám,Đen,Nâu nhạt} {node {\x}};
+				\end{tikzpicture}
+			\end{center}
+			\item Chọn $1$ chiếc áo sơ mi: sơ đồ có $4$ nhánh, nên có $4$ cách chọn.
+			\begin{center}
+				\begin{tikzpicture}[grow'=right,level distance=2.2cm,sibling distance=7mm,font=\small,
+					every node/.style={draw,rounded corners=2pt,inner sep=2pt,fill=white}]
+					\node {Áo}
+					child foreach \x in {Hồng,Vàng,Xanh,Tím} {node {\x}};
+				\end{tikzpicture}
+			\end{center}
+			\item Chọn $1$ bộ quần áo: chọn quần ($3$ cách), ứng với mỗi chiếc quần chọn áo ($4$ cách).
+			\begin{center}
+				\begin{tikzpicture}[grow'=right,font=\footnotesize,
+					level 1/.style={level distance=2.3cm,sibling distance=2.6cm},
+					level 2/.style={level distance=2.3cm,sibling distance=6mm},
+					every node/.style={draw,rounded corners=2pt,inner sep=1.5pt,fill=white}]
+					\node {Bộ}
+					child foreach \x in {Xám,Đen,Nâu nhạt} {node {\x}
+						child foreach \y in {Hồng,Vàng,Xanh,Tím} {node {\y}}};
+				\end{tikzpicture}
+			\end{center}
+			Sơ đồ có $3\cdot 4=12$ nút lá nên có $12$ cách chọn một bộ quần áo.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Có ba cái hộp, hộp thứ nhất chứa $2$ quả cầu dán nhãn $A$, $B$; Hộp thứ hai chứa $3$ quả cầu dán nhãn $a$, $b$, $c$; Hộp thứ ba có $2$ quả cầu dán nhãn $1$, $2$. Từ mỗi hộp lấy ra ngẫu nhiên một quả cầu.
+	\begin{enumerate}
+		\item Hãy vẽ sơ đồ hình cây để thể hiện tất cả các kết quả có thể xảy ra.
+		\item Có bao nhiêu kết quả có thể xảy ra?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Sơ đồ hình cây (tầng $1$: hộp thứ nhất, tầng $2$: hộp thứ hai, tầng $3$: hộp thứ ba):
+			\begin{center}
+				\begin{tikzpicture}[grow'=right,font=\footnotesize,
+					level 1/.style={level distance=1.8cm,sibling distance=4.2cm},
+					level 2/.style={level distance=1.8cm,sibling distance=1.4cm},
+					level 3/.style={level distance=1.8cm,sibling distance=6mm},
+					every node/.style={draw,circle,inner sep=1pt,minimum size=5mm,fill=white}]
+					\node {}
+					child foreach \x in {A,B} {node {$\x$}
+						child foreach \y in {a,b,c} {node {$\y$}
+							child foreach \z in {1,2} {node[rectangle,rounded corners=2pt] {$\x\y\z$}}}};
+				\end{tikzpicture}
+			\end{center}
+			\item Sơ đồ có $2\cdot 3\cdot 2=12$ nút lá: $Aa1$, $Aa2$, $Ab1$, $Ab2$, $Ac1$, $Ac2$, $Ba1$, $Ba2$, $Bb1$, $Bb2$, $Bc1$, $Bc2$.\\
+			Vậy có $12$ kết quả có thể xảy ra.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Trên bàn có $8$ cây bút chì khác nhau, $6$ cây bút bi khác nhau và $10$ cuốn tập khác nhau. Một học sinh muốn chọn một đồ vật duy nhất hoặc một cây bút chì hoặc một cây bút bi hoặc một cuốn tập thì số cách chọn khác nhau bằng bao nhiêu?
+	\loigiai{
+		Có ba phương án (không trùng nhau):
+		\begin{itemize}
+			\item Chọn một cây bút chì: $8$ cách;
+			\item Chọn một cây bút bi: $6$ cách;
+			\item Chọn một cuốn tập: $10$ cách.
+		\end{itemize}
+		Theo quy tắc cộng, số cách chọn là $8+6+10=24$ cách.
+	}
+\end{vd}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Một lớp có $18$ bạn tham gia câu lạc bộ Toán, $12$ bạn tham gia câu lạc bộ Tin học, trong đó có $5$ bạn tham gia cả hai câu lạc bộ (mỗi bạn của lớp tham gia ít nhất một trong hai câu lạc bộ trên). Giáo viên muốn chọn $1$ bạn của lớp đi dự hội thảo. Có bao nhiêu cách chọn? Vì sao không thể trả lời là $18+12=30$ cách?
+	\loigiai{
+		Quy tắc cộng chỉ áp dụng khi các cách của hai phương án \textbf{không trùng nhau}. Ở đây $5$ bạn tham gia cả hai câu lạc bộ được đếm hai lần nếu lấy $18+12$.\\
+		Ta chia thành ba phương án rời nhau:
+		\begin{itemize}
+			\item Chọn bạn chỉ tham gia câu lạc bộ Toán: $18-5=13$ cách;
+			\item Chọn bạn chỉ tham gia câu lạc bộ Tin học: $12-5=7$ cách;
+			\item Chọn bạn tham gia cả hai câu lạc bộ: $5$ cách.
+		\end{itemize}
+		Theo quy tắc cộng, số cách chọn là $13+7+5=25$ cách (không phải $30$ cách).
+	}
+\end{vd}
+%=====================================================================
+\subsubsection{Quy tắc nhân}
+\begin{dl}
+	\textbf{Quy tắc nhân:} Giải sử một công việc được hoàn thành bởi \textbf{hai} công đoạn \textbf{liên tiếp} nhau:
+	\begin{itemize}
+		\item Công đoạn $1$ có $m_1$ cách thực hiện,
+		\item Với mỗi cách thực hiện công đoạn $1$, có $m_2$ cách thực hiện công đoạn $2$.
+	\end{itemize}
+	Khi đó, số cách thực hiện công việc là $m_1\cdot m_2$ cách.
+\end{dl}
+
+\begin{luuy}
+	Quy tắc nhân áp dụng để tính số cách thực hiện công việc có nhiều công đoạn, các công đoạn nối tiếp nhau và những công đoạn này độc lập nhau.
+\end{luuy}
+
+\begin{dang}{Quy tắc nhân}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Chia công việc thành các \textbf{công đoạn} liên tiếp.
+	\begin{itemize}
+		\item Đếm số cách thực hiện mỗi công đoạn (khi các công đoạn trước đã thực hiện xong).
+		\item Số cách thực hiện công việc bằng \textbf{tích} số cách của các công đoạn.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Hằng ngày giữa TP HCM và Hà Nội có $4$ chuyến máy bay, $6$ chuyến xe lửa và $10$ chuyến xe khách.
+	\begin{enumerate}
+		\item Một người muốn đi từ TP HCM ra Hà Nội thì có mấy cách lựa chọn phương tiện?
+		\item Một người muốn đi du lịch từ TP HCM ra Hà Nội thì có mấy cách lựa chọn để khi đi và về bằng hai phương tiện khác nhau.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Người đó đi bằng máy bay ($4$ cách) hoặc xe lửa ($6$ cách) hoặc xe khách ($10$ cách). Theo quy tắc cộng có $4+6+10=20$ cách.
+			\item Ta hiểu ``hai phương tiện khác nhau'' là hai \textbf{loại} phương tiện khác nhau (máy bay, xe lửa, xe khách).
+			\begin{itemize}
+				\item Đi bằng máy bay ($4$ cách), về bằng xe lửa hoặc xe khách ($6+10=16$ cách): $4\cdot 16=64$ cách.
+				\item Đi bằng xe lửa ($6$ cách), về bằng máy bay hoặc xe khách ($4+10=14$ cách): $6\cdot 14=84$ cách.
+				\item Đi bằng xe khách ($10$ cách), về bằng máy bay hoặc xe lửa ($4+6=10$ cách): $10\cdot 10=100$ cách.
+			\end{itemize}
+			Vậy có $64+84+100=248$ cách.\\
+			\textit{Ghi chú: Bản gốc không ghi đáp số. Nếu hiểu ``hai phương tiện khác nhau'' là hai \textbf{chuyến} khác nhau thì số cách là $20\cdot 19=380$.}
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Trên kệ sách có $5$ sách Toán, $6$ sách Lý và $7$ sách Văn học. Có bao nhiêu cách chọn ra $3$ quyển sách sao cho $3$ quyển được chọn có đủ cả ba loại.\hfill{\small Đáp số: $210$.}
+	\loigiai{
+		Việc chọn gồm ba công đoạn: chọn $1$ sách Toán ($5$ cách), chọn $1$ sách Lý ($6$ cách), chọn $1$ sách Văn học ($7$ cách).\\
+		Theo quy tắc nhân, số cách chọn là $5\cdot 6\cdot 7=210$ cách.
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{Tung một con xúc xắc ba lần liên tiếp và ghi lại kết quả (chẳng hạn, $1-2-4$ nếu số chấm xuất hiện lần lượt là $1$, $4$ và $2$). Có tất cả bao nhiêu kết quả khác nhau có thể xảy ra?\\
+		\hspace*{2cm}{\small Đáp số: $216$.}}
+	{\begin{tikzpicture}[scale=.8,line join=round]
+			\filldraw[fill=gray!10,draw=gray!60,rounded corners=4pt] (0,0) rectangle (2,2);
+			\filldraw[fill=gray!25,draw=gray!60,rounded corners=4pt] (0,2)--(2,2)--(2.7,2.7)--(0.7,2.7)--cycle;
+			\filldraw[fill=gray!40,draw=gray!60,rounded corners=4pt] (2,0)--(2.7,0.7)--(2.7,2.7)--(2,2)--cycle;
+			\shade[ball color=red] (1.35,2.35) ellipse (0.32 and 0.13);
+			\foreach \p in {(0.5,1.5),(1.5,0.5)} \shade[ball color=red] \p circle (0.17);
+			\foreach \p in {(2.2,0.55),(2.35,1.35),(2.5,2.15)} \shade[ball color=red] \p ellipse (0.08 and 0.15);
+	\end{tikzpicture}}
+	\loigiai{
+		Mỗi lần tung có $6$ kết quả. Ba lần tung là ba công đoạn liên tiếp nên theo quy tắc nhân có $6\cdot 6\cdot 6=216$ kết quả.
+	}
+\end{vd}
+
+\begin{vd}
+	Tung một đồng xu $5$ lần liên tiếp và ghi lại kết quả (ví dụ dùng kí hiệu $SSNSN$ để chỉ kết quả $5$ lần tung lần lượt là sấp, sấp, ngửa, sấp, ngửa). Có bao nhiêu kết quả khác nhau có thể xảy ra?\hfill{\small Đáp số: $32$.}
+	\loigiai{
+		Mỗi lần tung có $2$ kết quả ($S$ hoặc $N$). Theo quy tắc nhân, số kết quả là $2^5=32$.
+	}
+\end{vd}
+
+\begin{vd}
+	Biển đăng ký xe ô tô có hai chữ cái đứng đầu (trong bảng $26$ chữ cái, không dùng các chữ I và O) và tiếp theo $7$ chữ số. Chữ số đầu tiên khác $0$. Hỏi số ô tô được đăng ký biển xe như thế nhiều nhất có thể là bao nhiêu?\hfill{\small Đáp số: $5184.10^6$}
+	\loigiai{
+		\begin{itemize}
+			\item Mỗi chữ cái có $26-2=24$ cách chọn, nên hai chữ cái đầu có $24\cdot 24=576$ cách.
+			\item Chữ số đầu tiên khác $0$ nên có $9$ cách; $6$ chữ số còn lại mỗi chữ số có $10$ cách.
+		\end{itemize}
+		Theo quy tắc nhân, số biển số nhiều nhất là $576\cdot 9\cdot 10^6=5184\cdot 10^6$.
+	}
+\end{vd}
+
+\begin{dang}{Kết hợp quy tắc cộng và quy tắc nhân}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Chia bài toán thành các \textbf{trường hợp} rời nhau (dùng quy tắc cộng); trong mỗi trường hợp chia thành các \textbf{công đoạn} (dùng quy tắc nhân).
+	\begin{itemize}
+		\item Với bài toán lập số: ưu tiên xếp các vị trí có điều kiện (chữ số đầu khác $0$, chữ số cuối chẵn/lẻ, chia hết cho $5$,\ldots) trước.
+		\item Có thể đếm phần bù: lấy tổng số cách trừ đi số cách không thỏa mãn.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Một hộp chứa $10$ quả cầu màu đỏ được đánh số từ $1$ đến $10$ và $15$ quả cầu màu xanh được đánh số từ $1$ đến $15$. Chọn ngẫu nhiên $2$ quả cầu. Hỏi có bao nhiêu cách để chọn được hai quả cầu khác màu và tổng của các số trên hai quả cầu là một số lẻ?\hfill{\small Đáp số: $75$}
+	\loigiai{
+		Hai quả khác màu nên gồm $1$ quả đỏ và $1$ quả xanh; tổng lẻ khi một số chẵn, một số lẻ.
+		\begin{itemize}
+			\item Đỏ mang số lẻ ($5$ cách), xanh mang số chẵn ($7$ cách): $5\cdot 7=35$ cách.
+			\item Đỏ mang số chẵn ($5$ cách), xanh mang số lẻ ($8$ cách): $5\cdot 8=40$ cách.
+		\end{itemize}
+		Vậy có $35+40=75$ cách.
+	}
+\end{vd}
+
+\begin{vd}
+	Một người có $7$ cái áo trong đó có $3$ áo trắng và $5$ cái cà vạt trong đó có hai cà vạt màu vàng. Hỏi người đó có bao nhiêu cách chọn áo - cà vạt nếu
+	\begin{enumerate}
+		\item Chọn áo nào cũng được và cà vạt nào cũng được?
+		\item Chọn áo trắng thì không chọn cà vạt màu vàng?
+	\end{enumerate}
+	\hfill{\small Đáp số: a) $35$\quad b) $29$.}
+	\loigiai{
+		\begin{enumerate}
+			\item Theo quy tắc nhân có $7\cdot 5=35$ cách.
+			\item \begin{itemize}
+				\item Chọn áo trắng ($3$ cách) và cà vạt không vàng ($3$ cách): $3\cdot 3=9$ cách.
+				\item Chọn áo không trắng ($4$ cách) và cà vạt tùy ý ($5$ cách): $4\cdot 5=20$ cách.
+			\end{itemize}
+			Vậy có $9+20=29$ cách.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Từ các chữ số $0$, $1$, $2$, $3$, $4$, $5$, $6$, $7$ lập được bao nhiêu số tự nhiên là số chẵn có $4$ chữ số khác nhau?\hfill{\small Đáp số: $750$}
+	\loigiai{
+		Gọi số cần lập là $\overline{abcd}$, $d\in\{0;2;4;6\}$.
+		\begin{itemize}
+			\item $d=0$: $a$ có $7$ cách, $b$ có $6$ cách, $c$ có $5$ cách: $7\cdot 6\cdot 5=210$ số.
+			\item $d\in\{2;4;6\}$ ($3$ cách): $a\ne 0$, $a\ne d$ nên có $6$ cách, $b$ có $6$ cách, $c$ có $5$ cách: $3\cdot 6\cdot 6\cdot 5=540$ số.
+		\end{itemize}
+		Vậy có $210+540=750$ số.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tập hợp $A=\{0;1;2;3;4;5;6;7\}$. Hỏi từ tập $A$ có thể lập được bao nhiêu số tự nhiên gồm $5$ chữ số đôi một khác nhau sao cho một trong $3$ chữ số đầu tiên phải bằng $1$.\hfill{\small Đáp số: $2280$.}
+	\loigiai{
+		Gọi số cần lập là $\overline{abcde}$.
+		\begin{itemize}
+			\item $a=1$: các chữ số $b,c,d,e$ chọn và xếp từ $7$ chữ số còn lại: $7\cdot 6\cdot 5\cdot 4=840$ số.
+			\item $b=1$: $a$ có $6$ cách ($a\ne 0$, $a\ne 1$), $c,d,e$ có $6\cdot 5\cdot 4$ cách: $6\cdot 6\cdot 5\cdot 4=720$ số.
+			\item $c=1$: tương tự có $720$ số.
+		\end{itemize}
+		Vậy có $840+720+720=2280$ số.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tập hợp $A=\{0;1;2;3;4;5\}$. Có thể lập được bao nhiêu số tự nhiên có $3$ chữ số khác nhau và lớn hơn $350$?\hfill{\small Đáp số: $43$}
+	\loigiai{
+		Gọi số cần lập là $\overline{abc}>350$.
+		\begin{itemize}
+			\item $a\in\{4;5\}$ ($2$ cách): $b$ có $5$ cách, $c$ có $4$ cách: $2\cdot 5\cdot 4=40$ số.
+			\item $a=3$: cần $\overline{bc}>50$ nên $b=5$ và $c\in\{1;2;4\}$ ($c\ne 0$ vì $350$ không lớn hơn $350$): $3$ số.
+		\end{itemize}
+		Vậy có $40+3=43$ số.
+	}
+\end{vd}
+%=====================================================================
+\subsection{Bài tập tự luyện}
+\begin{bt}
+	Trong tủ quần áo của bạn An có $4$ chiếc áo khác nhau và $3$ chiếc quần khác nhau. Hỏi bạn An có bao nhiêu cách chọn $1$ bộ quần áo để mặc?\hfill{\small Đáp số: $12$.}
+	\loigiai{Chọn áo có $4$ cách, chọn quần có $3$ cách. Theo quy tắc nhân có $4\cdot 3=12$ cách.}
+\end{bt}
+
+\begin{bt}
+	Một người vào cửa hàng ăn, người đó chọn thực đơn gồm $1$ món ăn trong $7$ món, $1$ loại quả tráng miệng trong $4$ loại quả tráng miệng và một nước uống trong $5$ loại nước uống. Có bao nhiêu cách chọn thực đơn.\hfill{\small Đáp số: $140$.}
+	\loigiai{Theo quy tắc nhân có $7\cdot 4\cdot 5=140$ cách chọn thực đơn.}
+\end{bt}
+
+\begin{bt}
+	Một hộp chứa các viên bi khác nhau gồm $6$ viên bi đỏ, $9$ viên bi xanh và $5$ bi vàng. Hỏi có bao nhiêu cách chọn ra $3$ viên bi có đủ cả ba màu?\hfill{\small Đáp số: $270$}
+	\loigiai{Chọn $1$ bi đỏ, $1$ bi xanh, $1$ bi vàng: $6\cdot 9\cdot 5=270$ cách.}
+\end{bt}
+
+\begin{bt}
+	Một hội nghị $3$ nước Đông Dương có số đại biểu gồm: $10$ đại biểu Việt Nam; $8$ đại biểu Campuchia và $6$ đại biểu Lào.
+	\begin{enumerate}
+		\item Có bao nhiêu cách chọn một vị đại biểu để đọc diễn văn khai mạc?
+		\item Có bao nhiêu cách chọn $3$ vị đại biểu của $3$ nước khác nhau làm thư ký đoàn?
+		\item Có bao nhiêu cách chọn $2$ vị đại biểu của $2$ nước khác nhau để họp báo?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Theo quy tắc cộng: $10+8+6=24$ cách.
+			\item Theo quy tắc nhân: $10\cdot 8\cdot 6=480$ cách.
+			\item Hai đại biểu thuộc cặp nước (Việt Nam, Campuchia), (Việt Nam, Lào) hoặc (Campuchia, Lào):
+			$10\cdot 8+10\cdot 6+8\cdot 6=80+60+48=188$ cách.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Trên giá sách có $6$ cuốn sách Ngữ Văn khác nhau, $7$ cuốn sách Toán khác nhau và $8$ cuốn sách Tiếng Anh khác nhau. Từ giá sách này,
+	\begin{enumerate}
+		\item có bao nhiêu cách lấy một cuốn sách?
+		\item có bao nhiêu cách lấy ba cuốn sách, mỗi môn một cuốn?
+		\item có bao nhiêu cách lấy hai cuốn sách từ hai môn khác nhau?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $6+7+8=21$ cách.
+			\item $6\cdot 7\cdot 8=336$ cách.
+			\item $6\cdot 7+6\cdot 8+7\cdot 8=42+48+56=146$ cách.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{Xét mạng đường nối các tỉnh $A$, $B$, $C$, $D$, $E$, $F$, $G$, trong đó số viết trên mỗi cạnh cho biết số con đường nối hai tỉnh nằm ở hai đầu mút của cạnh như hình vẽ. Có bao nhiêu cách đi từ tỉnh $A$ đến tỉnh $G$?}
+	{\begin{tikzpicture}[scale=.75,font=\small,line join=round]
+			\path (0,0) coordinate (A) (2,2) coordinate (B) (2,-2) coordinate (C) (4,0) coordinate (D)
+			(6,2) coordinate (E) (6,-2) coordinate (F) (8,0) coordinate (G);
+			\draw (A)--node[above left]{$2$}(B)--node[above right]{$3$}(D)--node[above left]{$2$}(E)--node[above right]{$5$}(G);
+			\draw (A)--node[below left]{$3$}(C)--node[below right]{$4$}(D)--node[below left]{$2$}(F)--node[below right]{$2$}(G);
+			\foreach \p/\g in {A/180,B/90,C/-90,D/-90,E/90,F/-90,G/0}{\fill (\p) circle (1.5pt) node[shift={(\g:3mm)}]{$\p$};}
+	\end{tikzpicture}}
+	\loigiai{
+		\begin{itemize}
+			\item Đi từ $A$ đến $D$: qua $B$ có $2\cdot 3=6$ cách, qua $C$ có $3\cdot 4=12$ cách; tổng cộng $18$ cách.
+			\item Đi từ $D$ đến $G$: qua $E$ có $2\cdot 5=10$ cách, qua $F$ có $2\cdot 2=4$ cách; tổng cộng $14$ cách.
+		\end{itemize}
+		Mọi đường đi từ $A$ đến $G$ đều qua $D$ nên theo quy tắc nhân có $18\cdot 14=252$ cách.
+	}
+\end{bt}
+
+\begin{bt}
+	Có bao nhiêu số tự nhiên có $3$ chữ số đôi một khác nhau.\hfill{\small Đáp số: $648$.}
+	\loigiai{Gọi số là $\overline{abc}$: $a\ne 0$ có $9$ cách, $b$ có $9$ cách, $c$ có $8$ cách. Vậy có $9\cdot 9\cdot 8=648$ số.}
+\end{bt}
+
+\begin{bt}
+	Cho các số $1$, $2$, $5$, $7$, $8$. Có bao nhiêu cách lập ra một số tự nhiên gồm $3$ chữ số khác nhau (các số lấy ra từ $5$ số trên) sao cho số tạo thành
+	\begin{tasks}(3)
+		\task là một số chẵn;
+		\task không có chữ số $7$;
+		\task nhỏ hơn $278$.
+	\end{tasks}
+	\hfill{\small Đáp số: a) $24$;\quad b) $24$;\quad c) $20$.}
+	\loigiai{
+		Gọi số cần lập là $\overline{abc}$.
+		\begin{enumerate}
+			\item $c\in\{2;8\}$ có $2$ cách, $a$ có $4$ cách, $b$ có $3$ cách: $2\cdot 4\cdot 3=24$ số.
+			\item Lập từ $4$ chữ số $1,2,5,8$: $4\cdot 3\cdot 2=24$ số.
+			\item \begin{itemize}
+				\item $a=1$: $4\cdot 3=12$ số.
+				\item $a=2$, $b\in\{1;5\}$: $c$ có $3$ cách: $2\cdot 3=6$ số.
+				\item $a=2$, $b=7$: $c<8$ nên $c\in\{1;5\}$: $2$ số.
+			\end{itemize}
+			Vậy có $12+6+2=20$ số.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho các chữ số $0$, $2$, $4$, $5$, $6$, $8$, $9$. Từ các số trên
+	\begin{enumerate}
+		\item có thể lập được bao nhiêu số tự nhiên gồm $3$ chữ số khác nhau.
+		\item có thể lập được bao nhiêu số tự nhiên gồm $4$ chữ số khác nhau, trong đó nhất thiết phải có mặt chữ số $5$.
+	\end{enumerate}
+	\hfill{\small Đáp số: a) $180$;\quad b) $420$.}
+	\loigiai{
+		\begin{enumerate}
+			\item $a\ne 0$ có $6$ cách, $b$ có $6$ cách, $c$ có $5$ cách: $6\cdot 6\cdot 5=180$ số.
+			\item Số có $4$ chữ số khác nhau: $6\cdot 6\cdot 5\cdot 4=720$ số. Số không có chữ số $5$ (lập từ $0,2,4,6,8,9$): $5\cdot 5\cdot 4\cdot 3=300$ số.\\
+			Vậy có $720-300=420$ số.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tập hợp $A=\{0;1;2;3;4;5;6\}$. Hỏi từ tập hợp $A$ có thể lập được bao nhiêu số tự nhiên có $4$ chữ số khác nhau và đó là số chia hết cho $5$.\hfill{\small Đáp số: $220$.}
+	\loigiai{
+		Gọi số là $\overline{abcd}$, $d\in\{0;5\}$.
+		\begin{itemize}
+			\item $d=0$: $6\cdot 5\cdot 4=120$ số.
+			\item $d=5$: $a$ có $5$ cách, $b$ có $5$ cách, $c$ có $4$ cách: $100$ số.
+		\end{itemize}
+		Vậy có $220$ số.
+	}
+\end{bt}
+
+\begin{bt}
+	Từ các số $0$, $1$, $2$, $3$, $4$, $5$, $6$, $7$ có thể lập ra được bao nhiêu số tự nhiên gồm $4$ chữ số khác nhau và số tạo thành không chia hết cho $10$.\hfill{\small Đáp số: $1260$.}
+	\loigiai{
+		Số có $4$ chữ số khác nhau: $7\cdot 7\cdot 6\cdot 5=1470$ số. Số chia hết cho $10$ (tận cùng là $0$): $7\cdot 6\cdot 5=210$ số.\\
+		Vậy có $1470-210=1260$ số.
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{Hình bên mô tả $5$ xã trong một huyện. Hỏi có bao nhiêu cách mà em có thể dùng $4$ màu khác nhau để tô màu sao cho không có hai xã giáp nhau nào trùng màu?\\
+		\hspace*{3cm}{\small Đáp số: $96$.}}
+	{\begin{tikzpicture}[scale=.9,font=\small]
+			\draw (0,0) rectangle (3,1.6);
+			\draw (0,0.8)--(3,0.8) (0.8,0)--(0.8,0.8) (1.6,0)--(1.6,0.8) (1.6,0.4)--(3,0.4);
+			\path (1.5,1.2) node{$A$} (0.4,0.4) node{$B$} (1.2,0.4) node{$C$} (2.3,0.6) node{$D$} (2.3,0.2) node{$E$};
+	\end{tikzpicture}}
+	\loigiai{
+		Các cặp xã giáp nhau: $A$--$B$, $A$--$C$, $A$--$D$, $B$--$C$, $C$--$D$, $C$--$E$, $D$--$E$.
+		\begin{itemize}
+			\item Tô $A$: $4$ cách; tô $B$ ($\ne A$): $3$ cách; tô $C$ ($\ne A$, $B$): $2$ cách;
+			\item tô $D$ ($\ne A$, $C$): $2$ cách; tô $E$ ($\ne C$, $D$): $2$ cách.
+		\end{itemize}
+		Theo quy tắc nhân có $4\cdot 3\cdot 2\cdot 2\cdot 2=96$ cách.
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{Mã xác thực (OTP -- One Time Password) do một ngân hàng gửi vào điện thoại của khách hàng cho mỗi lần giao dịch là một dãy $6$ kí tự từ các chữ số từ $0$ đến $9$. Có thể tạo ra bao nhiêu mã xác thực khác nhau như vậy?\hfill{\small Đáp số: $1000000$.}}
+	{\begin{tikzpicture}
+			\node[draw,text width=4.3cm,align=left,font=\ttfamily\small,inner sep=4pt] {Mã OTP xác thực giao dịch là 712892, hiệu lực trong 1 phút \ldots};
+	\end{tikzpicture}}
+	\loigiai{Mỗi kí tự có $10$ cách chọn nên có $10^6=1000000$ mã.}
+\end{bt}
+
+\begin{bt}
+	\immini{Một khoá tổ hợp với đĩa quay có $40$ vạch số (xem hình bên). Mật mã của khoá là một dãy gồm $3$ số, kí hiệu là $a-b-c$, mỗi số là một số tự nhiên từ $0$ đến $39$. Để mở khoá, cần quay mặt số ngược chiều kim đồng hồ cho đến khi điểm mốc gặp vạch số $a$ lần thứ ba, rồi quay mặt số theo chiều ngược lại cho đến khi điểm mốc gặp vạch số $b$ lần thứ hai, cuối cùng quay mặt số ngược chiều kim đồng hồ cho đến khi điểm mốc gặp vạch số $c$ lần đầu tiên. Nếu $a$, $b$, $c$ phải khác nhau đôi một, thì có bao nhiêu cách chọn mật mã cho khoá tổ hợp trên?\\
+		\hspace*{3cm}{\small Đáp số: $59280$.}}
+	{\begin{tikzpicture}[scale=.75,line join=round]
+			\draw[line width=9pt,gray!55,line cap=round] (-1.25,1.2)--(-1.25,2.6) arc (180:0:1.25)--(1.25,1.2);
+			\draw[line width=0.4pt] (-1.25,1.2)--(-1.25,2.6) arc (180:0:1.25)--(1.25,1.2);
+			\filldraw[fill=gray!35,draw=gray!70] (0,0) circle (2.3);
+			\filldraw[fill=black!80] (0,0) circle (1.85);
+			\foreach \i in {0,...,39}{
+				\pgfmathsetmacro{\L}{ifthenelse(mod(\i,5)==0,0.3,0.15)}
+				\draw[white,line width=0.6pt] (90-\i*9:1.75)--(90-\i*9:{1.75-\L});}
+			\foreach \i in {0,10,20,30}{\node[white,font=\tiny,rotate=-\i*9] at (90-\i*9:1.2) {\i};}
+			\shade[ball color=gray!70] (0,0) circle (0.8);
+			\fill[white] (90:2.05) circle (1.5pt);
+	\end{tikzpicture}}
+	\loigiai{$a$ có $40$ cách, $b\ne a$ có $39$ cách, $c\ne a,b$ có $38$ cách. Vậy có $40\cdot 39\cdot 38=59280$ cách.}
+\end{bt}
+
+\begin{bt}
+	\immini{Mã số nhân viên của một công ty có $4$ kí tự, gồm một chữ cái đầu tiên (từ $6$ chữ cái $A$, $B$, $C$, $D$, $E$, $F$) và tiếp theo là $3$ chữ số (từ các chữ số $0,1,\ldots,9$). Công ty có thể tạo ra bao nhiêu mã số nhân viên theo cách này?\\
+		\hspace*{3cm}{\small Đáp số: $6000$.}}
+	{\begin{tikzpicture}[scale=.8,font=\tiny]
+			\draw (0,0) rectangle (5.5,2.8);
+			\draw (2.75,0)--(2.75,2.8);
+			\draw (2.45,2.4) rectangle (3.05,4.1);
+			\draw (2.6,2.3) rectangle (2.9,3.2);
+			\node[anchor=east] at (5.4,2.35) {THẺ NHÂN VIÊN};
+			\draw (0.4,1) rectangle (1.6,1.9); \node[font=\small] at (1,1.45) {Ảnh};
+			\node[draw,inner sep=1.5pt] at (1.05,0.4) {Mã số:ABCD123};
+	\end{tikzpicture}}
+	\loigiai{Chữ cái đầu có $6$ cách, mỗi chữ số có $10$ cách. Vậy có $6\cdot 10^3=6000$ mã số.}
+\end{bt}
+
+\begin{bt}
+	\immini{Tung đồng thời hai con xúc xắc khác nhau và ghi lại số chấm xuất hiện trên mỗi con xúc xắc. Có bao nhiêu kết quả có thể xảy ra mà tổng số chấm xuất hiện trên hai mặt là bội của $5$?\\
+		\hspace*{3cm}{\small Đáp số: $7$.}}
+	{\begin{tikzpicture}[scale=.65,line join=round]
+			\foreach \s in {0,3.6}{
+				\begin{scope}[xshift=\s cm]
+					\filldraw[fill=gray!10,draw=gray!60,rounded corners=4pt] (0,0) rectangle (2,2);
+					\filldraw[fill=gray!25,draw=gray!60,rounded corners=4pt] (0,2)--(2,2)--(2.7,2.7)--(0.7,2.7)--cycle;
+					\filldraw[fill=gray!40,draw=gray!60,rounded corners=4pt] (2,0)--(2.7,0.7)--(2.7,2.7)--(2,2)--cycle;
+					\shade[ball color=red] (1.35,2.35) ellipse (0.32 and 0.13);
+					\foreach \p in {(0.5,1.5),(1.5,0.5)} \shade[ball color=red] \p circle (0.17);
+					\foreach \p in {(2.2,0.55),(2.35,1.35),(2.5,2.15)} \shade[ball color=red] \p ellipse (0.08 and 0.15);
+				\end{scope}}
+	\end{tikzpicture}}
+	\loigiai{
+		Tổng số chấm thuộc $\{2;3;\ldots;12\}$ nên tổng là bội của $5$ khi tổng bằng $5$ hoặc $10$.
+		\begin{itemize}
+			\item Tổng bằng $5$: $(1;4)$, $(2;3)$, $(3;2)$, $(4;1)$: $4$ kết quả.
+			\item Tổng bằng $10$: $(4;6)$, $(5;5)$, $(6;4)$: $3$ kết quả.
+		\end{itemize}
+		Vậy có $4+3=7$ kết quả.
+	}
+\end{bt}
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\cautn
+
+\textit{Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+\begin{ex}
+	Có $3$ cây bút đỏ và $4$ cây bút xanh trong một hộp bút. Hỏi có bao nhiêu cách lấy ra một cây bút từ hộp bút?
+	\choice
+	{$4$}
+	{$12$}
+	{\True $7$}
+	{$3$}
+	\loigiai{Theo quy tắc cộng có $3+4=7$ cách.}
+\end{ex}
+
+\begin{ex}
+	Tổ $1$ có $5$ học sinh nam, $7$ học sinh nữ. Giáo viên chủ nhiệm chọn $2$ học sinh để trực nhật. Hỏi có bao nhiêu cách chọn $2$ học sinh có cả nam lẫn nữ?
+	\choice
+	{\True $35$}
+	{$12$}
+	{$7$}
+	{$60$}
+	\loigiai{Chọn $1$ nam và $1$ nữ: $5\cdot 7=35$ cách.}
+\end{ex}
+
+\begin{ex}
+	Để đi từ thành phố A đến thành phố B có $4$ đường đi, từ thành phố B đi đến thành phố C có $5$ đường đi. Có bao nhiêu cách đi từ thành phố A đến thành phố C biết rằng không có đường nào đi trực tiếp từ thành phố A đến thành phố C?
+	\choice
+	{$144$}
+	{\True $20$}
+	{$9$}
+	{$1$}
+	\loigiai{Phải đi qua B nên có $4\cdot 5=20$ cách.}
+\end{ex}
+
+\begin{ex}
+	Từ các số $1,2,3,4,5,6$ lập được bao nhiêu số tự nhiên gồm $4$ chữ số đôi một khác nhau?
+	\choice
+	{\True $360$}
+	{$15$}
+	{$1296$}
+	{$720$}
+	\loigiai{Có $6\cdot 5\cdot 4\cdot 3=360$ số.}
+\end{ex}
+
+\begin{ex}
+	Tung một con xúc xắc cân đối và đồng chất ba lần liên tiếp và ghi lại kết quả. Hỏi có bao nhiêu kết quả khác nhau có bao nhiêu kết quả có thể xảy ra?
+	\choice
+	{$18$}
+	{\True $216$}
+	{$3^6$}
+	{$6$}
+	\loigiai{
+		Có $6^3=216$ kết quả.\\
+		\textit{Ghi chú: Câu hỏi trong bản gốc bị lặp cụm từ ``có bao nhiêu kết quả'', vẫn giữ nguyên.}
+	}
+\end{ex}
+
+\begin{ex}
+	Từ các số $0,1,2,3,4,5,6,7$ lập được bao nhiêu số tự nhiên lẻ có $3$ chữ số khác nhau?
+	\choice
+	{$120$}
+	{$30$}
+	{\True $144$}
+	{$168$}
+	\loigiai{Gọi số là $\overline{abc}$: $c\in\{1;3;5;7\}$ có $4$ cách, $a\ne 0$, $a\ne c$ có $6$ cách, $b$ có $6$ cách. Vậy có $4\cdot 6\cdot 6=144$ số.}
+\end{ex}
+
+\begin{ex}
+	Nam muốn qua nhà Lan để cùng Lan tới trường. Từ nhà Nam tới nhà Lan có $3$ con đường, từ nhà Lan đến trường có $5$ con đường. Hỏi Nam có bao nhiêu cách chọn đường đi từ nhà đến trường?
+	\choice
+	{$8$}
+	{$243$}
+	{$10$}
+	{\True $15$}
+	\loigiai{Có $3\cdot 5=15$ cách.}
+\end{ex}
+
+\begin{ex}
+	Một người vào cửa hàng ăn, người đó chọn thực đơn gồm $1$ món ăn trong $5$ món, $1$ loại quả trong $5$ loại quả tráng miệng và một nước uống trong $3$ loại nước uống. Có bao nhiêu cách chọn thực đơn?
+	\choice
+	{$25$}
+	{$13$}
+	{\True $75$}
+	{$100$}
+	\loigiai{Có $5\cdot 5\cdot 3=75$ cách.}
+\end{ex}
+
+\begin{ex}
+	Trong một bình đựng $4$ viên bi đỏ và $3$ viên bi xanh. Lấy ngẫu nhiên ra $2$ viên. Có bao nhiêu cách lấy được $2$ viên khác màu?
+	\choice
+	{$64$}
+	{\True $12$}
+	{$81$}
+	{$7$}
+	\loigiai{Lấy $1$ bi đỏ và $1$ bi xanh: $4\cdot 3=12$ cách.}
+\end{ex}
+
+\begin{ex}
+	Lớp 10A có $37$ học sinh. Cô giáo cần chọn ra $3$ bạn để bầu vào chức lớp trưởng, lớp phó và bí thư. Hỏi cô giáo có bao nhiêu cách chọn?
+	\choice
+	{$7770$}
+	{\True $46620$}
+	{$6$}
+	{$5234$}
+	\loigiai{Chọn lớp trưởng $37$ cách, lớp phó $36$ cách, bí thư $35$ cách: $37\cdot 36\cdot 35=46620$ cách.}
+\end{ex}
+
+\begin{ex}
+	Từ các chữ số $0,1,2,3,4,5,6,7,8,9$ có thể lập được bao nhiêu số tự nhiên có $3$ chữ số đôi khác nhau và chia hết cho $5$?
+	\choice
+	{$144$}
+	{$504$}
+	{$120$}
+	{\True $136$}
+	\loigiai{
+		Gọi số là $\overline{abc}$, $c\in\{0;5\}$.
+		\begin{itemize}
+			\item $c=0$: $9\cdot 8=72$ số.
+			\item $c=5$: $a$ có $8$ cách, $b$ có $8$ cách: $64$ số.
+		\end{itemize}
+		Vậy có $72+64=136$ số.
+	}
+\end{ex}
+
+\begin{ex}
+	Từ các chữ số $0,1,2,4,5,6,8$ có thể lập được bao nhiêu số tự nhiên chẵn gồm bốn chữ số khác nhau.
+	\choice
+	{$252$}
+	{$368$}
+	{$480$}
+	{\True $520$}
+	\loigiai{
+		Gọi số là $\overline{abcd}$, $d\in\{0;2;4;6;8\}$.
+		\begin{itemize}
+			\item $d=0$: $6\cdot 5\cdot 4=120$ số.
+			\item $d\in\{2;4;6;8\}$: $4\cdot 5\cdot 5\cdot 4=400$ số.
+		\end{itemize}
+		Vậy có $520$ số.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong một tuần bạn $A$ dự định mỗi ngày đi thăm một người bạn trong $12$ người bạn của mình. Hỏi bạn $A$ có thể lập được bao nhiêu kế hoạch đi thăm bạn của mình (thăm một bạn không quá một lần)?
+	\choice
+	{\True $3991680$}
+	{$12$}
+	{$35831808$}
+	{$84$}
+	\loigiai{Một tuần có $7$ ngày, các ngày thăm các bạn khác nhau: $12\cdot 11\cdot 10\cdot 9\cdot 8\cdot 7\cdot 6=3991680$ kế hoạch.}
+\end{ex}
+
+\begin{ex}
+	Nhãn mỗi chiếc ghế trong hội trường gồm hai phần: phần đầu là một chữ cái (trong bảng $24$ chữ cái tiếng Việt), phần thứ hai là một số nguyên dương nhỏ hơn $26$. Hỏi có nhiều nhất bao nhiêu chiếc ghế được ghi nhãn khác nhau?
+	\choice
+	{$624$}
+	{$48$}
+	{\True $600$}
+	{$26$}
+	\loigiai{Phần đầu có $24$ cách, phần thứ hai có $25$ cách (từ $1$ đến $25$): $24\cdot 25=600$.}
+\end{ex}
+
+\begin{ex}
+	Biển số xe máy của tỉnh $A$ (nếu không kể mã số tỉnh) có $6$ kí tự, trong đó kí tự ở vị trí đầu tiên là một chữ cái (trong bảng $26$ cái tiếng Anh), kí tự ở vị trí thứ hai là một chữ số thuộc tập $\{1;2;\ldots;9\}$, mỗi kí tự ở bốn vị trí tiếp theo là một chữ số thuộc tập $\{0;1;2;\ldots;9\}$. Hỏi nếu chỉ dùng một mã số tỉnh thì tỉnh $A$ có thể làm được nhiều nhất bao nhiêu biển số xe máy khác nhau?
+	\choice
+	{\True $2340000$}
+	{$234000$}
+	{$75$}
+	{$2600000$}
+	\loigiai{Có $26\cdot 9\cdot 10^4=2340000$ biển số.}
+\end{ex}
+
+\begin{ex}
+	Có $10$ cặp vợ chồng đi dự tiệc. Tổng số cách chọn một người đàn ông và một người đàn bà trong bữa tiệc phát biểu ý kiến sao cho hai người đó không là vợ chồng?
+	\choice
+	{$100$}
+	{$91$}
+	{$10$}
+	{\True $90$}
+	\loigiai{Chọn người đàn ông: $10$ cách; chọn người đàn bà không phải vợ người đó: $9$ cách. Vậy có $90$ cách.}
+\end{ex}
+
+\cauds
+
+\textit{Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+\begin{ex}
+	Trên một giá sách có $5$ quyển sách Toán, $4$ quyển sách Vật lý và $3$ quyển sách Hóa học (các quyển sách đôi một khác nhau). Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True Có $12$ cách lấy một quyển sách tùy ý từ giá sách}
+	{Có $9$ cách lấy hai quyển sách gồm Toán và Vật lý từ giá sách}
+	{\True Có $60$ cách lấy ba quyển sách có đủ ba môn học từ giá sách}
+	{Có $48$ cách lấy hai quyển sách gồm hai môn học khác nhau từ giá sách}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $5+4+3=12$ cách.
+			\itemch Số cách là $5\cdot 4=20$.
+			\itemch $5\cdot 4\cdot 3=60$ cách.
+			\itemch Số cách là $5\cdot 4+5\cdot 3+4\cdot 3=20+15+12=47$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Từ các chữ số $0,1,2,3,4,5,6,7$. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{Có thể lập được $336$ số có ba chữ số khác nhau}
+	{\True Có thể lập được $144$ số là số lẻ có ba chữ số khác nhau}
+	{Có thể lập được $84$ số có ba chữ số khác nhau và chia hết cho $5$}
+	{\True Có thể lập được $154$ số có ba chữ số khác nhau và nhỏ hơn $456$}
+	\loigiai{
+		Gọi số cần lập là $\overline{abc}$.
+		\begin{itemchoice}
+			\itemch $a\ne 0$ có $7$ cách, $b$ có $7$ cách, $c$ có $6$ cách: $7\cdot 7\cdot 6=294$ số.
+			\itemch $c\in\{1;3;5;7\}$ có $4$ cách, $a$ có $6$ cách, $b$ có $6$ cách: $144$ số.
+			\itemch $c=0$: $7\cdot 6=42$ số; $c=5$: $6\cdot 6=36$ số. Tổng $78$ số.
+			\itemch 
+			\begin{itemize}
+				\item $a\in\{1;2;3\}$: $3\cdot 7\cdot 6=126$ số.
+				\item $a=4$, $b\in\{0;1;2;3\}$: $4\cdot 6=24$ số.
+				\item $a=4$, $b=5$, $c<6$, $c\in\{0;1;2;3\}$: $4$ số.
+			\end{itemize}
+			Tổng: $126+24+4=154$ số.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Hình ảnh sau đây biểu diễn các con đường một chiều nối các thành phố $A$, $B$ và $C$.
+	\begin{center}
+		\begin{tikzpicture}[>=stealth,thick,font=\small,
+			v/.style={circle,draw=blue!50,fill=blue!20,minimum size=6mm,inner sep=0pt}]
+			\node[v] (A) at (0,0) {$A$}; \node[v] (B) at (3,0) {$B$}; \node[v] (C) at (6,0) {$C$};
+			\draw[->] (A)--(B);
+			\draw[->] (C)--(B);
+			\draw[->] (B) to[bend right=30] (A);
+			\draw[->] (B) to[bend left=30] (A);
+			\draw[->] (B) to[bend left=30] (C);
+			\draw[->] (C) to[bend left=30] (B);
+			\draw[->] (A) to[bend left=50] (C);
+			\draw[->] (A) to[bend right=50] (C);
+		\end{tikzpicture}
+	\end{center}
+	Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True Có $2$ cách di chuyển từ thành phố $A$ đến thành phố $C$ mà không đi qua thành phố $B$}
+	{\True Có $1$ cách di chuyển từ thành phố $A$ đến thành phố $C$ mà đi qua thành phố $B$}
+	{Có $3$ cách di chuyển từ thành phố $A$ đến thành phố $B$ mà không đi qua thành phố $C$}
+	{Có $3$ cách di chuyển từ thành phố $A$ đến thành phố $C$ rồi quay trở về thành phố $A$}
+	\loigiai{
+		Theo hình: $A\to C$ có $2$ đường; $A\to B$ có $1$ đường; $B\to A$ có $2$ đường; $B\to C$ có $1$ đường; $C\to B$ có $2$ đường; không có đường $C\to A$ trực tiếp.
+		\begin{itemchoice}
+			\itemch Có $2$ đường đi thẳng từ $A$ đến $C$.
+			\itemch $A\to B\to C$: $1\cdot 1=1$ cách.
+			\itemch Từ $A$ đến $B$ không qua $C$ chỉ có $1$ cách.
+			\itemch Đi từ $A$ đến $C$: $2+1=3$ cách; về từ $C$ đến $A$ phải qua $B$: $2\cdot 2=4$ cách. Tổng cộng $3\cdot 4=12$ cách.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Một cửa hàng có $7$ bông hoa Ly, $15$ bông hoa Hồng và $6$ bông hoa Lan. Bạn Nam muốn mua $1$ số bông hoa từ cửa hàng đó. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True Có $28$ cách chọn mua $1$ bông hoa từ cửa hàng}
+	{\True Có $630$ cách chọn mua một bó gồm $3$ bông khác loại từ cửa hàng}
+	{Có $2766$ cách chọn mua $2$ bông khác loại từ cửa hàng}
+	{Có $13$ cách chọn mua $1$ bông Hồng từ cửa hàng}
+	\loigiai{
+		(Giả thiết các bông hoa đôi một phân biệt.)
+		\begin{itemchoice}
+			\itemch $7+15+6=28$ cách.
+			\itemch $7\cdot 15\cdot 6=630$ cách.
+			\itemch $7\cdot 15+7\cdot 6+15\cdot 6=105+42+90=237$ cách.
+			\itemch Có $15$ cách.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln
+\begin{ex}
+	Một quán cafe cần trang trí một bức tường vuông được chia thành $4$ ô như hình vẽ sau
+	\begin{center}
+		\begin{tikzpicture}[scale=.5,font=\small]
+			\draw (0,0) grid (2,2);
+			\path (0.5,1.5) node{$1$} (1.5,1.5) node{$2$} (1.5,0.5) node{$3$} (0.5,0.5) node{$4$};
+		\end{tikzpicture}
+	\end{center}
+	Có bao nhiêu cách để người thợ sơn có thể dùng $4$ màu khác nhau để sơn bức tường này sao cho mỗi ô vuông được tô một màu và các ô vuông cạnh nhau không có màu trùng nhau?
+	\par\shortans{84}
+	\loigiai{
+		Các cặp ô cạnh nhau: $1$--$2$, $2$--$3$, $3$--$4$, $4$--$1$ (ô $1$ và ô $3$, ô $2$ và ô $4$ không cạnh nhau).
+		\begin{itemize}
+			\item Ô $1$ và ô $3$ cùng màu: tô ô $1$ ($4$ cách), ô $3$ ($1$ cách), ô $2$ ($3$ cách), ô $4$ ($3$ cách): $36$ cách.
+			\item Ô $1$ và ô $3$ khác màu: tô ô $1$ ($4$ cách), ô $3$ ($3$ cách), ô $2$ ($2$ cách), ô $4$ ($2$ cách): $48$ cách.
+		\end{itemize}
+		Vậy có $36+48=84$ cách.
+	}
+\end{ex}
+
+\begin{ex}
+	Từ các chữ số $0,1,2,3,4,5,6,7,8,9$ có thể lập được bao nhiêu số tự nhiên gồm bốn chữ số đôi một khác nhau và không vượt quá $2024$?
+	\par\shortans{511}
+	\loigiai{
+		Gọi số là $\overline{abcd}\le 2024$, suy ra $a\in\{1;2\}$.
+		\begin{itemize}
+			\item $a=1$: $9\cdot 8\cdot 7=504$ số.
+			\item $a=2$: cần $b=0$ và $\overline{cd}\le 24$; vì $c\ne 0$, $c\ne 2$ nên $c=1$, $d\in\{3;4;\ldots;9\}$: $7$ số ($2013,\ldots,2019$).
+		\end{itemize}
+		Vậy có $504+7=511$ số.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp chứa $16$ quả cầu gồm sáu qua cầu xanh đánh số từ $1$ đến $6$, năm quả cầu đỏ đánh số từ $1$ đến $5$ và năm quả cầu vàng đánh số từ $1$ đến $5$. Hỏi có bao nhiêu cách lấy ra từ hộp đó $3$ quả cầu vừa khác màu vừa khác số.
+	\par\shortans{80}
+	\loigiai{
+		Lấy $1$ quả đỏ ($5$ cách), $1$ quả vàng khác số với quả đỏ ($4$ cách), $1$ quả xanh khác số với hai quả trên ($6-2=4$ cách).\\
+		Vậy có $5\cdot 4\cdot 4=80$ cách.
+	}
+\end{ex}
+
+\begin{ex}
+	Số số chẵn gồm bốn chữ số đôi một khác nhau được lập từ các số $0,1,2,4,5,6,8$ bằng bao nhiêu?
+	\par\shortans{520}
+	\loigiai{
+		Gọi số là $\overline{abcd}$: $d=0$ có $6\cdot 5\cdot 4=120$ số; $d\in\{2;4;6;8\}$ có $4\cdot 5\cdot 5\cdot 4=400$ số.\\
+		Vậy có $520$ số.
+	}
+\end{ex}
+
+\begin{ex}
+	Số điện thoại cho mỗi thuê bao của nhà mạng Viettel có $10$ chữ số và có các đầu số là $032$, $033$, $034$, $035$, $036$, $037$, $038$, $039$, $096$, $097$, $098$, $086$. Giả sử hiện tại, nhà mạng đó đã cấp số cho tổng số $38$ triệu thuê bao. Hỏi nếu không có thêm các đầu số mới và không thu hồi các đầu số đã cấp thì nhà mạng đó còn có thể cung cấp bao nhiêu triệu thuê bao nữa?
+	\par\shortans{82}
+	\loigiai{
+		Đề bài liệt kê $12$ đầu số ($8$ đầu số từ $032$ đến $039$ và $4$ đầu số $096$, $097$, $098$, $086$). Mỗi đầu số có $3$ chữ số, $7$ chữ số còn lại tùy ý nên mỗi đầu số có $10^7=10$ triệu số.\\
+		Tổng cộng $12\cdot 10=120$ triệu số. Số thuê bao còn có thể cung cấp là $120-38=82$ triệu.
+	}
+\end{ex}
+%#####################################################################
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+\section{Hoán vị - Chỉnh hợp - Tổ hợp}
+\subsection{Lý thuyết cần nhớ}
+%=====================================================================
+\subsubsection{Hoán vị}
+\begin{dn}
+	Cho tập $A$ gồm $n$ phần tử ($n\ge 1$). Mỗi kết quả của sự sắp xếp thứ tự $n$ phần tử của tập hợp $A$ được gọi là một hoán vị của $n$ phần tử đó.
+\end{dn}
+
+\begin{tc}
+	\begin{itemize}
+		\item Số các hoán vị của $n$ phần tử, kí hiệu là $\mathrm{P}_n$.
+		\item Công thức tính $\mathrm{P}_n=n!=n\cdot(n-1)\cdot(n-2)\cdots 3\cdot 2\cdot 1$. ($n!$ đọc là $n$ giai thừa)
+	\end{itemize}
+\end{tc}
+
+\begin{note}
+	\textit{Nhận dạng bài toán: ``Chọn hết phần tử và đi sắp xếp''}
+\end{note}
+
+\begin{vd}
+	Xếp $4$ học sinh A, B, C, D vào một bàn dài $4$ chỗ ngồi thì
+	\begin{itemize}
+		\item Các hoán vị là $ABCD$, $ACDB$,\ldots
+		\item Số hoán vị (hay số cách xếp) là $P_4=4!=24$ cách.
+	\end{itemize}
+	\loigiai{
+		Mỗi cách xếp $4$ học sinh vào $4$ chỗ là một hoán vị của $4$ phần tử $A$, $B$, $C$, $D$. Chỗ thứ nhất có $4$ cách chọn học sinh, chỗ thứ hai có $3$ cách, chỗ thứ ba có $2$ cách, chỗ thứ tư có $1$ cách.\\
+		Vậy có $4\cdot 3\cdot 2\cdot 1=4!=24$ cách xếp.
+	}
+\end{vd}
+
+\begin{dang}{Hoán vị và số hoán vị}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Sắp xếp \textbf{toàn bộ} $n$ phần tử theo thứ tự thì số cách là $\mathrm{P}_n=n!$.
+	\begin{itemize}
+		\item Các phần tử phải \textbf{đứng cạnh nhau}: ``buộc'' chúng thành một khối, hoán vị các khối rồi nhân với số hoán vị bên trong khối.
+		\item Các phần tử \textbf{không đứng cạnh nhau}: lấy tổng số cách trừ số cách đứng cạnh nhau, hoặc xếp các phần tử còn lại trước rồi chèn vào các ``khe''.
+		\item Lập số: trừ đi các trường hợp chữ số $0$ đứng đầu.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Có bao nhiêu cách xếp $5$ học sinh A, B, C, D, E vào $1$ ghế dài sao cho
+	\begin{tasks}(2)
+		\task $5$ học sinh ngồi tùy ý.
+		\task C luôn ngồi chính giữa.
+		\task A và E luôn ngồi đầu bàn.
+		\task A và E không ngồi cạnh nhau.
+	\end{tasks}
+	\hfill{\small Đáp số: a) $120$.\quad b) $24$.\quad c) $12$.\quad d) $72$.}
+	\loigiai{
+		\begin{enumerate}
+			\item Mỗi cách xếp là một hoán vị của $5$ học sinh: $5!=120$ cách.
+			\item Xếp C vào giữa ($1$ cách), $4$ bạn còn lại vào $4$ chỗ: $4!=24$ cách.
+			\item Xếp A, E vào hai đầu: $2!=2$ cách; $3$ bạn còn lại vào $3$ chỗ giữa: $3!=6$ cách. Vậy có $12$ cách.
+			\item Coi A và E là một khối: số cách xếp để A, E ngồi cạnh nhau là $4!\cdot 2!=48$.\\
+			Vậy số cách để A và E không ngồi cạnh nhau là $120-48=72$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tập hợp $S=\{1,2,3,4\}$. Có bao nhiêu số tự nhiên có $4$ chữ số phân biệt lấy từ tập $A$?\hfill{\small Đáp số: $24$.}
+	\loigiai{
+		Mỗi số là một hoán vị của $4$ chữ số $1,2,3,4$ nên có $4!=24$ số.\\
+		\textit{Ghi chú: Đề gốc đặt tên tập là $S$ nhưng câu hỏi lại ghi ``tập $A$''; lời giải hiểu là tập $S$.}
+	}
+\end{vd}
+
+\begin{vd}
+	Một nhóm học sinh gồm $7$ học sinh nam và $3$ học sinh nữ.
+	\begin{enumerate}
+		\item Có bao nhiêu cách xếp $10$ học sinh này thành một hàng dọc.
+		\item Có bao nhiêu cách xếp $10$ học sinh này thành hàng học sao cho $7$ học sinh nam phải đứng cạnh nhau.
+	\end{enumerate}
+	\hfill{\small Đáp số: a) $3628800$\quad b) $120960$.}
+	\loigiai{
+		\begin{enumerate}
+			\item $10!=3628800$ cách.
+			\item Coi $7$ học sinh nam là một khối $X$. Xếp $X$ và $3$ nữ: $4!$ cách; hoán vị $7$ nam trong khối: $7!$ cách.\\
+			Vậy có $4!\cdot 7!=24\cdot 5040=120960$ cách.
+		\end{enumerate}
+		\textit{Ghi chú: ``hàng học'' trong ý b) của bản gốc được hiểu là ``hàng dọc''.}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tập hợp $S=\{0,1,2,3,4,5,6\}$. Có bao nhiêu số tự nhiên có $7$ chữ số phân biệt lấy từ tập $A$?\hfill{\small Đáp số: $4320$.}
+	\loigiai{
+		Số hoán vị của $7$ chữ số là $7!=5040$; số hoán vị có chữ số $0$ đứng đầu là $6!=720$.\\
+		Vậy có $5040-720=4320$ số.\\
+		\textit{Ghi chú: Đề gốc đặt tên tập là $S$ nhưng câu hỏi ghi ``tập $A$''; lời giải hiểu là tập $S$.}
+	}
+\end{vd}
+
+\begin{vd}
+	Một chồng sách gồm $4$ quyển sách Toán khác nhau, $3$ quyển sách Vật Lý khác nhau, $5$ quyển sách Hóa Học khác nhau. Hỏi có bao nhiêu cách xếp các quyển sách trên thành một hàng ngang sao cho
+	\begin{enumerate}
+		\item Các quyển sách cùng môn thì đứng cạnh nhau.
+		\item Các quyển sách toán đứng gần nhau.
+	\end{enumerate}
+	\hfill{\small Đáp số: a) $103680$.\quad b) $8709120$.}
+	\loigiai{
+		\begin{enumerate}
+			\item Xếp $3$ khối (Toán, Lý, Hóa): $3!$ cách; trong mỗi khối: $4!$, $3!$, $5!$ cách.\\
+			Vậy có $3!\cdot 4!\cdot 3!\cdot 5!=6\cdot 24\cdot 6\cdot 120=103680$ cách.
+			\item Coi $4$ quyển Toán là một khối; xếp khối này cùng $8$ quyển còn lại: $9!$ cách; hoán vị trong khối: $4!$ cách.\\
+			Vậy có $9!\cdot 4!=362880\cdot 24=8709120$ cách.
+		\end{enumerate}
+	}
+\end{vd}
+%=====================================================================
+\subsubsection{Chỉnh hợp}
+\begin{dn}
+	Cho tập $A$ gồm $n$ phần tử ($n\ge 1$). Kết quả của việc lấy $k$ ($1\le k\le n$) phần tử khác nhau từ $n$ phần tử của tập hợp $A$ và sắp xếp chúng theo một thứ tự nào đó được gọi là một chỉnh hợp chập $k$ của $n$ phần tử đã cho (gọi tắt là một chỉnh hợp chập $k$ của $A$).
+\end{dn}
+
+\begin{tc}
+	\begin{itemize}
+		\item Số các chỉnh hợp chập $k$ của một tập hợp có $n$ phần tử, kí hiệu là $\mathrm{A}_n^k$.
+		\item Với quy ước $0!=1$, ta có công thức tính $\mathrm{A}_n^k=n\cdot(n-1)\cdot(n-2)\cdots(n-k+1)=\dfrac{n!}{(n-k)!}\cdot$
+		\item $\mathrm{A}_n^n=n!=\mathrm{P}_n$.
+	\end{itemize}
+\end{tc}
+
+\begin{note}
+	\textit{Nhận dạng bài toán: ``Chọn $k$ phần tử trong tập gồm $n$ phần tử và đi \textbf{sắp xếp}''}
+\end{note}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính $\mathrm{A}_5^3$, $\mathrm{A}_5^5$ theo cả hai công thức và so sánh $\mathrm{A}_5^5$ với $\mathrm{P}_5$.
+	\loigiai{
+		\begin{itemize}
+			\item $\mathrm{A}_5^3=5\cdot 4\cdot 3=60$; theo công thức giai thừa: $\mathrm{A}_5^3=\dfrac{5!}{(5-3)!}=\dfrac{120}{2}=60$.
+			\item $\mathrm{A}_5^5=5\cdot 4\cdot 3\cdot 2\cdot 1=120$; theo công thức giai thừa (quy ước $0!=1$): $\mathrm{A}_5^5=\dfrac{5!}{0!}=120$.
+		\end{itemize}
+		Ta có $\mathrm{P}_5=5!=120$ nên $\mathrm{A}_5^5=\mathrm{P}_5$: một chỉnh hợp chập $5$ của $5$ phần tử chính là một hoán vị của $5$ phần tử đó.
+	}
+\end{vd}
+
+\begin{dang}{Chỉnh hợp và số chỉnh hợp}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Khi chọn $k$ phần tử từ $n$ phần tử và các phần tử được chọn có \textbf{thứ tự} (chức vụ, vị trí, giải thưởng khác nhau,\ldots) thì số cách là $\mathrm{A}_n^k$.
+\end{pp}
+
+\begin{vd}
+	Một tổ có $10$ học sinh. Hỏi có bao nhiêu cách chọn ra $2$ học sinh từ tổ đó để giữ hai chức vụ tổ trưởng và tổ phó?\hfill{\small Đáp số: $90$.}
+	\loigiai{Mỗi cách chọn là một chỉnh hợp chập $2$ của $10$: $\mathrm{A}_{10}^2=90$ cách.}
+\end{vd}
+
+\begin{vd}
+	Cho đa giác đều có $10$ đỉnh. Tìm số véc-tơ khác véc-tơ-không có điểm đầu và điểm cuối là các đỉnh của đa giác.\hfill{\small Đáp số: $90$.}
+	\loigiai{Mỗi véc-tơ khác $\vec{0}$ ứng với một cặp có thứ tự (điểm đầu, điểm cuối) gồm hai đỉnh phân biệt: $\mathrm{A}_{10}^2=90$ véc-tơ.}
+\end{vd}
+
+\begin{vd}
+	Cho tập $X=\{1;2;3;4;5;6\}$. Có bao nhiêu số tự nhiên có ba chữ số đôi một khác nhau được tạo thành từ tập $X$?\hfill{\small Đáp số: $120$.}
+	\loigiai{Mỗi số là một chỉnh hợp chập $3$ của $6$: $\mathrm{A}_6^3=120$ số.}
+\end{vd}
+
+\begin{vd}
+	Từ các số $1$, $2$, $3$, $4$, $5$, $7$. Từ các số trên có thể lập được bao nhiêu số tự nhiên có $4$ chữ số khác nhau và chia hết cho $5$?\hfill{\small Đáp số: $60$.}
+	\loigiai{Chữ số cuối phải là $5$; ba chữ số đầu là một chỉnh hợp chập $3$ của $5$ chữ số còn lại: $\mathrm{A}_5^3=60$ số.}
+\end{vd}
+%=====================================================================
+\subsubsection{Tổ hợp}
+\begin{dn}
+	Cho tập hợp $A$ gồm $n$ phần tử và số nguyên $k$ với $1\le k\le n$. Mỗi tập con của $A$ có $k$ phần tử được gọi là một tổ hợp chập $k$ của $n$ phần tử của $A$ (gọi tắt là một tổ hợp chập $k$ của $A$).
+\end{dn}
+
+\begin{tc}
+	\begin{itemize}
+		\item Số các tổ hợp chập $k$ của một tập hợp có $n$ phần tử, kí hiệu là $\mathrm{C}_n^k$.
+		\item Số $k$ trong định nghĩa cần thỏa mãn điều kiện $1\le k\le n$. Tuy nhiên, tập hợp không có phần tử nào là tập rỗng nên ta quy ước gọi tổ hợp chập $0$ của $n$ phần tử là tập rỗng.
+		\item Cho các số nguyên dương $n$ và $k$ với $0\le k\le n$. Với quy ước $0!=1$, số các tổ hợp chập $k$ của một tập hợp có $n$ phần tử là
+		\[\mathrm{C}_n^k=\dfrac{n!}{k!(n-k)!}=\dfrac{\mathrm{A}_n^k}{k!}\cdot\]
+	\end{itemize}
+\end{tc}
+
+\begin{note}
+	\textit{Nhận dạng bài toán: ``Chọn $k$ phần tử trong tập gồm $n$ phần tử để tạo thành $1$ tập con.''}
+\end{note}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho tập $A=\{a;b;c;d;e\}$.
+	\begin{enumerate}
+		\item Liệt kê các tổ hợp chập $2$ của $A$ và kiểm tra lại bằng công thức $\mathrm{C}_5^2=\dfrac{\mathrm{A}_5^2}{2!}$.
+		\item Tính $\mathrm{C}_5^0$ và giải thích ý nghĩa.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Các tổ hợp chập $2$ là $\{a;b\}$, $\{a;c\}$, $\{a;d\}$, $\{a;e\}$, $\{b;c\}$, $\{b;d\}$, $\{b;e\}$, $\{c;d\}$, $\{c;e\}$, $\{d;e\}$: có $10$ tổ hợp.\\
+			Theo công thức: $\mathrm{C}_5^2=\dfrac{5!}{2!\cdot 3!}=\dfrac{\mathrm{A}_5^2}{2!}=\dfrac{20}{2}=10$. Mỗi tổ hợp $\{x;y\}$ ứng với $2!$ chỉnh hợp $(x;y)$, $(y;x)$ nên số chỉnh hợp gấp $2!$ lần số tổ hợp.
+			\item $\mathrm{C}_5^0=\dfrac{5!}{0!\cdot 5!}=1$: tập $A$ có đúng một tập con không có phần tử nào, đó là tập rỗng.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tổ hợp và số tổ hợp}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Khi chọn $k$ phần tử từ $n$ phần tử mà \textbf{không quan tâm thứ tự} thì số cách là $\mathrm{C}_n^k$.
+	\begin{itemize}
+		\item Bài toán ``có ít nhất'', ``có đủ'': chia trường hợp hoặc dùng phần bù.
+		\item Nếu sau khi chọn còn phải sắp xếp thì nhân thêm số hoán vị tương ứng.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Một tổ công nhân có $12$ người. Cần chọn $3$ người để đi làm cùng một nhiệm vụ, hỏi có bao nhiêu cách chọn?\hfill{\small Đáp số: $220$}
+	\loigiai{Số cách chọn là $\mathrm{C}_{12}^3=220$.}
+\end{vd}
+
+\begin{vd}
+	Giải bóng đá AFF-CUP 2018 có tất cả $10$ đội bóng tham gia, chia đều làm hai bảng $A$ và $B$. Ở vòng đấu bảng, mỗi đội bóng thi đấu với mỗi đội bóng cùng bảng $1$ trận. Hỏi tại vòng bảng các đội thi đấu tổng cộng bao nhiêu trận?\hfill{\small Đáp số: $20$}
+	\loigiai{Mỗi bảng có $5$ đội, số trận của một bảng là $\mathrm{C}_5^2=10$. Hai bảng có $2\cdot 10=20$ trận.}
+\end{vd}
+
+\begin{vd}
+	Có $20$ bông hoa trong đó có $8$ bông đỏ, $7$ bông vàng, $5$ bông trắng. Chọn ngẫu nhiên $4$ bông để tạo thành một bó. Có bao nhiêu cách chọn để bó hoa có cả $3$ màu?\hfill{\small Đáp số: $2380$}
+	\loigiai{
+		Bó hoa có $4$ bông đủ $3$ màu nên có một màu $2$ bông, hai màu còn lại mỗi màu $1$ bông:
+		\begin{itemize}
+			\item $2$ đỏ, $1$ vàng, $1$ trắng: $\mathrm{C}_8^2\cdot 7\cdot 5=980$ cách.
+			\item $1$ đỏ, $2$ vàng, $1$ trắng: $8\cdot\mathrm{C}_7^2\cdot 5=840$ cách.
+			\item $1$ đỏ, $1$ vàng, $2$ trắng: $8\cdot 7\cdot\mathrm{C}_5^2=560$ cách.
+		\end{itemize}
+		Vậy có $980+840+560=2380$ cách.
+	}
+\end{vd}
+
+\begin{vd}
+	Một đội xây dựng gồm $3$ kỹ sư, $7$ công nhân. Có bao nhiêu cách lập từ đó một tổ công tác $5$ người gồm $1$ kỹ sư làm tổ trưởng, $1$ công nhân làm tổ phó và $3$ công nhân làm tổ viên?\hfill{\small Đáp số: $420$}
+	\loigiai{Chọn tổ trưởng: $3$ cách; tổ phó: $7$ cách; $3$ tổ viên từ $6$ công nhân còn lại: $\mathrm{C}_6^3=20$ cách. Vậy có $3\cdot 7\cdot 20=420$ cách.}
+\end{vd}
+
+\begin{vd}
+	Từ một tập gồm $10$ câu hỏi, trong đó có $4$ câu lý thuyết và $6$ câu bài tập, người ta cấu tạo thành các đề thi. Biết rằng một đề thi phải gồm $3$ câu hỏi trong đó có ít nhất $1$ câu lý thuyết và $1$ câu hỏi bài tập. Hỏi có thể tạo được bao nhiêu đề như trên?\hfill{\small Đáp số: $96$}
+	\loigiai{Số đề gồm $3$ câu bất kì: $\mathrm{C}_{10}^3=120$; số đề chỉ có lý thuyết: $\mathrm{C}_4^3=4$; chỉ có bài tập: $\mathrm{C}_6^3=20$. Vậy có $120-4-20=96$ đề.}
+\end{vd}
+
+\begin{vd}
+	Từ các số $1$, $2$, $3$, $4$, $5$, $6$ có thể lập ra được bao nhiêu số tự nhiên gồm $4$ chữ số khác nhau sao cho số cần lập có đúng $2$ chữ số chẵn và $2$ chữ số lẻ?\hfill{\small Đáp số: $216$}
+	\loigiai{Chọn $2$ chữ số chẵn từ $\{2;4;6\}$: $\mathrm{C}_3^2=3$ cách; $2$ chữ số lẻ từ $\{1;3;5\}$: $\mathrm{C}_3^2=3$ cách; xếp $4$ chữ số: $4!=24$ cách. Vậy có $3\cdot 3\cdot 24=216$ số.}
+\end{vd}
+
+\begin{vd}
+	Thầy giáo Dương có $30$ câu hỏi khác nhau gồm $5$ câu khó, $10$ câu trung bình và $15$ câu dễ. Từ $30$ câu hỏi đó có thể lập được bao nhiêu đề kiểm tra, mỗi đề gồm $5$ câu hỏi khác nhau, sao cho trong mỗi đề nhất thiết phải có đủ $3$ loại câu hỏi và số câu dễ không ít hơn $2$.\hfill{\small Đáp số: $56875$.}
+	\loigiai{
+		Gọi số câu (khó, trung bình, dễ) là $(x;y;z)$ với $x,y\ge 1$, $z\ge 2$, $x+y+z=5$.
+		\begin{itemize}
+			\item $(1;2;2)$: $5\cdot\mathrm{C}_{10}^2\cdot\mathrm{C}_{15}^2=5\cdot 45\cdot 105=23625$.
+			\item $(2;1;2)$: $\mathrm{C}_5^2\cdot 10\cdot\mathrm{C}_{15}^2=10\cdot 10\cdot 105=10500$.
+			\item $(1;1;3)$: $5\cdot 10\cdot\mathrm{C}_{15}^3=50\cdot 455=22750$.
+		\end{itemize}
+		Vậy có $23625+10500+22750=56875$ đề.
+	}
+\end{vd}
+%=====================================================================
+\subsubsection{Các công thức cơ bản về tổ hợp}
+\begin{tc}
+	\begin{itemize}
+		\item[\ding{172}] $\mathrm{C}_n^k=\mathrm{C}_n^{n-k}$ với mọi nguyên $n$ và $k$ thỏa $0\le k\le n$.
+		\item[\ding{173}] $\mathrm{C}_{n+1}^k=\mathrm{C}_n^k+\mathrm{C}_n^{k-1}$ với mọi nguyên $n$ và $k$ thỏa $1\le k\le n$.
+	\end{itemize}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	(Minh họa công thức \ding{172})
+	\begin{enumerate}
+		\item Tính $\mathrm{C}_{20}^{18}$.
+		\item Tìm số tự nhiên $x$ thỏa mãn $\mathrm{C}_{12}^{x}=\mathrm{C}_{12}^{x+4}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $\mathrm{C}_{20}^{18}=\mathrm{C}_{20}^{2}=\dfrac{20\cdot 19}{2}=190$. (Chọn $18$ bạn đi cũng chính là chọn $2$ bạn ở lại.)
+			\item Điều kiện $0\le x$, $x+4\le 12$. Vì $x\ne x+4$ nên $\mathrm{C}_{12}^{x}=\mathrm{C}_{12}^{x+4}\Leftrightarrow x+(x+4)=12\Leftrightarrow x=4$.\\
+			Thử lại: $\mathrm{C}_{12}^4=\mathrm{C}_{12}^8=495$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	(Minh họa công thức \ding{173})
+	\begin{enumerate}
+		\item Tính $\mathrm{C}_7^3+\mathrm{C}_7^4$ bằng hai cách.
+		\item Rút gọn $S=\mathrm{C}_{10}^{4}+2\mathrm{C}_{10}^{5}+\mathrm{C}_{10}^{6}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Cách 1: $\mathrm{C}_7^3+\mathrm{C}_7^4=35+35=70$.\\
+			Cách 2: Áp dụng \ding{173} với $n=7$, $k=4$: $\mathrm{C}_7^4+\mathrm{C}_7^3=\mathrm{C}_8^4=70$.
+			\item $S=\left(\mathrm{C}_{10}^{4}+\mathrm{C}_{10}^{5}\right)+\left(\mathrm{C}_{10}^{5}+\mathrm{C}_{10}^{6}\right)=\mathrm{C}_{11}^{5}+\mathrm{C}_{11}^{6}=\mathrm{C}_{12}^{6}=924$.
+		\end{enumerate}
+	}
+\end{vd}
+%=====================================================================
+\subsection{Bài tập tự luyện}
+\begin{bt}
+	Một hộp đựng $5$ viên bi màu xanh, $7$ viên bi màu vàng. Có bao nhiêu cách lấy ra $6$ viên bi bất kỳ?\hfill{\small Đáp số: $924$.}
+	\loigiai{Hộp có $12$ viên bi, số cách lấy $6$ viên là $\mathrm{C}_{12}^6=924$.}
+\end{bt}
+
+\begin{bt}
+	Trong mặt phẳng cho tập hợp gồm $6$ điểm phân biệt. Có bao nhiêu véc-tơ khác $\vec{0}$ có điểm đầu và điểm cuối trong tập hợp này?\hfill{\small Đáp số: $30$.}
+	\loigiai{Số véc-tơ là $\mathrm{A}_6^2=30$.}
+\end{bt}
+
+\begin{bt}
+	Một câu lạc bộ có $25$ thành viên. Tìm số cách chọn một ban quản lí gồm $1$ chủ tịch, $1$ phó chủ tịch và $1$ thư ký.\hfill{\small Đáp số: $13800$}
+	\loigiai{Số cách chọn là $\mathrm{A}_{25}^3=25\cdot 24\cdot 23=13800$.}
+\end{bt}
+
+\begin{bt}
+	Có $10$ cuốn sách khác nhau và $7$ cây bút máy khác nhau. Cần chọn ra $3$ cuốn sách và $3$ cây bút máy để làm quà tặng cho $3$ học sinh, mỗi em $1$ cuốn sách và $1$ cây bút máy. Hỏi có mấy cách chọn?\hfill{\small Đáp số: $151200$.}
+	\loigiai{Chọn và phát sách cho $3$ em: $\mathrm{A}_{10}^3=720$ cách; chọn và phát bút: $\mathrm{A}_7^3=210$ cách. Vậy có $720\cdot 210=151200$ cách.}
+\end{bt}
+
+\begin{bt}
+	Một tổ có $5$ học sinh nam và $5$ học sinh nữ.
+	\begin{enumerate}
+		\item Có bao nhiêu cách xếp $10$ học sinh đó thành một hàng dọc.
+		\item Có bao nhiêu cách xếp $10$ học sinh đó thành một hàng dọc sao cho các học sinh cùng giới tính không đứng kề nhau.
+	\end{enumerate}
+	\hfill{\small Đáp số: a) $3628800$\quad b) $28800$}
+	\loigiai{
+		\begin{enumerate}
+			\item $10!=3628800$ cách.
+			\item Nam, nữ phải xen kẽ: có $2$ kiểu (nam đứng đầu hoặc nữ đứng đầu), xếp nam $5!$ cách, nữ $5!$ cách. Vậy có $2\cdot 5!\cdot 5!=28800$ cách.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Từ các chữ số $1,2,3,4,5,6,7,8,9$ có thể lập được bao nhiêu số tự nhiên gồm $5$ chữ số khác nhau?\hfill{\small Đáp số: $15120$.}
+	\loigiai{$\mathrm{A}_9^5=15120$ số.}
+\end{bt}
+
+\begin{bt}
+	Cho tập hợp $S=\{0,1,2,3,4,5,6\}$. Có bao nhiêu số tự nhiên có $7$ chữ số phân biệt lấy từ tập $A$ và $3$ chữ số $1,2,3$ luôn đứng cạnh nhau?\hfill{\small Đáp số: $576$.}
+	\loigiai{
+		Coi khối $\{1;2;3\}$ là một phần tử $X$; xếp $X$ cùng $0,4,5,6$: $5!$ cách, hoán vị trong khối $3!$ cách: $5!\cdot 3!=720$.\\
+		Trường hợp $0$ đứng đầu: $4!\cdot 3!=144$. Vậy có $720-144=576$ số.\\
+		\textit{Ghi chú: Đề gốc ghi ``lấy từ tập $A$'' trong khi tập đã cho là $S$; lời giải hiểu là tập $S$.}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tập $A=\{1;2;3;4;5;6;7;8;9\}$.
+	\begin{enumerate}
+		\item Từ tập $A$ có thể lập được bao nhiêu số có $6$ chữ số khác nhau và mỗi số chứa chữ số $5$?
+		\item Trong các số trên, có bao nhiêu số không chia hết cho $5$?
+	\end{enumerate}
+	\hfill{\small Đáp số: a) $40320$ số\quad b) $33600$ số.}
+	\loigiai{
+		\begin{enumerate}
+			\item Xếp chữ số $5$: $6$ cách; $5$ vị trí còn lại là chỉnh hợp chập $5$ của $8$ chữ số: $\mathrm{A}_8^5=6720$. Vậy có $6\cdot 6720=40320$ số.
+			\item Số không chia hết cho $5$ khi chữ số $5$ không ở hàng đơn vị: $5\cdot 6720=33600$ số.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Có $100$ người mua $100$ vé số, có $4$ giải (nhất, nhì, ba, tư).
+	\begin{enumerate}
+		\item Có bao nhiêu kết quả nếu người giữ vé số $47$ đạt giải nhất?
+		\item Có bao nhiêu kết quả biết rằng người giữ vé số $47$ trúng $1$ trong $4$ giải
+	\end{enumerate}
+	\hfill{\small Đáp số: a) $941094$\quad b) $3764376$.}
+	\loigiai{
+		(Giả thiết mỗi vé trúng nhiều nhất một giải.)
+		\begin{enumerate}
+			\item Ba giải còn lại trao cho $3$ trong $99$ vé còn lại có thứ tự: $\mathrm{A}_{99}^3=941094$ kết quả.
+			\item Vé $47$ trúng một trong $4$ giải: $4$ cách; ba giải còn lại: $\mathrm{A}_{99}^3$ cách. Vậy có $4\cdot 941094=3764376$ kết quả.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Một tổ gồm $8$ học sinh nam và $6$ học sinh nữ. Cần lấy một nhóm $5$ người trong đó có $2$ học sinh nữ. Hỏi có bao nhiêu cách chọn?\hfill{\small Đáp số: $840$.}
+	\loigiai{$\mathrm{C}_6^2\cdot\mathrm{C}_8^3=15\cdot 56=840$ cách.}
+\end{bt}
+
+\begin{bt}
+	Một tổ sinh viên có $20$ em, trong đó có $8$ em chỉ biết tiếng Anh, $7$ em chỉ biết tiếng Pháp \& $5$ em chỉ biết tiếng Đức. Cần lập một nhóm đi thực tế gồm $3$ em biết tiếng Anh, $4$ em biết tiếng Pháp, $2$ em biết tiếng Đức. Hỏi có bao nhiêu cách lập nhóm đi thực tế từ tổ sinh viên đó?\hfill{\small Đáp số: $19600$.}
+	\loigiai{$\mathrm{C}_8^3\cdot\mathrm{C}_7^4\cdot\mathrm{C}_5^2=56\cdot 35\cdot 10=19600$ cách.}
+\end{bt}
+
+\begin{bt}
+	Trên một mặt phẳng có $10$ đường thẳng song song cắt $9$ đường thẳng song song khác. Hỏi có bao nhiêu hình bình hành được tạo thành?\hfill{\small Đáp số: $1620$.}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[scale=.45]
+				\foreach \i in {0,...,4} \draw (-0.5,\i)--(7,\i);
+				\foreach \j in {0,...,4} \draw (\j,-0.6)--(\j+2.4,4.6);
+				\fill[blue!20,opacity=.7] (1.738,1)--(3.738,1)--(4.662,3)--(2.662,3)--cycle;
+			\end{tikzpicture}
+		\end{center}
+		Mỗi hình bình hành được tạo bởi $2$ đường thẳng của nhóm thứ nhất và $2$ đường thẳng của nhóm thứ hai: $\mathrm{C}_{10}^2\cdot\mathrm{C}_9^2=45\cdot 36=1620$ hình.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong một lớp học có $20$ học sinh, trong đó có $2$ cán bộ lớp. Hỏi có bao nhiêu cách cử $3$ học sinh đi dự Đại hội Đoàn trường sao cho trong $3$ học sinh đó có ít nhất một cán bộ lớp.\hfill{\small Đáp số: $324$.}
+	\loigiai{$\mathrm{C}_{20}^3-\mathrm{C}_{18}^3=1140-816=324$ cách.}
+\end{bt}
+
+\begin{bt}
+	Trong một lớp học có $50$ học sinh, trong đó có $4$ cặp anh em sinh đôi. Cần chọn một nhóm $3$ học sinh tham gia đội diễn văn nghệ của trường sao cho trong nhóm không có cặp anh em sinh đôi nào. Hỏi có bao nhiêu cách chọn?\hfill{\small Đáp số: $19408$.}
+	\loigiai{Số nhóm bất kì: $\mathrm{C}_{50}^3=19600$. Số nhóm chứa một cặp sinh đôi: $4\cdot 48=192$ (một nhóm $3$ người không thể chứa hai cặp). Vậy có $19600-192=19408$ cách.}
+\end{bt}
+
+\begin{bt}
+	Cho hai đường thẳng $d_1$ và $d_2$ song song với nhau. Trên $d_1$ có $10$ điểm phân biệt, trên $d_2$ có $n$ điểm phân biệt ($n\ge 2$). Biết rằng có $1725$ tam giác có các đỉnh là ba trong số các điểm thuộc $d_1$ và $d_2$ nói trên. Tìm $n$.\hfill{\small Đáp số: $n=15$.}
+	\loigiai{
+		Tam giác gồm $2$ điểm trên $d_1$, $1$ điểm trên $d_2$ hoặc $1$ điểm trên $d_1$, $2$ điểm trên $d_2$:
+		\[n\cdot\mathrm{C}_{10}^2+10\cdot\mathrm{C}_n^2=1725\Leftrightarrow 45n+5n(n-1)=1725\Leftrightarrow n^2+8n-345=0\Leftrightarrow\hoac{&n=15\\&n=-23\ (\text{loại}).}\]
+		Vậy $n=15$.
+	}
+\end{bt}
+
+\begin{bt}
+	Từ các chữ số $1,2,3,4$ có thể lập được bao nhiêu số có $6$ chữ số, trong đó chữ số $1$ xuất hiện $3$ lần, các chữ số còn lại xuất hiện đúng một lần.\hfill{\small Đáp số: $120$.}
+	\loigiai{Chọn $3$ vị trí cho chữ số $1$: $\mathrm{C}_6^3=20$ cách; xếp $2,3,4$ vào $3$ vị trí còn lại: $3!=6$ cách. Vậy có $120$ số.}
+\end{bt}
+
+\begin{bt}
+	Từ các chữ số $0,1,2,3,4$ có thể lập được bao nhiêu số gồm $7$ chữ số, trong đó chữ số $2$ có mặt $3$ lần, các chữ số còn lại có mặt đúng một lần.\hfill{\small Đáp số: $1440$.}
+	\loigiai{
+		Mỗi số gồm $3$ chữ số $2$ và các chữ số $0,1,3,4$ mỗi chữ số một lần.
+		\begin{itemize}
+			\item Tính cả trường hợp chữ số $0$ đứng đầu: chọn $3$ vị trí cho chữ số $2$: $\mathrm{C}_7^3=35$, xếp $0,1,3,4$: $4!=24$; có $35\cdot 24=840$ dãy.
+			\item Chữ số $0$ đứng đầu: $\mathrm{C}_6^3\cdot 3!=20\cdot 6=120$ dãy.
+		\end{itemize}
+		Vậy có $840-120=720$ số.\\
+		\textit{Ghi chú: Đáp số $1440$ của bản gốc không đúng (gấp đôi kết quả); đáp số đúng là $720$.}
+	}
+\end{bt}
+
+\begin{bt}
+	Bạn Việt chọn mật khẩu cho Email của mình gồm $8$ kí tự đôi một khác nhau, trong đó có $3$ kí tự đầu tiên là $3$ chữ cái trong bảng gồm $26$ chữ in thường và $5$ kí tự tiếp theo là chữ số. Bạn Việt có bao nhiêu cách tạo ra mật khẩu?\hfill{\small Đáp số: $471744000$.}
+	\loigiai{$\mathrm{A}_{26}^3\cdot\mathrm{A}_{10}^5=15600\cdot 30240=471744000$ cách.}
+\end{bt}
+
+\begin{bt}
+	Mỗi máy tính tham gia vào mạng phải có một địa chỉ duy nhất, gọi là địa chỉ IP, nhằm định danh máy tính đó trên Internet. Xét tập hợp $A$ gồm các địa chỉ IP có dạng $192.168.abc.deg$, trong đó $a$, $b$, $c$ là các chữ số phân biệt được chọn ra từ các chữ số $0$, $1$, $2$, $3$, $4$ còn $d$, $e$, $g$ là các chữ số phân biệt được chọn ra từ các chữ số $5$, $6$, $7$, $8$, $9$. Hỏi tập hợp $A$ có bao nhiêu phần tử?\hfill{\small Đáp số: $3600$.}
+	\loigiai{$\mathrm{A}_5^3\cdot\mathrm{A}_5^3=60\cdot 60=3600$ phần tử.}
+\end{bt}
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\cautn
+
+\textit{Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+\begin{ex}
+	Cho $10$ điểm, không có $3$ điểm nào thẳng hàng. Hỏi có bao nhiêu đường thẳng khác nhau tạo bởi $2$ trong $10$ điểm nói trên?
+	\choice
+	{Một số khác}
+	{$90$}
+	{\True $45$}
+	{$20$}
+	\loigiai{Số đường thẳng là $\mathrm{C}_{10}^2=45$.}
+\end{ex}
+
+\begin{ex}
+	Có bao nhiêu cách mắc nối tiếp $4$ bóng đèn được chọn từ $6$ bóng đèn khác nhau?
+	\choice
+	{$15$}
+	{$17280$}
+	{\True $360$}
+	{$24$}
+	\loigiai{Mỗi cách mắc là một chỉnh hợp chập $4$ của $6$ (các vị trí trong mạch được phân biệt): $\mathrm{A}_6^4=360$.}
+\end{ex}
+
+\begin{ex}
+	Trong một lớp học có $20$ bạn học sinh, hỏi có bao nhiêu cách chọn ra một bạn để làm lớp trưởng và một bạn khác làm lớp phó?
+	\choice
+	{$\mathrm{A}_{20}^{18}$}
+	{\True $\mathrm{A}_{20}^{2}$}
+	{$20^2$}
+	{$\mathrm{C}_{20}^{2}$}
+	\loigiai{Chọn $2$ bạn có thứ tự (chức vụ khác nhau): $\mathrm{A}_{20}^2$.}
+\end{ex}
+
+\begin{ex}
+	Có bao nhiêu cách xếp khác nhau cho $5$ người ngồi vào một bàn dài?
+	\choice
+	{$5$}
+	{$25$}
+	{$20$}
+	{\True $120$}
+	\loigiai{$5!=120$ cách.}
+\end{ex}
+
+\begin{ex}
+	(THPTQG 2021 -- Mã đề 101) Với $n$ là số nguyên dương bất kì, $n\ge 4$, công thức nào dưới đây đúng?
+	\choice
+	{$\mathrm{A}_m^4=\dfrac{(n-4)!}{n!}$}
+	{$\mathrm{A}_m^4=\dfrac{4!}{(n-4)!}$}
+	{$\mathrm{A}_m^4=\dfrac{n!}{4!(n-4)!}$}
+	{\True $\mathrm{A}_m^4=\dfrac{n!}{(n-4)!}$}
+	\loigiai{
+		Ta có $\mathrm{A}_n^4=\dfrac{n!}{(n-4)!}$.\\
+		\textit{Ghi chú: Các phương án trong bản gốc ghi $\mathrm{A}_m^4$ (lỗi đánh máy, đúng phải là $\mathrm{A}_n^4$), vẫn giữ nguyên.}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong một đa giác lồi $n$ cạnh, số đường chéo của đa giác là
+	\choice
+	{$\mathrm{C}_n^2$}
+	{$\mathrm{A}_n^2$}
+	{$A^2-n$}
+	{\True $\mathrm{C}_n^2-n$}
+	\loigiai{
+		Mỗi đoạn nối hai đỉnh là một cạnh hoặc một đường chéo; có $\mathrm{C}_n^2$ đoạn, trong đó có $n$ cạnh. Số đường chéo là $\mathrm{C}_n^2-n$.\\
+		\textit{Ghi chú: Phương án C của bản gốc ghi $A^2-n$ (thiếu chỉ số dưới $n$).}
+	}
+\end{ex}
+
+\begin{ex}
+	Một lớp có $15$ học sinh nam và $20$ học sinh nữ. Có bao nhiêu cách chọn $5$ bạn học sinh sao cho trong đó có đúng $3$ học sinh nữ?
+	\choice
+	{$110790$}
+	{$110970$}
+	{\True $119700$}
+	{$117900$}
+	\loigiai{$\mathrm{C}_{20}^3\cdot\mathrm{C}_{15}^2=1140\cdot 105=119700$ cách.}
+\end{ex}
+
+\begin{ex}
+	Có bao nhiêu cách chọn ra $5$ cầu thủ từ $11$ cầu thủ để thực hiện quả đá luân lưu $11$ m theo thứ tự từ quả thứ nhất đến quả thứ $5$ ?
+	\choice
+	{\True $\mathrm{A}_{11}^5$}
+	{$\mathrm{C}_{11}^5$}
+	{$\mathrm{A}_{11}^5\cdot 5!$}
+	{$\mathrm{C}_{10}^5$}
+	\loigiai{Chọn $5$ cầu thủ có thứ tự: $\mathrm{A}_{11}^5$.}
+\end{ex}
+
+\begin{ex}
+	Nhân dịp lễ sơ kết học kì $1$, để thưởng cho $3$ học sinh có thành tích tốt nhất lớp, cô An đã mua $10$ cuốn sách khác nhau và chọn ra $3$ cuốn để phát thưởng cho $3$ học sinh đó mỗi học sinh nhận $1$ cuốn. Hỏi cô An có bao nhiêu cách phát thưởng.
+	\choice
+	{$\mathrm{C}_{10}^3$}
+	{\True $\mathrm{A}_{10}^3$}
+	{$10^3$}
+	{$3\cdot\mathrm{C}_{10}^3$}
+	\loigiai{Chọn $3$ cuốn và phát cho $3$ học sinh (có thứ tự): $\mathrm{A}_{10}^3$.}
+\end{ex}
+
+\begin{ex}
+	Từ các số tự nhiên $1$, $2$, $3$, $4$ có thể lập được bao nhiêu số tự nhiên có $4$ chữ số khác nhau?
+	\choice
+	{$42$}
+	{$4^4$}
+	{$1$}
+	{\True $24$}
+	\loigiai{$4!=24$ số.}
+\end{ex}
+
+\begin{ex}
+	Cho tập $A=\{0;1;2;3;4;5;6;7;8;9\}$. Có bao nhiêu số tự nhiên gồm $5$ chữ số khác nhau được tạo từ tập $A$?
+	\choice
+	{$\mathrm{A}_{10}^4$}
+	{$9\cdot\mathrm{C}_9^4$}
+	{\True $9\cdot\mathrm{A}_9^4$}
+	{$\mathrm{C}_{10}^4$}
+	\loigiai{Chữ số đầu khác $0$: $9$ cách; $4$ chữ số còn lại là chỉnh hợp chập $4$ của $9$ chữ số còn lại: $\mathrm{A}_9^4$. Vậy có $9\cdot\mathrm{A}_9^4$ số.}
+\end{ex}
+
+\begin{ex}
+	Có bao nhiêu cách chia hết $4$ đồ vật khác nhau cho $3$ người, biết rằng mỗi người nhận được ít nhất $1$ đồ vật?
+	\choice
+	{$72$}
+	{$18$}
+	{$12$}
+	{\True $36$}
+	\loigiai{Phải có một người nhận $2$ đồ vật, hai người còn lại mỗi người $1$ đồ vật. Chọn $2$ đồ vật gộp thành một nhóm: $\mathrm{C}_4^2=6$ cách; chia $3$ nhóm cho $3$ người: $3!=6$ cách. Vậy có $36$ cách.}
+\end{ex}
+
+\begin{ex}
+	Cho hai đường thẳng song song $d_1$ và $d_2$. Trên $d_1$ lấy $17$ điểm phân biệt, trên $d_2$ lấy $20$ điểm phân biệt. Tính số tam giác mà có các đỉnh được chọn từ $37$ điểm này.
+	\choice
+	{$5960$}
+	{$5690$}
+	{$5590$}
+	{\True $5950$}
+	\loigiai{$\mathrm{C}_{17}^2\cdot 20+17\cdot\mathrm{C}_{20}^2=136\cdot 20+17\cdot 190=2720+3230=5950$.}
+\end{ex}
+
+\begin{ex}
+	Có $3$ bạn nam và $3$ bạn nữ được xếp vào một ghế dài có $6$ vị trí. Hỏi có bao nhiêu cách xếp sao cho nam và nữ ngồi xen kẽ lẫn nhau?
+	\choice
+	{$48$}
+	{\True $72$}
+	{$24$}
+	{$36$}
+	\loigiai{Có $2$ kiểu xen kẽ (nam đầu hoặc nữ đầu), xếp nam $3!$, xếp nữ $3!$: $2\cdot 6\cdot 6=72$ cách.}
+\end{ex}
+
+\begin{ex}
+	\immini[thm]{Trong hình vẽ bên có bao nhiêu hình tam giác?
+		\choice
+		{\True $60$}
+		{$20$}
+		{$70$}
+		{$30$}}
+	{\begin{tikzpicture}[scale=.6]
+			\path (1.25,4) coordinate (O) (0,0) coordinate (L) (5.2,0) coordinate (R);
+			\foreach \i in {0,...,5} \draw (O)--($(L)!\i/5!(R)$);
+			\foreach \t in {0.25,0.5,0.75,1} \draw ($(O)!\t!(L)$)--($(O)!\t!(R)$);
+	\end{tikzpicture}}
+	\loigiai{
+		Hình có $6$ đoạn thẳng xuất phát từ đỉnh trên cùng và $4$ đoạn thẳng nằm ngang (kể cả đáy).\\
+		Mỗi tam giác được xác định bởi $2$ trong $6$ đoạn xuất phát từ đỉnh và $1$ trong $4$ đoạn nằm ngang: $\mathrm{C}_6^2\cdot 4=15\cdot 4=60$ tam giác.
+	}
+\end{ex}
+
+\begin{ex}
+	Sắp xếp năm bạn học sinh An, Bình, Chi, Dũng, Lệ vào một chiếc ghế dài có $5$ chỗ ngồi. Số cách sắp xếp sao cho bạn Chi luôn ngồi chính giữa là
+	\choice
+	{$16$}
+	{$120$}
+	{$60$}
+	{\True $24$}
+	\loigiai{Chi ngồi giữa, $4$ bạn còn lại xếp vào $4$ chỗ: $4!=24$ cách.}
+\end{ex}
+
+\begin{ex}
+	Tìm giá trị $n\in\mathbb{N}$ thỏa mãn $\mathrm{C}_{n+8}^{n+3}=5\mathrm{A}_{n+6}^3$.
+	\choice
+	{$n=14$}
+	{$n=15$}
+	{\True $n=17$}
+	{$n=6$}
+	\loigiai{
+		Ta có $\mathrm{C}_{n+8}^{n+3}=\mathrm{C}_{n+8}^{5}=\dfrac{(n+8)!}{5!\,(n+3)!}$ và $\mathrm{A}_{n+6}^3=\dfrac{(n+6)!}{(n+3)!}$.\\
+		Phương trình $\Leftrightarrow\dfrac{(n+8)(n+7)}{120}=5\Leftrightarrow(n+8)(n+7)=600\Leftrightarrow n^2+15n-544=0\Leftrightarrow n=17$ (vì $n\ge 0$).
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A$ có $7$ phần tử. Hỏi tập $A$ có bao nhiêu tập con có nhiều hơn một phần tử?
+	\choice
+	{\True $2^7-8$}
+	{$2^6$}
+	{$2^7$}
+	{$2^7-7$}
+	\loigiai{Tập $A$ có $2^7$ tập con, trong đó có $1$ tập rỗng và $7$ tập con một phần tử. Vậy có $2^7-8$ tập con thỏa mãn.}
+\end{ex}
+
+\begin{ex}
+	Có bao nhiêu số chẵn có $4$ chữ số và các chữ số phân biệt?
+	\choice
+	{$2250$}
+	{$2520$}
+	{$2560$}
+	{\True $2296$}
+	\loigiai{Chữ số cuối là $0$: $\mathrm{A}_9^3=504$ số; chữ số cuối thuộc $\{2;4;6;8\}$: $4\cdot 8\cdot 8\cdot 7=1792$ số. Vậy có $2296$ số.}
+\end{ex}
+
+\begin{ex}
+	Một bó hoa có $14$ bông hoa gồm $3$ bông màu hồng, $5$ bông màu xanh, còn lại là màu vàng. Hỏi có bao nhiêu cách chọn $7$ bông hoa, trong đó phải có đủ $3$ màu?
+	\choice
+	{\True $3058$}
+	{$129$}
+	{$3060$}
+	{$3432$}
+	\loigiai{
+		Có $6$ bông vàng. Số cách chọn $7$ bông bất kì: $\mathrm{C}_{14}^7=3432$.\\
+		Không có hồng: $\mathrm{C}_{11}^7=330$; không có xanh: $\mathrm{C}_9^7=36$; không có vàng: $\mathrm{C}_8^7=8$ (không thể thiếu đồng thời hai màu vì mỗi màu có ít hơn $7$ bông).\\
+		Vậy có $3432-330-36-8=3058$ cách.
+	}
+\end{ex}
+
+\begin{ex}
+	Từ các chữ số $1,2,3,5,6,8,9$ lập được bao nhiêu số tự nhiên $5$ chữ số phân biệt và chia hết cho $3$?
+	\choice
+	{\True $720$}
+	{$480$}
+	{$2520$}
+	{$360$}
+	\loigiai{
+		Tổng $7$ chữ số là $34\equiv 1\pmod 3$. Số chia hết cho $3$ khi bỏ đi $2$ chữ số có tổng chia $3$ dư $1$.\\
+		Chia nhóm theo số dư khi chia cho $3$: dư $0$: $\{3;6;9\}$; dư $1$: $\{1\}$; dư $2$: $\{2;5;8\}$.\\
+		Cặp bỏ đi: một chữ số dư $0$ và chữ số $1$ ($3$ cặp) hoặc hai chữ số dư $2$ ($\mathrm{C}_3^2=3$ cặp): $6$ cách.\\
+		Mỗi cách xếp $5$ chữ số còn lại: $5!=120$. Vậy có $6\cdot 120=720$ số.
+	}
+\end{ex}
+
+\begin{ex}
+	Có tất cả bao nhiêu số tự nhiên có $4$ chữ số khác nhau và khác $0$ mà trong mỗi số luôn có mặt hai chữ số chẵn và hai chữ số lẻ?
+	\choice
+	{\True $4!\mathrm{C}_4^2\mathrm{C}_5^2$}
+	{$3!\mathrm{C}_4^2\mathrm{C}_5^2$}
+	{$3!\mathrm{C}_3^2\mathrm{C}_5^2$}
+	{$4!\mathrm{C}_4^1\mathrm{C}_5^1$}
+	\loigiai{Các chữ số khác $0$: chẵn $\{2;4;6;8\}$, lẻ $\{1;3;5;7;9\}$. Chọn $2$ chẵn: $\mathrm{C}_4^2$, chọn $2$ lẻ: $\mathrm{C}_5^2$, xếp $4$ chữ số: $4!$. Vậy có $4!\mathrm{C}_4^2\mathrm{C}_5^2$ số.}
+\end{ex}
+
+\begin{ex}
+	Thầy giáo Dương có $30$ câu hỏi khác nhau gồm $5$ câu khó, $10$ câu trung bình và $15$ câu dễ. Từ $30$ câu hỏi đó có thể lập được bao nhiêu đề kiểm tra, mỗi đề gồm $5$ câu hỏi khác nhau, sao cho trong mỗi đề nhất thiết phải có đủ $3$ loại câu hỏi và số câu dễ không ít hơn $2$.
+	\choice
+	{\True $56875$}
+	{$42802$}
+	{$41811$}
+	{$32023$}
+	\loigiai{
+		Tương tự ví dụ trong phần lý thuyết: $5\cdot\mathrm{C}_{10}^2\cdot\mathrm{C}_{15}^2+\mathrm{C}_5^2\cdot 10\cdot\mathrm{C}_{15}^2+5\cdot 10\cdot\mathrm{C}_{15}^3=23625+10500+22750=56875$.\\
+		\textit{Ghi chú: Câu này trùng nội dung với một ví dụ ở phần Tổ hợp.}
+	}
+\end{ex}
+
+\begin{ex}
+	Biển số xe máy tỉnh $K$ gồm $2$ dòng:
+	\begin{itemize}
+		\item Dòng thứ nhất là $68XY$, trong đó $X$ là một trong $24$ chữ cái, $Y$ là một trong $10$ chữ số.
+		\item Dòng thứ hai là $abc.de$, trong đó $a,b,c,d,e$ là chữ số.
+	\end{itemize}
+	Biển số xe được cho là ``đẹp'' khi dòng thứ $2$ có tổng các số là số có chữ số tận cùng bằng $7$ và có đúng $4$ chữ số giống nhau. Hỏi có bao nhiêu cách chọn $2$ biển số trong số các biển số ``đẹp'' để đem bán đấu giá?
+	\choice
+	{$143988000$}
+	{$4663440$}
+	{$12000$}
+	{\True $71994000$}
+	\loigiai{
+		\begin{itemize}
+			\item Dòng thứ nhất: $24\cdot 10=240$ cách.
+			\item Dòng thứ hai gồm $4$ chữ số $x$ và $1$ chữ số $y\ne x$, tổng $4x+y$ tận cùng bằng $7$. Với mỗi $x\in\{0;\ldots;9\}$ có đúng một $y\in\{0;\ldots;9\}$ thỏa $4x+y\equiv 7\pmod{10}$, và $y\ne x$ (vì $5x\equiv 7\pmod{10}$ vô nghiệm). Vị trí của $y$: $5$ cách. Số cách: $10\cdot 5=50$.
+		\end{itemize}
+		Số biển ``đẹp'': $240\cdot 50=12000$. Số cách chọn $2$ biển: $\mathrm{C}_{12000}^2=71994000$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hai dãy ghế, mỗi dãy gồm $4$ ghế và được đặt đối diện nhau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Dãy 1 & 1 & 2 & 3 & 4\\ \hline
+			Dãy 2 & 1 & 2 & 3 & 4\\ \hline
+		\end{tabular}
+	\end{center}
+	Xếp $4$ bạn nam và $4$ bạn nữ vào hai dãy ghế trên. Hai người được gọi là ngồi đối diện với nhau nếu ngồi ở hai dãy và có cùng số ghế. Có bao nhiêu cách xếp để mỗi bạn nam ngồi đối diện với một bạn nữ?
+	\choice
+	{\True $4!4!2^4$}
+	{$4!4!$}
+	{$4!2$}
+	{$4!4!2$}
+	\loigiai{Mỗi cặp ghế đối diện có $1$ nam, $1$ nữ: chọn nam ngồi dãy nào ở mỗi cặp: $2^4$ cách; xếp $4$ nam vào $4$ cặp: $4!$; xếp $4$ nữ: $4!$. Vậy có $4!\cdot 4!\cdot 2^4$ cách.}
+\end{ex}
+
+\cauds
+
+\textit{Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+\begin{ex}
+	Một hộp đựng $5$ viên bi trắng, $3$ viên bi xanh.
+	\choiceTF
+	{\True Số cách chọn ra $1$ viên bi là $8$}
+	{Số cách chọn ra $2$ viên bi khác màu là $8$}
+	{\True Số cách chọn ra $2$ viên bi cùng màu là $13$}
+	{\True Số cách chọn ra $3$ bi có đủ $2$ màu là $45$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $5+3=8$.
+			\itemch $5\cdot 3=15$.
+			\itemch $\mathrm{C}_5^2+\mathrm{C}_3^2=10+3=13$.
+			\itemch $\mathrm{C}_8^3-\mathrm{C}_5^3-\mathrm{C}_3^3=56-10-1=45$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Một tổ học sinh gồm $4$ nam và $3$ nữ.
+	\choiceTF
+	{\True Số cách xếp tổ học sinh này theo $1$ hàng dọc là $7!$}
+	{Số cách xếp tổ học sinh này theo $1$ hàng dọc sao cho nam nữ xen kẻ nhau là $4!\cdot 3!\cdot 2$}
+	{\True Số cách xếp tổ học sinh này theo $1$ hàng dọc sao cho các học sinh nữ đứng kề nhau là $3!\cdot 5!$}
+	{Số cách chọn ra $3$ học sinh để trực lớp sao cho phải có ít nhất $1$ nam là $31$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Có $7!$ cách.
+			\itemch $4$ nam, $3$ nữ xen kẽ chỉ có một kiểu N--Nữ--N--Nữ--N--Nữ--N, số cách là $4!\cdot 3!$.
+			\itemch Coi $3$ nữ là một khối: $5!$ cách xếp, hoán vị trong khối $3!$: $3!\cdot 5!$.
+			\itemch $\mathrm{C}_7^3-\mathrm{C}_3^3=35-1=34$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong một hộp bánh có $6$ loại bánh nhân thịt và $4$ loại bánh nhân đậu xanh.
+	\choiceTF
+	{Có $480$cách chọn ra $3$ loại bánh nhân thịt và $3$ loại bánh nhân đậu xanh}
+	{Có $5$ cách chọn ra $5$ loại bánh sao cho không có loại bánh nhân đậu xanh nào cả}
+	{\True Có $96$ cách chọn ra $3$ loại bánh gồm có cả nhân thịt và nhân đậu xanh}
+	{Có $120$ cách chọn ra $6$ loại bánh sao cho số loại bánh nhân thịt nhiều hơn loại bánh nhân đậu xanh}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\mathrm{C}_6^3\cdot\mathrm{C}_4^3=20\cdot 4=80$.
+			\itemch $\mathrm{C}_6^5=6$.
+			\itemch $\mathrm{C}_{10}^3-\mathrm{C}_6^3-\mathrm{C}_4^3=120-20-4=96$.
+			\itemch (thịt; đậu) $=(4;2)$: $15\cdot 6=90$; $(5;1)$: $6\cdot 4=24$; $(6;0)$: $1$. Tổng $115$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trên giá sách có $10$ quyển sách Toán khác nhau, $8$ quyển tiếng Anh khác nhau và $6$ quyển sách Lý khác nhau.
+	\choiceTF
+	{Có $3$ cách chọn ra $3$ quyển sách mỗi loại một quyển}
+	{\True Có $10920$ cách chọn ra $5$ sao cho có $3$ quyển sách Toán}
+	{\True Có $5040$ cách chọn ra $4$ quyển sao cho có đủ cả ba loại}
+	{Có $12000$ cách chọn ra $5$ sao cho có nhiều nhất $1$ quyển sách Toán}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $10\cdot 8\cdot 6=480$.
+			\itemch (Hiểu là đúng $3$ quyển Toán) $\mathrm{C}_{10}^3\cdot\mathrm{C}_{14}^2=120\cdot 91=10920$.
+			\itemch $\mathrm{C}_{10}^2\cdot 8\cdot 6+10\cdot\mathrm{C}_8^2\cdot 6+10\cdot 8\cdot\mathrm{C}_6^2=2160+1680+1200=5040$.
+			\itemch $\mathrm{C}_{14}^5+10\cdot\mathrm{C}_{14}^4=2002+10010=12012$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln
+\begin{ex}
+	Tính số cách sắp xếp $4$ bạn học sinh vào $4$ ghế xếp thành một hàng ngang.
+	\par\shortans{24}
+	\loigiai{$4!=24$ cách.}
+\end{ex}
+
+\begin{ex}
+	Cho đa giác đều $n$ đỉnh và $n\ge 3$. Tìm $n$ biết rằng đa giác đã cho có $135$ đường chéo.
+	\par\shortans{18}
+	\loigiai{Số đường chéo là $\mathrm{C}_n^2-n=\dfrac{n(n-3)}{2}=135\Leftrightarrow n^2-3n-270=0\Leftrightarrow n=18$ (loại $n=-15$).}
+\end{ex}
+
+\begin{ex}
+	Có bao nhiêu số tự nhiên gồm $7$ chữ số khác nhau đôi một, trong đó chữ số $2$ đứng liền giữa hai chữ số $1$ và $3$?
+	\par\shortans{7440}
+	\loigiai{
+		Khối $X$ là ``$123$'' hoặc ``$321$'': $2$ cách. Chọn $4$ chữ số còn lại từ $\{0;4;5;6;7;8;9\}$ rồi xếp cùng $X$ ($5$ phần tử):
+		\begin{itemize}
+			\item Tính cả chữ số $0$ đứng đầu: $\mathrm{C}_7^4\cdot 5!=35\cdot 120=4200$.
+			\item Chữ số $0$ đứng đầu: $\mathrm{C}_6^3\cdot 4!=20\cdot 24=480$.
+		\end{itemize}
+		Vậy có $2\cdot(4200-480)=7440$ số.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp đựng $11$ tấm thẻ được đánh từ $1$ đến $11$. Hỏi có bao nhiêu cách lấy ra $6$ thẻ để tổng số ghi trên $6$ thẻ đó là một số lẻ?
+	\par\shortans{236}
+	\loigiai{
+		Có $6$ thẻ lẻ, $5$ thẻ chẵn. Tổng lẻ khi số thẻ lẻ là số lẻ:
+		\begin{itemize}
+			\item $1$ lẻ, $5$ chẵn: $6\cdot 1=6$.
+			\item $3$ lẻ, $3$ chẵn: $\mathrm{C}_6^3\cdot\mathrm{C}_5^3=20\cdot 10=200$.
+			\item $5$ lẻ, $1$ chẵn: $\mathrm{C}_6^5\cdot 5=30$.
+		\end{itemize}
+		Vậy có $236$ cách.
+	}
+\end{ex}
+
+\begin{ex}
+	Có $7$ quả cầu xanh đánh số từ $1$ đến $7$, $6$ quả cầu đỏ đánh số từ $1$ đến $6$, $5$ quả cầu trắng đánh số từ $1$ đến $5$, $4$ quả cầu đen đánh số từ $1$ đến $4$. Hỏi có bao nhiêu cách lấy ra $4$ quả cầu vừa khác màu, vừa khác số?
+	\par\shortans{256}
+	\loigiai{Lấy quả đen: $4$ cách; quả trắng khác số: $4$ cách; quả đỏ khác hai số trên: $4$ cách; quả xanh khác ba số trên: $4$ cách. Vậy có $4^4=256$ cách.}
+\end{ex}
+
+\begin{ex}
+	Đội thanh niên xung kích của một trường phổ thông có $12$ học sinh, gồm $5$ học sinh lớp A, $4$ học sinh lớp B và $3$ học sinh lớp C. Cần chọn $4$ học sinh đi làm nhiệm vụ, sao cho $4$ học sinh này thuộc không quá $2$ trong $3$ lớp trên. Hỏi có bao nhiêu cách chọn như vậy?
+	\par\shortans{225}
+	\loigiai{
+		Số cách chọn bất kì: $\mathrm{C}_{12}^4=495$. Số cách chọn có đủ $3$ lớp:
+		$\mathrm{C}_5^2\cdot 4\cdot 3+5\cdot\mathrm{C}_4^2\cdot 3+5\cdot 4\cdot\mathrm{C}_3^2=120+90+60=270$.\\
+		Vậy có $495-270=225$ cách.
+	}
+\end{ex}
+%#####################################################################
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+\section{Nhị thức Niu - tơn}
+\subsection{Lý thuyết cần nhớ}
+%=====================================================================
+\subsubsection{Nhị thức Niu-tơn}
+\begin{tc}
+	\ding{172} Nhắc lại các hằng đẳng thức
+	\begin{tasks}(2)
+		\task[\ding{172}] $(a+b)^2=a^2+2ab+b^2$.
+		\task[\ding{173}] $(a-b)^2=a^2-2ab+b^2$.
+		\task[\ding{174}] $(a+b)^3=a^3+3a^2b+3ab^2+b^3$.
+		\task[\ding{175}] $(a-b)^3=a^3-3a^2b+3ab^2-b^3$.
+	\end{tasks}
+\end{tc}
+
+\begin{dl}
+	\ding{173} Công thức nhị thức Niu - tơn
+	\begin{align*}
+		(a+b)^n&=\mathrm{C}_n^0a^n+\mathrm{C}_n^1a^{n-1}b+\cdots+\mathrm{C}_n^{n-1}ab^{n-1}+\mathrm{C}_n^nb^n\\
+		&=\sum_{k=0}^{n}\mathrm{C}_n^ka^{n-k}b^k.
+	\end{align*}
+	\begin{itemize}
+		\item Với $a=b=1$, ta có\quad $\mathrm{C}_n^0+\mathrm{C}_n^1+\cdots+\mathrm{C}_n^{n-1}+\mathrm{C}_n^n=2^n$.
+		\item Với $a=1;b=-1$, ta có\quad $\mathrm{C}_n^0-\mathrm{C}_n^1+\cdots+(-1)^k\mathrm{C}_n^k+\cdots+(-1)^n\mathrm{C}_n^n=0$.
+	\end{itemize}
+\end{dl}
+
+\begin{dang}{Khai triển nhị thức Newton.}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}Áp dụng công thức nhị thức Newton để khai triển các biểu thức.
+\end{pp}
+
+\begin{vd}
+	Khai triển các nhị thức sau
+	\begin{tasks}(3)
+		\task $(x+2)^4$
+		\task $(x-2)^6$
+		\task $(2x-1)^5$
+		\task $(x+2y)^5$
+		\task $\left(x^2-\dfrac{2}{x}\right)^5$
+		\task $\left(2+\dfrac{x}{2}\right)^6$
+		\task $\left(x+\dfrac{2}{x}\right)^7$
+		\task $x^2(1-2x)^5$
+		\task $\left(\dfrac{1}{2x}-2x\right)^6$
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item $(x+2)^4=x^4+4x^3\cdot 2+6x^2\cdot 2^2+4x\cdot 2^3+2^4=x^4+8x^3+24x^2+32x+16$.
+			\item $(x-2)^6=\displaystyle\sum_{k=0}^{6}\mathrm{C}_6^k x^{6-k}(-2)^k=x^6-12x^5+60x^4-160x^3+240x^2-192x+64$.
+			\item $(2x-1)^5=\displaystyle\sum_{k=0}^{5}\mathrm{C}_5^k(2x)^{5-k}(-1)^k=32x^5-80x^4+80x^3-40x^2+10x-1$.
+			\item $(x+2y)^5=\displaystyle\sum_{k=0}^{5}\mathrm{C}_5^k x^{5-k}(2y)^k=x^5+10x^4y+40x^3y^2+80x^2y^3+80xy^4+32y^5$.
+			\item $\left(x^2-\dfrac{2}{x}\right)^5=\displaystyle\sum_{k=0}^{5}\mathrm{C}_5^k(-2)^k x^{10-3k}=x^{10}-10x^7+40x^4-80x+\dfrac{80}{x^2}-\dfrac{32}{x^5}$.
+			\item $\left(2+\dfrac{x}{2}\right)^6=\displaystyle\sum_{k=0}^{6}\mathrm{C}_6^k 2^{6-k}\left(\dfrac{x}{2}\right)^k=64+96x+60x^2+20x^3+\dfrac{15}{4}x^4+\dfrac{3}{8}x^5+\dfrac{1}{64}x^6$.
+			\item $\left(x+\dfrac{2}{x}\right)^7=\displaystyle\sum_{k=0}^{7}\mathrm{C}_7^k 2^k x^{7-2k}=x^7+14x^5+84x^3+280x+\dfrac{560}{x}+\dfrac{672}{x^3}+\dfrac{448}{x^5}+\dfrac{128}{x^7}$.
+			\item $(1-2x)^5=1-10x+40x^2-80x^3+80x^4-32x^5$ nên\\
+			$x^2(1-2x)^5=x^2-10x^3+40x^4-80x^5+80x^6-32x^7$.
+			\item $\left(\dfrac{1}{2x}-2x\right)^6=\displaystyle\sum_{k=0}^{6}\mathrm{C}_6^k\left(\dfrac{1}{2x}\right)^{6-k}(-2x)^k=\dfrac{1}{64x^6}-\dfrac{3}{8x^4}+\dfrac{15}{4x^2}-20+60x^2-96x^4+64x^6$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	(Minh họa hai hệ quả của công thức nhị thức Niu-tơn) Tính các tổng
+	\[S=\mathrm{C}_{10}^0+\mathrm{C}_{10}^1+\mathrm{C}_{10}^2+\cdots+\mathrm{C}_{10}^{10},\qquad T=\mathrm{C}_{10}^0-\mathrm{C}_{10}^1+\mathrm{C}_{10}^2-\cdots+\mathrm{C}_{10}^{10}.\]
+	Từ đó suy ra $\mathrm{C}_{10}^0+\mathrm{C}_{10}^2+\mathrm{C}_{10}^4+\cdots+\mathrm{C}_{10}^{10}$.
+	\loigiai{
+		\begin{itemize}
+			\item Thay $a=b=1$ vào khai triển $(a+b)^{10}$: $S=(1+1)^{10}=2^{10}=1024$.
+			\item Thay $a=1$, $b=-1$: $T=(1-1)^{10}=0$.
+			\item Cộng hai đẳng thức: $S+T=2\left(\mathrm{C}_{10}^0+\mathrm{C}_{10}^2+\cdots+\mathrm{C}_{10}^{10}\right)$, suy ra
+			\[\mathrm{C}_{10}^0+\mathrm{C}_{10}^2+\mathrm{C}_{10}^4+\cdots+\mathrm{C}_{10}^{10}=\dfrac{1024+0}{2}=512.\]
+		\end{itemize}
+	}
+\end{vd}
+
+\begin{dang}{Tìm hệ số (số hạng) của $x^k$ trong khai triển $P(x)$}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\ding{172} \textbf{Cách 1:} Khai triển $P(x)$, từ đó trả lời hệ số (số hạng) chứa $x^k$.\\
+	\ding{173} \textbf{Cách 2:} Sử dụng khai triển tổng quát $(a+b)^n=\displaystyle\sum_{k=0}^{n}\mathrm{C}_n^ka^{n-k}b^k$.
+	\begin{itemize}
+		\item Số hạng tổng quát trong khai triển trên là $\mathrm{C}_n^ka^{n-k}b^k$, với $k=0,1,2,\cdots,n$.
+		\item Thu gọn phần hệ số và phần biến trong công thức vừa lập.
+		\item Đồng nhất lũy thừa của biến với yêu cầu đề. Từ đây, suy ra kết quả.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	\textbf{Bài mẫu:} Tìm hệ số của số hạng chứa $x^{12}$ trong khai triển nhị thức Niutơn của $\left(x-\dfrac{1}{x^2}\right)^{18}$
+	\loigiai{
+		\begin{itemize}
+			\item Số hạng tổng quát của khai triển trên là
+			\[\mathrm{C}_{18}^kx^{18-k}\left(-\dfrac{1}{x^2}\right)^k=\mathrm{C}_{18}^k(-1)^k\cdot x^{18-3k},\ \text{với } k\in\mathbb{N} \text{ và } 0\le k\le 18.\]
+			\item Số hạng chứa $x^{12}$ tương ứng với $18-3k=12\Leftrightarrow k=2$.
+			\item Vậy hệ số của số hạng chứa $x^{12}$ trong khai triển là $(-1)^2\mathrm{C}_{18}^2=153$.
+		\end{itemize}
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm hệ số của $x^{15}$ trong khai triển $\left(3x^2-2x\right)^{10}$.
+	\loigiai{
+		Số hạng tổng quát: $\mathrm{C}_{10}^k(3x^2)^{10-k}(-2x)^k=\mathrm{C}_{10}^k3^{10-k}(-2)^kx^{20-k}$, $0\le k\le 10$.\\
+		Cho $20-k=15\Leftrightarrow k=5$. Hệ số cần tìm là $\mathrm{C}_{10}^5\cdot 3^5\cdot(-2)^5=252\cdot 243\cdot(-32)=-1959552$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm số hạng chứa $x^{33}$ trong các khai triển $\left(x^3+2xy\right)^{21}$.
+	\loigiai{
+		Số hạng tổng quát: $\mathrm{C}_{21}^k(x^3)^{21-k}(2xy)^k=\mathrm{C}_{21}^k2^kx^{63-2k}y^k$, $0\le k\le 21$.\\
+		Cho $63-2k=33\Leftrightarrow k=15$. Số hạng cần tìm là $\mathrm{C}_{21}^{15}\cdot 2^{15}x^{33}y^{15}=1778122752\,x^{33}y^{15}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm số hạng không chứa $x$ trong khai triển $\left(2x-\dfrac{1}{x^2}\right)^6$, với $x\neq 0$.
+	\loigiai{
+		Số hạng tổng quát: $\mathrm{C}_6^k(2x)^{6-k}\left(-\dfrac{1}{x^2}\right)^k=\mathrm{C}_6^k2^{6-k}(-1)^kx^{6-3k}$.\\
+		Cho $6-3k=0\Leftrightarrow k=2$. Số hạng không chứa $x$ là $\mathrm{C}_6^2\cdot 2^4=240$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm hệ số $x^5$ trong khai triển $P(x)=x(1-2x)^5+x^2(1+3x)^{10}$ thành đa thức.
+	\loigiai{
+		\begin{itemize}
+			\item Hệ số $x^5$ của $x(1-2x)^5$ là hệ số $x^4$ của $(1-2x)^5$: $\mathrm{C}_5^4(-2)^4=80$.
+			\item Hệ số $x^5$ của $x^2(1+3x)^{10}$ là hệ số $x^3$ của $(1+3x)^{10}$: $\mathrm{C}_{10}^3\cdot 3^3=3240$.
+		\end{itemize}
+		Vậy hệ số của $x^5$ là $80+3240=3320$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm hệ số của $x^{12}$ trong khai triển $\left(x^2+1\right)^n$, biết tổng tất cả các hệ số trong khai triển đó bằng $1024$.
+	\loigiai{
+		Tổng các hệ số bằng giá trị biểu thức tại $x=1$: $2^n=1024\Leftrightarrow n=10$.\\
+		Số hạng tổng quát của $(x^2+1)^{10}$: $\mathrm{C}_{10}^kx^{2(10-k)}$. Cho $20-2k=12\Leftrightarrow k=4$.\\
+		Hệ số của $x^{12}$ là $\mathrm{C}_{10}^4=210$.
+	}
+\end{vd}
+
+\begin{vd}
+	Khai triển $(1-2x)^n=a_0+a_1x+a_2x^2+\cdots+a_nx^n$. Tìm $a_5$ biết $a_0+a_1+a_2=71$.
+	\loigiai{
+		Ta có $a_k=\mathrm{C}_n^k(-2)^k$ nên $a_0=1$, $a_1=-2n$, $a_2=4\mathrm{C}_n^2=2n(n-1)$.\\
+		$a_0+a_1+a_2=71\Leftrightarrow 1-2n+2n^2-2n=71\Leftrightarrow n^2-2n-35=0\Leftrightarrow n=7$ (loại $n=-5$).\\
+		Vậy $a_5=\mathrm{C}_7^5(-2)^5=21\cdot(-32)=-672$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm hệ số của số hạng chứa $x^4$ trong khai triển $(1+x+3x^2)^{10}$.
+	\loigiai{
+		Ta có $(1+x+3x^2)^{10}=\left[1+\left(x+3x^2\right)\right]^{10}=\displaystyle\sum_{k=0}^{10}\mathrm{C}_{10}^k\left(x+3x^2\right)^k=\displaystyle\sum_{k=0}^{10}\sum_{i=0}^{k}\mathrm{C}_{10}^k\mathrm{C}_k^i\,3^ix^{k+i}$.\\
+		Số hạng chứa $x^4$ ứng với $k+i=4$, $0\le i\le k$: $(k;i)\in\{(4;0),(3;1),(2;2)\}$.\\
+		Hệ số cần tìm là $\mathrm{C}_{10}^4+\mathrm{C}_{10}^3\mathrm{C}_3^1\cdot 3+\mathrm{C}_{10}^2\mathrm{C}_2^2\cdot 3^2=210+1080+405=1695$.
+	}
+\end{vd}
+%=====================================================================
+\subsubsection{Chú ý}
+\begin{chuy}
+	Trong biểu thức ở vế phải của khai triển $(a+b)^n$ thì
+	\begin{itemize}
+		\item Số các hạng tử là $n+1$;
+		\item Các hạng tử có số mũ của $a$ giảm dần từ $n$ đến $0$; số mũ của $b$ tăng dần từ $0$ đến $n$, nhưng tổng các số mũ của $a$ và $b$ trong mỗi hạng tử luôn bằng $n$ (quy ước $a^0=b^0=1$);
+		\item Các hệ số của mỗi cặp hạng tử cách đều hai hạng tử đầu và cuối đều bằng nhau.
+	\end{itemize}
+\end{chuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Xét khai triển $(a+b)^7$.
+	\begin{enumerate}
+		\item Khai triển có bao nhiêu số hạng?
+		\item Viết số hạng thứ tư (theo thứ tự số mũ của $a$ giảm dần) và kiểm tra tổng số mũ của $a$ và $b$.
+		\item So sánh hệ số của số hạng thứ ba và số hạng thứ ba tính từ cuối.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Khai triển có $7+1=8$ số hạng.
+			\item Số hạng thứ $k+1$ là $\mathrm{C}_7^ka^{7-k}b^k$, nên số hạng thứ tư ($k=3$) là $\mathrm{C}_7^3a^4b^3=35a^4b^3$; tổng số mũ $4+3=7$.
+			\item Số hạng thứ ba là $\mathrm{C}_7^2a^5b^2=21a^5b^2$; số hạng thứ ba tính từ cuối (thứ sáu) là $\mathrm{C}_7^5a^2b^5=21a^2b^5$. Hai hệ số bằng nhau vì $\mathrm{C}_7^2=\mathrm{C}_7^5$.
+		\end{enumerate}
+	}
+\end{vd}
+%=====================================================================
+\subsection{Bài tập tự luyện}
+\begin{bt}
+	Khai triển các biểu thức sau
+	\begin{tasks}(2)
+		\task $(x+y)^6$.
+		\task $(2x-3)^4$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item $(x+y)^6=x^6+6x^5y+15x^4y^2+20x^3y^3+15x^2y^4+6xy^5+y^6$.
+			\item $(2x-3)^4=16x^4-96x^3+216x^2-216x+81$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tìm hệ số của số hạng chứa $x^6$ trong khai triển nhị thức $(1-3x)^{11}$.
+	\loigiai{Số hạng tổng quát $\mathrm{C}_{11}^k(-3)^kx^k$; với $k=6$ hệ số là $\mathrm{C}_{11}^6\cdot 3^6=462\cdot 729=336798$.}
+\end{bt}
+
+\begin{bt}
+	Tìm hệ số của số hạng chứa $x^8y^9$ trong khai triển nhị thức $(2x-3y)^{17}$.
+	\loigiai{Số hạng tổng quát $\mathrm{C}_{17}^k(2x)^{17-k}(-3y)^k$; với $k=9$ hệ số là $\mathrm{C}_{17}^9\cdot 2^8\cdot(-3)^9=-\mathrm{C}_{17}^9\cdot 2^8\cdot 3^9=-122494394880$.}
+\end{bt}
+
+\begin{bt}
+	Tìm hệ số của số hạng chứa $x^{16}$ trong khai triển nhị thức $(x^2-2x)^{10}$.
+	\loigiai{Số hạng tổng quát $\mathrm{C}_{10}^k(x^2)^{10-k}(-2x)^k=\mathrm{C}_{10}^k(-2)^kx^{20-k}$; $20-k=16\Leftrightarrow k=4$. Hệ số là $\mathrm{C}_{10}^4\cdot 16=3360$.}
+\end{bt}
+
+\begin{bt}
+	Tìm số hạng không chứa $x$ trong khai triển $\left(x-\dfrac{2}{x^2}\right)^{21}$, với $x\neq 0$.
+	\loigiai{Số hạng tổng quát $\mathrm{C}_{21}^k(-2)^kx^{21-3k}$; $21-3k=0\Leftrightarrow k=7$. Số hạng cần tìm là $\mathrm{C}_{21}^7(-2)^7=-2^7\mathrm{C}_{21}^7=-14883840$.}
+\end{bt}
+
+\begin{bt}
+	Tìm hệ số $x^5$ trong khai triển $P(x)=x(2x-1)^6+(3x-1)^8$ thành đa thức.
+	\loigiai{
+		\begin{itemize}
+			\item Hệ số $x^4$ của $(2x-1)^6$: $\mathrm{C}_6^2(2)^4(-1)^2=240$.
+			\item Hệ số $x^5$ của $(3x-1)^8$: $\mathrm{C}_8^3\cdot 3^5\cdot(-1)^3=-13608$.
+		\end{itemize}
+		Vậy hệ số của $x^5$ là $240-13608=-13368$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong khai triển $\left(\sqrt[4]{5}+\sqrt{3}\right)^{12}$ có bao nhiêu số hạng hữu tỷ?
+	\loigiai{
+		Số hạng tổng quát $\mathrm{C}_{12}^k5^{\frac{12-k}{4}}3^{\frac{k}{2}}$, $0\le k\le 12$. Số hạng hữu tỷ khi $(12-k)\,\vdots\, 4$ và $k\,\vdots\, 2$, tức $k\in\{0;4;8;12\}$.\\
+		Vậy có $4$ số hạng hữu tỷ.
+	}
+\end{bt}
+
+\begin{bt}
+	Tìm số hạng không chứa $x$ trong khai triển $\left(x^2+\dfrac{2}{x}\right)^n$ (với $x$ khác $0$) biết
+	\[\mathrm{C}_n^n+\mathrm{C}_n^{n-1}+\mathrm{C}_n^{n-2}=79.\]
+	\loigiai{
+		$1+n+\dfrac{n(n-1)}{2}=79\Leftrightarrow n^2+n-156=0\Leftrightarrow n=12$ (loại $n=-13$).\\
+		Số hạng tổng quát của $\left(x^2+\dfrac{2}{x}\right)^{12}$ là $\mathrm{C}_{12}^k2^kx^{24-3k}$; $24-3k=0\Leftrightarrow k=8$.\\
+		Số hạng không chứa $x$ là $\mathrm{C}_{12}^8\cdot 2^8=495\cdot 256=126720$.
+	}
+\end{bt}
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\cautn
+
+\textit{Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+\begin{ex}
+	Khai triển nhị thức $\left(2x^2+3\right)^{16}$ có bao nhiêu số hạng?
+	\choice
+	{\True $17$}
+	{$5^{16}$}
+	{$16$}
+	{$15$}
+	\loigiai{Khai triển $(a+b)^{16}$ có $16+1=17$ số hạng.}
+\end{ex}
+
+\begin{ex}
+	Trong khai triển nhị thức $(a+2)^{n+6}$ có tất cả $17$ số hạng. Khi đó giá trị $n$ bằng
+	\choice
+	{$12$}
+	{$11$}
+	{\True $10$}
+	{$17$}
+	\loigiai{$n+6+1=17\Leftrightarrow n=10$.}
+\end{ex}
+
+\begin{ex}
+	Đa thức $P(x)=32x^5-80x^4+80x^3-40x^2+10x-1$ là khai triển của nhị thức nào dưới đây?
+	\choice
+	{$(1+2x)^5$}
+	{$(x-1)^5$}
+	{\True $(2x-1)^5$}
+	{$(1-2x)^5$}
+	\loigiai{Hệ số $x^5$ là $32=2^5$ và hệ số tự do là $-1$, các hệ số đan dấu. Ta có $(2x-1)^5=\displaystyle\sum_{k=0}^{5}\mathrm{C}_5^k(2x)^{5-k}(-1)^k=32x^5-80x^4+80x^3-40x^2+10x-1$.}
+\end{ex}
+
+\begin{ex}
+	Tìm số hạng chứa $x^3y^3$ trong khai triển $(x+2y)^6$ thành đa thức
+	\choice
+	{$20x^3y^3$}
+	{\True $160x^3y^3$}
+	{$120x^3y^3$}
+	{$8x^3y^3$}
+	\loigiai{Số hạng là $\mathrm{C}_6^3x^3(2y)^3=20\cdot 8x^3y^3=160x^3y^3$.}
+\end{ex}
+
+\begin{ex}
+	Hệ số của số hạng chứa $x^3$ trong khai triển thành đa thức của biểu thức $(1-x)^{10}$ là
+	\choice
+	{$-30$}
+	{$120$}
+	{\True $-120$}
+	{$30$}
+	\loigiai{$\mathrm{C}_{10}^3(-1)^3=-120$.}
+\end{ex}
+
+\begin{ex}
+	Tính tổng $S$ tất cả các hệ số trong khai triển $(3x-4)^{17}$.
+	\choice
+	{$S=1$}
+	{$S=0$}
+	{\True $S=-1$}
+	{$S=8192$}
+	\loigiai{Thay $x=1$: $S=(3-4)^{17}=-1$.}
+\end{ex}
+
+\begin{ex}
+	Tính tổng tất cả các hệ số trong khai triển $(2x-1)^{15}$ thành đa thức.
+	\choice
+	{$3^{15}$}
+	{$2^{15}$}
+	{$-1$}
+	{\True $1$}
+	\loigiai{Thay $x=1$: $(2-1)^{15}=1$.}
+\end{ex}
+
+\begin{ex}
+	Xét khai triển $(3x+2)^{10}=a_{10}x^{10}+a_9x^9+\cdots a_1x+a_0$. Tính tổng $S=a_{10}+a_9\cdots+a_1+a_0$.
+	\choice
+	{$S=2^{10}$}
+	{\True $S=5^{10}$}
+	{$S=3^{10}$}
+	{$S=6^{10}$}
+	\loigiai{Thay $x=1$: $S=(3+2)^{10}=5^{10}$.}
+\end{ex}
+
+\begin{ex}
+	Tổng các hệ số trong khai triển $(3x-1)^n=a_0+a_1x+a_2x^2+\cdots+a_nx^n$ là $2^{11}$. Tìm $a_6$.
+	\choice
+	{\True $-336798$}
+	{$336798$}
+	{$-112266$}
+	{$112266$}
+	\loigiai{
+		Thay $x=1$: $2^n=2^{11}\Leftrightarrow n=11$.\\
+		$a_6$ là hệ số của $x^6$: $\mathrm{C}_{11}^6\cdot 3^6\cdot(-1)^5=-462\cdot 729=-336798$.
+	}
+\end{ex}
+
+\begin{ex}
+	Biết hệ số $x^2$ trong khai triển của $(1-3x)^n$ là $90$. Tìm $n$.
+	\choice
+	{\True $n=5$}
+	{$n=8$}
+	{$n=6$}
+	{$n=7$}
+	\loigiai{$\mathrm{C}_n^2\cdot 9=90\Leftrightarrow\dfrac{n(n-1)}{2}=10\Leftrightarrow n=5$.}
+\end{ex}
+
+\begin{ex}
+	Giả sử trong khai triển $(1+ax)(1-3x)^6$ với $\alpha\in\mathbb{R}$ thì hệ số của số hạng chứa $x^3$ là $405$. Giá trị của $a$ bằng
+	\choice
+	{$9$}
+	{$6$}
+	{\True $7$}
+	{$14$}
+	\loigiai{
+		Hệ số $x^3$ là $\mathrm{C}_6^3(-3)^3+a\cdot\mathrm{C}_6^2(-3)^2=-540+135a$.\\
+		$-540+135a=405\Leftrightarrow a=7$.\\
+		\textit{Ghi chú: Đề gốc ghi ``với $\alpha\in\mathbb{R}$'' (lỗi đánh máy, đúng phải là $a\in\mathbb{R}$). Câu này trùng nội dung với một câu phía sau.}
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm hệ số của $x^{12}$ trong khai triển $\left(2x-x^2\right)^{10}$.
+	\choice
+	{$\mathrm{C}_{10}^2$}
+	{$-\mathrm{C}_{10}^22^8$}
+	{$\mathrm{C}_{10}^8$}
+	{\True $\mathrm{C}_{10}^22^8$}
+	\loigiai{Số hạng tổng quát $\mathrm{C}_{10}^k(2x)^{10-k}(-x^2)^k=\mathrm{C}_{10}^k2^{10-k}(-1)^kx^{10+k}$; $10+k=12\Leftrightarrow k=2$. Hệ số là $\mathrm{C}_{10}^2\cdot 2^8$.}
+\end{ex}
+
+\begin{ex}
+	Tìm số hạng chứa $x^3$ trong khai triển $\left(x+\dfrac{1}{2x}\right)^9$.
+	\choice
+	{$-\dfrac{1}{8}\mathrm{C}_9^3x^3$}
+	{$\mathrm{C}_9^3x^3$}
+	{\True $\dfrac{1}{8}\mathrm{C}_9^3x^3$}
+	{$-\mathrm{C}_9^3x^3$}
+	\loigiai{Số hạng tổng quát $\mathrm{C}_9^k\left(\dfrac{1}{2}\right)^kx^{9-2k}$; $9-2k=3\Leftrightarrow k=3$. Số hạng là $\dfrac{1}{8}\mathrm{C}_9^3x^3$.}
+\end{ex}
+
+\begin{ex}
+	Tìm số hạng chứa $x^3y$ trong khai triển $\left(xy+\dfrac{1}{y}\right)^5$.
+	\choice
+	{$4x^3y$}
+	{$5x^3y$}
+	{$3x^3y$}
+	{\True $10x^3y$}
+	\loigiai{Số hạng tổng quát $\mathrm{C}_5^k(xy)^{5-k}y^{-k}=\mathrm{C}_5^kx^{5-k}y^{5-2k}$; $5-k=3\Leftrightarrow k=2$, khi đó $y^{1}$. Số hạng là $\mathrm{C}_5^2x^3y=10x^3y$.}
+\end{ex}
+
+\begin{ex}
+	Số hạng không chứa $x$ trong khai triển $\left(3x-\dfrac{1}{3x^2}\right)^9$, với $x\neq 0$ là
+	\choice
+	{$84$}
+	{$-27$}
+	{\True $-2268$}
+	{$2268$}
+	\loigiai{Số hạng tổng quát $\mathrm{C}_9^k3^{9-k}\left(-\dfrac{1}{3}\right)^kx^{9-3k}$; $k=3$: $\mathrm{C}_9^3\cdot 3^6\cdot\left(-\dfrac{1}{27}\right)=84\cdot(-27)=-2268$.}
+\end{ex}
+
+\begin{ex}
+	Biết tổng tất cả các hệ số của khai triển $\left(x^2+1\right)^n$ bằng $1024$. Tìm hệ số của $x^{12}$.
+	\choice
+	{$210x^2$}
+	{\True $210$}
+	{$240$}
+	{$120$}
+	\loigiai{
+		$2^n=1024\Rightarrow n=10$; hệ số $x^{12}$ là $\mathrm{C}_{10}^4=210$.\\
+		\textit{Ghi chú: Câu này trùng nội dung với một ví dụ ở dạng $2$.}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho khai triển $(1+ax)(1-3x)^6$ với $a\in\mathbb{R}$. Biết rằng hệ số của $x^3$ trong khai triển trên là $405$. Tính $a$.
+	\choice
+	{$14$}
+	{$6$}
+	{$9$}
+	{\True $7$}
+	\loigiai{
+		Hệ số $x^3$: $-540+135a=405\Leftrightarrow a=7$.\\
+		\textit{Ghi chú: Câu này trùng nội dung với câu hỏi ở phía trước (chỉ đổi thứ tự phương án).}
+	}
+\end{ex}
+
+\begin{ex}
+	Với $n$ là số nguyên dương thỏa mãn $C_n^1+C_n^2=55$, số hạng không chứa $x$ trong khai triển của thức $\left(x^3+\dfrac{2}{x^2}\right)^n$ bằng
+	\choice
+	{$322560$}
+	{$3360$}
+	{$80640$}
+	{\True $13340$}
+	\loigiai{
+		$n+\dfrac{n(n-1)}{2}=55\Leftrightarrow n^2+n-110=0\Leftrightarrow n=10$.\\
+		Số hạng tổng quát $\mathrm{C}_{10}^k2^kx^{30-5k}$; $30-5k=0\Leftrightarrow k=6$. Số hạng không chứa $x$ là $\mathrm{C}_{10}^6\cdot 2^6=210\cdot 64=13440$.\\
+		\textit{Ghi chú: Kết quả đúng là $13440$, không trùng với phương án nào; phương án D ($13340$) gần nhất, nhiều khả năng do lỗi đánh máy nên được chọn.}
+	}
+\end{ex}
+
+\begin{ex}
+	Với $n$ là số tự nhiên thỏa mãn $C_{n-4}^{n-6}+nA_n^2=454$, hệ số của số hạng chứa $x^4$ trong khai triển nhị thức Newton $\left(\dfrac{2}{x}-x^3\right)^n$ bằng
+	\choice
+	{$1792$}
+	{$786$}
+	{$1962$}
+	{\True $-1792$}
+	\loigiai{
+		Điều kiện $n\ge 6$. Ta có $\mathrm{C}_{n-4}^{n-6}=\mathrm{C}_{n-4}^2=\dfrac{(n-4)(n-5)}{2}$, $n\mathrm{A}_n^2=n^2(n-1)$.\\
+		Phương trình $\Leftrightarrow (n-4)(n-5)+2n^2(n-1)=908\Leftrightarrow 2n^3-n^2-9n-888=0\Leftrightarrow (n-8)(2n^2+15n+111)=0\Leftrightarrow n=8$.\\
+		Số hạng tổng quát của $\left(\dfrac{2}{x}-x^3\right)^8$ là $\mathrm{C}_8^k2^{8-k}(-1)^kx^{4k-8}$; $4k-8=4\Leftrightarrow k=3$.\\
+		Hệ số cần tìm là $\mathrm{C}_8^3\cdot 2^5\cdot(-1)^3=-1792$.
+	}
+\end{ex}
+
+\begin{ex}
+	Biết rằng hệ số của $x^{n-2}$ trong khai triển $\left(x-\dfrac{1}{4}\right)^n$ bằng $31$. Tìm $n$.
+	\choice
+	{\True $n=32$}
+	{$n=30$}
+	{$n=31$}
+	{$n=33$}
+	\loigiai{Hệ số của $x^{n-2}$ là $\mathrm{C}_n^2\cdot\dfrac{1}{16}=31\Leftrightarrow n(n-1)=992\Leftrightarrow n=32$.}
+\end{ex}
+
+\cauds
+
+\textit{Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+\begin{ex}
+	Cho $\left(1-\dfrac{1}{2}x\right)^5=a_0+a_1x+a_2x^2+a_3x^3+a_4x^4+a_5x^5$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$a_3=\dfrac{5}{2}$}
+	{\True $a_5=-\dfrac{1}{32}$}
+	{\True Hệ số lớn nhất trong tất cả hệ số là $\dfrac{5}{2}$}
+	{Tổng $a_0+a_1+a_2+a_3+a_4+a_5=\dfrac{1}{16}$}
+	\loigiai{
+		Ta có $a_k=\mathrm{C}_5^k\left(-\dfrac{1}{2}\right)^k$: $a_0=1$, $a_1=-\dfrac{5}{2}$, $a_2=\dfrac{5}{2}$, $a_3=-\dfrac{5}{4}$, $a_4=\dfrac{5}{16}$, $a_5=-\dfrac{1}{32}$.
+		\begin{itemchoice}
+			\itemch $a_3=-\dfrac{5}{4}$.
+			\itemch $a_5=\mathrm{C}_5^5\left(-\dfrac{1}{2}\right)^5=-\dfrac{1}{32}$.
+			\itemch Hệ số lớn nhất là $a_2=\dfrac{5}{2}$.
+			\itemch Tổng bằng $\left(1-\dfrac{1}{2}\right)^5=\dfrac{1}{32}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho khai triển $(1+2x)^n=a_0+a_1x+a_2x^2+\cdots+a_nx^n$ (với $n$ là số nguyên dương) thỏa mãn $a_0+8a_1=2a_2+1$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $a_0=1$}
+	{\True $n=5$}
+	{\True Hệ số của $x^5$ trong khai triển là $32$}
+	{Hệ số lớn nhất trong khai triển là $40$}
+	\loigiai{
+		$a_0=1$, $a_1=2n$, $a_2=4\mathrm{C}_n^2=2n(n-1)$. Từ giả thiết: $1+16n=4n(n-1)+1\Leftrightarrow 4n^2-20n=0\Leftrightarrow n=5$.
+		\begin{itemchoice}
+			\itemch $a_0=\mathrm{C}_n^0=1$.
+			\itemch Theo tính toán trên, $n=5$.
+			\itemch $a_5=2^5=32$.
+			\itemch Các hệ số là $1;10;40;80;80;32$, lớn nhất là $80$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trong khai triển nhị thức Niu-tơn của $(xy+2)^5$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{Biểu thức triển khai có $5$ số hạng}
+	{\True Số hạng thứ $3$ là $40x^3y^3$}
+	{\True Số hạng chứa $x^2y^2$ trong khai triển là $80$}
+	{\True Tổng hệ số của các số hạng trong khai triển là $243$}
+	\loigiai{
+		Số hạng tổng quát $\mathrm{C}_5^k(xy)^{5-k}2^k$.
+		\begin{itemchoice}
+			\itemch Khai triển có $6$ số hạng.
+			\itemch $k=2$: $\mathrm{C}_5^2(xy)^3\cdot 4=40x^3y^3$.
+			\itemch $k=3$: $\mathrm{C}_5^3(xy)^2\cdot 8=80x^2y^2$ (hiểu là hệ số của số hạng chứa $x^2y^2$ bằng $80$).
+			\itemch Tổng hệ số bằng $(1+2)^5=243$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Khai triển $(x+2y)^3+(2x-y)^3$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Hệ số của của $x^3$ là $9$}
+	{\True Hệ số của của $y^3$ là $7$}
+	{Hệ số của $x^2y$ là $6$}
+	{Tổng các hệ số của số hạng mà lũy thừa của $x$ lớn hơn lũy thừa của $y$ bằng $-3$}
+	\loigiai{
+		$(x+2y)^3=x^3+6x^2y+12xy^2+8y^3$, $(2x-y)^3=8x^3-12x^2y+6xy^2-y^3$.\\
+		Tổng: $9x^3-6x^2y+18xy^2+7y^3$.
+		\begin{itemchoice}
+			\itemch Hệ số của $x^3$ là $1+8=9$.
+			\itemch Hệ số của $y^3$ là $8-1=7$.
+			\itemch Hệ số của $x^2y$ là $-6$.
+			\itemch Các số hạng $9x^3$ và $-6x^2y$ có tổng hệ số $9-6=3$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln
+\begin{ex}
+	Trong khai triển $(3x+2)^5$ thì hệ số của $x^3$ là
+	\par\shortans{1080}
+	\loigiai{$\mathrm{C}_5^2(3x)^3\cdot 2^2=10\cdot 27\cdot 4x^3=1080x^3$. Hệ số là $1080$.}
+\end{ex}
+
+\begin{ex}
+	Trong khai triển $(1-2x)^5$ có tổng các hệ số là
+	\par\shortans{-1}
+	\loigiai{Thay $x=1$: $(1-2)^5=-1$.}
+\end{ex}
+
+\begin{ex}
+	Trên quầy có $5$ tờ vé số khác nhau. Một khách hàng có bao nhiêu lựa chọn mua một số vé trong các vé xổ số đó (tính cả không mua vé nào)?
+	\par\shortans{32}
+	\loigiai{Số lựa chọn là $\mathrm{C}_5^0+\mathrm{C}_5^1+\cdots+\mathrm{C}_5^5=2^5=32$.}
+\end{ex}
+
+\begin{ex}
+	Cho biết hệ số của $x^2$ trong khai triển $(1+2x)^n$ bằng $180$. Vậy số tự nhiên $n$ bằng bao nhiêu?
+	\par\shortans{10}
+	\loigiai{$\mathrm{C}_n^2\cdot 4=180\Leftrightarrow n(n-1)=90\Leftrightarrow n=10$.}
+\end{ex}
+
+\begin{ex}
+	Tính tổng $S=\mathrm{C}_4^0-3\mathrm{C}_4^1+9\mathrm{C}_4^2-27\mathrm{C}_4^3+81\mathrm{C}_4^4$.
+	\par\shortans{16}
+	\loigiai{$S=\displaystyle\sum_{k=0}^{4}\mathrm{C}_4^k(-3)^k=(1-3)^4=16$.}
+\end{ex}
+
+\begin{ex}
+	Ông $A$ có $500$ triệu đồng và ông $B$ có $600$ triệu đồng gửi hai ngân hàng khác nhau với lãi suất lần lượt là $6\%$/năm và $4\%$/năm. Với giải thiết sau mỗi tháng người đó không rút tiền thì số tiền lãi được nhập vào số tiền ban đầu. Đây được gọi là hình thức lãi kép. Biết số tiền cả vốn lẫn lãi $P_n$ sau $n$ tháng được tính bởi công thức $P_n=P_0\left(1+r\right)^n$ trong đó $P_0$ là số tiền gửi lúc đầu và $r$ là lãi suất của một tháng. Dùng hai số hạng đầu tiên trong khai triển của nhị thức Niu - tơn, ước lượng đến năm bao nhiêu thì số tiền của hai ông thu được là bằng nhau và mỗi người nhận được bao nhiêu tiền?
+	\par\shortans{1000}
+	\loigiai{
+		Lãi suất tháng của ông $A$ là $r_A=\dfrac{6\%}{12}=0{,}005$, của ông $B$ là $r_B=\dfrac{4\%}{12}=\dfrac{1}{300}$.\\
+		Dùng hai số hạng đầu của khai triển: $(1+r)^n\approx 1+nr$. Số tiền hai ông bằng nhau khi
+		\[500(1+0{,}005n)=600\left(1+\dfrac{n}{300}\right)\Leftrightarrow 500+2{,}5n=600+2n\Leftrightarrow n=200 \text{ (tháng)}.\]
+		$200$ tháng $\approx 16$ năm $8$ tháng, tức là trong năm thứ $17$. Khi đó mỗi người nhận được khoảng $500(1+0{,}005\cdot 200)=1000$ triệu đồng.\\
+		\textit{Ghi chú: Đề hỏi hai đại lượng (năm và số tiền) nhưng chỉ có một ô trả lời; ô trả lời ghi số tiền $1000$ (triệu đồng), thời điểm là khoảng năm thứ $17$ ($200$ tháng).}
+	}
+\end{ex}
