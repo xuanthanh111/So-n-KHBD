@@ -1,0 +1,2009 @@
+%==========================================================================
+% CHƯƠNG 10. XÁC SUẤT
+% Nội dung để \input vào Main (thư mục Data). Không có preamble.
+% Ghi chú:
+%   - Các ví dụ thêm vào được đánh dấu bằng dòng  %----- VÍ DỤ BỔ SUNG -----
+%   - Các khung phương pháp thêm vào (bản gốc để trống) được đánh dấu bằng dòng
+%     %----- PHƯƠNG PHÁP BỔ SUNG -----
+%   - Chỗ đề gốc có vấn đề được ghi chú trong lời giải (tìm chữ "Ghi chú").
+%==========================================================================
+% \setcounter{chapter}{9}% Bỏ dấu % ở đầu dòng nếu muốn đánh số là Chương 10 như bản gốc.
+\chapter{Xác suất}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+\section{Không gian mẫu và biến cố}
+%==========================================================================
+\subsection{Lý thuyết cần nhớ}
+%--------------------------------------------------------------------------
+\subsubsection{Phép thử ngẫu nhiên, không gian mẫu}
+\begin{dn}
+	\begin{itemize}
+		\item \textbf{Phép thử ngẫu nhiên} (gọi tắt là phép thử) là một thí nghiệm hay một hành động mà kết quả của nó không thể biết được trước khi phép thử được thực hiện.
+		\item \textbf{Không gian mẫu} của phép thử (kí hiệu là $\Omega$) là tập hợp tất cả các kết quả có thể xảy ra khi thực hiện phép thử.
+	\end{itemize}
+\end{dn}
+\begin{chuy}
+	Ta chỉ xét phép thử mà không gian mẫu gồm hữu hạn kết quả.
+\end{chuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Trong các hoạt động sau, hoạt động nào là phép thử ngẫu nhiên? Với mỗi phép thử ngẫu nhiên có không gian mẫu hữu hạn, hãy mô tả không gian mẫu.
+	\begin{enumerate}[a)]
+		\item Gieo một đồng xu và quan sát mặt xuất hiện.
+		\item Thả một viên bi từ tầng hai xuống sân và quan sát xem viên bi rơi xuống đất hay bay lên trời.
+		\item Rút ngẫu nhiên một tấm thẻ từ một hộp có $5$ tấm thẻ đánh số $1$, $2$, $3$, $4$, $5$.
+		\item Chọn ngẫu nhiên một số thực thuộc đoạn $[0;1]$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Trước khi gieo ta không biết được mặt nào sẽ xuất hiện nên đây là phép thử ngẫu nhiên. Kí hiệu $S$ là mặt sấp, $N$ là mặt ngửa, ta có $\Omega=\{S;N\}$.
+			\item Do tác dụng của trọng lực, ta biết trước viên bi chắc chắn rơi xuống đất. Vì kết quả đã biết trước nên đây \textbf{không} phải là phép thử ngẫu nhiên.
+			\item Trước khi rút ta không biết được thẻ nào sẽ được rút nên đây là phép thử ngẫu nhiên, với $\Omega=\{1;2;3;4;5\}$.
+			\item Đây là phép thử ngẫu nhiên nhưng không gian mẫu là đoạn $[0;1]$ gồm vô hạn kết quả, nên theo chú ý trên ta không xét phép thử này.
+		\end{enumerate}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\subsubsection{Biến cố}
+\begin{dn}
+	\immini{
+		\begin{itemize}
+			\item Biến cố là một tập con của không gian mẫu $\Omega$, kí hiệu $A$, $B$, $C$,...
+			\item Một kết quả thuộc tập $A$ được gọi là kết quả thuận lợi cho biến cố $A$.
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[line join=round,line cap=round,font=\footnotesize]
+			\draw[fill=cyan!40] (0,0) rectangle (3,1.8);
+			\draw[fill=white] (0.9,1.1) circle (0.3) node{$A$};
+			\draw (2.6,0)--(2.85,-0.3) node[below]{$\Omega$};
+		\end{tikzpicture}
+	}
+\end{dn}
+\begin{chuy}
+	\begin{itemize}
+		\item Biến cố chắc chắn là biến cố luôn xảy ra, kí hiệu là $\Omega$.
+		\item Biến cố không thể là biến cố không bao giờ xảy ra, ki hiệu là $\varnothing$.
+	\end{itemize}
+\end{chuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Gieo một con xúc xắc cân đối và đồng chất. Xét các biến cố
+	\begin{itemize}
+		\item $A$: “Số chấm xuất hiện là số nguyên tố”;
+		\item $B$: “Số chấm xuất hiện nhỏ hơn $7$”;
+		\item $C$: “Số chấm xuất hiện lớn hơn $6$”.
+	\end{itemize}
+	\begin{enumerate}[a)]
+		\item Viết các biến cố $A$, $B$, $C$ dưới dạng tập con của không gian mẫu. Trong các biến cố trên, biến cố nào là biến cố chắc chắn, biến cố nào là biến cố không thể?
+		\item Kết quả “xuất hiện mặt $4$ chấm” có phải là kết quả thuận lợi cho biến cố $A$ không? Cho biến cố $B$ không?
+	\end{enumerate}
+	\loigiai{
+		Không gian mẫu là $\Omega=\{1;2;3;4;5;6\}$.
+		\begin{enumerate}[a)]
+			\item Ta có $A=\{2;3;5\}$; $B=\{1;2;3;4;5;6\}=\Omega$; $C=\varnothing$ (không có mặt nào có nhiều hơn $6$ chấm).\\
+			Vậy $B$ là biến cố chắc chắn, $C$ là biến cố không thể.
+			\item Vì $4\notin A$ nên kết quả “xuất hiện mặt $4$ chấm” không là kết quả thuận lợi cho $A$. Vì $4\in B$ nên đó là kết quả thuận lợi cho $B$.
+		\end{enumerate}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\subsubsection{Biến cố đối}
+Xét phép thử $T$ với không gian mẫu là $\Omega$. Giả sử $E$ là một biến cố.
+\begin{dn}
+	\begin{itemize}
+		\item Biến cố đối của biến cố $E$ là biến cố "$E$ không xảy ra". Nếu biến cố $E$ được mô tả dưới dạng mệnh đề toán học $Q$ thì biến cố đối $\overline{E}$ được mô tả bằng mệnh đề phủ định của mệnh đề $Q$ (tức là mệnh đề $\overline{Q}$ ).
+		\item Biến cố đối của biến cố $E$ kí hiệu là $\overline{E}$. Nhận xét $\overline{E}=\Omega\backslash E$.
+	\end{itemize}
+\end{dn}
+\begin{nhanxet}
+	Nếu biến cố $E$ là tập con của không gian mẫu $\Omega$ thì $\overline{E}$ là phần bù của $E$ trong $\Omega$.
+	\begin{center}
+		\begin{tikzpicture}[line join=round,line cap=round,font=\footnotesize]
+			\draw[fill=cyan!40] (0,0) rectangle (3,1.8);
+			\draw[fill=white] (0.9,1.1) circle (0.3) node{$E$};
+			\node at (2.3,1.3) {$\overline{E}$};
+			\draw (2.6,0)--(2.85,-0.3) node[below]{$\Omega$};
+		\end{tikzpicture}
+	\end{center}
+\end{nhanxet}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Gieo một đồng xu hai lần liên tiếp. Xét các biến cố
+	\begin{itemize}
+		\item $E$: “Có ít nhất một lần xuất hiện mặt sấp”;
+		\item $F$: “Kết quả của hai lần gieo giống nhau”.
+	\end{itemize}
+	Hãy phát biểu các biến cố đối $\overline{E}$, $\overline{F}$ dưới dạng mệnh đề và viết chúng dưới dạng tập hợp. Kiểm tra lại rằng $\overline{E}=\Omega\backslash E$ và $\overline{F}=\Omega\backslash F$.
+	\loigiai{
+		Không gian mẫu là $\Omega=\{SS;SN;NS;NN\}$.
+		\begin{itemize}
+			\item $E=\{SS;SN;NS\}$. Phủ định của mệnh đề “Có ít nhất một lần xuất hiện mặt sấp” là “Không có lần nào xuất hiện mặt sấp”, tức là $\overline{E}$: “Cả hai lần đều xuất hiện mặt ngửa”. Vậy $\overline{E}=\{NN\}=\Omega\backslash E$.
+			\item $F=\{SS;NN\}$. Phủ định của mệnh đề “Kết quả của hai lần gieo giống nhau” là $\overline{F}$: “Kết quả của hai lần gieo khác nhau”. Vậy $\overline{F}=\{SN;NS\}=\Omega\backslash F$.
+		\end{itemize}
+		\begin{center}
+			\begin{tikzpicture}[line join=round,line cap=round,font=\footnotesize]
+				\draw[fill=cyan!25] (0,0) rectangle (4,2.2);
+				\draw[fill=white] (1.4,1.1) ellipse (1.2 and 0.8);
+				\node at (1.4,1.45) {$SS$};
+				\node at (1,0.9) {$SN$};
+				\node at (1.8,0.9) {$NS$};
+				\node at (0.45,1.95) {$E$};
+				\node at (3.3,1.1) {$NN$};
+				\node at (3.3,1.8) {$\overline{E}$};
+				\draw (3.7,0)--(3.95,-0.3) node[below]{$\Omega$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{vd}
+%==========================================================================
+\subsection{Phân loại và phương pháp giải toán}
+%--------------------------------------------------------------------------
+\begin{dang}{Phép thử gieo đồng xu}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Kí hiệu $S$ là mặt sấp, $N$ là mặt ngửa.
+	\begin{itemize}
+		\item Gieo một đồng xu $n$ lần: mỗi kết quả là một dãy gồm $n$ kí tự $S$ hoặc $N$ (theo thứ tự các lần gieo), do đó $n(\Omega)=2^n$.
+		\item Liệt kê các kết quả (có thể dùng sơ đồ hình cây), rồi chọn ra các kết quả thuận lợi cho biến cố.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Xét phép thử $T$ “Gieo một đồng xu $3$ lần”.
+	\begin{enumerate}[a)]
+		\item Mô tả không gian mẫu. Tính số phần tử của tập không gian mẫu.
+		\item Xác định phần tử của các biến cố và biến cố đối tương ứng với
+		\begin{itemize}
+			\item $A$ : “Ba lần gieo đều mặt sấp”.
+			\item $B$ : “Có đúng $2$ lần gieo xuất hiện mặt sấp”.% Ý này có trong lớp chữ của PDF gốc nhưng bị che khi hiển thị.
+		\end{itemize}
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\Omega=\{SSS;SSN;SNS;SNN;NSS;NSN;NNS;NNN\}$, $n(\Omega)=2^3=8$.
+			\item
+			\begin{itemize}
+				\item $A=\{SSS\}$; $\overline{A}=\Omega\backslash A=\{SSN;SNS;SNN;NSS;NSN;NNS;NNN\}$.
+				\item $B=\{SSN;SNS;NSS\}$; $\overline{B}=\Omega\backslash B=\{SSS;SNN;NSN;NNS;NNN\}$.
+			\end{itemize}
+		\end{enumerate}
+		\textit{Ghi chú: Ý $B$ có trong lớp chữ của tệp PDF gốc nhưng bị che khi hiển thị; giữ lại để không mất nội dung.}
+	}
+\end{vd}
+
+\begin{vd}
+	Gieo một đồng xu cân đối và đồng chất liên tiếp cho đến khi lần đầu tiên xuất hiện mặt sấp hoặc cả năm lần ngửa thì dừng lại
+	\begin{enumerate}[a)]
+		\item Mô tả không gian mẫu. Tính số phần tử của tập không gian mẫu.
+		\item Liệt kê tất cả các kết quả thuận lợi của các biến cố
+		\begin{itemize}
+			\item $A$: “Số lần gieo không vượt quá ba”.
+			\item $B$: “Có ít nhất $2$ lần gieo xuất hiện mặt ngửa”.
+		\end{itemize}
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Việc gieo dừng lại ngay khi xuất hiện mặt sấp, hoặc sau năm lần đều ngửa. Do đó
+			\[\Omega=\{S;NS;NNS;NNNS;NNNNS;NNNNN\},\quad n(\Omega)=6.\]
+			\item
+			\begin{itemize}
+				\item Số lần gieo không vượt quá ba: $A=\{S;NS;NNS\}$.
+				\item Có ít nhất $2$ lần ngửa: $B=\{NNS;NNNS;NNNNS;NNNNN\}$.
+			\end{itemize}
+		\end{enumerate}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Phép thử gieo súc sắc}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Gieo một con súc sắc (xúc xắc) $6$ mặt:
+	\begin{itemize}
+		\item Gieo $1$ lần: $\Omega=\{1;2;3;4;5;6\}$, $n(\Omega)=6$.
+		\item Gieo $2$ lần: mỗi kết quả là một cặp có thứ tự $(i;j)$ với $i$, $j$ là số chấm ở lần $1$, lần $2$; $n(\Omega)=6^2=36$. Gieo $k$ lần thì $n(\Omega)=6^k$.
+		\item Có thể lập bảng $6\times 6$ để liệt kê và đếm các kết quả thuận lợi.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Xét phép thử $T$ “Gieo một con súc sắc cân đối và đồng chất”.
+	\begin{enumerate}[a)]
+		\item Mô tả không gian mẫu.
+		\item Gọi $A$ là biến cố “Số chấm trên mặt xuất hiện là số chấm chẵn”. Liệt kê tất cả các kết quả thuận lợi của biến cố $A$ và $\overline{A}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\Omega=\{1;2;3;4;5;6\}$.
+			\item $A=\{2;4;6\}$, $\overline{A}=\Omega\backslash A=\{1;3;5\}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Gieo một con xúc xắc liên tiếp hai lần.
+	\begin{enumerate}[a)]
+		\item Mô tả không gian mẫu.
+		\item Gọi $A$ là biến cố "Tổng số chấm xuất hiện lớn hơn hoặc bằng $8$". Liệt kê tất cả các kết quả thuận lợi của biến cố $A$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\Omega=\{(i;j)\mid i,j\in\{1;2;3;4;5;6\}\}$, trong đó $i$, $j$ lần lượt là số chấm xuất hiện ở lần gieo thứ nhất và thứ hai; $n(\Omega)=36$.
+			\item Các kết quả có tổng số chấm bằng $8$, $9$, $10$, $11$, $12$ là
+			\begin{align*}
+				A=\{&(2;6);(3;5);(4;4);(5;3);(6;2);(3;6);(4;5);(5;4);(6;3);\\
+				&(4;6);(5;5);(6;4);(5;6);(6;5);(6;6)\}.
+			\end{align*}
+			Biến cố $A$ có $15$ kết quả thuận lợi.
+		\end{enumerate}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Một số phép thử đơn giản khác}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Xác định rõ một kết quả của phép thử là gì (có kể thứ tự hay không), sau đó
+	\begin{itemize}
+		\item liệt kê các phần tử của $\Omega$ và của biến cố nếu số phần tử ít;
+		\item dùng quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp để đếm nếu số phần tử nhiều.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Chọn ngẫu nhiên một số nguyên dương không lớn hơn $25$.
+	\begin{enumerate}[a)]
+		\item Mô tả không gian mẫu.
+		\item Gọi $A$ là biến cố "Số được chọn là số chính phương". Liệt kê tất cả các kết quả thuận lợi của biến cố $A$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\Omega=\{1;2;3;\ldots;25\}$, $n(\Omega)=25$.
+			\item $A=\{1;4;9;16;25\}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Lập số tự nhiên có hai chữ số đôi một khác nhau từ các số $1,2,3,4$ .
+	\begin{enumerate}[a)]
+		\item Mô tả không gian mẫu.
+		\item Gọi $A$ là biến cố: “Số lập được chia hết cho $3$”. Liệt kê tất cả các kết quả thuận lợi của biến cố $A$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\Omega=\{12;13;14;21;23;24;31;32;34;41;42;43\}$, $n(\Omega)=A_4^2=12$.
+			\item Số chia hết cho $3$ khi tổng các chữ số chia hết cho $3$. Ta có $1+2=3$, $2+4=6$ nên $A=\{12;21;24;42\}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Một hộp chứa bốn thẻ được đánh số $1,2,3,4$. Lấy ngẫu nhiên hai thẻ.
+	\begin{enumerate}[a)]
+		\item Mô tả không gian mẫu.
+		\item Liệt kê tất cả các kết quả thuận lợi của các biến cố sau
+		\begin{itemize}
+			\item $H$: “Tổng các số trên hai thẻ là số chẵn”.
+			\item $K$: “Tích các số trên hai thẻ là số chẵn”.
+		\end{itemize}
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Lấy hai thẻ (không kể thứ tự): $\Omega=\big\{\{1;2\};\{1;3\};\{1;4\};\{2;3\};\{2;4\};\{3;4\}\big\}$, $n(\Omega)=\mathrm{C}_4^2=6$.
+			\item
+			\begin{itemize}
+				\item Tổng chẵn khi hai số cùng tính chẵn lẻ: $H=\big\{\{1;3\};\{2;4\}\big\}$.
+				\item Tích chẵn khi có ít nhất một số chẵn: $K=\big\{\{1;2\};\{1;4\};\{2;3\};\{2;4\};\{3;4\}\big\}$.
+			\end{itemize}
+		\end{enumerate}
+	}
+\end{vd}
+%==========================================================================
+\subsection{Bài tập tự luyện}
+\begin{bt}
+	Gieo một con xúc xắc bốn mặt cân đối hai lần liên tiếp và quan sát số ghi trên đỉnh của con xúc xắc.
+	\begin{enumerate}[a)]
+		\item Hãy mô tả không gian mẫu của phép thử.
+		\item Hãy viết tập hợp các kết quả thuận lợi cho biến cố “Số xuất hiện ở lần gieo thứ hai gấp $2$ lần số xuất hiện ở lần gieo thứ nhất”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\Omega=\{(i;j)\mid i,j\in\{1;2;3;4\}\}$, trong đó $i$, $j$ lần lượt là số xuất hiện ở lần gieo thứ nhất, thứ hai; $n(\Omega)=16$.
+			\item Cần $j=2i$ với $i,j\in\{1;2;3;4\}$, suy ra tập kết quả thuận lợi là $\{(1;2);(2;4)\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tung một đồng xu ba lần liên tiếp. Phát biểu mỗi biến cố sau dưới dạng mệnh đề
+	\begin{enumerate}[a)]
+		\item $A=\big\{SSS;NSS;SNS;NNS\big\}$;
+		\item $B=\big\{SSN;SNS;NSS\big\}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Các kết quả của $A$ đều có lần tung thứ ba là mặt sấp và đây là tất cả các kết quả như vậy. Vậy $A$: “Lần tung thứ ba xuất hiện mặt sấp”.
+			\item Các kết quả của $B$ đều có đúng hai mặt sấp và đây là tất cả các kết quả như vậy. Vậy $B$: “Có đúng hai lần xuất hiện mặt sấp”.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Một hộp chứa $5$ quả bóng xanh, $4$ quả bóng đỏ có kích thước và khối lượng như nhau. Hãy mô tả không gian mẫu của phép thử lấy ra ngẫu nhiên một quả bóng từ hộp.
+	\loigiai{
+		Đánh số các quả bóng xanh là $X_1$, $X_2$, $X_3$, $X_4$, $X_5$ và các quả bóng đỏ là $D_1$, $D_2$, $D_3$, $D_4$. Khi đó
+		\[\Omega=\{X_1;X_2;X_3;X_4;X_5;D_1;D_2;D_3;D_4\},\quad n(\Omega)=9.\]
+		\textit{(Nếu chỉ quan tâm đến màu của quả bóng thì có thể viết $\Omega=\{X;D\}$, nhưng khi đó hai kết quả không đồng khả năng.)}
+	}
+\end{bt}
+
+\begin{bt}
+	Trường mới của bạn Dũng có $3$ câu lạc bộ ngoại ngữ là câu lạc bộ tiếng Anh, câu lạc bộ tiếng Bồ Đào Nha và câu lạc bộ tiếng Campuchia.
+	\begin{enumerate}[a)]
+		\item Dũng chọn ngẫu nhiên $1$ câu lạc bộ ngoại ngữ để tìm hiểu thông tin. Hãy mô tả không gian mẫu của phép thử nêu trên.
+		\item Dũng thử chọn ngẫu nhiên $1$ câu lạc bộ ngoại ngữ để tham gia trong học kì $1$ và $1$ câu lạc bộ ngoại ngữ khác để tham gia trong học kì $2$. Hãy mô tả không gian mẫu của phép thử nêu trên.
+	\end{enumerate}
+	\loigiai{
+		Kí hiệu $A$, $B$, $C$ lần lượt là câu lạc bộ tiếng Anh, tiếng Bồ Đào Nha, tiếng Campuchia.
+		\begin{enumerate}[a)]
+			\item $\Omega=\{A;B;C\}$.
+			\item Mỗi kết quả là một cặp có thứ tự (câu lạc bộ học kì $1$; câu lạc bộ học kì $2$) gồm hai câu lạc bộ khác nhau:
+			\[\Omega=\{(A;B);(A;C);(B;A);(B;C);(C;A);(C;B)\},\quad n(\Omega)=A_3^2=6.\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Một hợp tác xã cung cấp giống lúa của $7$ loại gạo ngon ST24, MS19RMTT, ST25, Hạt Ngọc Rồng, Ngọc trời Thiên Vương, gạo đặc sản 20 Gò Công Tiền Giang, gạo lúa tôm Kiên Giang. Bác Bình và bác An mỗi người chọn $1$ trong $7$ loại giống lúa trên để gieo trồng cho vụ mới.
+	\begin{enumerate}[a)]
+		\item Có bao nhiêu kết quả thuận lợi cho biến cố “Hai bác Bình và An chọn hai giống lúa giống nhau”?
+		\item Có bao nhiêu kết quả thuận lợi cho biến cố “Có ít nhất một trong hai bác chọn giống lúa ST24”?
+	\end{enumerate}
+	\loigiai{
+		Mỗi kết quả là một cặp (giống của bác Bình; giống của bác An), nên $n(\Omega)=7\cdot 7=49$.
+		\begin{enumerate}[a)]
+			\item Hai bác chọn cùng một giống: có $7$ kết quả thuận lợi.
+			\item Số kết quả mà cả hai bác đều không chọn ST24 là $6\cdot 6=36$. Vậy số kết quả thuận lợi là $49-36=13$.
+		\end{enumerate}
+	}
+\end{bt}
+%==========================================================================
+\subsection{Bài tập trắc nghiệm}
+\cautn
+\begin{ex}
+	Gieo ngẫu nhiên một đồng xu cân đối và đồng chất hai lần. Kí hiệu mặt ngửa là $N$ và mặt sấp là $S$. Không gian mẫu của phép thử là
+	\choice
+	{$\Omega=\{S,N\}$}
+	{\True $\Omega=\{SS,NN,SN,NS\}$}
+	{$\Omega=\{SN,NS\}$}
+	{$\Omega=\{SS,NN\}$}
+	\loigiai{
+		Mỗi kết quả là một dãy hai kí tự ứng với hai lần gieo nên $\Omega=\{SS,NN,SN,NS\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo một đồng tiền cân đối đồng chất $3$ lần. Tập không gian mẫu là
+	\choice
+	{$\{NNN,SSS,NNS,SSN,NSN,SNS\}$}
+	{$\{NN,NS,SN,SS\}$}
+	{$\{NNN,SSS,NNS,SSN,NSS,SNN\}$}
+	{\True $\{NNN,SSS,NNS,SSN,NSN,SNS,NSS,SNN\}$}
+	\loigiai{
+		Không gian mẫu có $2^3=8$ phần tử, gồm tất cả các dãy ba kí tự $S$, $N$: $\{NNN,SSS,NNS,SSN,NSN,SNS,NSS,SNN\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo ngẫu nhiên một đồng tiền cân đối và đồng chất $5$ lần. Tính số phần tử không gian mẫu.
+	\choice
+	{$64$}
+	{$16$}
+	{$10$}
+	{\True $32$}
+	\loigiai{
+		Mỗi lần gieo có $2$ kết quả nên $n(\Omega)=2^5=32$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo một con xúc sắc cân đối, đồng chất. Biến cố nào sau đây là biến cố chắc chắn
+	\choice
+	{A: “Xuất hiện mặt chẵn chấm”}
+	{\True C: “Xuất hiện mặt nhỏ hơn $7$ chấm”}
+	{D: “Xuất hiện mặt có số chấm là một số nguyên tố”}
+	{B: “Xuất hiện mặt lẻ chấm”}
+	\loigiai{
+		Mọi mặt của con xúc xắc đều có số chấm từ $1$ đến $6$, tức là nhỏ hơn $7$. Do đó $C=\Omega$ là biến cố chắc chắn.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo một con súc sắc $2$ lần. Số phần tử của không gian mẫu là
+	\choice
+	{\True $36$}
+	{$12$}
+	{$6$}
+	{$18$}
+	\loigiai{
+		$n(\Omega)=6\cdot 6=36$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo con súc sắc hai lần. Biến cố $A$ là biến cố để sau hai lần gieo có ít nhất một mặt $6$ chấm xuất hiện. Biến cố $A$ là tập nào sau đây?
+	\choice
+	{$A=\{(1;6),(2;6),(3;6),(4;6),(5;6),(6;6)\}$}
+	{\True $A=\{(1;6),(2;6),(3;6),(4;6),(5;6),(6;6),(6;1),(6;2),(6;3),(6;4),(6;5)\}$}
+	{$A=\{(1;6),(2;6),(3;6),(4;6),(5;6),(6;1),(6;2),(6;3),(6;4),(6;5)\}$}
+	{$A=\{(1;6),(2;6),(3;6),(4;6),(5;6)\}$}
+	\loigiai{
+		Các kết quả có lần hai là $6$: $(1;6),\ldots,(6;6)$ ($6$ kết quả); các kết quả có lần một là $6$ và lần hai khác $6$: $(6;1),\ldots,(6;5)$ ($5$ kết quả). Vậy $A$ có $11$ phần tử như phương án B.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo một con súc sắc liên tiếp hai lần. Gọi $A$ là biến cố “kết quả hai lần gieo như nhau”. Tính số phần tử của biến cố $A$.
+	\choice
+	{$n(A)=8$}
+	{$n(A)=12$}
+	{\True $n(A)=6$}
+	{$n(A)=1$}
+	\loigiai{
+		$A=\{(1;1),(2;2),(3;3),(4;4),(5;5),(6;6)\}$ nên $n(A)=6$.
+	}
+\end{ex}
+
+\begin{ex}
+	Xét phép thử tung con súc sắc $6$ mặt hai lần. Số phần tử của biến cố $B$: “Tổng số chấm xuất hiện ở hai lần tung chia hết cho $3$” là
+	\choice
+	{$n(B)=14$}
+	{$n(B)=15$}
+	{$n(B)=13$}
+	{$n(B)=11$}
+	\loigiai{
+		Tổng số chấm thuộc $\{2;3;\ldots;12\}$, chia hết cho $3$ khi tổng bằng $3$, $6$, $9$, $12$.
+		\begin{itemize}
+			\item Tổng bằng $3$: $(1;2),(2;1)$ --- $2$ kết quả.
+			\item Tổng bằng $6$: $(1;5),(2;4),(3;3),(4;2),(5;1)$ --- $5$ kết quả.
+			\item Tổng bằng $9$: $(3;6),(4;5),(5;4),(6;3)$ --- $4$ kết quả.
+			\item Tổng bằng $12$: $(6;6)$ --- $1$ kết quả.
+		\end{itemize}
+		Vậy $n(B)=2+5+4+1=12$.\\
+		\textbf{Ghi chú:} Kết quả đúng là $n(B)=12$, không trùng với phương án nào của đề gốc (đề gốc giữ nguyên, không đánh dấu đáp án).
+	}
+\end{ex}
+
+\begin{ex}
+	Minh muốn gọi điện cho Ngọc nhưng Minh quên mất chữ số cuối cùng của số điện thoại. Minh chọn ngẫu nhiên một chữ số cho chữ số cuối cùng để gọi thử. Tính số phần tử của tập không gian mẫu.
+	\choice
+	{$n(\omega)=9$}
+	{\True $n(\omega)=10$}
+	{$n(\omega)=1$}
+	{$n(\omega)=11$}
+	\loigiai{
+		Chữ số cuối có thể là một trong các chữ số $0,1,\ldots,9$ nên không gian mẫu có $10$ phần tử.
+	}
+\end{ex}
+
+\begin{ex}
+	Hộp thứ nhất chứa $4$ quả bóng được đánh số từ $1$ đến $4$. Hộp thứ hai chứa $5$ quả bóng được đánh số từ $1$ đến $5$. Chọn ngẫu nhiên từ mỗi hộp $1$ quả bóng. Có bao nhiêu kết quả thuận lợi cho biến cố “Tổng các số ghi trên hai quả bóng không vượt quá $7$”?
+	\choice
+	{\True $17$}
+	{$15$}
+	{$13$}
+	{$16$}
+	\loigiai{
+		Gọi $a$, $b$ là số trên quả bóng lấy từ hộp thứ nhất, thứ hai ($1\le a\le 4$, $1\le b\le 5$), cần $a+b\le 7$.
+		\begin{itemize}
+			\item $a=1$ hoặc $a=2$: $b$ tùy ý, mỗi trường hợp có $5$ cách.
+			\item $a=3$: $b\le 4$, có $4$ cách.
+			\item $a=4$: $b\le 3$, có $3$ cách.
+		\end{itemize}
+		Vậy có $5+5+4+3=17$ kết quả thuận lợi.
+	}
+\end{ex}
+
+\cauds
+\begin{ex}
+	Một tiệm tranh có $13$ bức tranh sơn dầu và $14$ bức tranh lụa, các bức tranh là khác nhau. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Chọn ngẫu nhiên $4$ bức tranh để mua. Biến cố chọn có cả bức tranh sơn dầu và bức tranh lụa có số phần tử là $15834$ }
+	{Chọn ngẫu nhiên $6$ bức tranh để mua. Biến cố chọn có ít nhất $1$ bức tranh lụa là: $3003$ }
+	{Chọn ngẫu nhiên $9$ bức tranh để mua. Số phần tử của biến cố chọn được đúng $4$ bức tranh sơn dầu là $715$ }
+	{Chọn ngẫu nhiên $8$ bức tranh để mua. Số phần tử của không gian mẫu là $A_{27}^8$ }
+	\loigiai{
+		Tiệm có tất cả $13+14=27$ bức tranh.
+		\begin{itemchoice}
+			\itemch Số phần tử là $\mathrm{C}_{27}^4-\mathrm{C}_{13}^4-\mathrm{C}_{14}^4=17550-715-1001=15834$. Khẳng định đúng.
+			\itemch Số phần tử là $\mathrm{C}_{27}^6-\mathrm{C}_{13}^6=296010-1716=294294\ne 3003$. Khẳng định sai.
+			\itemch Số phần tử là $\mathrm{C}_{13}^4\cdot\mathrm{C}_{14}^5=715\cdot 2002=1431430\ne 715$. Khẳng định sai.
+			\itemch Chọn $8$ bức tranh không kể thứ tự nên $n(\Omega)=\mathrm{C}_{27}^8$, không phải $A_{27}^8$. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo một con xúc sắc cân đối đồng chất $2$ lần. Xét tính đúng-sai của các khẳng định sau
+	\choiceTF
+	{Số phần tử của biến cố "Tổng số chấm của hai lần gieo lớn $6$ bằng $5$" }
+	{Số phần tử của biến cố "Tích số chấm của hai lần gieo không nhỏ hơn $25$ bằng $8$" }
+	{\True Số phần tử của không gian mẫu là $36$ }
+	{Số phần tử của biến cố "Tổng số chấm của hai lần gieo chia hết cho $2$ bằng $2$" }
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Tổng lớn hơn $6$: tổng bằng $7,8,9,10,11,12$ lần lượt có $6,5,4,3,2,1$ kết quả, tổng cộng $21\ne 5$. Khẳng định sai.
+			\itemch Tích không nhỏ hơn $25$: $(5;5),(5;6),(6;5),(6;6)$, có $4\ne 8$ kết quả. Khẳng định sai.
+			\itemch $n(\Omega)=6\cdot 6=36$. Khẳng định đúng.
+			\itemch Tổng chẵn khi hai số chấm cùng chẵn hoặc cùng lẻ: $3\cdot 3+3\cdot 3=18\ne 2$. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp có $9$ viên bi màu đen, $8$ viên bi màu đỏ và $13$ viên bi màu xanh. Chọn ngẫu nhiên $5$ viên bi trong hộp. Xét tính đúng-sai của các khẳng định sau
+	\choiceTF
+	{\True Biến cố "Có đúng hai loại viên bi được chọn" có số phần tử là $49933$ }
+	{Số phần tử của không gian mẫu là $142508$ }
+	{Biến cố "Có đúng $4$ viên bi màu đen được chọn" có số phần tử là $126$ }
+	{Biến cố "Cả $3$ loại viên bi đều được chọn" có số phần tử là $936$ }
+	\loigiai{
+		Hộp có $30$ viên bi.
+		\begin{itemchoice}
+			\itemch Số cách chọn chỉ gồm đúng hai màu:
+			\begin{align*}
+				&\left(\mathrm{C}_{17}^5-\mathrm{C}_9^5-\mathrm{C}_8^5\right)+\left(\mathrm{C}_{22}^5-\mathrm{C}_9^5-\mathrm{C}_{13}^5\right)+\left(\mathrm{C}_{21}^5-\mathrm{C}_8^5-\mathrm{C}_{13}^5\right)\\
+				=\,&(6188-126-56)+(26334-126-1287)+(20349-56-1287)=49933.
+			\end{align*}
+			Khẳng định đúng.
+			\itemch $n(\Omega)=\mathrm{C}_{30}^5=142506\ne 142508$. Khẳng định sai.
+			\itemch Số phần tử là $\mathrm{C}_9^4\cdot\mathrm{C}_{21}^1=126\cdot 21=2646\ne 126$. Khẳng định sai.
+			\itemch Số cách chọn chỉ có một màu là $\mathrm{C}_9^5+\mathrm{C}_8^5+\mathrm{C}_{13}^5=126+56+1287=1469$. Số phần tử của biến cố là $142506-49933-1469=91104\ne 936$. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Có $39$ tấm thẻ được đánh số từ $1$ đến $39$. Lấy ngẫu nhiên $4$ thẻ.\\
+	Xét tính đúng-sai của các khẳng định sau
+	\choiceTF
+	{Gọi $B$ là biến cố "Số ghi trên các tấm thẻ đều là số chẵn". Khi đó $n(B)=3879$ }
+	{\True $n(\Omega)=82251$ }
+	{Gọi $E$ là biến cố "Có ít nhất một thẻ ghi số chia hết cho $4$". Khi đó $n(E)=54849$ }
+	{\True Gọi $A$ là biến cố "Có đúng $4$ thẻ chẵn được chọn". Khi đó $n(E)=3876$ }
+	\loigiai{
+		Từ $1$ đến $39$ có $19$ số chẵn, $20$ số lẻ và $9$ số chia hết cho $4$ (là $4,8,\ldots,36$).
+		\begin{itemchoice}
+			\itemch $n(B)=\mathrm{C}_{19}^4=3876\ne 3879$. Khẳng định sai.
+			\itemch $n(\Omega)=\mathrm{C}_{39}^4=82251$. Khẳng định đúng.
+			\itemch $n(E)=\mathrm{C}_{39}^4-\mathrm{C}_{30}^4=82251-27405=54846\ne 54849$. Khẳng định sai.
+			\itemch Số phần tử của biến cố $A$ là $\mathrm{C}_{19}^4=3876$. Khẳng định đúng.\\
+			\textbf{Ghi chú:} Đề gốc gọi biến cố là $A$ nhưng lại viết $n(E)$; ở đây hiểu là $n(A)=3876$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%==========================================================================
+\section{Xác suất của biến cố}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+%==========================================================================
+\subsection{Lý thuyết cần nhớ}
+%--------------------------------------------------------------------------
+\subsubsection{Định nghĩa cổ điển của xác suất}
+\begin{dn}
+	\textbf{Công thức tính:} Cho phép thử $T$ có không gian mẫu là $\Omega$. Giả thiết rằng các kết quả có thể của $T$ là đồng khả năng. Khi đó, nếu $E$ là một biến cố liên quan phép thử $T$ thì xác suất của $E$ được cho bởi công thức
+	\begin{center}
+		\khungct{$\mathrm{P}(E)=\dfrac{n(E)}{n(\Omega)}$}
+	\end{center}
+	Trong đó, $n(\omega)$ và $n(E)$ lần lượt là số phần tử của tập không gian mẫu $\omega$ và tập biến cố $E$.
+\end{dn}
+\begin{nhanxet}
+	\begin{itemize}
+		\item $0\le \mathrm{P}(E)\le 1$, với mọi biến cố $E$.
+		\item Với biến cố chắc chắn (là tập $\Omega$), ta có $\mathrm{P}(\Omega)=1$.
+		\item Với biến cố không thể (là tập $\varnothing$), ta có $\mathrm{P}(\varnothing)=0$.
+	\end{itemize}
+\end{nhanxet}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Một hộp có $3$ viên bi đỏ và $2$ viên bi xanh có cùng kích thước và khối lượng. Lấy ngẫu nhiên $1$ viên bi từ hộp. Tính xác suất của các biến cố
+	\begin{itemize}
+		\item $A$: “Lấy được viên bi màu đỏ”;
+		\item $B$: “Lấy được viên bi màu đỏ hoặc màu xanh”;
+		\item $C$: “Lấy được viên bi màu vàng”.
+	\end{itemize}
+	\loigiai{
+		Đánh số các viên bi đỏ là $D_1$, $D_2$, $D_3$ và các viên bi xanh là $X_1$, $X_2$. Ta có $\Omega=\{D_1;D_2;D_3;X_1;X_2\}$, $n(\Omega)=5$, các kết quả đồng khả năng.
+		\begin{itemize}
+			\item $A=\{D_1;D_2;D_3\}$ nên $\mathrm{P}(A)=\dfrac{3}{5}$; ta thấy $0\le \mathrm{P}(A)\le 1$.
+			\item $B=\Omega$ là biến cố chắc chắn nên $\mathrm{P}(B)=\dfrac{5}{5}=1$.
+			\item Trong hộp không có bi vàng nên $C=\varnothing$ là biến cố không thể, $\mathrm{P}(C)=\dfrac{0}{5}=0$.
+		\end{itemize}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\subsubsection{Nguyên lý xác suất bé}
+\begin{tc}
+	Nếu một biến cố có xác suất rất bé thì trong một phép thử biến cố đó sẽ không xảy ra.
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Mỗi tờ vé số có in một dãy gồm $6$ chữ số (từ $000000$ đến $999999$). Một tờ vé trúng giải đặc biệt nếu dãy số trên vé trùng với dãy số được quay ngẫu nhiên. Bạn An mua một tờ vé số.
+	\begin{enumerate}[a)]
+		\item Tính xác suất để tờ vé của An trúng giải đặc biệt.
+		\item Có nên tin vào lời quảng cáo “Mua một tờ là chắc chắn trúng giải đặc biệt” hay không? Vì sao?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Dãy số quay được có $10^6$ khả năng đồng khả năng, trong đó chỉ có $1$ khả năng trùng với vé của An. Do đó xác suất cần tìm là $\dfrac{1}{10^6}=0{,}000001$.
+			\item Xác suất trúng giải đặc biệt rất bé. Theo nguyên lý xác suất bé, trong một lần mua, biến cố này coi như không xảy ra. Vậy không nên tin vào lời quảng cáo đó.
+		\end{enumerate}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\subsubsection{Ý nghĩa thực tế của xác suất}
+\begin{tc}
+	Giả sử biến cố $A$ có xác suất là $\mathrm{P}$. Khi thực hiện phép thử $n$ lần ($n\ge 30$) thì số lần xuất hiện của biến cố $A$ sẽ xấp xỉ bằng $n\cdot \mathrm{P}(A)$ (khi $n$ càng lớn thì sai số tương đối càng bé).
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	\begin{enumerate}[a)]
+		\item Gieo một con xúc xắc cân đối và đồng chất $600$ lần. Hãy dự đoán số lần xuất hiện mặt có số chấm chia hết cho $3$.
+		\item Tung một đồng xu cân đối $1000$ lần. Hãy dự đoán số lần xuất hiện mặt sấp.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Gọi $A$: “Số chấm xuất hiện chia hết cho $3$”, $A=\{3;6\}$ nên $\mathrm{P}(A)=\dfrac{2}{6}=\dfrac{1}{3}$. Vì $n=600\ge 30$ nên số lần xuất hiện của $A$ xấp xỉ $600\cdot\dfrac{1}{3}=200$ lần.
+			\item Xác suất xuất hiện mặt sấp trong một lần tung là $\dfrac{1}{2}$. Vì $n=1000\ge 30$ nên số lần xuất hiện mặt sấp xấp xỉ $1000\cdot \dfrac{1}{2}=500$ lần.
+		\end{enumerate}
+	}
+\end{vd}
+%==========================================================================
+\subsection{Phân loại và phương pháp giải toán}
+\begin{tc}
+	\textbf{GHI NHỚ.} Để tính xác suất của biến cố theo định nghĩa cố điển, ta thực hiện $3$ bước sau:
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item Tính $n(\Omega)$ là số kết quả thuận lợi của tập không gian mẫu theo một trong hai cách sau:
+		\begin{itemize}
+			\item Liệt kê phần tử rồi đếm;
+			\item Suy luận theo các quy tắc đếm.
+		\end{itemize}
+		\item Tính $n(A)$ là số kết quả thuận lợi của tập biến cố $A$ theo một trong hai cách sau:
+		\begin{itemize}
+			\item Liệt kê phần tử rồi đếm;
+			\item Suy luận theo các quy tắc đếm.
+		\end{itemize}
+		\item Lấy tỉ số $\dfrac{n(A)}{n(\Omega)}$.
+	\end{enumerate}
+\end{tc}
+%--------------------------------------------------------------------------
+\begin{dang}{Sử dụng phương pháp liệt kê tính xác suất của biến cố}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Liệt kê các phần tử của không gian mẫu $\Omega$ và của biến cố $A$ rồi đếm, sau đó áp dụng công thức $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}$. Cách này thích hợp khi không gian mẫu có ít phần tử.
+\end{pp}
+
+\begin{vd}
+	Xét phép thử : Gieo một đồng tiền $2$ lần
+	\begin{enumerate}[a)]
+		\item Mô tả tập không gian mẫu
+		\item Xác định các biến cố
+		\begin{itemize}
+			\item $A$ : "Mặt sấp xuất hiện đúng một lần"
+			\item $B$ : "Mặt sấp xuất hiện ít nhất một lần"
+		\end{itemize}
+		\item Tính xác suất của biến cố A và B.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\Omega=\{SS;SN;NS;NN\}$, $n(\Omega)=4$.
+			\item $A=\{SN;NS\}$, $B=\{SS;SN;NS\}$.
+			\item $\mathrm{P}(A)=\dfrac{2}{4}=\dfrac{1}{2}$; $\mathrm{P}(B)=\dfrac{3}{4}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Xét phép thử gieo một con súc sắc cân đối đồng chất $2$ lần.
+	\begin{enumerate}[a)]
+		\item Mô tả tập không gian mẫu.
+		\item Xác định các biến cố
+		\begin{itemize}
+			\item $A$: "Số chấm xuất hiện trong $2$ lần gieo đều giống nhau".
+			\item $B$: "Tích số chấm xuất hiện trong $2$ lần gieo là số lẻ".
+			\item $C$: "Tổng số chấm xuất hiện trong hai lần gieo là một số chia hết cho $5$".
+		\end{itemize}
+		\item Tính xác suất của biến cố A , B và C.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\Omega=\{(i;j)\mid 1\le i,j\le 6\}$, $n(\Omega)=36$.
+			\item
+			\begin{itemize}
+				\item $A=\{(1;1);(2;2);(3;3);(4;4);(5;5);(6;6)\}$.
+				\item Tích lẻ khi cả hai số đều lẻ: $B=\{(i;j)\mid i,j\in\{1;3;5\}\}$ gồm $9$ phần tử:\\ $(1;1),(1;3),(1;5),(3;1),(3;3),(3;5),(5;1),(5;3),(5;5)$.
+				\item Tổng bằng $5$ hoặc $10$: $C=\{(1;4);(2;3);(3;2);(4;1);(4;6);(5;5);(6;4)\}$.
+			\end{itemize}
+			\item $\mathrm{P}(A)=\dfrac{6}{36}=\dfrac{1}{6}$; $\mathrm{P}(B)=\dfrac{9}{36}=\dfrac{1}{4}$; $\mathrm{P}(C)=\dfrac{7}{36}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Gieo một con súc sắc cân đối đồng chất $3$ lần. Tính xác suất của biến cố sau:
+	\begin{enumerate}[a)]
+		\item $A$: "Số chấm xuất hiện trong $3$ lần gieo giống nhau".
+		\item $B$: "Tích số chấm xuất hiện trong $3$ lần gieo là số lẻ".
+		\item $C$: "Tổng số chấm xuất hiện trong $3$ lần gieo là $5$".% Ý này có trong lớp chữ của PDF gốc nhưng bị che khi hiển thị.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=6^3=216$.
+		\begin{enumerate}[a)]
+			\item $A=\{(1;1;1);(2;2;2);\ldots;(6;6;6)\}$, $n(A)=6$, $\mathrm{P}(A)=\dfrac{6}{216}=\dfrac{1}{36}$.
+			\item Tích lẻ khi cả ba số đều lẻ: $n(B)=3^3=27$, $\mathrm{P}(B)=\dfrac{27}{216}=\dfrac{1}{8}$.
+			\item Các bộ có tổng bằng $5$ là các hoán vị của $(1;1;3)$ và $(1;2;2)$: $n(C)=3+3=6$, $\mathrm{P}(C)=\dfrac{6}{216}=\dfrac{1}{36}$.
+		\end{enumerate}
+		\textit{Ghi chú: Ý c) có trong lớp chữ của tệp PDF gốc nhưng bị che khi hiển thị; giữ lại để không mất nội dung.}
+	}
+\end{vd}
+
+\begin{vd}
+	Một cửa hàng bán ba loại kem: xoài, sôcôla và sữa. Một học sinh chọn mua ba cốc kem một cách ngẫu nhiên. Tính xác suất để ba cốc kem chọn được thuộc hai loại.
+	\loigiai{
+		\textit{Giả thiết: ba cốc kem được chọn lần lượt, mỗi cốc chọn ngẫu nhiên một trong ba loại (các kết quả có thứ tự là đồng khả năng).}\\
+		Khi đó $n(\Omega)=3^3=27$.\\
+		Gọi $A$: “Ba cốc kem thuộc hai loại”.
+		\begin{itemize}
+			\item Số kết quả ba cốc cùng một loại: $3$.
+			\item Số kết quả ba cốc thuộc ba loại khác nhau: $3!=6$.
+		\end{itemize}
+		Suy ra $n(A)=27-3-6=18$ và $\mathrm{P}(A)=\dfrac{18}{27}=\dfrac{2}{3}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Chọn ngẫu nhiên một số tự nhiên có hai chữ số nhỏ hơn $20$. Gọi $A$ là biến cố: “Số được chọn chia hết cho $3$”. Tính xác suất của biến cố $A$ .
+	\loigiai{
+		$\Omega=\{10;11;\ldots;19\}$, $n(\Omega)=10$; $A=\{12;15;18\}$, $n(A)=3$.\\
+		Vậy $\mathrm{P}(A)=\dfrac{3}{10}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Từ một hộp chứa $5$ quả cầu được đánh số $1,2,3,4,5$. Lấy ngẫu nhiên liên tiếp hai lần mỗi lần một quả cầu và xếp theo thứ tự từ trái sang phải. Tính xác suất các biến cố sau:
+	\begin{enumerate}[a)]
+		\item $A$ : “Chữ số sau lớn hơn chữ số trước”.
+		\item $B$ : “Chữ số trước gấp đôi chữ số sau”.
+		\item $C$ : “Hai chữ số bằng nhau”;
+		\item $D$ : “Cả hai chữ số đều là số nguyên tố”.
+	\end{enumerate}
+	\loigiai{
+		\textit{Giả thiết: quả cầu lấy lần đầu được xếp ra ngoài (không trả lại hộp).}\\
+		Mỗi kết quả là một cặp có thứ tự $(a;b)$ gồm hai số khác nhau thuộc $\{1;2;3;4;5\}$ nên $n(\Omega)=A_5^2=20$.
+		\begin{enumerate}[a)]
+			\item $A=\{(1;2);(1;3);(1;4);(1;5);(2;3);(2;4);(2;5);(3;4);(3;5);(4;5)\}$, $\mathrm{P}(A)=\dfrac{10}{20}=\dfrac{1}{2}$.
+			\item $B=\{(2;1);(4;2)\}$, $\mathrm{P}(B)=\dfrac{2}{20}=\dfrac{1}{10}$.
+			\item Hai quả cầu khác nhau nên hai chữ số không thể bằng nhau: $C=\varnothing$, $\mathrm{P}(C)=0$.
+			\item Các số nguyên tố là $2$, $3$, $5$: $n(D)=A_3^2=6$, $\mathrm{P}(D)=\dfrac{6}{20}=\dfrac{3}{10}$.
+		\end{enumerate}
+		\textbf{Ghi chú:} Đề không nói rõ có trả lại quả cầu hay không. Nếu lấy có hoàn lại thì $n(\Omega)=25$ và $\mathrm{P}(A)=\dfrac{2}{5}$, $\mathrm{P}(B)=\dfrac{2}{25}$, $\mathrm{P}(C)=\dfrac{1}{5}$, $\mathrm{P}(D)=\dfrac{9}{25}$.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Sử dụng phương pháp tổ hợp tính xác suất của biến cố}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Dùng quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp để tính $n(\Omega)$ và $n(A)$ mà không cần liệt kê, rồi áp dụng công thức $\mathrm{P}(A)=\dfrac{n(A)}{n(\Omega)}$.
+	\begin{itemize}
+		\item Chọn $k$ phần tử không kể thứ tự từ $n$ phần tử: $\mathrm{C}_n^k$ cách.
+		\item Chọn và sắp thứ tự $k$ phần tử từ $n$ phần tử: $A_n^k$ cách; xếp $n$ phần tử: $n!$ cách.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Một chiếc hộp chứa $6$ quả cầu trắng, $4$ quả cầu đỏ và $2$ quả cầu đen. Chọn ngẫu nhiên $6$ quả cầu. Tính xác suất để chọn được $3$ quả cầu trắng, $2$ quả cầu đỏ và $1$ quả cầu đen.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{12}^6=924$.\\
+		Gọi $A$ là biến cố cần tính xác suất: $n(A)=\mathrm{C}_6^3\cdot\mathrm{C}_4^2\cdot\mathrm{C}_2^1=20\cdot 6\cdot 2=240$.\\
+		Vậy $\mathrm{P}(A)=\dfrac{240}{924}=\dfrac{20}{77}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Trong một chiếc hộp có $20$ viên bi, trong đó có $8$ viên bi màu đỏ, $7$ viên bi màu xanh và $5$ viên bi màu vàng. Lấy ngẫu nhiên ra $3$ viên bi. Tìm xác suất để:
+	\begin{enumerate}[a)]
+		\item $3$ viên bi lấy ra có cùng một màu.
+		\item $3$ viên bi lấy ra có đủ ba màu.
+		\item $3$ viên bi lấy ra có đúng $2$ màu khác nhau.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{20}^3=1140$.
+		\begin{enumerate}[a)]
+			\item Số cách lấy $3$ bi cùng màu: $\mathrm{C}_8^3+\mathrm{C}_7^3+\mathrm{C}_5^3=56+35+10=101$. Xác suất là $\dfrac{101}{1140}$.
+			\item Số cách lấy đủ ba màu: $8\cdot 7\cdot 5=280$. Xác suất là $\dfrac{280}{1140}=\dfrac{14}{57}$.
+			\item Số cách lấy đúng hai màu: $1140-101-280=759$. Xác suất là $\dfrac{759}{1140}=\dfrac{253}{380}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Trong một hộp kín có $18$ quả bóng khác nhau: $9$ trắng, $6$ đen, $3$ vàng.Lấy ngẫu nhiên từ hộp đồng thời $5$ quả bóng . Tính xác suất của các biến cố sau
+	\begin{enumerate}[a)]
+		\item $A$: "$5$ quả bóng cùng màu".
+		\item $B$: "$5$ quả bóng có đủ $3$ màu"
+		\item $C$: "$5$ quả bóng không có màu trắng"
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{18}^5=8568$.
+		\begin{enumerate}[a)]
+			\item Chỉ có thể cùng màu trắng hoặc cùng màu đen: $n(A)=\mathrm{C}_9^5+\mathrm{C}_6^5=126+6=132$, $\mathrm{P}(A)=\dfrac{132}{8568}=\dfrac{11}{714}$.
+			\item Số cách lấy chỉ gồm đúng hai màu:
+			\[\left(\mathrm{C}_{15}^5-\mathrm{C}_9^5-\mathrm{C}_6^5\right)+\left(\mathrm{C}_{12}^5-\mathrm{C}_9^5\right)+\left(\mathrm{C}_9^5-\mathrm{C}_6^5\right)=2871+666+120=3657.\]
+			(Lần lượt là trắng -- đen, trắng -- vàng, đen -- vàng.)\\
+			Suy ra $n(B)=8568-132-3657=4779$, $\mathrm{P}(B)=\dfrac{4779}{8568}=\dfrac{531}{952}$.
+			\item Lấy $5$ quả từ $9$ quả đen và vàng: $n(C)=\mathrm{C}_9^5=126$, $\mathrm{P}(C)=\dfrac{126}{8568}=\dfrac{1}{68}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Một hộp đựng $16$ thẻ được đánh số từ $1$ đến $16$. Chọn ngẫu nhiên từ hộp $4$ thẻ. Tính xác suất để $4$ thẻ được chọn đều đánh số chẵn.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{16}^4=1820$. Có $8$ thẻ đánh số chẵn nên số kết quả thuận lợi là $\mathrm{C}_8^4=70$.\\
+		Xác suất cần tìm là $\dfrac{70}{1820}=\dfrac{1}{26}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Một hộp đựng $30$ tấm thẻ đánh số từ $1$ đến $30$. Chọn ngẫu nhiên $10$ tấm thẻ. Tính xác suất để trong đó có $5$ tấm mang số chia hết cho $3$ và $5$ tấm mang số không chia hết cho $3$.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{30}^{10}=30045015$. Từ $1$ đến $30$ có $10$ số chia hết cho $3$ và $20$ số không chia hết cho $3$.\\
+		Số kết quả thuận lợi là $\mathrm{C}_{10}^5\cdot\mathrm{C}_{20}^5=252\cdot 15504=3907008$.\\
+		Xác suất cần tìm là $\dfrac{3907008}{30045015}=\dfrac{62016}{476905}\approx 0{,}13$.
+	}
+\end{vd}
+
+\begin{vd}
+	Một lớp có $40$ học sinh trong đó có $16$ học sinh nam. Trong các em nam có $3$ em thuận tay trái. Trong các em nữ có $2$ em thuận tay trái. Chọn ngẫu nhiên hai em. Tính xác suất để trong hai em được chọn có một em nữ không thuận tay trái và một em nam thuận tay trái.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{40}^2=780$. Lớp có $24$ nữ, trong đó $22$ em không thuận tay trái.\\
+		Số kết quả thuận lợi là $22\cdot 3=66$. Xác suất cần tìm là $\dfrac{66}{780}=\dfrac{11}{130}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Xếp ngẫu nhiên $5$ người $A$, $B$, $C$, $D$, $E$ vào một cái bàn dài có $5$ chỗ ngồi.
+	\begin{enumerate}[a)]
+		\item Tính xác suất để bạn $A$ và $B$ ngồi chính giữa.
+		\item Tính xác suất để hai người $A$ và $B$ ngồi đầu bàn.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=5!=120$. Đánh số các ghế từ $1$ đến $5$ theo thứ tự từ trái sang phải.
+		\begin{enumerate}[a)]
+			\item \textit{Giả thiết: “ngồi chính giữa” được hiểu là $A$ và $B$ ngồi ở hai trong ba ghế giữa (ghế $2$, $3$, $4$), tức là không ngồi ở đầu bàn.}\\
+			Xếp $A$, $B$ vào hai trong ba ghế giữa: $A_3^2=6$ cách; xếp $3$ người còn lại: $3!=6$ cách. Xác suất là $\dfrac{36}{120}=\dfrac{3}{10}$.
+			\item Xếp $A$, $B$ vào hai ghế đầu bàn: $2!=2$ cách; xếp $3$ người còn lại: $3!=6$ cách. Xác suất là $\dfrac{12}{120}=\dfrac{1}{10}$.
+		\end{enumerate}
+		\textbf{Ghi chú:} Bàn $5$ chỗ chỉ có một ghế chính giữa nên hai người không thể cùng “ngồi chính giữa”; ý a) diễn đạt chưa chuẩn. Nếu hiểu là “bạn $A$ ngồi chính giữa” thì xác suất là $\dfrac{4!}{5!}=\dfrac{1}{5}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Hai thầy trò đến dự một buổi hội thảo. Ban tổ chức xếp ngẫu nhiên $6$ đại biểu trong đó có hai thầy trò ngồi trên một chiếc ghế dài. Tính xác suất để hai thầy trò ngồi cạnh nhau.
+	\loigiai{
+		$n(\Omega)=6!=720$. Coi hai thầy trò là một nhóm: có $5!$ cách xếp nhóm cùng $4$ người còn lại và $2!$ cách đổi chỗ trong nhóm.\\
+		Xác suất cần tìm là $\dfrac{2\cdot 5!}{6!}=\dfrac{240}{720}=\dfrac{1}{3}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Trong đợt ứng phó dịch MERS-CoV, Sở y tế thành phố đã chọn ngẫu nhiên $3$ đội phòng chống dịch cơ động trong số $5$ đội của Trung tâm y tế dự phòng thành phố và $20$ đội của các trung tâm y tế cơ sở để kiểm tra công tác chuẩn bị. Tính xác suất để có ít nhất $2$ đội của các Trung tâm y tế cơ sở được chọn.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{25}^3=2300$.\\
+		Số cách chọn có đúng $2$ đội cơ sở: $\mathrm{C}_{20}^2\cdot\mathrm{C}_5^1=950$; có đúng $3$ đội cơ sở: $\mathrm{C}_{20}^3=1140$.\\
+		Xác suất cần tìm là $\dfrac{950+1140}{2300}=\dfrac{2090}{2300}=\dfrac{209}{230}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Học sinh A thiết kế bảng điều khiển tự mở cửa phòng học của lớp mình. Bảng gồm $10$ nút, mỗi nút được ghi một số từ $0$ đến $9$ và không có hai nút nào cùng ghi một số. Để mở cửa cần nhấn liên tiếp $3$ nút khác nhau sao cho $3$ số ghi trêm $3$ nút đó theo thứ tự đã nhấ tạo thành một dãy số tăng và có tổng bằng $10$. Học sinh B không biết quy tắc mở cửa trên, đã nhấn liên tiếp $3$ nút khác nhau trên bẳng điều khiển. Tính xác suất để B mở được cửa phòng đó.
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[font=\footnotesize,scale=0.8]
+				\draw[rounded corners=4pt,fill=gray!15] (-0.6,-3.6) rectangle (2.6,0.6);
+				\foreach \n [count=\i from 0] in {1,2,3,4,5,6,7,8,9}{
+					\pgfmathsetmacro{\c}{mod(\i,3)}
+					\pgfmathsetmacro{\r}{-floor(\i/3)}
+					\draw[fill=white] (\c,\r) circle (0.35) node{$\n$};
+				}
+				\draw[fill=white] (1,-3) circle (0.35) node{$0$};
+			\end{tikzpicture}
+		\end{center}
+		Số cách nhấn liên tiếp $3$ nút khác nhau là $n(\Omega)=A_{10}^3=720$.\\
+		Các bộ ba số khác nhau từ $0$ đến $9$ có tổng bằng $10$ là
+		\[\{0;1;9\},\ \{0;2;8\},\ \{0;3;7\},\ \{0;4;6\},\ \{1;2;7\},\ \{1;3;6\},\ \{1;4;5\},\ \{2;3;5\}.\]
+		Mỗi bộ chỉ có một cách nhấn theo thứ tự tăng nên có $8$ kết quả thuận lợi.\\
+		Xác suất cần tìm là $\dfrac{8}{720}=\dfrac{1}{90}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tại một quán ăn lúc đầu có $50$ khách trong đó có $2x$ đàn ông và $y$ phụ nữ. Sau một tiếng có $y-6$ đàn ông ra về và $2x-5$ khách mới đến là nữ. Chọn ngẫu nhiên một khách. Biết rằng xác suất để chọn được một khách nữ là $\dfrac{9}{13}$. Tìm $x$ và $y$.
+	\loigiai{
+		Ta có $2x+y=50$.\\
+		Sau một tiếng, số khách nữ là $y+2x-5=45$, tổng số khách là $50-(y-6)+(2x-5)=51-y+2x=101-2y$.\\
+		Theo giả thiết $\dfrac{45}{101-2y}=\dfrac{9}{13}\Leftrightarrow 101-2y=65\Leftrightarrow y=18$, suy ra $x=16$.\\
+		Thử lại: lúc đầu có $32$ đàn ông, $18$ phụ nữ; có $12$ đàn ông ra về và $27$ nữ đến, còn $20$ đàn ông và $45$ phụ nữ, xác suất chọn được khách nữ là $\dfrac{45}{65}=\dfrac{9}{13}$ (thỏa mãn).\\
+		Vậy $x=16$, $y=18$.
+	}
+\end{vd}
+
+\begin{vd}
+	Một hội đồng có đúng $1$ người là nữ. Nếu chọn ngẫu nhiên $2$ người từ hội đồng thì xác suất để cả hai người đều là nam là $0{,}8$. Chọn ngẫu nhiên hai người từ hội đồng. Tính xác suất của biến cố có đúng $1$ người nữ trong $2$ người đó.
+	\loigiai{
+		Gọi số người của hội đồng là $n$ ($n\ge 2$), số nam là $n-1$. Ta có
+		\[\dfrac{\mathrm{C}_{n-1}^2}{\mathrm{C}_n^2}=0{,}8\Leftrightarrow\dfrac{n-2}{n}=0{,}8\Leftrightarrow n=10.\]
+		Xác suất chọn được đúng $1$ người nữ là $\dfrac{\mathrm{C}_1^1\cdot\mathrm{C}_9^1}{\mathrm{C}_{10}^2}=\dfrac{9}{45}=\dfrac{1}{5}$.\\
+		(Hoặc: vì chỉ có $1$ nữ nên biến cố này là biến cố đối của “cả hai đều là nam”, xác suất là $1-0{,}8=0{,}2$.)
+	}
+\end{vd}
+
+\begin{vd}
+	Một hộp kín có $1$ quả bóng xanh và $5$ quả bóng đỏ có kích thước và khối lượng bằng nhau. Hỏi Dũng cần lấy ra từ hộp ít nhất bao nhiêu quả bóng để xác suất lấy được quả bóng xanh lớn hơn $0{,}5$?
+	\loigiai{
+		Giả sử Dũng lấy ra $k$ quả bóng ($1\le k\le 6$). Khi đó $n(\Omega)=\mathrm{C}_6^k$ và số cách lấy có quả bóng xanh là $\mathrm{C}_5^{k-1}$. Xác suất lấy được quả bóng xanh là
+		\[\dfrac{\mathrm{C}_5^{k-1}}{\mathrm{C}_6^k}=\dfrac{k}{6}.\]
+		Ta cần $\dfrac{k}{6}>0{,}5\Leftrightarrow k>3$. Vậy Dũng cần lấy ra ít nhất $4$ quả bóng.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Sử dụng sơ đồ hình cây tính xác suất của biến cố}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Khi phép thử gồm nhiều giai đoạn, ta vẽ sơ đồ hình cây: mỗi tầng ứng với một giai đoạn, mỗi nhánh ứng với một kết quả của giai đoạn đó. Mỗi đường đi từ gốc đến ngọn cho ta một kết quả của phép thử. Đếm số đường đi để có $n(\Omega)$ và $n(A)$.
+\end{pp}
+
+\begin{vd}
+	Chọn ngẫu nhiên một gia đình có ba con và quan sát giới tính của ba người con này.
+	\begin{enumerate}[a)]
+		\item Vẽ sơ đồ hình cây mô tả các phần tử của không gian mẫu.
+		\item Tính xác suất của các biến cố sau:
+		\begin{itemize}
+			\item $A$: " Con đầu là gái".
+			\item $B$: “Có ít nhất một người con trai”.
+			\item $C$: : "Con thứ hai là trai".
+			\item $D$: " Có hai người con gái".
+		\end{itemize}
+	\end{enumerate}
+	\loigiai{
+		\textit{Giả thiết: khả năng sinh con trai và con gái là như nhau.} Kí hiệu $T$ là con trai, $G$ là con gái.
+		\begin{enumerate}[a)]
+			\item Sơ đồ hình cây:
+			\begin{center}
+				\begin{tikzpicture}[grow'=right,font=\footnotesize,
+					level distance=2.2cm,
+					level 1/.style={sibling distance=3.2cm},
+					level 2/.style={sibling distance=1.6cm},
+					level 3/.style={sibling distance=0.8cm},
+					every node/.style={inner sep=2pt}]
+					\node[draw,circle]{}
+					child{node{$G$}
+						child{node{$G$}
+							child{node[label=right:{$GGG$}]{$G$}}
+							child{node[label=right:{$GGT$}]{$T$}}}
+						child{node{$T$}
+							child{node[label=right:{$GTG$}]{$G$}}
+							child{node[label=right:{$GTT$}]{$T$}}}}
+					child{node{$T$}
+						child{node{$G$}
+							child{node[label=right:{$TGG$}]{$G$}}
+							child{node[label=right:{$TGT$}]{$T$}}}
+						child{node{$T$}
+							child{node[label=right:{$TTG$}]{$G$}}
+							child{node[label=right:{$TTT$}]{$T$}}}};
+					\node at (2.2,3.2) {Con đầu};
+					\node at (4.4,3.2) {Con thứ hai};
+					\node at (6.6,3.2) {Con thứ ba};
+				\end{tikzpicture}
+			\end{center}
+			$\Omega=\{TTT;TTG;TGT;TGG;GTT;GTG;GGT;GGG\}$, $n(\Omega)=8$.
+			\item
+			\begin{itemize}
+				\item $A=\{GTT;GTG;GGT;GGG\}$, $\mathrm{P}(A)=\dfrac{4}{8}=\dfrac{1}{2}$.
+				\item $\overline{B}=\{GGG\}$ nên $\mathrm{P}(B)=1-\dfrac{1}{8}=\dfrac{7}{8}$.
+				\item $C=\{TTT;TTG;GTT;GTG\}$, $\mathrm{P}(C)=\dfrac{4}{8}=\dfrac{1}{2}$.
+				\item $D=\{TGG;GTG;GGT\}$, $\mathrm{P}(D)=\dfrac{3}{8}$ (hiểu là có đúng hai người con gái).
+			\end{itemize}
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Gieo một đồng tiền cân đối ba lần.
+	\begin{enumerate}[a)]
+		\item Vẽ sơ đồ hình cây mô tả các phần tử của không gian mẫu.
+		\item Tính xác suất của các biến cố :
+		\begin{itemize}
+			\item $A$: "Trong ba lần gieo có hai lần sấp, một lần ngửa".
+			\item $B$: "Trong ba lần gieo có ít nhất một lần sấp".
+		\end{itemize}
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Sơ đồ hình cây:
+			\begin{center}
+				\begin{tikzpicture}[grow'=right,font=\footnotesize,
+					level distance=2.2cm,
+					level 1/.style={sibling distance=3.2cm},
+					level 2/.style={sibling distance=1.6cm},
+					level 3/.style={sibling distance=0.8cm},
+					every node/.style={inner sep=2pt}]
+					\node[draw,circle]{}
+					child{node{$N$}
+						child{node{$N$}
+							child{node[label=right:{$NNN$}]{$N$}}
+							child{node[label=right:{$NNS$}]{$S$}}}
+						child{node{$S$}
+							child{node[label=right:{$NSN$}]{$N$}}
+							child{node[label=right:{$NSS$}]{$S$}}}}
+					child{node{$S$}
+						child{node{$N$}
+							child{node[label=right:{$SNN$}]{$N$}}
+							child{node[label=right:{$SNS$}]{$S$}}}
+						child{node{$S$}
+							child{node[label=right:{$SSN$}]{$N$}}
+							child{node[label=right:{$SSS$}]{$S$}}}};
+					\node at (2.2,3.2) {Lần 1};
+					\node at (4.4,3.2) {Lần 2};
+					\node at (6.6,3.2) {Lần 3};
+				\end{tikzpicture}
+			\end{center}
+			$n(\Omega)=8$.
+			\item
+			\begin{itemize}
+				\item $A=\{SSN;SNS;NSS\}$, $\mathrm{P}(A)=\dfrac{3}{8}$.
+				\item $\overline{B}=\{NNN\}$ nên $\mathrm{P}(B)=1-\dfrac{1}{8}=\dfrac{7}{8}$.
+			\end{itemize}
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Trên một dãy phố có ba quán ăn $A,B,C$. Hai bạn Văn và Hải mỗi người chọn ngẫu nhiên một quán để ăn trưa.
+	\begin{enumerate}[a)]
+		\item Vẽ sơ đồ hình cây mô tả các phần tử của không gian mẫu.
+		\item Tính xác suất của các biến cố sau:
+		\begin{itemize}
+			\item $E$: "Hai người cùng vào một quán".
+			\item $F$: " Cả hai người không chọn quán $C$".
+		\end{itemize}
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Sơ đồ hình cây (kết quả ghi theo thứ tự: quán của Văn, quán của Hải):
+			\begin{center}
+				\begin{tikzpicture}[grow=right,font=\footnotesize,
+					level distance=2.4cm,
+					level 1/.style={sibling distance=2.4cm},
+					level 2/.style={sibling distance=0.75cm},
+					every node/.style={inner sep=2pt}]
+					\node[draw,circle]{}
+					child{node{$C$}
+						child{node[label=right:{$CC$}]{$C$}}
+						child{node[label=right:{$CB$}]{$B$}}
+						child{node[label=right:{$CA$}]{$A$}}}
+					child{node{$B$}
+						child{node[label=right:{$BC$}]{$C$}}
+						child{node[label=right:{$BB$}]{$B$}}
+						child{node[label=right:{$BA$}]{$A$}}}
+					child{node{$A$}
+						child{node[label=right:{$AC$}]{$C$}}
+						child{node[label=right:{$AB$}]{$B$}}
+						child{node[label=right:{$AA$}]{$A$}}};
+					\node at (2.4,3.7) {Văn};
+					\node at (4.8,3.7) {Hải};
+				\end{tikzpicture}
+			\end{center}
+			$\Omega=\{AA;AB;AC;BA;BB;BC;CA;CB;CC\}$, $n(\Omega)=9$.
+			\item
+			\begin{itemize}
+				\item $E=\{AA;BB;CC\}$, $\mathrm{P}(E)=\dfrac{3}{9}=\dfrac{1}{3}$.
+				\item $F=\{AA;AB;BA;BB\}$, $\mathrm{P}(F)=\dfrac{4}{9}$.
+			\end{itemize}
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Màu hạt của đậu Hà Lan có hai kiểu hình là màu vàng và màu xanh tương ứng với hai loại gen là gen trội $A$ và gen lặn $a$ . Hình dạng hạt của đậu Hà Lan có hai kiểu hình là hạt trơn và hạt nhăn tương ứng với hai loại gen là gen trội $B$ và gen lặn $b$ . Biết rằng, cây con lấy ngẫu nhiên một gen từ cây bố và một gen từ cây mẹ. Phép thử là cho lai hai loại đậu Hà Lan, trong đó cả cây bố và cây mẹ đều có kiểu gen là $(Aa,Bb)$ và kiểu hình là hạt màu vàng và trơn. Giả sử các kết quả có thể là đồng khả năng. Tính xác suất để cây con có kiểu hình là hạt màu xanh và nhăn.
+	\loigiai{
+		Cây bố (và cây mẹ) có kiểu gen $(Aa,Bb)$ nên truyền cho cây con một trong bốn tổ hợp gen $AB$, $Ab$, $aB$, $ab$. Sơ đồ hình cây cho tổ hợp gen mà cây bố truyền cho cây con:
+		\begin{center}
+			\begin{tikzpicture}[grow=right,font=\footnotesize,
+				level distance=2.6cm,
+				level 1/.style={sibling distance=1.8cm},
+				level 2/.style={sibling distance=0.9cm},
+				every node/.style={inner sep=2pt}]
+				\node[draw,circle]{}
+				child{node{$a$}
+					child{node[label=right:{$ab$}]{$b$}}
+					child{node[label=right:{$aB$}]{$B$}}}
+				child{node{$A$}
+					child{node[label=right:{$Ab$}]{$b$}}
+					child{node[label=right:{$AB$}]{$B$}}};
+				\node at (2.6,1.9) {Gen màu hạt};
+				\node at (5.2,1.9) {Gen hình dạng};
+			\end{tikzpicture}
+		\end{center}
+		Kết hợp tổ hợp gen từ bố và từ mẹ, ta có bảng kết quả:
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|}
+				\hline
+				Bố $\backslash$ Mẹ& $AB$ & $Ab$ & $aB$ & $ab$\\ \hline
+				$AB$ & $AABB$ & $AABb$ & $AaBB$ & $AaBb$\\ \hline
+				$Ab$ & $AABb$ & $AAbb$ & $AaBb$ & $Aabb$\\ \hline
+				$aB$ & $AaBB$ & $AaBb$ & $aaBB$ & $aaBb$\\ \hline
+				$ab$ & $AaBb$ & $Aabb$ & $aaBb$ & $aabb$\\ \hline
+			\end{tabular}
+		\end{center}
+		Vậy $n(\Omega)=4\cdot 4=16$.\\
+		Cây con có hạt màu xanh và nhăn khi và chỉ khi có kiểu gen $(aa,bb)$, chỉ có $1$ kết quả.\\
+		Xác suất cần tìm là $\dfrac{1}{16}$.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Sử dụng biến cố đối}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}Khi đề bài yêu cầu tính xác suất của biến cố $A$, nhưng việc đếm số kết quả thuận lợi của biến cố $A$ khó khăn (do phải phân chia nhiều trường hợp). Lúc này, ta có thể tìm biến cố đối của $A$ là $\overline{A}$.
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item Đếm số kết quả thuận lợi của $\overline{A}$
+		\item Tính $P(\overline{A})$
+		\item Suy ra $\mathrm{P}(A)=1-\mathrm{P}(\overline{A})$.
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	Một hộp chứa $10$ tấm thẻ có kích thước như nhau và được đánh số từ $2021$ đến $2030$, mỗi thẻ chỉ ghi đúng một số. Chọn ra ngẫu nhiên đồng thời $3$ thẻ từ hộp.
+	\begin{enumerate}[a)]
+		\item Tìm biến cố đối của biến cố $A$:" Tích các số ghi trên ba thẻ chia hết cho $5$".
+		\item Tính xác suất của biến cố $A$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\overline{A}$: “Tích các số ghi trên ba thẻ không chia hết cho $5$”, tức là “Không có thẻ nào ghi số chia hết cho $5$”.
+			\item $n(\Omega)=\mathrm{C}_{10}^3=120$. Từ $2021$ đến $2030$ có hai số chia hết cho $5$ là $2025$ và $2030$, nên có $8$ thẻ ghi số không chia hết cho $5$.\\
+			$n(\overline{A})=\mathrm{C}_8^3=56$, suy ra $\mathrm{P}(\overline{A})=\dfrac{56}{120}=\dfrac{7}{15}$.\\
+			Vậy $\mathrm{P}(A)=1-\dfrac{7}{15}=\dfrac{8}{15}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Gieo ba con xúc xắc cân đối. Tính xác suất để có ít nhất một con xuất hiện mặt $6$ chấm.
+	\loigiai{
+		$n(\Omega)=6^3=216$. Gọi $A$: “Có ít nhất một con xuất hiện mặt $6$ chấm”, thì $\overline{A}$: “Không con nào xuất hiện mặt $6$ chấm”, $n(\overline{A})=5^3=125$.\\
+		Vậy $\mathrm{P}(A)=1-\dfrac{125}{216}=\dfrac{91}{216}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Một hộp đựng $5$ viên bi xanh, $4$ viên bi đỏ, $7$ viên bi vàng. Chọn ngẫu nhiên cùng một lúc ra $8$ viên bi. Tính xác suất của biến cố $A$: “$8$ viên bi được chọn có đủ $3$ màu”.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{16}^8=12870$.\\
+		$\overline{A}$: “$8$ viên bi được chọn không có đủ $3$ màu”. Vì mỗi màu có ít hơn $8$ viên nên $8$ viên bi phải gồm đúng hai màu:
+		\begin{itemize}
+			\item Xanh và đỏ ($9$ viên): $\mathrm{C}_9^8=9$ cách;
+			\item Xanh và vàng ($12$ viên): $\mathrm{C}_{12}^8=495$ cách;
+			\item Đỏ và vàng ($11$ viên): $\mathrm{C}_{11}^8=165$ cách.
+		\end{itemize}
+		Suy ra $n(\overline{A})=9+495+165=669$.\\
+		Vậy $\mathrm{P}(A)=1-\dfrac{669}{12870}=\dfrac{12201}{12870}=\dfrac{4067}{4290}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Một lớp có $41$ học sinh trong đó có $15$ bạn nam và $26$ bạn nữ. Cô giáo chủ nhiệm chọn ngẫu nhiên ra bốn bạn đi trực ban.
+	\begin{enumerate}[a)]
+		\item Tính xác suất để cả bốn bạn đó đều là nữ.
+		\item Tính xác suất để có ít nhất một bạn nam.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{41}^4=101270$.
+		\begin{enumerate}[a)]
+			\item Gọi $A$: “Cả bốn bạn đều là nữ”, $n(A)=\mathrm{C}_{26}^4=14950$, $\mathrm{P}(A)=\dfrac{14950}{101270}=\dfrac{115}{779}$.
+			\item Biến cố “Có ít nhất một bạn nam” là biến cố đối của $A$, nên xác suất là $1-\dfrac{115}{779}=\dfrac{664}{779}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Có hai hòm đựng thẻ, mỗi hòm đựng $10$ thẻ đánh số từ $1$ đến $10$. Lấy ngẫu nhiên từ mỗi hòm một thẻ. Tính xác suất để trong hai thẻ lấy ra
+	\begin{enumerate}[a)]
+		\item có ít nhất một thẻ đánh số $1$.
+		\item tổng hai số ghi trên hai thẻ khác $19$.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=10\cdot 10=100$.
+		\begin{enumerate}[a)]
+			\item Biến cố đối: “Không thẻ nào đánh số $1$” có $9\cdot 9=81$ kết quả. Xác suất cần tìm là $1-\dfrac{81}{100}=\dfrac{19}{100}$.
+			\item Biến cố đối: “Tổng hai số bằng $19$” gồm các kết quả $(9;10)$, $(10;9)$. Xác suất cần tìm là $1-\dfrac{2}{100}=\dfrac{49}{50}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Xếp ngẫu nhiên $6$ người $A$, $B$, $C$, $D$, $E$, $F$ vào một cái bàn dài có $6$ chỗ ngồi. Tính xác suất để
+	\begin{enumerate}[a)]
+		\item hai người $A$ và $B$ ngồi cạnh nhau.
+		\item hai người $A$ và $B$ không ngồi cạnh nhau.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=6!=720$.
+		\begin{enumerate}[a)]
+			\item Coi $A$, $B$ là một nhóm: có $2\cdot 5!=240$ cách xếp. Xác suất là $\dfrac{240}{720}=\dfrac{1}{3}$.
+			\item Đây là biến cố đối của biến cố ở câu a), nên xác suất là $1-\dfrac{1}{3}=\dfrac{2}{3}$.
+		\end{enumerate}
+	}
+\end{vd}
+%==========================================================================
+\subsection{Bài tập tự luyện}
+\begin{bt}
+	Trong hộp có $20$ nắp khoen bia Tiger, trong đó có $2$ nắp ghi “Chúc mừng bạn đã trúng thưởng xe FORD”. Bạn được chọn lên rút thăm lần lượt hai nắp khoen, tính xác suất để cả hai nắp đều trúng thưởng.
+	\loigiai{
+		Rút lần lượt hai nắp (không hoàn lại): $n(\Omega)=A_{20}^2=380$. Số cách rút được cả hai nắp trúng thưởng là $A_2^2=2$.\\
+		Xác suất cần tìm là $\dfrac{2}{380}=\dfrac{1}{190}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trên giá sách có $4$ quyển sách Toán, $3$ quyển sách Lý và $2$ quyển sách Hóa. Lấy ngẫu nhiên ba quyển sách. Tính xác suất sao cho ba quyển lấy ra có ít nhất một quyển sách Toán.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_9^3=84$. Biến cố đối “Không có quyển sách Toán nào” có $\mathrm{C}_5^3=10$ kết quả.\\
+		Xác suất cần tìm là $1-\dfrac{10}{84}=\dfrac{37}{42}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong một buổi liên hoan có $15$ cặp nam nữ, trong đó có $4$ cặp vợ chồng. Chọn ngẫu nhiên $5$ người để biểu diễn một tiết mục văn nghệ. Tính xác suất để $5$ người được chọn không có cặp vợ chồng nào.
+	\loigiai{
+		Buổi liên hoan có $30$ người, $n(\Omega)=\mathrm{C}_{30}^5=142506$.\\
+		Gọi $\overline{A}$: “$5$ người được chọn có ít nhất một cặp vợ chồng”. Vì $5$ người chỉ chứa tối đa $2$ cặp, ta đếm:
+		\begin{itemize}
+			\item Chọn $1$ cặp vợ chồng và $3$ người bất kì trong $28$ người còn lại: $4\cdot\mathrm{C}_{28}^3=4\cdot 3276=13104$ (mỗi cách chọn có đúng $2$ cặp bị đếm hai lần).
+			\item Số cách chọn có đúng $2$ cặp vợ chồng: $\mathrm{C}_4^2\cdot 26=156$.
+		\end{itemize}
+		Suy ra $n(\overline{A})=13104-156=12948$, $n(A)=142506-12948=129558$.\\
+		Xác suất cần tìm là $\dfrac{129558}{142506}=\dfrac{1661}{1827}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một giáo viên muốn chọn hai câu hỏi ra đề kiểm tra $15$ phút môn Toán lớp $11$. Trong ngân hàng đề có $10$ câu lượng giác, $6$ câu toán tổ hợp, $8$ câu hỏi toán xác suất.
+	\begin{enumerate}[a)]
+		\item Tính xác suất để hai câu hỏi rơi vào cùng một chủ đề.
+		\item Tính xác suất để hai câu hỏi rơi vào hai chủ đề khác nhau.
+	\end{enumerate}
+	\loigiai{
+		Ngân hàng có $24$ câu, $n(\Omega)=\mathrm{C}_{24}^2=276$.
+		\begin{enumerate}[a)]
+			\item Số cách chọn hai câu cùng chủ đề: $\mathrm{C}_{10}^2+\mathrm{C}_6^2+\mathrm{C}_8^2=45+15+28=88$. Xác suất là $\dfrac{88}{276}=\dfrac{22}{69}$.
+			\item Đây là biến cố đối của biến cố ở câu a), xác suất là $1-\dfrac{22}{69}=\dfrac{47}{69}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Một ngân hàng đề thi gồm $30$ câu hỏi. Mỗi đề thi gồm $5$ câu được lấy ngẫu nhiên từ ngân hàng đề thi. Thí sinh $A$ đã học thuộc $10$ câu trong ngân hàng đề thi. Tìm xác suất để thí sinh $A$ rút ngẫu nhiên được một đề thi có ít nhất $3$ câu đã thuộc.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{30}^5=142506$.\\
+		Số đề có đúng $3$, $4$, $5$ câu đã thuộc lần lượt là $\mathrm{C}_{10}^3\cdot\mathrm{C}_{20}^2=22800$; $\mathrm{C}_{10}^4\cdot\mathrm{C}_{20}^1=4200$; $\mathrm{C}_{10}^5=252$.\\
+		Xác suất cần tìm là $\dfrac{22800+4200+252}{142506}=\dfrac{27252}{142506}=\dfrac{1514}{7917}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một bài thi trắc nghiệm khách quan gồm $5$ câu hỏi, mỗi câu có $4$ phương án trả lời. Tính xác suất để một học sinh làm bài thi được ít nhất $3$ câu hỏi.
+	\loigiai{
+		\textit{Giả thiết: mỗi câu có đúng $1$ phương án đúng; học sinh chọn ngẫu nhiên một phương án cho mỗi câu; “làm được” nghĩa là trả lời đúng.}\\
+		Mỗi câu có $4$ cách chọn nên $n(\Omega)=4^5=1024$. Mỗi câu có $1$ cách chọn đúng và $3$ cách chọn sai.
+		\begin{itemize}
+			\item Đúng $3$ câu: $\mathrm{C}_5^3\cdot 3^2=90$ cách.
+			\item Đúng $4$ câu: $\mathrm{C}_5^4\cdot 3=15$ cách.
+			\item Đúng $5$ câu: $1$ cách.
+		\end{itemize}
+		Xác suất cần tìm là $\dfrac{90+15+1}{1024}=\dfrac{106}{1024}=\dfrac{53}{512}$.
+	}
+\end{bt}
+%==========================================================================
+\subsection{Bài tập trắc nghiệm}
+\cautn
+\begin{ex}
+	Gieo một đồng tiền cân đối và đồng chất bốn lần. Xác suất để cả bốn lần xuất hiện mặt sấp là
+	\choice
+	{$\dfrac{4}{16}$}
+	{$\dfrac{2}{16}$}
+	{\True $\dfrac{1}{16}$}
+	{$\dfrac{6}{16}$}
+	\loigiai{
+		$n(\Omega)=2^4=16$, chỉ có $1$ kết quả $SSSS$ nên xác suất là $\dfrac{1}{16}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo ba con xúc xắc. Xác suất để số chấm xuất hiện trên ba con xúc xắc như nhau là
+	\choice
+	{$\dfrac{12}{216}$}
+	{$\dfrac{1}{216}$}
+	{\True $\dfrac{6}{216}$}
+	{$\dfrac{3}{216}$}
+	\loigiai{
+		$n(\Omega)=6^3=216$; có $6$ kết quả $(k;k;k)$ với $k=1,\ldots,6$. Xác suất là $\dfrac{6}{216}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Rút một lá bài từ bộ bài $52$ lá. Xác suất để được lá bích là
+	\choice
+	{$\dfrac{1}{13}$}
+	{\True $\dfrac{1}{4}$}
+	{$\dfrac{12}{13}$}
+	{$\dfrac{3}{4}$}
+	\loigiai{
+		Bộ bài có $13$ lá bích nên xác suất là $\dfrac{13}{52}=\dfrac{1}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo hai con xúc xắc. Tính xác suất để tổng số chấm xuất hiện trên hai con xúc xắc bằng $11$.
+	\choice
+	{\True $\dfrac{1}{18}$}
+	{$\dfrac{1}{6}$}
+	{$\dfrac{1}{8}$}
+	{$\dfrac{2}{25}$}
+	\loigiai{
+		$n(\Omega)=36$; tổng bằng $11$ có $2$ kết quả $(5;6)$, $(6;5)$. Xác suất là $\dfrac{2}{36}=\dfrac{1}{18}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo $1$ đồng tiền đồng chất $2$ lần. Xác suất để cả $2$ lần đều thu được mặt sấp?
+	\choice
+	{$\dfrac{1}{2}$}
+	{\True $\dfrac{1}{4}$}
+	{$\dfrac{1}{8}$}
+	{$\dfrac{1}{3}$}
+	\loigiai{
+		$\Omega=\{SS;SN;NS;NN\}$, chỉ có kết quả $SS$ thuận lợi. Xác suất là $\dfrac{1}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo ngẫu nhiên $2$ con súc sắc cân đối đồng chất. Xác suất của biến cố: “Hiệu số chấm xuất hiện trên $2$ con súc sắc bằng $1$”là
+	\choice
+	{$\dfrac{2}{9}$}
+	{$\dfrac{1}{9}$}
+	{\True $\dfrac{5}{18}$}
+	{$\dfrac{5}{6}$}
+	\loigiai{
+		Hiệu số chấm (lớn trừ nhỏ) bằng $1$: $(1;2),(2;3),(3;4),(4;5),(5;6)$ và các cặp đảo ngược, có $10$ kết quả.\\
+		Xác suất là $\dfrac{10}{36}=\dfrac{5}{18}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Lớp 11B có $20$ nam và $25$ nữ. Chọn ngẫu nhiên hai học sinh để làm trực nhật. Xác suất để trong đó có ít nhất một nam là
+	\choice
+	{$\dfrac{20}{33}$}
+	{\True $\dfrac{23}{33}$}
+	{$\dfrac{25}{33}$}
+	{$\dfrac{1}{20}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{45}^2=990$. Biến cố đối “Cả hai đều là nữ” có $\mathrm{C}_{25}^2=300$ kết quả.\\
+		Xác suất là $1-\dfrac{300}{990}=\dfrac{23}{33}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hội nghị có $15$ nam và $10$ nữ. Chọn ngẫu nhiên $3$ người vào ban tổ chức. Xác suất để trong ban tổ chức có nhiều hơn hai người nam là
+	\choice
+	{$\dfrac{1}{4}$}
+	{$\dfrac{1}{2}$}
+	{$\dfrac{3}{4}$}
+	{\True $\dfrac{91}{460}$}
+	\loigiai{
+		Nhiều hơn hai người nam nghĩa là cả $3$ người đều là nam.\\
+		Xác suất là $\dfrac{\mathrm{C}_{15}^3}{\mathrm{C}_{25}^3}=\dfrac{455}{2300}=\dfrac{91}{460}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một bình chứa $6$ viên bi màu, trong đó có $2$ bi xanh, $2$ bi đỏ, $2$ bi trắng. Lấy ngẫu nhiên $2$ viên bi. Xác suất để lấy được $2$ viên bi khác màu là
+	\choice
+	{$\dfrac{1}{15}$}
+	{$\dfrac{2}{15}$}
+	{\True $\dfrac{4}{5}$}
+	{$\dfrac{4}{15}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_6^2=15$. Số cách lấy $2$ bi cùng màu là $3$. Xác suất lấy được $2$ bi khác màu là $1-\dfrac{3}{15}=\dfrac{4}{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một thùng có $7$ sản phẩm, trong đó có $4$ sản phẩm loại I và $3$ sản phẩm loại II. Lấy ngẫu nhiên $2$ sản phẩm. Xác suất để lấy được $2$ sản phầm cùng loại là
+	\choice
+	{$\dfrac{1}{7}$}
+	{$\dfrac{2}{7}$}
+	{\True $\dfrac{3}{7}$}
+	{$\dfrac{4}{7}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_7^2=21$; số cách lấy $2$ sản phẩm cùng loại là $\mathrm{C}_4^2+\mathrm{C}_3^2=9$.\\
+		Xác suất là $\dfrac{9}{21}=\dfrac{3}{7}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một thùng có $7$ sản phẩm, trong đó có $4$ sản phẩm loại I và $3$ sản phẩm loại II. Lấy ngẫu nhiên $2$ sản phẩm. Xác suất để lấy được $2$ sản phầm khác loại là
+	\choice
+	{$\dfrac{1}{7}$}
+	{$\dfrac{2}{7}$}
+	{$\dfrac{3}{7}$}
+	{\True $\dfrac{4}{7}$}
+	\loigiai{
+		Số cách lấy $2$ sản phẩm khác loại là $4\cdot 3=12$. Xác suất là $\dfrac{12}{21}=\dfrac{4}{7}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp chứa $5$ bi xanh, $10$ bi đỏ. Lấy ngẫu nhiên $3$ bi. Xác suất để được đúng một bi xanh là
+	\choice
+	{\True $\dfrac{45}{91}$}
+	{$\dfrac{2}{3}$}
+	{$\dfrac{3}{4}$}
+	{$\dfrac{200}{273}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{15}^3=455$; số cách lấy đúng một bi xanh là $5\cdot\mathrm{C}_{10}^2=225$.\\
+		Xác suất là $\dfrac{225}{455}=\dfrac{45}{91}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp chứa $2$ loại bi xanh và đỏ. Lấy ra ngẫu nhiên từ hộp $1$ viên bi. Biết xác suất lấy được bi đỏ là $0{,}3$. Xác suất lấy được bi xanh là
+	\choice
+	{$0{,}3$}
+	{$0{,}5$}
+	{\True $0{,}7$}
+	{$0{,}09$}
+	\loigiai{
+		Biến cố “lấy được bi xanh” là biến cố đối của “lấy được bi đỏ” nên có xác suất $1-0{,}3=0{,}7$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gọi $X$ là tập hợp các số tự nhiên gồm $6$ chữ số đôi một khác nhau được tạo thành từ các chữ số $1,2,3,4,5,6,7,8,9$. Chọn ngẫu nhiên một số từ tập hợp $X$. Tính xác suất để số được chọn chỉ chứa $3$ chữ số lẻ.
+	\choice
+	{\True $\dfrac{10}{21}$}
+	{$\dfrac{25}{49}$}
+	{$\dfrac{1}{3}$}
+	{$13/25$}
+	\loigiai{
+		$n(\Omega)=A_9^6=60480$. Có $5$ chữ số lẻ và $4$ chữ số chẵn.\\
+		Số các số có đúng $3$ chữ số lẻ: $\mathrm{C}_5^3\cdot\mathrm{C}_4^3\cdot 6!=10\cdot 4\cdot 720=28800$.\\
+		Xác suất là $\dfrac{28800}{60480}=\dfrac{10}{21}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gọi $A$ là tập các số có $6$ chữ số khác nhau được tạo ra từ các số $\{0,1,2,3,4,5\}$. Từ $A$ chọn ngẫu nhiên một số, xác suất số đó có số $3$ và $4$ đứng cạnh nhau là
+	\choice
+	{\True $\dfrac{8}{25}$}
+	{$\dfrac{4}{15}$}
+	{$\dfrac{4}{25}$}
+	{$\dfrac{2}{15}$}
+	\loigiai{
+		$n(\Omega)=5\cdot 5!=600$.\\
+		Ghép $3$ và $4$ thành một khối $X$ ($2$ cách sắp trong khối). Xếp $X$ cùng $0,1,2,5$: có $5!$ cách, trong đó có $4!$ cách số $0$ đứng đầu. Số kết quả thuận lợi là $2\cdot(5!-4!)=192$.\\
+		Xác suất là $\dfrac{192}{600}=\dfrac{8}{25}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gọi tập $A$ là tập các số có $6$ chữ số khác nhau được lập từ các số $\{1,2,3,4,5,6\}$. Từ $A$ chọn ra một số, xác suất số đó bé hơn $432000$ là
+	\choice
+	{$\dfrac{17}{30}$}
+	{$\dfrac{17}{40}$}
+	{\True $\dfrac{23}{40}$}
+	{$\dfrac{13}{30}$}
+	\loigiai{
+		$n(\Omega)=6!=720$. Gọi số là $\overline{a_1a_2\ldots a_6}<432000$.
+		\begin{itemize}
+			\item $a_1\in\{1;2;3\}$: $3\cdot 5!=360$ số.
+			\item $a_1=4$, $a_2\in\{1;2\}$: $2\cdot 4!=48$ số.
+			\item $a_1=4$, $a_2=3$, $a_3<2$ tức $a_3=1$: $3!=6$ số.
+		\end{itemize}
+		Có $360+48+6=414$ số. Xác suất là $\dfrac{414}{720}=\dfrac{23}{40}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\{0;1;2;3;4;5\}$. Gọi $S$ là tập hợp các số có $3$ chữ số khác nhau được lập thành từ các chữ số của tập $A$. Chọn ngẫu nhiên một số từ $S$, tính xác suất để số được chọn có chữ số cuối gấp đôi chữ số đầu.
+	\choice
+	{$\dfrac{1}{5}$}
+	{$\dfrac{23}{25}$}
+	{\True $\dfrac{2}{25}$}
+	{$\dfrac{4}{5}$}
+	\loigiai{
+		$n(\Omega)=5\cdot 5\cdot 4=100$.\\
+		Chữ số đầu $a\ne 0$ và chữ số cuối $2a\le 5$ nên $(a;2a)\in\{(1;2);(2;4)\}$; chữ số giữa có $4$ cách chọn. Có $2\cdot 4=8$ số.\\
+		Xác suất là $\dfrac{8}{100}=\dfrac{2}{25}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\{2;3;4;5;6;7;8\}$. Gọi $S$ là tập hợp các số tự nhiên có $4$ chữ số đôi một khác nhau được lập thành từ các chữ số của tập $A$. Chọn ngẫu nhiên một số từ $S$, tính xác suất để số được chọn mà trong mỗi số luôn luôn có mặt hai chữ số chẵn và hai chữ số lẻ.
+	\choice
+	{$\dfrac{1}{5}$}
+	{$\dfrac{3}{35}$}
+	{$\dfrac{17}{35}$}
+	{\True $\dfrac{18}{35}$}
+	\loigiai{
+		$n(\Omega)=A_7^4=840$. Tập $A$ có $4$ chữ số chẵn và $3$ chữ số lẻ.\\
+		Số kết quả thuận lợi: $\mathrm{C}_4^2\cdot\mathrm{C}_3^2\cdot 4!=6\cdot 3\cdot 24=432$.\\
+		Xác suất là $\dfrac{432}{840}=\dfrac{18}{35}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp đựng $10$ chiếc thẻ được đánh số từ $0$ đến $9$. Lấy ngẫu nhiên ra $3$ chiếc thẻ, tính xác suất để $3$ chữ số trên $3$ chiếc thẻ được lấy ra có thể ghép thành một số chia hết cho $5$.
+	\choice
+	{\True $\dfrac{8}{15}$}
+	{$\dfrac{7}{15}$}
+	{$\dfrac{2}{5}$}
+	{$\dfrac{3}{5}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{10}^3=120$.\\
+		Ba chữ số ghép được thành số chia hết cho $5$ khi và chỉ khi trong ba thẻ có thẻ số $0$ hoặc số $5$ (đặt chữ số đó ở hàng đơn vị). Biến cố đối “không có thẻ $0$ và thẻ $5$” có $\mathrm{C}_8^3=56$ kết quả.\\
+		Xác suất là $1-\dfrac{56}{120}=\dfrac{8}{15}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Có $20$ tấm thẻ được đánh số từ $1$ đến $20$. Chọn ngẫu nhiên ra $8$ tấm thẻ, tính xác suất để có $3$ tấm thẻ mang số lẻ, $5$ tấm thẻ mang số chẵn trong đó chỉ có đúng $1$ tấm thẻ mang số chia hết cho $10$.
+	\choice
+	{\True $\dfrac{560}{4199}$}
+	{$\dfrac{4}{15}$}
+	{$\dfrac{11}{15}$}
+	{$\dfrac{3639}{4199}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{20}^8=125970$. Có $10$ số lẻ, $10$ số chẵn, trong đó có $2$ số chia hết cho $10$ là $10$ và $20$.\\
+		Số kết quả thuận lợi: $\mathrm{C}_{10}^3\cdot\mathrm{C}_2^1\cdot\mathrm{C}_8^4=120\cdot 2\cdot 70=16800$.\\
+		Xác suất là $\dfrac{16800}{125970}=\dfrac{560}{4199}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gọi $S$ là tập hợp các số tự nhiên có hai chữ số. Chọn ngẫu nhiên đồng thời hai số từ tập hợp $S$. Tính xác suất để hai số được chọn có chữ số hàng đơn vị giống nhau.
+	\choice
+	{\True $\dfrac{8}{89}$}
+	{$\dfrac{81}{89}$}
+	{$\dfrac{36}{89}$}
+	{$\dfrac{53}{89}$}
+	\loigiai{
+		$S$ có $90$ số, $n(\Omega)=\mathrm{C}_{90}^2=4005$.\\
+		Với mỗi chữ số hàng đơn vị (có $10$ khả năng) có $9$ số trong $S$. Số kết quả thuận lợi là $10\cdot\mathrm{C}_9^2=360$.\\
+		Xác suất là $\dfrac{360}{4005}=\dfrac{8}{89}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong một chiếc hộp có $7$ viên bi trắng, $8$ viên bi đỏ và $10$ viên bi vàng. Lấy ngẫu nhiên ra $6$ viên bi. Tính xác suất của biến cố “$6$ viên bi lấy ra có đủ ba màu”.
+	\choice
+	{$\mathrm{P}(C)=\dfrac{22}{253}$}
+	{$\mathrm{P}(C)=\dfrac{20}{253}$}
+	{$\mathrm{P}(C)=\dfrac{2}{253}$}
+	{\True $\mathrm{P}(C)=\dfrac{202}{253}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{25}^6=177100$.\\
+		Số cách lấy không đủ ba màu (thiếu ít nhất một màu):
+		\[\mathrm{C}_{18}^6+\mathrm{C}_{17}^6+\mathrm{C}_{15}^6-\left(\mathrm{C}_7^6+\mathrm{C}_8^6+\mathrm{C}_{10}^6\right)=18564+12376+5005-(7+28+210)=35700.\]
+		Xác suất là $1-\dfrac{35700}{177100}=\dfrac{141400}{177100}=\dfrac{202}{253}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo một con xúc sắc đồng chất cân đối ba lần liên tiếp. Tìm xác suất của các biến cố: “Có ít nhất một mặt chẵn xuất hiện”.
+	\choice
+	{\True $\mathrm{P}(B)=\dfrac{7}{8}$}
+	{$\mathrm{P}(B)=\dfrac{3}{8}$}
+	{$\mathrm{P}(B)=\dfrac{5}{8}$}
+	{$\mathrm{P}(B)=\dfrac{1}{8}$}
+	\loigiai{
+		Biến cố đối “Cả ba lần đều xuất hiện mặt lẻ” có xác suất $\dfrac{3^3}{6^3}=\dfrac{1}{8}$.\\
+		Vậy xác suất cần tìm là $1-\dfrac{1}{8}=\dfrac{7}{8}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp có $5$ viên bi xanh, $6$ viên bi đỏ và $7$ viên bi vàng. Chọn ngẫu nhiên $5$ viên bi trong hộp, tính xác suất để $5$ viên bi được chọn có đủ màu và số bi đỏ bằng số bi vàng.
+	\choice
+	{$\dfrac{313}{408}$}
+	{\True $\dfrac{95}{408}$}
+	{$\dfrac{5}{102}$}
+	{$\dfrac{25}{136}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{18}^5=8568$. Có đủ màu và số bi đỏ bằng số bi vàng nên xảy ra hai trường hợp:
+		\begin{itemize}
+			\item $1$ đỏ, $1$ vàng, $3$ xanh: $6\cdot 7\cdot\mathrm{C}_5^3=420$ cách.
+			\item $2$ đỏ, $2$ vàng, $1$ xanh: $\mathrm{C}_6^2\cdot\mathrm{C}_7^2\cdot 5=1575$ cách.
+		\end{itemize}
+		Xác suất là $\dfrac{420+1575}{8568}=\dfrac{1995}{8568}=\dfrac{95}{408}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp có $5$ viên bi đỏ, $3$ viên bi vàng và $4$ viên bi xanh. Chọn ngẫu nhiên từ hộp $4$ viên bi, tính xác suất để $4$ viên bi được chọn có số bi đỏ lớn hơn số bi vàng và nhất thiết phải có mặt bi xanh.
+	\choice
+	{$\dfrac{1}{12}$}
+	{$\dfrac{1}{3}$}
+	{\True $\dfrac{16}{33}$}
+	{$\dfrac{1}{2}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{12}^4=495$. Gọi $(đ;v;x)$ là số bi đỏ, vàng, xanh, với $đ>v$, $x\ge 1$, $đ+v+x=4$:
+		\begin{itemize}
+			\item $(1;0;3)$: $5\cdot 4=20$; \quad $(2;0;2)$: $10\cdot 6=60$; \quad $(3;0;1)$: $10\cdot 4=40$;
+			\item $(2;1;1)$: $10\cdot 3\cdot 4=120$.
+		\end{itemize}
+		Số kết quả thuận lợi là $20+60+40+120=240$. Xác suất là $\dfrac{240}{495}=\dfrac{16}{33}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một chiếc hộp đựng $7$ viên bi màu xanh, $6$ viên bi màu đen, $5$ viên bi màu đỏ, $4$ viên bi màu trắng. Chọn ngẫu nhiên ra $4$ viên bi, tính xác suất để lấy được ít nhất $2$ viên bi cùng màu.
+	\choice
+	{$\dfrac{2808}{7315}$}
+	{\True $\dfrac{185}{209}$}
+	{$\dfrac{24}{209}$}
+	{$\dfrac{4507}{7315}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{22}^4=7315$. Biến cố đối “$4$ viên bi có $4$ màu khác nhau” có $7\cdot 6\cdot 5\cdot 4=840$ kết quả.\\
+		Xác suất là $1-\dfrac{840}{7315}=\dfrac{6475}{7315}=\dfrac{185}{209}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp chứa $12$ viên bi kích thước như nhau, trong đó có $5$ viên bi màu xanh được đánh số từ $1$ đến $5$; có $4$ viên bi màu đỏ được đánh số từ $1$ đến $4$ và $3$ viên bi màu vàng được đánh số từ $1$ đến $3$. Lấy ngẫu nhiên $2$ viên bi từ hộp, tính xác suất để $2$ viên bi được lấy vừa khác màu vừa khác số.
+	\choice
+	{$\dfrac{8}{33}$}
+	{$\dfrac{14}{33}$}
+	{$\dfrac{29}{66}$}
+	{\True $\dfrac{37}{66}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{12}^2=66$.
+		\begin{itemize}
+			\item Xanh -- đỏ khác số: $5\cdot 4-4=16$ (bớt $4$ cặp cùng số $1,2,3,4$).
+			\item Xanh -- vàng khác số: $5\cdot 3-3=12$.
+			\item Đỏ -- vàng khác số: $4\cdot 3-3=9$.
+		\end{itemize}
+		Số kết quả thuận lợi là $16+12+9=37$. Xác suất là $\dfrac{37}{66}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một người có $10$ đôi giày khác nhau và trong lúc đi du lịch vội vã lấy ngẫu nhiên $4$ chiếc. Tính xác suất để trong $4$ chiếc giày lấy ra có ít nhất một đôi.
+	\choice
+	{$\dfrac{3}{7}$}
+	{$\dfrac{13}{64}$}
+	{\True $\dfrac{99}{323}$}
+	{$\dfrac{224}{323}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{20}^4=4845$. Biến cố đối “Không có đôi nào”: chọn $4$ đôi khác nhau rồi mỗi đôi lấy $1$ chiếc, có $\mathrm{C}_{10}^4\cdot 2^4=3360$ cách.\\
+		Xác suất là $1-\dfrac{3360}{4845}=\dfrac{1485}{4845}=\dfrac{99}{323}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Có $13$ học sinh của một trường THPT đạt danh hiệu học sinh xuất sắc trong đó khối $12$ có $8$ học sinh nam và $3$ học sinh nữ, khối $11$ có $2$ học sinh nam. Chọn ngẫu nhiên $3$ học sinh bất kỳ để trao thưởng, tính xác suất để $3$ học sinh được chọn có cả nam và nữ đồng thời có cả khối $11$ và khối $12$.
+	\choice
+	{\True $\dfrac{57}{286}$}
+	{$\dfrac{24}{143}$}
+	{$\dfrac{27}{143}$}
+	{$\dfrac{229}{286}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{13}^3=286$. Học sinh nữ chỉ có ở khối $12$, khối $11$ chỉ có nam, nên cần ít nhất $1$ nữ (khối $12$) và ít nhất $1$ nam khối $11$:
+		\begin{itemize}
+			\item $1$ nữ, $1$ nam khối $11$, $1$ nam khối $12$: $3\cdot 2\cdot 8=48$.
+			\item $1$ nữ, $2$ nam khối $11$: $3\cdot 1=3$.
+			\item $2$ nữ, $1$ nam khối $11$: $3\cdot 2=6$.
+		\end{itemize}
+		Xác suất là $\dfrac{48+3+6}{286}=\dfrac{57}{286}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một đội gồm $5$ nam và $8$ nữ. Lập một nhóm gồm $4$ người hát tốp ca, tính xác suất để trong $4$ người được chọn có ít nhất $3$ nữ.
+	\choice
+	{\True $\dfrac{70}{143}$}
+	{$\dfrac{73}{143}$}
+	{$\dfrac{56}{143}$}
+	{$\dfrac{87}{143}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{13}^4=715$. Số kết quả thuận lợi: $\mathrm{C}_8^3\cdot 5+\mathrm{C}_8^4=280+70=350$.\\
+		Xác suất là $\dfrac{350}{715}=\dfrac{70}{143}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Giải bóng chuyền gồm $9$ đội bóng tham dự, trong đó có $6$ đội nước ngoài và $3$ đội của Việt Nam. Ban tổ chức cho bốc thăm ngẫu nhiên để chia thành $3$ bảng $A,B,C$ và mỗi bảng có $3$ đội. Tính xác suất để $3$ đội bóng của Việt Nam ở $3$ bảng khác nhau.
+	\choice
+	{$\dfrac{3}{56}$}
+	{$\dfrac{19}{28}$}
+	{\True $\dfrac{9}{28}$}
+	{$\dfrac{53}{56}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_9^3\cdot\mathrm{C}_6^3\cdot\mathrm{C}_3^3=1680$.\\
+		Xếp $3$ đội Việt Nam vào $3$ bảng: $3!=6$ cách; chia $6$ đội nước ngoài vào ba bảng, mỗi bảng $2$ đội: $\mathrm{C}_6^2\cdot\mathrm{C}_4^2\cdot\mathrm{C}_2^2=90$ cách.\\
+		Xác suất là $\dfrac{6\cdot 90}{1680}=\dfrac{9}{28}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Bạn Tân ở trong một nhóm có $22$ bạn học sinh. Chọn ngẫu nhiên $2$ em trong lớp để đi xem văn nghệ. Xác suất để Tân được chọn là
+	\choice
+	{$19{,}6\%$}
+	{\True $9{,}1\%$}
+	{$9{,}8\%$}
+	{$9{,}1\%$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{22}^2=231$; số cách chọn có Tân là $21$.\\
+		Xác suất là $\dfrac{21}{231}=\dfrac{1}{11}\approx 9{,}1\%$.\\
+		\textbf{Ghi chú:} Đề gốc có hai phương án B và D trùng nhau ($9{,}1\%$), ở đây chọn B.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\{2;3;4;5;6;7;8\}$. Gọi $S$ là tập hợp các số tự nhiên có $4$ chữ số đôi một khác nhau được lập thành từ các chữ số của tập $A$. Chọn ngẫu nhiên một số từ $S$, tính xác suất để số được chọn mà trong mỗi số đó luôn luôn có mặt hai chữ số chẵn và hai chữ số lẻ.
+	\choice
+	{$\dfrac{1}{5}$}
+	{$\dfrac{3}{35}$}
+	{$\dfrac{17}{35}$}
+	{\True $\dfrac{18}{35}$}
+	\loigiai{
+		Tương tự câu $18$: $n(\Omega)=A_7^4=840$, số kết quả thuận lợi là $\mathrm{C}_4^2\cdot\mathrm{C}_3^2\cdot 4!=432$.\\
+		Xác suất là $\dfrac{432}{840}=\dfrac{18}{35}$.\\
+		\textbf{Ghi chú:} Câu này trùng nội dung với câu $18$ trong đề gốc.
+	}
+\end{ex}
+
+\begin{ex}
+	Một lớp học có $30$ học sinh gồm có cả nam và nữ. Chọn ngẫu nhiên $3$ học sinh để tham gia hoạt động của Đoàn trường. Xác suất chọn được $2$ nam và $1$ nữ là $\dfrac{12}{29}$. Tính số học sinh nữ của lớp.
+	\choice
+	{$16$}
+	{\True $14$}
+	{$13$}
+	{$17$}
+	\loigiai{
+		Gọi số học sinh nữ là $n$ ($1\le n\le 28$), số nam là $30-n$. Ta có
+		\[\dfrac{\mathrm{C}_{30-n}^2\cdot n}{\mathrm{C}_{30}^3}=\dfrac{12}{29}\Leftrightarrow \dfrac{(30-n)(29-n)n}{2}=1680\Leftrightarrow n(30-n)(29-n)=3360.\]
+		Thử các phương án: $n=14$ cho $14\cdot 16\cdot 15=3360$ (thỏa mãn); $n=13$, $16$, $17$ không thỏa mãn.\\
+		Vậy lớp có $14$ học sinh nữ.
+	}
+\end{ex}
+
+\begin{ex}
+	Một chi đoàn có $3$ đoàn viên nữ và một số đoàn viên nam. Cần lập một đội thanh niên tình nguyện gồm $4$ người. Biết xác suất để trong $4$ người được chọn có $3$ nữ bằng $\dfrac{2}{5}$ lần xác suất $4$ người được chọn toàn nam. Hỏi chi đoàn đó có bao nhiêu đoàn viên?
+	\choice
+	{\True $9$}
+	{$10$}
+	{$11$}
+	{$12$}
+	\loigiai{
+		Gọi số đoàn viên nam là $m$ ($m\ge 4$). Theo giả thiết
+		\[\mathrm{C}_3^3\cdot m=\dfrac{2}{5}\mathrm{C}_m^4\Leftrightarrow m=\dfrac{2}{5}\cdot\dfrac{m(m-1)(m-2)(m-3)}{24}\Leftrightarrow (m-1)(m-2)(m-3)=60\Leftrightarrow m=6.\]
+		Vậy chi đoàn có $6+3=9$ đoàn viên.
+	}
+\end{ex}
+
+\cauds
+\begin{ex}
+	Gieo một con xúc sắc cân đối đồng chất $2$ lần. Xét tính đúng-sai của các khẳng định sau
+	\choiceTF
+	{Xác suất của biến cố "Tổng số chấm của hai lần gieo chia hết cho $5$" bằng $0$ }
+	{Xác suất của biến cố "Tổng số chấm của hai lần gieo lớn $6$" bằng $\dfrac{1}{4}$ }
+	{\True Xác suất của biến cố "lần thứ nhất xuất hiện mặt $2$ chấm" bằng $\dfrac{1}{6}$ }
+	{\True Số phần tử của không gian mẫu là $36$ }
+	\loigiai{
+		$n(\Omega)=36$.
+		\begin{itemchoice}
+			\itemch Tổng bằng $5$ hoặc $10$: có $4+3=7$ kết quả, xác suất là $\dfrac{7}{36}\ne 0$. Khẳng định sai.
+			\itemch Tổng lớn hơn $6$: có $21$ kết quả, xác suất là $\dfrac{21}{36}=\dfrac{7}{12}\ne\dfrac{1}{4}$. Khẳng định sai.
+			\itemch Lần thứ nhất xuất hiện mặt $2$ chấm: có $6$ kết quả, xác suất là $\dfrac{6}{36}=\dfrac{1}{6}$. Khẳng định đúng.
+			\itemch $n(\Omega)=6\cdot 6=36$. Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Một thư viện có $10$ cuốn truyện cổ tích, $10$ cuốn truyện tuyển thuyết và $8$ cuốn truyện khoa học viễn tưởng. Chọn ngẫu nhiên $4$ cuốn truyện để đọc. Xét tính đúng-sai của các khẳng định sau
+	\choiceTF
+	{\True Xác suất của biến cố "Có đúng hai loại cuốn truyện được chọn" là $\dfrac{1997}{4095}$ }
+	{Xác suất của biến cố "Cả $3$ loại cuốn truyện đều được chọn" là $\dfrac{32}{819}$ }
+	{\True Xác suất của biến cố "Có đúng $3$ cuốn truyện cổ tích được chọn" là $\dfrac{48}{455}$ }
+	{\True Số phần tử của không gian mẫu là $20475$ }
+	\loigiai{
+		Thư viện có $28$ cuốn, $n(\Omega)=\mathrm{C}_{28}^4=20475$.
+		\begin{itemchoice}
+			\itemch Số cách chọn đúng hai loại:
+			\[\left(\mathrm{C}_{20}^4-2\mathrm{C}_{10}^4\right)+2\left(\mathrm{C}_{18}^4-\mathrm{C}_{10}^4-\mathrm{C}_8^4\right)=4425+2\cdot 2780=9985.\]
+			Xác suất là $\dfrac{9985}{20475}=\dfrac{1997}{4095}$. Khẳng định đúng.
+			\itemch Số cách chọn chỉ một loại: $2\mathrm{C}_{10}^4+\mathrm{C}_8^4=490$. Số cách chọn đủ $3$ loại: $20475-9985-490=10000$, xác suất là $\dfrac{10000}{20475}=\dfrac{400}{819}\ne\dfrac{32}{819}$. Khẳng định sai.
+			\itemch Số cách chọn: $\mathrm{C}_{10}^3\cdot\mathrm{C}_{18}^1=2160$, xác suất là $\dfrac{2160}{20475}=\dfrac{48}{455}$. Khẳng định đúng.
+			\itemch $n(\Omega)=\mathrm{C}_{28}^4=20475$. Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo một con xúc xắc cân đối đồng chất một lần. Gọi $A$ là biến cố “số chấm xuất hiện không lớn hơn $4$”. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True Không gian mẫu $\Omega=\{1;\, 2;\, 3;\, 4;\, 5;\, 6\}$}
+	{$\overline{A}$ là biến cố: “số chấm xuất hiện lớn hơn hoặc bằng $4$”}
+	{\True Ta có $A=\{1;\, 2;\, 3;\, 4\}$}
+	{Xác suất biến cố $A$ là $\dfrac{1}{2}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\Omega=\{1;2;3;4;5;6\}$. Khẳng định đúng.
+			\itemch Phủ định của “không lớn hơn $4$” là “lớn hơn $4$”, tức $\overline{A}=\{5;6\}$; biến cố “lớn hơn hoặc bằng $4$” là $\{4;5;6\}\ne\overline{A}$. Khẳng định sai.
+			\itemch $A=\{1;2;3;4\}$. Khẳng định đúng.
+			\itemch $\mathrm{P}(A)=\dfrac{4}{6}=\dfrac{2}{3}\ne\dfrac{1}{2}$. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo một con xúc xắc cân đối đồng chất một lần. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{Xác suất để số chấm xuất hiện là một số chia hết cho $3$ là $\dfrac{1}{6}$}
+	{\True Xác suất để số chấm xuất hiện là một số chẵn là $\dfrac{1}{2}$}
+	{\True Xác suất để số chấm xuất hiện là một số chia hết cho $2$ và $3$ là $\dfrac{1}{6}$}
+	{\True Xác suất để số chấm xuất hiện là một số nguyên tố là $\dfrac{1}{2}$}
+	\loigiai{
+		$n(\Omega)=6$.
+		\begin{itemchoice}
+			\itemch Số chia hết cho $3$: $\{3;6\}$, xác suất là $\dfrac{2}{6}=\dfrac{1}{3}\ne\dfrac{1}{6}$. Khẳng định sai.
+			\itemch Số chẵn: $\{2;4;6\}$, xác suất là $\dfrac{3}{6}=\dfrac{1}{2}$. Khẳng định đúng.
+			\itemch Số chia hết cho cả $2$ và $3$: $\{6\}$, xác suất là $\dfrac{1}{6}$. Khẳng định đúng.
+			\itemch Số nguyên tố: $\{2;3;5\}$, xác suất là $\dfrac{3}{6}=\dfrac{1}{2}$. Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Bộ bài Tú lơ khơ có $52$ quân bài. Rút ngẫu nhiên $4$ quân bài, khi đó các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True Số phần tử của không gian mẫu là $n(\Omega)=\mathrm{C}_{52}^4$}
+	{\True Xác suất của biến cố $A$: “Rút ra được tứ quý K”là $\mathscr{P}(A)=\dfrac{1}{270725}$}
+	{Xác suất của biến cố $B$: “$4$ quân bài rút ra có ít nhất một con Át”là $\mathscr{P}(B)=0{,}15$}
+	{\True Xác suất của biến cố $C$: “$4$ quân bài rút ra có ít nhất hai quân bích”là $P(C)=\dfrac{69667}{\mathrm{C}_{52}^4}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $n(\Omega)=\mathrm{C}_{52}^4=270725$. Khẳng định đúng.
+			\itemch Chỉ có $1$ cách rút được cả $4$ quân K nên $\mathscr{P}(A)=\dfrac{1}{270725}$. Khẳng định đúng.
+			\itemch $\mathscr{P}(B)=1-\dfrac{\mathrm{C}_{48}^4}{\mathrm{C}_{52}^4}=1-\dfrac{194580}{270725}=\dfrac{15229}{54145}\approx 0{,}28\ne 0{,}15$. Khẳng định sai.
+			\itemch Số cách rút có ít nhất hai quân bích: $\mathrm{C}_{52}^4-\mathrm{C}_{39}^4-13\cdot\mathrm{C}_{39}^3=270725-82251-118807=69667$. Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Trên kệ sách có $4$ quyển sách Toán, $3$ quyển sách Lý và $2$ quyển sách Hóa. Lấy ngẫu nhiên $3$ quyển sách để đọc. Các mệnh đề sau đúng hay sai?
+	\choiceTF
+	{\True Số phần tử của không gian mẫu là $n(\Omega)=84$}
+	{\True Xác suất của biến cố $A$: “$3$ quyển lấy ra thuộc $3$ môn khác nhau”là $\mathscr{P}(A)=\dfrac{2}{7}$}
+	{Xác suất của biến cố $B$: “$3$ quyển lấy ra đều là Toán”là $\mathscr{P}(B)=\dfrac{1}{12}$}
+	{\True Xác suất của biến cố $C$: “$3$ quyển lấy ra có ít nhất $1$ quyển Toán”là $\mathscr{P}(C)=\dfrac{37}{42}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $n(\Omega)=\mathrm{C}_9^3=84$. Khẳng định đúng.
+			\itemch $n(A)=4\cdot 3\cdot 2=24$, $\mathscr{P}(A)=\dfrac{24}{84}=\dfrac{2}{7}$. Khẳng định đúng.
+			\itemch $n(B)=\mathrm{C}_4^3=4$, $\mathscr{P}(B)=\dfrac{4}{84}=\dfrac{1}{21}\ne\dfrac{1}{12}$. Khẳng định sai.
+			\itemch $\mathscr{P}(C)=1-\dfrac{\mathrm{C}_5^3}{84}=1-\dfrac{10}{84}=\dfrac{37}{42}$. Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln
+\begin{ex}
+	Từ một bộ bài có $52$ quân bài, người ta rút ra ngẫu nhiên $2$ quân bài. Tính xác suất để rút ra được $2$ quân bài khác màu.\par
+	\shortans{0,51}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{52}^2=1326$. Bộ bài có $26$ quân đỏ và $26$ quân đen nên số cách rút $2$ quân khác màu là $26\cdot 26=676$.\\
+		Xác suất là $\dfrac{676}{1326}=\dfrac{26}{51}\approx 0{,}51$.\\
+		\textit{(Đề không nêu yêu cầu làm tròn; kết quả được làm tròn đến hàng phần trăm để điền vào ô.)}
+	}
+\end{ex}
+
+\begin{ex}
+	Một lô hàng có $14$ sản phẩm, trong đó có đúng $2$ phế phẩm. Lấy ngẫu nhiên $8$ sản phẩm từ lô hàng đó. Tính xác suất biến cố $A$ “Trong $8$ sản phẩm lấy ra có không quá $1$ phế phẩm”.\par
+	\shortans{0,69}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{14}^8=3003$. Biến cố đối $\overline{A}$: “Lấy được cả $2$ phế phẩm” có $\mathrm{C}_2^2\cdot\mathrm{C}_{12}^6=924$ kết quả.\\
+		$\mathrm{P}(A)=1-\dfrac{924}{3003}=\dfrac{9}{13}\approx 0{,}69$.\\
+		\textit{(Đề không nêu yêu cầu làm tròn; kết quả được làm tròn đến hàng phần trăm để điền vào ô.)}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho đa giác đều gồm $2n$ đỉnh. Chọn ngẫu nhiên ba đỉnh trong số $2n$ đỉnh của đa giác, xác suất ba đỉnh được chọn tạo thành một tam giác vuông là $0{,}2$. Tìm $n$, biết $n$ là số nguyên dương và $n\ge 2$.\par
+	\shortans{8}
+	\loigiai{
+		\immini{
+			Đa giác đều $2n$ đỉnh nội tiếp đường tròn tâm $O$ và có $n$ đường chéo đi qua tâm (là các đường kính).\\
+			Tam giác có ba đỉnh là đỉnh của đa giác vuông khi và chỉ khi nó có một cạnh là đường kính. Chọn một đường kính ($n$ cách) và một đỉnh trong $2n-2$ đỉnh còn lại: có $n(2n-2)$ tam giác vuông.\\
+			Xác suất là
+			\[\dfrac{n(2n-2)}{\mathrm{C}_{2n}^3}=\dfrac{6n(2n-2)}{2n(2n-1)(2n-2)}=\dfrac{3}{2n-1}.\]
+			Ta có $\dfrac{3}{2n-1}=0{,}2\Leftrightarrow 2n-1=15\Leftrightarrow n=8$.
+		}{
+			\begin{tikzpicture}[scale=1.1,line join=round,line cap=round,font=\footnotesize]
+				\draw[gray] (0,0) circle (1.5);
+				\foreach \i in {0,...,11}{\coordinate (P\i) at ({90+30*\i}:1.5);}
+				\draw (P0)\foreach \i in {1,...,11}{--(P\i)}--cycle;
+				\foreach \i in {0,...,11}{\fill (P\i) circle (1pt);}
+				\draw[thick,blue] (P0)--(P6)--(P2)--cycle;
+				\fill (0,0) circle (1pt) node[right]{$O$};
+				\node[above] at (P0){$A$};
+				\node[below] at (P6){$B$};
+				\node[left] at (P2){$C$};
+			\end{tikzpicture}
+		}
+	}
+\end{ex}
+
+\begin{ex}
+	Tổ $1$ lớp $10A$ có $4$ học sinh nam và $6$ học sinh nữ, lấy ngẫu nhiên $3$ học sinh làm trực nhật ngày thứ hai. Số phần tử của biến cố $E$: “lấy được $3$ học sinh làm trực nhật có cả nam và nữ” là\par
+	\shortans{96}
+	\loigiai{
+		$n(E)=\mathrm{C}_{10}^3-\mathrm{C}_4^3-\mathrm{C}_6^3=120-4-20=96$.
+	}
+\end{ex}
+
+\begin{ex}
+	Giờ học giáo dục quốc phòng của lớp $10A$, có một tiểu đội gồm $5$ học sinh nam và $3$ học sinh nữ xếp thành một hàng ngang. Xác suất để không có hai học sinh nữ nào cạnh nhau là (làm tròn đến hàng phần trăm?\par
+	\shortans{0,36}
+	\loigiai{
+		$n(\Omega)=8!=40320$.\\
+		Xếp $5$ nam: $5!$ cách, tạo ra $6$ khoảng trống (kể cả hai đầu). Xếp $3$ nữ vào $3$ trong $6$ khoảng trống: $A_6^3=120$ cách.\\
+		Xác suất là $\dfrac{5!\cdot A_6^3}{8!}=\dfrac{14400}{40320}=\dfrac{5}{14}\approx 0{,}36$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong trò chơi “Chiếc nón kỳ diệu”chiếc kim của bánh xe có thể dừng lại ở một trong $6$ vị trí với khả năng như nhau. Xác suất để trong ba lần quay, chiếc kim của bánh xe đó lần lượt dừng lại ở ba vị trí khác nhau là (làm tròn đến hàng phần trăm).\par
+	\shortans{0,56}
+	\loigiai{
+		\immini{
+			$n(\Omega)=6^3=216$. Số kết quả mà ba lần dừng ở ba vị trí khác nhau là $6\cdot 5\cdot 4=120$.\\
+			Xác suất là $\dfrac{120}{216}=\dfrac{5}{9}\approx 0{,}56$.
+		}{
+			\begin{tikzpicture}[scale=0.8,font=\footnotesize]
+				\foreach \i [count=\k] in {0,60,...,300}{
+					\pgfmathsetmacro{\c}{mod(\k,2)==0 ? 25 : 55}
+					\fill[orange!\c] (0,0)--(\i:1.5) arc (\i:\i+60:1.5)--cycle;
+					\node at (\i+30:1.05) {$\k$};
+				}
+				\draw (0,0) circle (1.5);
+				\draw[very thick,-{Stealth}] (0,0)--(75:1.3);
+				\fill (0,0) circle (2pt);
+			\end{tikzpicture}
+		}
+	}
+\end{ex}
