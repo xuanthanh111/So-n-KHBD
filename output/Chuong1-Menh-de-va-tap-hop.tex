@@ -1,0 +1,2758 @@
+%==========================================================================
+% CHƯƠNG 1. MỆNH ĐỀ VÀ TẬP HỢP
+% Nội dung để \input vào Main (thư mục Data). Không có preamble.
+%   - Ví dụ thêm vào:        %----- VÍ DỤ BỔ SUNG -----
+%   - Phương pháp thêm vào:  %----- PHƯƠNG PHÁP BỔ SUNG -----
+%   - Chỗ đề gốc có vấn đề: tìm chữ "Ghi chú" trong lời giải.
+%   - Đáp án trắc nghiệm của bản gốc (trang cuối) được thể hiện bằng \True.
+%==========================================================================
+\chapter{Mệnh đề và tập hợp}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+\section{Mệnh đề}
+%==========================================================================
+\subsection{Tóm tắt lý thuyết}
+%--------------------------------------------------------------------------
+\subsubsection{Mệnh đề, mệnh đề chứa biến}
+\begin{dn}
+	\textbf{Mệnh đề:} Mệnh đề là một câu khẳng định đúng hoặc sai.
+	\begin{itemize}
+		\item Câu khẳng định đúng gọi là mệnh đề đúng.
+		\item Câu khẳng định sai gọi là mệnh đề sai.
+		\item Một mệnh đề không thể vừa đúng hoặc vừa sai.
+		\item Những mệnh đề liên quan đến toán học được gọi là mệnh đề toán học.
+	\end{itemize}
+\end{dn}
+\begin{dn}
+	\textbf{Mệnh đề chứa biến:} Mệnh đề chứa biến là một câu khẳng định chứa biến nhận giá trị trong một tập $X$ nào đó và với mỗi giá trị của biến thuộc $X$ ta được một mệnh đề.
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho mệnh đề chứa biến $P(n)$: “$n$ chia hết cho $3$”, với $n\in\mathbb{N}$. Xét tính đúng sai của các mệnh đề $P(0)$, $P(5)$, $P(21)$.
+	\loigiai{
+		\begin{itemize}
+			\item $P(0)$: “$0$ chia hết cho $3$” là mệnh đề đúng.
+			\item $P(5)$: “$5$ chia hết cho $3$” là mệnh đề sai.
+			\item $P(21)$: “$21$ chia hết cho $3$” là mệnh đề đúng.
+		\end{itemize}
+		Câu “$n$ chia hết cho $3$” chưa phải là mệnh đề; chỉ khi thay $n$ bởi một giá trị cụ thể thì ta mới được một mệnh đề.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\subsubsection{Mệnh đề phủ định}
+\begin{dn}
+	Cho mệnh đề $P$. Mệnh đề “không phải $P$” gọi là mệnh đề phủ định của $P$.
+\end{dn}
+\begin{chuy}
+	\begin{itemize}
+		\item Mệnh đề phủ định của $P$, kí hiệu là $\overline{P}$.
+		\item Nếu $P$ đúng thì $\overline{P}$ sai, nếu $P$ sai thì $\overline{P}$ đúng.
+	\end{itemize}
+\end{chuy}
+%--------------------------------------------------------------------------
+\subsubsection{Mệnh đề kéo theo và mệnh đề đảo}
+Cho hai mệnh đề $P$ và $Q$.
+\begin{dn}
+	\textbf{Mệnh đề kéo theo:} Mệnh đề “Nếu $P$ thì $Q$” gọi là mệnh đề kéo theo, kí hiệu $P\Rightarrow Q$.
+	\begin{itemize}
+		\item Mệnh đề $P\Rightarrow Q$ còn được phát biểu là “$P$ kéo theo $Q$” hoặc “Từ $P$ suy ra $Q$”.
+		\item Mệnh đề này chỉ sai khi $P$ đúng và $Q$ sai.
+	\end{itemize}
+\end{dn}
+\begin{luuy}
+	Xét định lý dạng $P\Rightarrow Q$. Khi đó, ta có thể phát biểu định lý này theo một trong $2$ cách sau:
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item $P$ là điều kiện đủ để có $Q$.
+		\item $Q$ là điều kiện cần để có $P$.
+	\end{enumerate}
+\end{luuy}
+\begin{dn}
+	\textbf{Mệnh đề đảo:} Cho mệnh đề $P\Rightarrow Q$. Khi đó, $Q\Rightarrow P$ gọi là mệnh đề đảo của $P\Rightarrow Q$.
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho định lí: “Nếu một số tự nhiên chia hết cho $6$ thì nó chia hết cho $3$”.
+	\begin{enumerate}[a)]
+		\item Phát biểu định lí trên bằng thuật ngữ “điều kiện đủ”, “điều kiện cần”.
+		\item Phát biểu mệnh đề đảo của định lí. Mệnh đề đảo đúng hay sai?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Định lí có dạng $P\Rightarrow Q$ với $P$: “số tự nhiên $n$ chia hết cho $6$”, $Q$: “$n$ chia hết cho $3$”.
+			\begin{itemize}
+				\item Điều kiện đủ: “Một số tự nhiên chia hết cho $6$ là điều kiện đủ để nó chia hết cho $3$”.
+				\item Điều kiện cần: “Một số tự nhiên chia hết cho $3$ là điều kiện cần để nó chia hết cho $6$”.
+			\end{itemize}
+			\item Mệnh đề đảo: “Nếu một số tự nhiên chia hết cho $3$ thì nó chia hết cho $6$”. Mệnh đề này sai, chẳng hạn $9$ chia hết cho $3$ nhưng không chia hết cho $6$.
+		\end{enumerate}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\subsubsection{Mệnh đề tương đương}
+\begin{dn}
+	Cho hai mệnh đề $P$ và $Q$. Mệnh đề “$P$ nếu và chỉ nếu $Q$” gọi là hai mệnh đề tương đương.
+\end{dn}
+\begin{chuy}
+	\begin{itemize}
+		\item Mệnh đề “$P$ nếu và chỉ nếu $Q$” được kí hiệu là $P\Leftrightarrow Q$.
+		\item Mệnh đề $P\Leftrightarrow Q$ đúng khi cả $P\Rightarrow Q$ và $Q\Rightarrow P$ cùng đúng.
+	\end{itemize}
+\end{chuy}
+\begin{luuy}
+	Xét định lý dạng $P\Leftrightarrow Q$. Khi đó, ta có thể phát biểu định lý này theo một trong $2$ cách sau:
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item $P$ là điều cần và đủ để có $Q$.
+		\item $P$ khi và chỉ khi $Q$.
+	\end{enumerate}
+\end{luuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hai mệnh đề $P$: “Tam giác $ABC$ cân tại $A$” và $Q$: “Tam giác $ABC$ có $\widehat{B}=\widehat{C}$”. Phát biểu mệnh đề $P\Leftrightarrow Q$ bằng hai cách và xét tính đúng sai của nó.
+	\loigiai{
+		Ta có $P\Rightarrow Q$ đúng (tam giác cân tại $A$ thì hai góc ở đáy bằng nhau) và $Q\Rightarrow P$ đúng (tam giác có hai góc bằng nhau là tam giác cân). Do đó $P\Leftrightarrow Q$ là mệnh đề đúng.
+		\begin{itemize}
+			\item Cách 1: “Tam giác $ABC$ cân tại $A$ là điều kiện cần và đủ để tam giác $ABC$ có $\widehat{B}=\widehat{C}$”.
+			\item Cách 2: “Tam giác $ABC$ cân tại $A$ khi và chỉ khi tam giác $ABC$ có $\widehat{B}=\widehat{C}$”.
+		\end{itemize}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\subsubsection{Mệnh đề có chứa kí hiệu $\forall$, $\exists$}
+\begin{dn}
+	\textbf{Mệnh đề chứa kí hiệu với mọi:} $\forall x\in X,\ P(x)$.
+	\begin{itemize}
+		\item Mệnh đề này đúng khi tất cả các giá trị của $x\in X$ đều làm cho phát biểu $P(x)$ đúng.
+		\item Nếu ta tìm được ít nhất một giá trị $x\in X$ làm cho $P(x)$ sai thì mệnh đề này sai.
+	\end{itemize}
+\end{dn}
+\begin{vd}
+	Mệnh đề “Bình phương mọi số thực đều không âm” được viết là $\forall x\in\mathbb{R},\ x^2\ge 0$.
+	\loigiai{
+		Mệnh đề này đúng vì với mọi số thực $x$ ta luôn có $x^2\ge 0$.
+	}
+\end{vd}
+\begin{dn}
+	\textbf{Mệnh đề chứa kí hiệu tồn tại:} $\exists x\in X,\ P(x)$.
+	\begin{itemize}
+		\item Mệnh đề này đúng khi ta tìm được ít nhất một giá trị của $x\in X$ làm cho phát biểu $P(x)$ đúng.
+		\item Nếu tất cả giá trị của $x\in X$ đều làm cho $P(x)$ sai thì mệnh đề này sai.
+	\end{itemize}
+\end{dn}
+\begin{vd}
+	Mệnh đề “Có một số tự nhiên mà bình phương của nó bằng $3$” được viết là $\exists x\in\mathbb{N},\ x^2=3$.
+	\loigiai{
+		Mệnh đề này sai vì $x^2=3\Leftrightarrow x=\pm\sqrt{3}\notin\mathbb{N}$.
+	}
+\end{vd}
+\begin{tc}
+	\textbf{Phủ định của mệnh đề chứa kí hiệu $\forall$, $\exists$.}
+	\begin{itemize}
+		\item Phủ định của mệnh đề “$\forall x\in X,\ P(x)$” là mệnh đề “$\exists x\in X,\ \overline{P(x)}$”.
+		\item Phủ định của mệnh đề “$\exists x\in X,\ P(x)$” là mệnh đề “$\forall x\in X,\ \overline{P(x)}$”.
+	\end{itemize}
+\end{tc}
+%==========================================================================
+\subsection{Rèn luyện kĩ năng giải toán}
+%--------------------------------------------------------------------------
+\begin{dang}{Mệnh đề, phủ định của mệnh đề}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\textbf{Mệnh đề:}
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item Khẳng định đúng là mệnh đề đúng, khẳng định sai là mệnh đề sai.
+		\item Câu không phải là câu khẳng định hoặc câu khẳng định mà không có tính đúng-sai đều không phải là mệnh đề.
+	\end{enumerate}
+	\textbf{Mệnh đề phủ định:} Cho mệnh đề $P$.
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item Mệnh đề phủ định của $P$, kí hiệu là $\overline{P}$.
+		\item Nếu $P$ đúng thì $\overline{P}$ \textbf{sai}; $P$ \textbf{sai} thì $\overline{P}$ đúng.
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	Các câu sau đây, câu nào là mệnh đề, câu nào không phải là mệnh đề? Nếu là mệnh đề hay cho biết mệnh đề đó đúng hay \textbf{sai}?
+	\begin{enumerate}[a)]
+		\item Không được đi lối này!
+		\item Bây giờ là mấy giờ?
+		\item $7$ không là số nguyên tố.
+		\item $\sqrt{5}$ là số vô tỉ.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Câu cầu khiến, không phải câu khẳng định nên không phải là mệnh đề.
+			\item Câu hỏi, không phải là mệnh đề.
+			\item Là mệnh đề, và là mệnh đề sai vì $7$ là số nguyên tố.
+			\item Là mệnh đề, và là mệnh đề đúng.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Xét tính đúng sai của các mệnh đề sau và lập mệnh đề phủ định của chúng.
+	\begin{enumerate}[a)]
+		\item $5$ là số nguyên tố.
+		\item Phương trình $2x^2-3x+1=0$ có nghiệm nguyên.
+		\item Tổng ba góc trong một tam giác bằng $180^\circ$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Mệnh đề đúng. Phủ định: “$5$ không là số nguyên tố”.
+			\item $2x^2-3x+1=0\Leftrightarrow x=1$ hoặc $x=\dfrac{1}{2}$. Phương trình có nghiệm nguyên $x=1$ nên mệnh đề đúng.\\
+			Phủ định: “Phương trình $2x^2-3x+1=0$ không có nghiệm nguyên”.
+			\item Mệnh đề đúng. Phủ định: “Tổng ba góc trong một tam giác không bằng $180^\circ$”.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Lập mệnh đề phủ định của mỗi mệnh đề sau và nhận xét tính đứng sai của mỗi mệnh đề phủ định đó.
+	\begin{enumerate}[a)]
+		\item $A$: “$\dfrac{5}{1{,}2}$ là một phân số”;
+		\item $B$: “Phương trình $x^2+3x+2=0$ có nghiệm”;
+		\item $C$: “$2^2+2^3=2^{2+3}$”;
+		\item $D$: “Số $2\,025$ chia hết cho $15$”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\overline{A}$: “$\dfrac{5}{1{,}2}$ không phải là một phân số”. Vì $1{,}2$ không phải là số nguyên nên $\dfrac{5}{1{,}2}$ không phải là phân số; do đó $\overline{A}$ đúng.
+			\item $\overline{B}$: “Phương trình $x^2+3x+2=0$ vô nghiệm”. Phương trình có hai nghiệm $x=-1$, $x=-2$ nên $\overline{B}$ sai.
+			\item $\overline{C}$: “$2^2+2^3\ne 2^{2+3}$”. Ta có $2^2+2^3=12$, $2^{2+3}=32$ nên $\overline{C}$ đúng.
+			\item $\overline{D}$: “Số $2\,025$ không chia hết cho $15$”. Vì $2\,025=15\cdot 135$ nên $\overline{D}$ sai.
+		\end{enumerate}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Mệnh đề kéo theo, mệnh đề đảo, mệnh đề tương đương}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Cho hai mệnh đề $P$ và $Q$.
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item $P\Rightarrow Q$ (“Nếu $P$ thì $Q$”) chỉ sai khi $P$ đúng và $Q$ sai. Khi $P\Rightarrow Q$ đúng: $P$ là điều kiện đủ để có $Q$, $Q$ là điều kiện cần để có $P$.
+		\item Mệnh đề đảo của $P\Rightarrow Q$ là $Q\Rightarrow P$; mệnh đề đảo có thể đúng hoặc sai.
+		\item $P\Leftrightarrow Q$ đúng khi cả $P\Rightarrow Q$ và $Q\Rightarrow P$ cùng đúng.
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	Cho tam giác $ABC$. Xét hai mệnh đề $P$: “Tam giác $ABC$ vuông” và $Q$: “Tam giác $ABC$ có $AB^2+AC^2=BC^2$”. Phát biểu các mệnh đề sau và cho biết mệnh đề sau đúng hay \textbf{sai}?
+	\begin{enumerate}[a)]
+		\item $P\Rightarrow Q$.
+		\item $Q\Rightarrow P$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $P\Rightarrow Q$: “Nếu tam giác $ABC$ vuông thì $AB^2+AC^2=BC^2$”. Mệnh đề này sai, vì nếu tam giác vuông tại $B$ thì $AB^2+BC^2=AC^2$, khi đó $AB^2+AC^2\ne BC^2$.
+			\item $Q\Rightarrow P$: “Nếu tam giác $ABC$ có $AB^2+AC^2=BC^2$ thì tam giác $ABC$ vuông”. Mệnh đề này đúng (định lí Py-ta-go đảo, tam giác vuông tại $A$).
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Phát biểu mệnh đề đảo của các mệnh đề sau và xét tính đúng sai của mệnh đề đảo đó.
+	\begin{enumerate}[a)]
+		\item Nếu một số chia hết cho $6$ thì nó chia hết cho $3$.
+		\item Nếu tam giác $ABC$ có $AB=AC$ thì tam giác $ABC$ cân.
+		\item Nếu tam giác $ABC$ có $2$ góc bằng $60^\circ$ thì tam giác $ABC$ đều.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item “Nếu một số chia hết cho $3$ thì nó chia hết cho $6$”. Mệnh đề sai (số $3$ chia hết cho $3$ nhưng không chia hết cho $6$).
+			\item “Nếu tam giác $ABC$ cân thì $AB=AC$”. Mệnh đề sai (tam giác $ABC$ có thể cân tại $B$, khi đó $BA=BC$ nhưng có thể $AB\ne AC$).
+			\item “Nếu tam giác $ABC$ đều thì tam giác $ABC$ có $2$ góc bằng $60^\circ$”. Mệnh đề đúng.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Trong mỗi cặp mệnh đề $P$ và $Q$ sau đây, hãy phát biểu mệnh đề $P\Rightarrow Q$ và xét tính đúng sai của nó. $P$ có phải là điều kiện đủ để có $Q$ không?
+	\begin{enumerate}[a)]
+		\item $P$: “$a$ và $b$ là hai số chẵn”, $Q$: “$a+b$ là số chẵn” ($a$, $b$ là hai số tự nhiên).
+		\item $P$: “Tam giác $ABC$ có hai góc bằng $60^\circ$”; $Q$: “Tam giác $ABC$ đều”.
+		\item $P$: “Tứ giác $ABCD$ có bốn cạnh bằng nhau”, $Q$: “Tứ giác $ABCD$ là một hình vuông”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item “Nếu $a$ và $b$ là hai số chẵn thì $a+b$ là số chẵn”. Mệnh đề đúng nên $P$ là điều kiện đủ để có $Q$.
+			\item “Nếu tam giác $ABC$ có hai góc bằng $60^\circ$ thì tam giác $ABC$ đều”. Mệnh đề đúng (góc còn lại bằng $180^\circ-120^\circ=60^\circ$) nên $P$ là điều kiện đủ để có $Q$.
+			\item “Nếu tứ giác $ABCD$ có bốn cạnh bằng nhau thì $ABCD$ là một hình vuông”. Mệnh đề sai (hình thoi có bốn cạnh bằng nhau nhưng không nhất thiết là hình vuông) nên $P$ không là điều kiện đủ để có $Q$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Phát biểu mệnh đề $P\Leftrightarrow Q$ và cho biết tính đúng sai của nó.
+	\begin{enumerate}[a)]
+		\item $P$: “Tứ giác $ABCD$ là hình vuông” và $Q$: “Tứ giác $ABCD$ là hình thoi có $AC=BD$”.
+		\item $P$: “Điểm $M$ nằm trên phân giác của góc $xOy$” và $Q$: “Điểm $M$ cách đều hai cạnh $Ox$, $Oy$”.
+		\item $P$: “Tam giác $ABC$ đều” và $Q$: “Tam giác $ABC$ có ba đường cao bằng nhau”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item “Tứ giác $ABCD$ là hình vuông khi và chỉ khi $ABCD$ là hình thoi có $AC=BD$”. Mệnh đề đúng vì hình vuông là hình thoi có hai đường chéo bằng nhau và ngược lại.
+			\item “Điểm $M$ nằm trên phân giác của góc $xOy$ khi và chỉ khi $M$ cách đều hai cạnh $Ox$, $Oy$”. Mệnh đề đúng (xét các điểm $M$ nằm trong góc $xOy$; đây là tính chất đường phân giác và định lí đảo).
+			\item “Tam giác $ABC$ đều khi và chỉ khi tam giác $ABC$ có ba đường cao bằng nhau”. Mệnh đề đúng: tam giác đều có ba đường cao bằng nhau; ngược lại, vì $2S=a\cdot h_a=b\cdot h_b=c\cdot h_c$ nên $h_a=h_b=h_c$ suy ra $a=b=c$.
+		\end{enumerate}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Mệnh đề chứa kí hiệu với mọi, tồn tại}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\textbf{Tính đúng sai:}
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item Mệnh đề chứa kí hiệu với mọi: $\forall x\in X,\ P(x)$.
+		\begin{itemize}
+			\item Mệnh đề này đúng khi tất cả các giá trị của $x\in X$ đều làm cho phát biểu $P(x)$ đúng.
+			\item Nếu ta tìm được ít nhất một giá trị $x\in X$ làm cho $P(x)$ sai thì mệnh đề này sai.
+		\end{itemize}
+		\item Mệnh đề chứa kí hiệu tồn tại: $\exists x\in X,\ P(x)$.
+		\begin{itemize}
+			\item Mệnh đề này đúng khi ta tìm được ít nhất một giá trị của $x\in X$ làm cho phát biểu $P(x)$ đúng.
+			\item Nếu tất cả giá trị của $x\in X$ đều làm cho $P(x)$ sai thì mệnh đề này sai.
+		\end{itemize}
+	\end{enumerate}
+	\textbf{Phủ định của mệnh đề có dấu $\forall$, $\exists$:}
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item $\forall x\in X,\ P(x)$ thành $\exists x\in X,\ \overline{P(x)}$.
+		\item $\exists x\in X,\ P(x)$ thành $\forall x\in X,\ \overline{P(x)}$.
+	\end{enumerate}
+	\textbf{Chú ý:} Khi lấy phủ định, ta chú ý các vấn đề đối lập sau:
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item Quan hệ $=$ thành quan hệ $\ne$, và ngược lại.
+		\item Quan hệ $>$ thành quan hệ $\le$, và ngược lại.
+		\item Quan hệ $\ge$ thành quan hệ $<$, và ngược lại.
+		\item Liên kết “và” thành liên kết “hoặc”, và ngược lại.
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	Sử dụng kí hiệu “$\forall$” để viết mỗi mệnh đề sau và xét xem mệnh đề đó là đúng hay sai? Giải thích vì sao?
+	\begin{enumerate}[a)]
+		\item $P$: “Với mọi số thực $x$, $x^2+1>0$”.
+		\item $Q$: “Với mọi số tự nhiên $n$, $n^2+n$ chia hết cho $6$”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $P$: “$\forall x\in\mathbb{R},\ x^2+1>0$”. Mệnh đề đúng vì $x^2\ge 0$ nên $x^2+1\ge 1>0$ với mọi $x$.
+			\item $Q$: “$\forall n\in\mathbb{N},\ n^2+n\ \vdots\ 6$”. Mệnh đề sai vì với $n=1$ thì $n^2+n=2$ không chia hết cho $6$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Sử dụng kí hiệu “$\exists$” để viết mỗi mệnh đề sau và xét xem mệnh đề đó là đúng hay sai? Giải thích vì sao?
+	\begin{enumerate}[a)]
+		\item $M$: “Có ít nhất một số thực $x$ sao cho $x^3=-8$”.
+		\item $N$: “Tồn tại số nguyên $x$ sao cho $2x+1=0$”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $M$: “$\exists x\in\mathbb{R},\ x^3=-8$”. Mệnh đề đúng vì $x=-2$ thỏa mãn.
+			\item $N$: “$\exists x\in\mathbb{Z},\ 2x+1=0$”. Mệnh đề sai vì $2x+1=0\Leftrightarrow x=-\dfrac{1}{2}\notin\mathbb{Z}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Nêu mệnh đề phủ định của các mệnh đề sau và cho biết tính đúng sai của mệnh đề phủ định đó.
+	\begin{enumerate}[a)]
+		\item $A$: “$\exists n\in\mathbb{N},\ n^2+3$ chia hết cho $4$”.
+		\item $B$: “$\exists x\in\mathbb{N},\ x$ chia hết cho $x+1$”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\overline{A}$: “$\forall n\in\mathbb{N},\ n^2+3$ không chia hết cho $4$”. Với $n=1$ thì $n^2+3=4$ chia hết cho $4$ nên $\overline{A}$ sai.
+			\item $\overline{B}$: “$\forall x\in\mathbb{N},\ x$ không chia hết cho $x+1$”. Với $x=0$ thì $0$ chia hết cho $1$ nên $\overline{B}$ sai.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Xét tính đúng sai của mệnh đề sau và nêu mệnh đề phủ định của nó.
+	\begin{enumerate}[a)]
+		\item $\exists x\in\mathbb{Z},\ x^2=3$.
+		\item $\forall n\in\mathbb{N}^*:\ 2^n+3$ là một số nguyên tố.
+		\item $\forall x\in\mathbb{R},\ x^2+4x+5>0$.
+		\item $\forall x\in\mathbb{R},\ x^4-x^2+2x+2\ge 0$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Sai vì $x^2=3\Leftrightarrow x=\pm\sqrt{3}\notin\mathbb{Z}$. Phủ định: “$\forall x\in\mathbb{Z},\ x^2\ne 3$”.
+			\item Sai vì với $n=5$ thì $2^5+3=35=5\cdot 7$ không là số nguyên tố. Phủ định: “$\exists n\in\mathbb{N}^*:\ 2^n+3$ không là số nguyên tố”.
+			\item Đúng vì $x^2+4x+5=(x+2)^2+1>0$ với mọi $x$. Phủ định: “$\exists x\in\mathbb{R},\ x^2+4x+5\le 0$”.
+			\item Đúng vì $x^4-x^2+2x+2=\left(x^2-1\right)^2+(x+1)^2\ge 0$ với mọi $x$. Phủ định: “$\exists x\in\mathbb{R},\ x^4-x^2+2x+2<0$”.
+		\end{enumerate}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\tieude{BÀI TẬP TỔNG HỢP TỰ LUYỆN}
+\begin{bt}
+	Trong các mệnh đề toán học sau đây, mệnh đề nào là một khẳng định đúng? Mệnh đề nào là một khẳng định sai?
+	\begin{enumerate}[a)]
+		\item $P$: “Tổng hai góc đối của một tứ giác nội tiếp bằng $180^\circ$”.
+		\item $Q$: “$7$ là số chính phương”.
+		\item $R$: “$1$ là số nguyên tố”.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $P$ là khẳng định đúng (tính chất tứ giác nội tiếp).
+			\item $Q$ là khẳng định sai vì không có số tự nhiên nào bình phương bằng $7$.
+			\item $R$ là khẳng định sai vì số nguyên tố là số tự nhiên lớn hơn $1$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Xét tính đúng sai của mỗi mệnh đề sau
+	\begin{enumerate}[a)]
+		\item $\pi<\dfrac{10}{3}$.
+		\item Phương trình $3x+7=0$ có nghiệm.
+		\item Tồn tại một số cộng với chính nó bằng $0$.
+		\item $2022$ là hợp số.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Đúng vì $\pi\approx 3{,}1416<3{,}333\ldots=\dfrac{10}{3}$.
+			\item Đúng, phương trình có nghiệm $x=-\dfrac{7}{3}$.
+			\item Đúng, số $0$ thỏa mãn $0+0=0$.
+			\item Đúng vì $2022$ chia hết cho $2$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Xét tính đúng sai của mỗi mệnh đề sau
+	\begin{enumerate}[a)]
+		\item $1993$ chia hết cho $3$.
+		\item $\sqrt{12}$ là một số hữu tỉ.
+		\item $9$ là một số chính phương.
+		\item $|-1997|\leqslant 0$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Sai vì tổng các chữ số $1+9+9+3=22$ không chia hết cho $3$.
+			\item Sai vì $\sqrt{12}=2\sqrt{3}$ là số vô tỉ.
+			\item Đúng vì $9=3^2$.
+			\item Sai vì $|-1997|=1997>0$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Sử dụng thuật ngữ “điều kiện đủ” để phát biểu các định lí sau.
+	\begin{enumerate}[a)]
+		\item Nếu $a$ và $b$ là hai số hữu tỉ thì tổng $a+b$ là số hữu tỉ.
+		\item Nếu hai tam giác bằng nhau thì chúng có diện tích bằng nhau.
+		\item Nếu một số tự nhiên có chữ số tận cùng là chữ số $5$ thì nó chia hết cho $5$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $a$ và $b$ là hai số hữu tỉ là điều kiện đủ để tổng $a+b$ là số hữu tỉ.
+			\item Hai tam giác bằng nhau là điều kiện đủ để chúng có diện tích bằng nhau.
+			\item Một số tự nhiên có chữ số tận cùng là chữ số $5$ là điều kiện đủ để nó chia hết cho $5$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Dùng kí hiệu $\forall$ hoặc $\exists$ để viết các mệnh đề sau và xét tính đúng sai của chúng.
+	\begin{enumerate}[a)]
+		\item Mọi số thực khác $0$ nhân với nghịch đảo của nó bằng $1$.
+		\item Có số tự nhiên mà bình phương của nó bằng $20$.
+		\item Bình phương của mọi số thực đều dương.
+		\item Có ba số tự nhiên khác $0$ sao cho tổng bình phương của hai số bằng bình phương của số còn lại.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item “$\forall x\in\mathbb{R},\ x\ne 0\Rightarrow x\cdot\dfrac{1}{x}=1$”. Mệnh đề đúng.
+			\item “$\exists n\in\mathbb{N},\ n^2=20$”. Mệnh đề sai vì $4^2=16<20<25=5^2$.
+			\item “$\forall x\in\mathbb{R},\ x^2>0$”. Mệnh đề sai vì với $x=0$ thì $x^2=0$.
+			\item “$\exists a,b,c\in\mathbb{N}^*,\ a^2+b^2=c^2$”. Mệnh đề đúng, chẳng hạn $3^2+4^2=5^2$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Lập mệnh đề phủ định của mỗi mệnh đề sau
+	\begin{enumerate}[a)]
+		\item $\forall x\in\mathbb{R},\ |x|\ge x$.
+		\item $\exists x\in\mathbb{R},\ x^2+1=0$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item “$\exists x\in\mathbb{R},\ |x|<x$”.
+			\item “$\forall x\in\mathbb{R},\ x^2+1\ne 0$”.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Lập mệnh đề phủ định của mỗi mệnh đề sau và xét tính đúng sai của mỗi mệnh đề phủ định đó
+	\begin{enumerate}[a)]
+		\item $\forall x\in\mathbb{R},\ x^2\ne 2x-2$.
+		\item $\forall x\in\mathbb{R},\ x^2\le 2x-1$.
+		\item $\exists x\in\mathbb{R},\ x+\dfrac{1}{x}\ge 2$.
+		\item $\exists x\in\mathbb{R},\ x^2-x+1<0$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item “$\exists x\in\mathbb{R},\ x^2=2x-2$”. Ta có $x^2-2x+2=(x-1)^2+1>0$ nên phủ định sai.
+			\item “$\exists x\in\mathbb{R},\ x^2>2x-1$”. Với $x=0$: $0>-1$ đúng nên phủ định đúng.
+			\item “$\forall x\in\mathbb{R},\ x+\dfrac{1}{x}<2$” (với $x\ne 0$). Với $x=1$: $1+1=2$ không nhỏ hơn $2$ nên phủ định sai.
+			\item “$\forall x\in\mathbb{R},\ x^2-x+1\ge 0$”. Vì $x^2-x+1=\left(x-\dfrac{1}{2}\right)^2+\dfrac{3}{4}>0$ nên phủ định đúng.
+		\end{enumerate}
+	}
+\end{bt}
+%==========================================================================
+\subsection{Bài tập trắc nghiệm}
+\cautn
+\begin{ex}
+	Trong các câu sau, câu nào là mệnh đề ?
+	\choice
+	{Các bạn hãy làm bài đi!.}
+	{Các bạn có chăm học không ?.}
+	{An học lớp mấy ?.}
+	{\True Việt Nam là một nước thuộc Châu Á.}
+	\loigiai{Các câu A, B, C là câu cầu khiến hoặc câu hỏi nên không phải là mệnh đề. Câu D là câu khẳng định đúng nên là mệnh đề.}
+\end{ex}
+
+\begin{ex}
+	Trong các câu sau, câu nào là mệnh đề ?
+	\choice
+	{\True $15$ là số nguyên tố.}
+	{$a+b=c$.}
+	{$x^2+x=0$.}
+	{$2n+1$ chia hết cho $3$.}
+	\loigiai{“$15$ là số nguyên tố” là câu khẳng định (sai) nên là mệnh đề. Các câu B, C, D chứa biến, chưa xác định được tính đúng sai nên không phải là mệnh đề.}
+\end{ex}
+
+\begin{ex}
+	Trong các câu sau, câu nào không phải là mệnh đề?
+	\choice
+	{$5+2=8$.}
+	{$2>0$.}
+	{$4-\sqrt{17}>0$.}
+	{\True $5+x=2$.}
+	\loigiai{Câu $5+x=2$ chứa biến $x$, chưa xác định được tính đúng sai nên không phải là mệnh đề. Các câu A, B, C đều là mệnh đề (A sai, B đúng, C sai).}
+\end{ex}
+
+\begin{ex}
+	Câu nào sau đây là một mệnh đề?
+	\choice
+	{Số $150$ có phải là số chẵn không?.}
+	{\True Số $30$ là số chẵn.}
+	{$2x-1$ là số lẻ.}
+	{$x^3+1=0$.}
+	\loigiai{“Số $30$ là số chẵn” là câu khẳng định đúng nên là mệnh đề. A là câu hỏi; C, D chứa biến.}
+\end{ex}
+
+\begin{ex}
+	Định lý có dạng $A\Rightarrow B$ được hiểu như thế nào?
+	\choice
+	{$A$ khi và chỉ khi $B$.}
+	{$B$ suy ra $A$.}
+	{$A$ là điều kiện cần để có $B$.}
+	{\True $A$ là điều kiện đủ để có $B$.}
+	\loigiai{Định lí $A\Rightarrow B$ được phát biểu: “$A$ là điều kiện đủ để có $B$” hoặc “$B$ là điều kiện cần để có $A$”.}
+\end{ex}
+
+\begin{ex}
+	Phủ định của mệnh đề “$5+4=10$” là mệnh đề nào sau đây ?
+	\choice
+	{$5+4<10$.}
+	{$5+4>10$.}
+	{$5+4\le 10$.}
+	{\True $5+4\ne 10$.}
+	\loigiai{Phủ định của quan hệ “$=$” là quan hệ “$\ne$”.}
+\end{ex}
+
+\begin{ex}
+	Phủ định của mệnh đề “$5+\pi>10$” là mệnh đề nào sau đây ?
+	\choice
+	{$5+\pi<10$.}
+	{$5+\pi>10$.}
+	{\True $5+\pi\le 10$.}
+	{$5+\pi\ne 10$.}
+	\loigiai{Phủ định của quan hệ “$>$” là quan hệ “$\le$”.}
+\end{ex}
+
+\begin{ex}
+	Phủ định của mệnh đề “$14$ là số nguyên tố” là mệnh đề nào sau đây?
+	\choice
+	{\True $14$ không phải là số nguyên tố.}
+	{$14$ chia hết cho $2$.}
+	{$14$ không phải là hợp số.}
+	{$14$ chia hết cho $7$.}
+	\loigiai{Phủ định của “$P$” là “không phải $P$”: “$14$ không phải là số nguyên tố”.}
+\end{ex}
+
+\begin{ex}
+	Phủ định của mệnh đề “Dơi là một loài chim” là mệnh đề nào sau đây?
+	\choice
+	{Dơi là một loài có cánh.}
+	{Chim cùng loài với dơi.}
+	{Dơi là một loài ăn trái cây.}
+	{\True Dơi không phải là loài chim.}
+	\loigiai{Phủ định của “Dơi là một loài chim” là “Dơi không phải là loài chim”.}
+\end{ex}
+
+\begin{ex}
+	Trong các mệnh đề sau, mệnh đề nào là mệnh đề sai?
+	\choice
+	{$20$ chia hết cho $5$.}
+	{\True $5$ chia hết cho $20$.}
+	{$20$ là bội số của $5$.}
+	{$5$ là ước số của $20$.}
+	\loigiai{$5$ không chia hết cho $20$ nên mệnh đề B sai; các mệnh đề còn lại đúng vì $20=5\cdot 4$.}
+\end{ex}
+
+\begin{ex}
+	Cho mệnh đề chứa biến $P(x)$: $x^2-3x+2=0$, với $x\in\mathbb{R}$. Tìm mệnh đề đúng trong các mệnh đề sau đây
+	\choice
+	{$P(0)$.}
+	{\True $P(1)$.}
+	{$P(-1)$.}
+	{$P(-2)$.}
+	\loigiai{$x^2-3x+2=0\Leftrightarrow x=1$ hoặc $x=2$. Do đó $P(1)$ đúng.}
+\end{ex}
+
+\begin{ex}
+	Với giá trị nào của $n\in\mathbb{N}$, mệnh đề chứa biến $P(n)$: “$n$ chia hết cho $12$” là đúng?
+	\choice
+	{\True $n=48$.}
+	{$n=4$.}
+	{$n=3$.}
+	{$n=88$.}
+	\loigiai{$48=12\cdot 4$ chia hết cho $12$; $4$, $3$, $88$ đều không chia hết cho $12$.}
+\end{ex}
+
+\begin{ex}
+	Cho mệnh đề chứa biến $P(x)$: “$\sqrt{x}>x$”, với $x\in\mathbb{R}$. Tìm mệnh đề đúng.
+	\choice
+	{$P(0)$.}
+	{$P(1)$.}
+	{\True $P\left(\dfrac{1}{2}\right)$.}
+	{$P(2)$.}
+	\loigiai{$\sqrt{\dfrac{1}{2}}\approx 0{,}707>\dfrac{1}{2}$ nên $P\left(\dfrac{1}{2}\right)$ đúng. Với $x=0$, $x=1$ thì $\sqrt{x}=x$; với $x=2$ thì $\sqrt{2}<2$.}
+\end{ex}
+
+\begin{ex}
+	Xét mệnh đề chứa biến $P(x)$ “$x^2-3x=0$”, với $x\in\mathbb{R}$. Với giá trị nào của $x$ thì $P(x)$ là mệnh đề đúng?
+	\choice
+	{\True $x=0$.}
+	{$x=2$.}
+	{$x=-1$.}
+	{$x=-3$.}
+	\loigiai{$x^2-3x=0\Leftrightarrow x=0$ hoặc $x=3$. Vậy chọn $x=0$.}
+\end{ex}
+
+\begin{ex}
+	Trong các mệnh đề sau, mệnh đề nào là mệnh đề đúng?
+	\choice
+	{Nếu “$33$ là hợp số” thì “$15$ chia hết cho $25$”.}
+	{Nếu “$7$ là số nguyên tố” thì “$8$ là bội số của $3$”.}
+	{\True Nếu “$20$ là hợp số” thì “$24$ chia hết cho $6$”.}
+	{Nếu “$3+9=12$” thì “$4>7$”.}
+	\loigiai{Mệnh đề kéo theo chỉ sai khi giả thiết đúng và kết luận sai. Ở A, B, D giả thiết đúng, kết luận sai nên các mệnh đề đó sai. Ở C giả thiết đúng, kết luận đúng nên mệnh đề đúng.}
+\end{ex}
+
+\begin{ex}
+	Trong các mệnh đề sau, mệnh đề nào có mệnh đề đảo \textbf{sai}?
+	\choice
+	{“Tứ giác là hình bình hành thì có hai cặp cạnh đối song song và bằng nhau”.}
+	{“Tam giác đều thì có ba góc có số đo bằng $60^\circ$”.}
+	{\True “Hai tam giác bằng nhau thì có diện tích bằng nhau”.}
+	{“Một tứ giác có $4$ góc vuông thì tứ giác đó là hình chữ nhật”.}
+	\loigiai{Mệnh đề đảo của C: “Hai tam giác có diện tích bằng nhau thì bằng nhau” là sai. Các mệnh đề đảo của A, B, D đều đúng.}
+\end{ex}
+
+\begin{ex}
+	Mệnh đề “$\exists x\in\mathbb{R}: x^2=3$” khẳng định rằng
+	\choice
+	{Bình phương của mỗi số thực bằng $3$.}
+	{\True Có ít nhất một số thực mà bình phương của nó bằng $3$.}
+	{Chỉ có một số thực bình phương bằng $3$.}
+	{Nếu $x$ là số thực thì $x^2=3$.}
+	\loigiai{Kí hiệu “$\exists$” nghĩa là “có ít nhất một” (tồn tại).}
+\end{ex}
+
+\begin{ex}
+	Tìm mệnh đề phủ định của mệnh đề $P$: “$\forall x\in\mathbb{N},\ x^2+x-1>0$”.
+	\choice
+	{$\overline{P}$: “$\exists x\in\mathbb{N},\ x^2+x-1>0$”.}
+	{$\overline{P}$: “$\forall x\in\mathbb{N},\ x^2+x-1>0$”.}
+	{\True $\overline{P}$: “$\exists x\in\mathbb{N},\ x^2+x-1\le 0$”.}
+	{$\overline{P}$: “$\forall x\in\mathbb{N},\ x^2+x-1\le 0$”.}
+	\loigiai{“$\forall$” đổi thành “$\exists$”, “$>$” đổi thành “$\le$”.}
+\end{ex}
+
+\begin{ex}
+	Xét mệnh đề $P$: “$\exists x\in\mathbb{R}: 2x-3<0$”. Mệnh đề phủ định của mệnh đề $P$ là
+	\choice
+	{“$\forall x\in\mathbb{R}: 2x-3\le 0$”.}
+	{“$\exists x\in\mathbb{R}: 2x-3>0$”.}
+	{\True “$\forall x\in\mathbb{R}: 2x-3\ge 0$”.}
+	{“$\forall x\in\mathbb{R}: 2x-3\le 0$”.}
+	\loigiai{“$\exists$” đổi thành “$\forall$”, “$<$” đổi thành “$\ge$”.\\
+		\textbf{Ghi chú:} Trong bản gốc, phương án A và D trùng nhau.}
+\end{ex}
+
+\begin{ex}
+	Tìm mệnh đề \textbf{sai}.
+	\choice
+	{$\forall x\in\mathbb{R},\ x^2+2x+3>0$.}
+	{\True $\forall x\in\mathbb{R},\ x^2\ge x$.}
+	{$\exists x\in\mathbb{R},\ x^2+5x+6=0$.}
+	{$\exists x\in\mathbb{R},\ x<\dfrac{1}{x}$.}
+	\loigiai{Với $x=\dfrac{1}{2}$ thì $x^2=\dfrac{1}{4}<\dfrac{1}{2}=x$ nên B sai.\\
+		A đúng vì $x^2+2x+3=(x+1)^2+2>0$; C đúng ($x=-2$); D đúng ($x=\dfrac{1}{2}<2$).}
+\end{ex}
+
+\begin{ex}
+	Tìm mệnh đề đúng.
+	\choice
+	{$\exists x\in\mathbb{R},\ x^2+3=0$.}
+	{$\exists x\in\mathbb{R},\ x^4+3x^2+2=0$.}
+	{\True $\forall x\in\mathbb{N},\ (2x+1)^2-1$ chia hết cho $4$.}
+	{$\forall x\in\mathbb{Z},\ x^5>x^2$.}
+	\loigiai{$(2x+1)^2-1=4x^2+4x=4x(x+1)$ chia hết cho $4$ nên C đúng.\\
+		A, B sai vì $x^2+3>0$, $x^4+3x^2+2>0$; D sai với $x=0$.}
+\end{ex}
+
+\begin{ex}
+	Mệnh đề nào sau đây sai?
+	\choice
+	{$\forall n\in\mathbb{N},\ n\le 2n$.}
+	{\True $\forall x\in\mathbb{R},\ x^2>0$.}
+	{$\exists n\in\mathbb{N},\ n^2=n$.}
+	{$\exists x\in\mathbb{R},\ x>x^2$.}
+	\loigiai{Với $x=0$ thì $x^2=0$ nên B sai. A đúng; C đúng ($n=1$); D đúng ($x=\dfrac{1}{2}$).}
+\end{ex}
+
+\begin{ex}
+	Cho các mệnh đề
+	\begin{center}
+		\begin{tabular}{ll}
+			\textcircled{\footnotesize 1} $X$: “$\forall x\in\mathbb{R},\ x^2-2x+3>0$” & \textcircled{\footnotesize 2} $Y$: “$\exists x\in\mathbb{R},\ x^2-4=0$”\\
+			\textcircled{\footnotesize 3} $P$: “$\exists x\in\mathbb{R},\ x^2+2=0$” & \textcircled{\footnotesize 4} $Q$: “$\forall x\in\mathbb{R},\ x>0$”
+		\end{tabular}
+	\end{center}
+	Các mệnh đề đúng là
+	\choice
+	{$X$, $P$.}
+	{$Y$, $Q$.}
+	{\True $X$, $Y$.}
+	{$P$, $Q$.}
+	\loigiai{$X$ đúng vì $x^2-2x+3=(x-1)^2+2>0$; $Y$ đúng ($x=2$); $P$ sai vì $x^2+2>0$; $Q$ sai ($x=-1$).}
+\end{ex}
+
+\begin{ex}
+	Trong các mệnh đề sau mệnh đề nào đúng ?
+	\choice
+	{$\exists n\in\mathbb{N},\ n^3-n$ không chia hết cho $3$.}
+	{$\forall x\in\mathbb{R},\ x<3\Rightarrow x^2<9$.}
+	{$\exists m\in\mathbb{Z},\ m^2+m+1$ là một số chẵn.}
+	{\True $\forall x\in\mathbb{Z},\ \dfrac{2x^3-6x^2+x-3}{2x^2+1}\in\mathbb{Z}$.}
+	\loigiai{$\dfrac{2x^3-6x^2+x-3}{2x^2+1}=\dfrac{(x-3)\left(2x^2+1\right)}{2x^2+1}=x-3\in\mathbb{Z}$ nên D đúng.\\
+		A sai vì $n^3-n=(n-1)n(n+1)$ luôn chia hết cho $3$; B sai ($x=-4$); C sai vì $m^2+m=m(m+1)$ chẵn nên $m^2+m+1$ lẻ.}
+\end{ex}
+
+\begin{ex}
+	Mệnh đề nào sau đây đúng?
+	\choice
+	{$\forall n\in\mathbb{N}: n(n+1)$ là số chính phương.}
+	{$\forall n\in\mathbb{N}: n(n+1)$ là số lẻ.}
+	{$\forall n\in\mathbb{N}: n(n+1)(n+2)$ là số lẻ.}
+	{\True $\forall n\in\mathbb{N}: n(n+1)(n+2)$ chia hết cho $6$.}
+	\loigiai{Tích ba số tự nhiên liên tiếp chia hết cho $2$ và $3$ nên chia hết cho $6$. A sai ($n=1$: $2$); B, C sai vì các tích đó luôn chẵn.}
+\end{ex}
+
+\cauds
+\begin{ex}
+	Cho $a$, $b$ là hai số tự nhiên. Xét tính đúng sai của các mệnh đề sau:
+	\choiceTF
+	{\True Nếu $a$, $b$ là các số lẻ thì $ab$ lẻ.}
+	{\True Nếu $a$ và $b$ lẻ thì $a+b$ chẵn.}
+	{Nếu $a$ chẵn và $b$ lẻ thì $ab$ lẻ.}
+	{\True Nếu $a^2$ lẻ thì $a$ lẻ.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $a=2k+1$, $b=2l+1$ thì $ab=2(2kl+k+l)+1$ lẻ. Khẳng định đúng.
+			\itemch $a+b=2(k+l+1)$ chẵn. Khẳng định đúng.
+			\itemch $a$ chẵn thì $ab$ chẵn. Khẳng định sai.
+			\itemch Nếu $a$ chẵn thì $a^2$ chẵn; do đó $a^2$ lẻ thì $a$ lẻ. Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hai mệnh đề $P$: “Hai tam giác bằng nhau” và $Q$: “Hai tam giác có diện tích bằng nhau”. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Mệnh đề $P\Rightarrow Q$ là “Nếu hai tam giác bằng nhau thì chúng có diện tích bằng nhau”.}
+	{\True Mệnh đề $Q\Rightarrow P$ là “Nếu hai tam giác có diện tích bằng nhau thì hai tam giác đó bằng nhau”.}
+	{Mệnh đề $Q\Rightarrow P$ là mệnh đề đúng.}
+	{Mệnh đề $P\Rightarrow Q$ là mệnh đề sai.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Phát biểu đúng dạng “Nếu $P$ thì $Q$”. Khẳng định đúng.
+			\itemch Phát biểu đúng dạng “Nếu $Q$ thì $P$”. Khẳng định đúng.
+			\itemch Hai tam giác có diện tích bằng nhau chưa chắc bằng nhau nên $Q\Rightarrow P$ sai. Khẳng định sai.
+			\itemch $P\Rightarrow Q$ là mệnh đề đúng. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho mệnh đề chứa biến $P(x)$: $x^2-7x+6=0$, với $x\in\mathbb{R}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $P(1)$ là mệnh đề đúng.}
+	{$P(0)$ là mệnh đề đúng.}
+	{$\forall x\in\mathbb{R},\ P(x)$ là mệnh đề đúng.}
+	{\True $\exists x\in\mathbb{R},\ P(x)$ là mệnh đề đúng.}
+	\loigiai{
+		$x^2-7x+6=0\Leftrightarrow x=1$ hoặc $x=6$.
+		\begin{itemchoice}
+			\itemch $1-7+6=0$ nên $P(1)$ đúng. Khẳng định đúng.
+			\itemch $0-0+6=6\ne 0$ nên $P(0)$ sai. Khẳng định sai.
+			\itemch $P(0)$ sai nên “$\forall x\in\mathbb{R},\ P(x)$” sai. Khẳng định sai.
+			\itemch $x=1$ làm $P(x)$ đúng. Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho mệnh đề chứa biến $P(x)$: $x^2>x$, với $x\in\mathbb{R}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$P(2)$ là mệnh đề sai.}
+	{\True $P(0)$ là mệnh đề sai.}
+	{\True $\exists x\in\mathbb{R},\ P(x)$ là mệnh đề đúng.}
+	{$\forall x\in\mathbb{R},\ P(x)$ là mệnh đề đúng.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $4>2$ nên $P(2)$ đúng. Khẳng định sai.
+			\itemch $0>0$ sai nên $P(0)$ là mệnh đề sai. Khẳng định đúng.
+			\itemch $x=2$ làm $P(x)$ đúng. Khẳng định đúng.
+			\itemch $P(0)$ sai nên “$\forall x\in\mathbb{R},\ P(x)$” sai. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho mệnh đề chứa biến $P(x)$: $x^2+2x+3>0$, với $x\in\mathbb{R}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$P(-2)$ là mệnh đề sai.}
+	{\True $P(2)$ là mệnh đề đúng.}
+	{\True $\exists x\in\mathbb{R},\ P(x)$ là mệnh đề đúng.}
+	{\True $\forall x\in\mathbb{R},\ P(x)$ là mệnh đề đúng.}
+	\loigiai{
+		Ta có $x^2+2x+3=(x+1)^2+2>0$ với mọi $x\in\mathbb{R}$.
+		\begin{itemchoice}
+			\itemch $P(-2)$: $4-4+3=3>0$ là mệnh đề đúng. Khẳng định sai.
+			\itemch $P(2)$: $4+4+3=11>0$ đúng. Khẳng định đúng.
+			\itemch Khẳng định đúng.
+			\itemch Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%==========================================================================
+\section{Tập hợp}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+%==========================================================================
+\subsection{Tóm tắt lý thuyết}
+%--------------------------------------------------------------------------
+\subsubsection{Nhắc lại về tập hợp}
+\begin{kn}
+	\textbf{Tập hợp}
+	\begin{itemize}
+		\item Khi muốn mô tả các đối tượng (phần tử) có chung một tính chất gì đó thì ta xây dựng khái niệm tập hợp.
+		\begin{itemize}
+			\item Người ta thường dùng chữ cái in hoa $A$, $B$, $\cdots$ để kí hiệu tập hợp.
+			\item Để chỉ $a$ thuộc tập hợp $A$, ta viết $a\in A$; để chỉ $a$ không thuộc tập hợp $A$, ta viết $a\notin A$.
+			\item Số phần tử của tập $A$ được kí hiệu là $n(A)$.
+		\end{itemize}
+		\item Cách xác định tập hợp:
+		\begin{itemize}
+			\item Liệt kê các phần tử: viết các phần tử của tập hợp trong hai dấu móc $\{\ldots\}$.
+			\item Chỉ ra tính chất đăc trưng cho các phần tử của tập hợp.
+		\end{itemize}
+		\item Tập rỗng: là tập hợp không chứa phần tử nào, kí hiệu $\varnothing$.
+	\end{itemize}
+\end{kn}
+\begin{note}
+	\textbf{Các tập hợp số}
+	\begin{center}
+		\begin{tabular}{lll}
+			\textcircled{\footnotesize 1} Tập số tự nhiên $\mathbb{N}$. & \textcircled{\footnotesize 2} Tập số nguyên $\mathbb{Z}$. & \textcircled{\footnotesize 3} Tập số hữu tỉ $\mathbb{Q}$.\\
+			\textcircled{\footnotesize 4} Tập số vô tỉ $\mathbb{I}$. & \textcircled{\footnotesize 5} Tập số thực $\mathbb{R}$. & \textcircled{\footnotesize 6} Tập $\mathbb{N}^*$ ta bỏ số $0$.
+		\end{tabular}
+	\end{center}
+\end{note}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Điền kí hiệu $\in$ hoặc $\notin$ thích hợp vào chỗ trống:
+	\[\text{a) } -3\ \ldots\ \mathbb{N};\qquad \text{b) } -3\ \ldots\ \mathbb{Z};\qquad \text{c) } \dfrac{2}{3}\ \ldots\ \mathbb{Q};\qquad \text{d) } \sqrt{2}\ \ldots\ \mathbb{Q};\qquad \text{e) } \sqrt{2}\ \ldots\ \mathbb{R}.\]
+	\loigiai{
+		a) $-3\notin\mathbb{N}$;\quad b) $-3\in\mathbb{Z}$;\quad c) $\dfrac{2}{3}\in\mathbb{Q}$;\quad d) $\sqrt{2}\notin\mathbb{Q}$ (vì $\sqrt{2}$ là số vô tỉ);\quad e) $\sqrt{2}\in\mathbb{R}$.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\subsubsection{Tập con và hai tập hợp bằng nhau}
+Cho hai tập hợp $A$ và $B$
+\begin{dn}
+	\immini{
+		\textbf{Tập hợp con:} Nếu mọi phần tử của $A$ đều nằm trong $B$ thì ta nói tập $A$ là con của tập $B$, nghĩa là
+		\[A\subset B\Leftrightarrow(\forall x: x\in A\Rightarrow x\in B)\]
+		\begin{itemize}
+			\item Các tính chất:
+			\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+				\item $A\subset A,\ \forall A$.
+				\item $\varnothing\subset A,\ \forall A$.
+				\item $A\subset B$, và $B\subset C$ suy ra $A\subset C$.
+			\end{enumerate}
+			\item Nếu $A$ không phải tập con của $B$ thì ta kí hiệu $A\not\subset B$.
+			\item Nếu $A\subset B$ hoặc $B\subset A$ thì ta nói $A$ và $B$ có quan hệ bao hàm.
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[font=\small]
+			\draw[fill=cyan!10] (0,0) ellipse (1.7 and 1.1);
+			\draw[fill=orange!30] (-0.35,-0.05) ellipse (0.8 and 0.55);
+			\node at (-0.35,-0.05) {$A$};
+			\node at (1.05,0.35) {$B$};
+			\node[below,font=\footnotesize] at (0,-1.15) {Biểu đồ Ven minh họa $A\subset B$};
+		\end{tikzpicture}
+	}
+	\textbf{Mối quan hệ giữa các tập hợp số:} \textcircled{\footnotesize 1} $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$.\qquad \textcircled{\footnotesize 2} $\mathbb{Q}\cup\mathbb{I}=\mathbb{R}$.
+\end{dn}
+\begin{dn}
+	\textbf{Tập hợp bằng nhau:} $A=B\Leftrightarrow A\subset B$ và $B\subset A\Leftrightarrow(\forall x: x\in A\Leftrightarrow x\in B)$.
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho $A=\{x\in\mathbb{N}\mid x\text{ là ước của }6\}$, $B=\{1;2;3;6\}$ và $C=\{x\in\mathbb{N}\mid x\text{ là ước của }12\}$. Chứng tỏ rằng $A=B$ và $A\subset C$.
+	\loigiai{
+		Các ước tự nhiên của $6$ là $1;2;3;6$ nên $A=\{1;2;3;6\}=B$.\\
+		Các ước tự nhiên của $12$ là $1;2;3;4;6;12$ nên $C=\{1;2;3;4;6;12\}$. Mọi phần tử của $A$ đều thuộc $C$ nên $A\subset C$ (nhưng $C\not\subset A$ vì $4\in C$, $4\notin A$).
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\subsubsection{Một số tập con của tập hợp số thực}
+\khung{
+	\begin{tabular}{p{0.46\linewidth}p{0.46\linewidth}}
+		\textcircled{\footnotesize 1} Khoảng $(a;b)=\{x\in\mathbb{R}\mid a<x<b\}$. & \textcircled{\footnotesize 2} Đoạn $[a;b]=\{x\in\mathbb{R}\mid a\le x\le b\}$.\\
+		\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$a$};
+	\node[inner sep=0pt] at (4,0.02) {\large $)$};
+	\node[below=3pt] at (4,0) {$b$};
+\end{tikzpicture} & \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $[$};
+	\node[below=3pt] at (1.5,0) {$a$};
+	\node[inner sep=0pt] at (4,0.02) {\large $]$};
+	\node[below=3pt] at (4,0) {$b$};
+\end{tikzpicture}\\[2mm]
+		\textcircled{\footnotesize 3} Khoảng $(a;+\infty)=\{x\in\mathbb{R}\mid x>a\}$. & \textcircled{\footnotesize 4} Nửa khoảng $[a;+\infty)=\{x\in\mathbb{R}\mid x\ge a\}$.\\
+		\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$a$};
+	\node[above] at (5.1,0) {$+\infty$};
+\end{tikzpicture} & \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $[$};
+	\node[below=3pt] at (1.5,0) {$a$};
+	\node[above] at (5.1,0) {$+\infty$};
+\end{tikzpicture}\\[2mm]
+		\textcircled{\footnotesize 5} Khoảng $(-\infty;b)=\{x\in\mathbb{R}\mid x<b\}$. & \textcircled{\footnotesize 6} Nửa khoảng $(-\infty;b]=\{x\in\mathbb{R}\mid x\le b\}$.\\
+		\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (3.5,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[above] at (0.4,0) {$-\infty$};
+	\node[inner sep=0pt] at (3.5,0.02) {\large $)$};
+	\node[below=3pt] at (3.5,0) {$b$};
+\end{tikzpicture} & \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (3.5,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[above] at (0.4,0) {$-\infty$};
+	\node[inner sep=0pt] at (3.5,0.02) {\large $]$};
+	\node[below=3pt] at (3.5,0) {$b$};
+\end{tikzpicture}\\[2mm]
+		\textcircled{\footnotesize 7} Nửa khoảng $[a;b)=\{x\in\mathbb{R}\mid a\le x<b\}$. & \textcircled{\footnotesize 8} Nửa khoảng $(a;b]=\{x\in\mathbb{R}\mid a<x\le b\}$.\\
+		\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $[$};
+	\node[below=3pt] at (1.5,0) {$a$};
+	\node[inner sep=0pt] at (4,0.02) {\large $)$};
+	\node[below=3pt] at (4,0) {$b$};
+\end{tikzpicture} & \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$a$};
+	\node[inner sep=0pt] at (4,0.02) {\large $]$};
+	\node[below=3pt] at (4,0) {$b$};
+\end{tikzpicture}
+	\end{tabular}
+}
+%==========================================================================
+\subsection{Rèn luyện kĩ năng giải toán}
+%--------------------------------------------------------------------------
+\begin{dang}{Xác định tập hợp}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}\textbf{Liệt kê phần tử:} giải điều kiện (phương trình, bất phương trình\ldots) rồi chọn các giá trị thuộc tập nền ($\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$\ldots); mỗi phần tử chỉ viết một lần.
+	\begin{itemize}
+		\item \textbf{Nêu tính chất đặc trưng:} tìm quy luật chung của các phần tử rồi viết dạng $\{x\in X\mid P(x)\}$.
+		\item \textbf{Tập rỗng:} tập hợp xác định bởi điều kiện vô nghiệm trên tập nền.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho $D=\{n\in\mathbb{N}\mid n\text{ là số nguyên tố, } 5<n<20\}$.
+	\begin{enumerate}[a)]
+		\item Viết tập hợp $D$ bằng cách liệt kê các phần tử. Tập hợp $D$ có bao nhiêu phần tử?
+		\item Dùng kí hiệu $\in$, $\notin$ để viết câu trả lời cho câu hỏi sau: Trong các số $5$; $12$; $17$; $18$, số nào thuộc tập $D$, số nào không thuộc tập $D$?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $D=\{7;11;13;17;19\}$. Tập hợp $D$ có $5$ phần tử.
+			\item $5\notin D$;\quad $12\notin D$;\quad $17\in D$;\quad $18\notin D$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Viết mỗi tập hợp sau bằng cách liệt kê các phần tử.
+	\begin{enumerate}[a)]
+		\item $A=\left\{x\in\mathbb{R}\mid\left(2x-x^2\right)(3x-2)=0\right\}$.
+		\item $B=\left\{x\in\mathbb{Z}\mid 2x^3-3x^2-5x=0\right\}$.
+		\item $C=\left\{x\in\mathbb{Z}\mid 2x^2-75x-77=0\right\}$.
+		\item $D=\left\{x\in\mathbb{R}\mid\left(x^2-x-2\right)\left(x^2-9\right)=0\right\}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\left(2x-x^2\right)(3x-2)=0\Leftrightarrow x(2-x)(3x-2)=0\Leftrightarrow x\in\left\{0;2;\dfrac{2}{3}\right\}$. Vậy $A=\left\{0;\dfrac{2}{3};2\right\}$.
+			\item $2x^3-3x^2-5x=0\Leftrightarrow x(x+1)(2x-5)=0\Leftrightarrow x\in\left\{0;-1;\dfrac{5}{2}\right\}$. Vì $x\in\mathbb{Z}$ nên $B=\{-1;0\}$.
+			\item $2x^2-75x-77=0\Leftrightarrow(x+1)(2x-77)=0\Leftrightarrow x=-1$ hoặc $x=\dfrac{77}{2}$. Vì $x\in\mathbb{Z}$ nên $C=\{-1\}$.
+			\item $x^2-x-2=0\Leftrightarrow x=-1$ hoặc $x=2$; $x^2-9=0\Leftrightarrow x=\pm 3$. Vậy $D=\{-3;-1;2;3\}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Viết mỗi tập hợp sau bằng cách liệt kê các phần tử.
+	\begin{enumerate}[a)]
+		\item $A=\left\{n\in\mathbb{N}^*\mid 3<n^2<30\right\}$.
+		\item $B=\{n\in\mathbb{Z}\mid |n|<3\}$.
+		\item $C=\{x\mid x=3k\text{ với } k\in\mathbb{Z}\text{ và } -4<x<12\}$.
+		\item $A=\left\{n^2+3\mid n\in\mathbb{N}\text{ và } n<5\right\}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $3<n^2<30$ với $n\in\mathbb{N}^*$ ta được $n\in\{2;3;4;5\}$. Vậy $A=\{2;3;4;5\}$.
+			\item $|n|<3\Leftrightarrow -3<n<3$. Vậy $B=\{-2;-1;0;1;2\}$.
+			\item $-4<3k<12\Leftrightarrow -\dfrac{4}{3}<k<4$, $k\in\mathbb{Z}$ nên $k\in\{-1;0;1;2;3\}$. Vậy $C=\{-3;0;3;6;9\}$.
+			\item $n\in\{0;1;2;3;4\}$ cho $n^2+3$ lần lượt là $3;4;7;12;19$. Vậy $A=\{3;4;7;12;19\}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Viết mỗi tập hợp sau bằng cách nêu tính chất đặc trưng.
+	\begin{enumerate}[a)]
+		\item $A=\{2;3;5;7\}$.
+		\item $B=\{-3;-2;-1;0;1;2;3\}$.
+		\item $C=\{-5;0;5;10\}$.
+		\item $D=\{1;2;3;4;6;9;12;18;36\}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\{n\in\mathbb{N}\mid n\text{ là số nguyên tố, } n<10\}$.
+			\item $B=\{n\in\mathbb{Z}\mid |n|\le 3\}$.
+			\item $C=\{x\mid x=5k,\ k\in\mathbb{Z},\ -1\le k\le 2\}$.
+			\item $D=\{n\in\mathbb{N}\mid n\text{ là ước của } 36\}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Trong các tập hợp sau, tập hợp nào rỗng?
+	\begin{enumerate}[a)]
+		\item $A=\left\{x\in\mathbb{R}\mid x^2-x+1=0\right\}$.
+		\item $B=\left\{x\in\mathbb{Q}\mid x^2-4x+2=0\right\}$.
+		\item $C=\left\{x\in\mathbb{Z}\mid 6x^2-7x+1=0\right\}$.
+		\item $D=\{x\in\mathbb{Z}\mid |x|<1\}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $x^2-x+1=\left(x-\dfrac{1}{2}\right)^2+\dfrac{3}{4}>0$ nên phương trình vô nghiệm; $A=\varnothing$.
+			\item $x^2-4x+2=0\Leftrightarrow x=2\pm\sqrt{2}\notin\mathbb{Q}$; $B=\varnothing$.
+			\item $6x^2-7x+1=0\Leftrightarrow x=1$ hoặc $x=\dfrac{1}{6}$; $C=\{1\}\ne\varnothing$.
+			\item $|x|<1$, $x\in\mathbb{Z}$ nên $x=0$; $D=\{0\}\ne\varnothing$.
+		\end{enumerate}
+		Vậy các tập hợp rỗng là $A$ và $B$.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Xác định tập hợp con. Hai tập hợp bằng nhau}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}Cho tập hợp $A$ gồm $n$ phần tử.
+	\begin{enumerate}[label=\textcircled{\footnotesize\arabic*}]
+		\item Khi liệt kê tất cả các tập con của $A$, ta liệt kê đầy đủ theo thứ tự:\\
+		$\varnothing$; tập $1$ phần tử; tập $2$ phần tử; tập $3$ phần tử;\ldots; $A$.
+		\item Số tập con của $A$ là $2^n$.
+		\item Số tập con gồm $k$ phần tử của $A$ là $\mathrm{C}_n^k$ (dùng để kiểm tra kết quả bằng máy tính).
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	Cho tập hợp $A=\{2;3;4\}$ và $B=\{2;3;4;5;6\}$.
+	\begin{enumerate}[a)]
+		\item Xác định tất cả tập con có hai phần tử của $A$.
+		\item Xác định tất cả tập con có ít hơn hai phần tử của $A$.
+		\item Tập $A$ có tất cả bao nhiêu tập con?
+		\item Xác định tất cả các tập $X$ thỏa $A\subset X\subset B$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\{2;3\}$, $\{2;4\}$, $\{3;4\}$.
+			\item $\varnothing$, $\{2\}$, $\{3\}$, $\{4\}$.
+			\item $A$ có $3$ phần tử nên có $2^3=8$ tập con.
+			\item $X$ gồm các phần tử $2;3;4$ và có thể thêm một số phần tử của $\{5;6\}$:
+			\[X\in\big\{\{2;3;4\};\ \{2;3;4;5\};\ \{2;3;4;6\};\ \{2;3;4;5;6\}\big\}.\]
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Hãy chỉ ra các quan hệ bao hàm giữa các tập hợp sau và vẽ biểu đồ Ven để biểu diễn các quan hệ đó:
+	\begin{center}
+		\begin{tabular}{ll}
+			$A=\{x\mid x\text{ là tứ giác}\}$. & $B=\{x\mid x\text{ là hình vuông}\}$;\\
+			$C=\{x\mid x\text{ là hình chữ nhật}\}$ & $D=\{x\mid x\text{ là hình bình hành}\}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		Hình vuông là hình chữ nhật, hình chữ nhật là hình bình hành, hình bình hành là tứ giác. Do đó
+		\[B\subset C\subset D\subset A.\]
+		\begin{center}
+			\begin{tikzpicture}[font=\small]
+				\draw[fill=cyan!8] (0,0) ellipse (3.2 and 1.7);
+				\draw[fill=green!10] (0.5,-0.1) ellipse (2.4 and 1.3);
+				\draw[fill=orange!15] (0.95,-0.15) ellipse (1.6 and 0.9);
+				\draw[fill=magenta!20] (1.3,-0.2) ellipse (0.8 and 0.5);
+				\node at (-2.5,0.2) {$A$};
+				\node at (-1.45,0.1) {$D$};
+				\node at (-0.25,0) {$C$};
+				\node at (1.3,-0.2) {$B$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai tập hợp $A=\{a;b;c;d;e\}$ và $B=\{a;c;e;f\}$. Tìm tất cả các tập hợp $X$ sao cho $X\subset A$ và $X\subset B$.
+	\loigiai{
+		$X\subset A$ và $X\subset B$ khi và chỉ khi $X$ chỉ chứa các phần tử chung của $A$ và $B$, tức là $X\subset\{a;c;e\}$. Các tập $X$ là
+		\[\varnothing;\ \{a\};\ \{c\};\ \{e\};\ \{a;c\};\ \{a;e\};\ \{c;e\};\ \{a;c;e\}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai tập hợp $A=\{1;a;5\}$, $B=\{a+2;3;b\}$ với $a$, $b$ là các số thực. Biết rằng $A=B$, hãy xác định $a$ và $b$.
+	\loigiai{
+		Vì $A=B$ nên $3\in A$. Do $1\ne 3$, $5\ne 3$ nên $a=3$. Khi đó $A=\{1;3;5\}$ và $B=\{5;3;b\}$.\\
+		Vì $1\in A=B$ nên $b=1$. Vậy $a=3$, $b=1$.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Các tập con của tập số thực}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Dùng định nghĩa khoảng, đoạn, nửa khoảng: dấu “$<$”, “$>$” ứng với đầu mút không lấy (dấu ngoặc tròn), dấu “$\le$”, “$\ge$” ứng với đầu mút được lấy (dấu ngoặc vuông).
+	\begin{itemize}
+		\item Với $a<b$, $c<d$: $[a;b]\subset[c;d]\Leftrightarrow c\le a$ và $b\le d$.
+		\item Với $k>0$: $|x|\le k\Leftrightarrow -k\le x\le k$; $|x|<k\Leftrightarrow -k<x<k$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Hãy dùng kí hiệu đoạn, khoảng, nửa khoảng để viết lại các tập hợp sau đây:
+	\begin{enumerate}[a)]
+		\item $A=\{x\in\mathbb{R}\mid -1<x<5\}$.
+		\item $B=\{x\in\mathbb{R}\mid -1\le x<5\}$.
+		\item $C=\{x\in\mathbb{R}\mid x\ge 4\}$.
+		\item $D=\{x\in\mathbb{R}\mid x\le -5\}$.
+		\item $E=\{x\in\mathbb{R}\mid x<0\}$.
+		\item $F=\{x\in\mathbb{R}\mid x>3\}$.
+		\item[g)] $E=\{x\in\mathbb{R}\mid |x|\le 4\}$.
+		\item[h)] $F=\{x\in\mathbb{R}\mid |x-1|<9\}$.
+	\end{enumerate}
+	\loigiai{
+		a) $A=(-1;5)$;\quad b) $B=[-1;5)$;\quad c) $C=[4;+\infty)$;\quad d) $D=(-\infty;-5]$;\\
+		e) $E=(-\infty;0)$;\quad f) $F=(3;+\infty)$;\\
+		g) $|x|\le 4\Leftrightarrow -4\le x\le 4$ nên $E=[-4;4]$;\\
+		h) $|x-1|<9\Leftrightarrow -9<x-1<9\Leftrightarrow -8<x<10$ nên $F=(-8;10)$.\\
+		\textbf{Ghi chú:} Bản gốc dùng lại tên $E$, $F$ ở câu g), h).
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai tập hợp $A=[m;m+2]$; $B=[-1;2]$. Tìm tất cả các giá trị thực của tham số $m$ để $A\subset B$.
+	\loigiai{
+		$A\subset B\Leftrightarrow\heva{&m\ge -1\\&m+2\le 2}\Leftrightarrow -1\le m\le 0$.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\tieude{BÀI TẬP TỔNG HỢP TỰ LUYỆN}
+\begin{bt}
+	Liệt kê các phần tử của các tập hợp sau:
+	\begin{enumerate}[a)]
+		\item $A=\{n\in\mathbb{N}\mid n<5\}$.
+		\item $B$ là tập hợp các số tự nhiên lớn hơn $0$ và nhỏ hơn $5$.
+		\item $C=\{x\in\mathbb{R}\mid(x-1)(x+2)=0\}$.
+	\end{enumerate}
+	\loigiai{
+		a) $A=\{0;1;2;3;4\}$;\quad b) $B=\{1;2;3;4\}$;\quad c) $C=\{-2;1\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Viết các tập hợp sau bằng phương pháp liệt kê các phần tử:
+	\begin{enumerate}[a)]
+		\item $A=\left\{x\in\mathbb{Q}\mid\left(x^2-2x+1\right)\left(x^2-5\right)=0\right\}$.
+		\item $B=\left\{x\in\mathbb{N}\mid 5<x^2<40\right\}$.
+		\item $C=\left\{x\in\mathbb{Z}\mid x^2<9\right\}$.
+		\item $D=\{x\in\mathbb{R}\mid |2x+1|=5\}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $(x-1)^2=0\Leftrightarrow x=1$; $x^2=5\Leftrightarrow x=\pm\sqrt{5}\notin\mathbb{Q}$. Vậy $A=\{1\}$.
+			\item $5<x^2<40$, $x\in\mathbb{N}$ nên $x\in\{3;4;5;6\}$. Vậy $B=\{3;4;5;6\}$.
+			\item $x^2<9\Leftrightarrow -3<x<3$. Vậy $C=\{-2;-1;0;1;2\}$.
+			\item $|2x+1|=5\Leftrightarrow 2x+1=\pm 5\Leftrightarrow x=2$ hoặc $x=-3$. Vậy $D=\{-3;2\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Viết các tập hợp sau bằng phương pháp nêu ra tính đặc trưng.
+	\begin{enumerate}[a)]
+		\item $A=\{1,2,3,4,5,6,7,8,9\}$.
+		\item $D=\{1,2,4,8,16,32,64,128,256,512\}$.
+		\item Tập hợp các số chẵn.
+		\item Tập hợp các số lẻ.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\{n\in\mathbb{N}\mid 1\le n\le 9\}$.
+			\item $D=\left\{2^k\mid k\in\mathbb{N},\ k\le 9\right\}$.
+			\item $\{x\mid x=2k,\ k\in\mathbb{Z}\}$.
+			\item $\{x\mid x=2k+1,\ k\in\mathbb{Z}\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho các tập hợp $A=\{1;2;3;4;5\}$ và $B=\{1;3;5;7;9\}$. Hãy tìm tập hợp $M$ có nhiều phần tử nhất thoả mãn $M\subset A$ và $M\subset B$.
+	\loigiai{
+		$M\subset A$ và $M\subset B$ nên $M$ chỉ gồm các phần tử chung của $A$ và $B$. Tập $M$ có nhiều phần tử nhất là $M=\{1;3;5\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Hãy xét quan hệ bao hàm các tập hợp sau:\\
+	$A$ là tập hợp các tam giác.\\
+	$B$ là tập hợp các tam giác đều.\\
+	$C$ là tập hợp các tam giác cân.
+	\loigiai{
+		Tam giác đều là tam giác cân, tam giác cân là tam giác nên $B\subset C\subset A$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tập $X=\{1;2;3;4;5;6;7\}$.
+	\begin{enumerate}[a)]
+		\item Hãy tìm tất cả các tập con của $X$ có chứa các phần tử $1$, $3$, $5$, $7$.
+		\item Có bao nhiêu tập con của $X$ chứa đúng $2$ phần tử ?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Mỗi tập con cần tìm có dạng $\{1;3;5;7\}\cup Y$ với $Y\subset\{2;4;6\}$. Có $2^3=8$ tập:
+			\[\{1;3;5;7\},\ \{1;2;3;5;7\},\ \{1;3;4;5;7\},\ \{1;3;5;6;7\},\]
+			\[\{1;2;3;4;5;7\},\ \{1;2;3;5;6;7\},\ \{1;3;4;5;6;7\},\ \{1;2;3;4;5;6;7\}.\]
+			\item Số tập con có đúng $2$ phần tử là $\mathrm{C}_7^2=21$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hai tập hợp $A=\{1;2;a\}$ và $B=\left\{1;a^2\right\}$. Tìm tất cả các giá trị của $a$ sao cho $B\subset A$.
+	\loigiai{
+		Để $A$ có $3$ phần tử phân biệt và $B$ có $2$ phần tử phân biệt, ta cần $a\ne 1$, $a\ne 2$, $a^2\ne 1$, tức là $a\notin\{-1;1;2\}$.\\
+		\textit{Giả thiết: các phần tử được viết trong mỗi tập hợp là phân biệt.}\\
+		$B\subset A\Leftrightarrow a^2\in A\Leftrightarrow a^2=2$ hoặc $a^2=a$ (loại $a^2=1$).
+		\begin{itemize}
+			\item $a^2=2\Leftrightarrow a=\pm\sqrt{2}$ (thỏa mãn).
+			\item $a^2=a\Leftrightarrow a=0$ hoặc $a=1$; chọn $a=0$.
+		\end{itemize}
+		Vậy $a\in\left\{-\sqrt{2};0;\sqrt{2}\right\}$.\\
+		\textbf{Ghi chú:} Nếu chấp nhận viết lặp phần tử thì $a=-1$ ($B=\{1\}\subset A$) và $a=1$ cũng thỏa mãn.
+	}
+\end{bt}
+
+\begin{bt}
+	Tìm tất cả các giá trị nguyên của tham số $m$ để tập hợp $(1;m)$ chứa đúng $2$ số nguyên dương.
+	\loigiai{
+		Các số nguyên dương thuộc $(1;m)$ bắt đầu từ $2$. Tập chứa đúng hai số nguyên dương là $2$ và $3$ khi $3<m\le 4$. Vì $m$ nguyên nên $m=4$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hai tập hợp $A=[0;3]$ và $B=[a;a+2]$. Tìm $a$ để $B\subset A$.
+	\loigiai{
+		$B\subset A\Leftrightarrow\heva{&a\ge 0\\&a+2\le 3}\Leftrightarrow 0\le a\le 1$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho ba tập hợp $A=\{2;5\}$, $B=\{5;x\}$ và $C=\{x;y;5\}$. Tìm các giá trị của $x$, $y$ sao cho $A=B=C$.
+	\loigiai{
+		$A=B\Leftrightarrow\{2;5\}=\{5;x\}\Leftrightarrow x=2$.\\
+		Khi đó $C=\{2;y;5\}=\{2;5\}\Leftrightarrow y=2$ hoặc $y=5$.\\
+		Vậy $x=2$ và $y\in\{2;5\}$.\\
+		\textbf{Ghi chú:} Khi đó tập $C$ được viết có phần tử lặp lại; nếu yêu cầu các phần tử viết ra phải phân biệt thì bài toán không có nghiệm.
+	}
+\end{bt}
+%==========================================================================
+\subsection{Bài tập trắc nghiệm}
+\cautn
+\begin{ex}
+	Kí hiệu nào sau đây dùng để viết đúng mệnh đề “$7$ là số tự nhiên”?
+	\choice
+	{$7\subset\mathbb{N}$.}
+	{\True $7\in\mathbb{N}$.}
+	{$7<\mathbb{N}$.}
+	{$7\le\mathbb{N}$.}
+	\loigiai{Quan hệ giữa một phần tử và một tập hợp dùng kí hiệu $\in$: $7\in\mathbb{N}$.}
+\end{ex}
+
+\begin{ex}
+	Kí hiệu nào sau đây dùng để viết đúng mệnh đề “$\sqrt{2}$ không phải là số hữu tỉ”?
+	\choice
+	{$\sqrt{2}\ne\mathbb{Q}$.}
+	{$\sqrt{2}\not\subset\mathbb{Q}$.}
+	{\True $\sqrt{2}\notin\mathbb{Q}$.}
+	{$\sqrt{2}\in\mathbb{Q}$.}
+	\loigiai{“Không thuộc” được kí hiệu là $\notin$: $\sqrt{2}\notin\mathbb{Q}$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\{n\in\mathbb{N}\mid 3\le n\le 10\}$. Dạng liệt kê của tập hợp $A$ là
+	\choice
+	{$A=\{3;4;5;6;7;8;9\}$.}
+	{$A=\{4;5;6;7;8;9;10\}$.}
+	{$A=\{4;5;6;7;8;9\}$.}
+	{\True $A=\{3;4;5;6;7;8;9;10\}$.}
+	\loigiai{Các số tự nhiên từ $3$ đến $10$ (lấy cả hai đầu): $A=\{3;4;5;6;7;8;9;10\}$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\{n\in\mathbb{Z}\mid -2<n\le 5\}$. Tập hợp $A$ bằng tập hợp nào sau đây?
+	\choice
+	{$M=\{-1;0;1;2;3;4\}$.}
+	{$N=\{-1;1;2;3;4;5\}$.}
+	{\True $P=\{-1;0;1;2;3;4;5\}$.}
+	{$Q=\{-2;-1;0;1;2;3;4\}$.}
+	\loigiai{Các số nguyên $n$ thỏa $-2<n\le 5$ là $-1;0;1;2;3;4;5$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $B=\left\{x\in\mathbb{R}\mid x^2-3x-4=0\right\}$. Dùng phương pháp liệt kê phần tử, xác định tập hợp $B$.
+	\choice
+	{$B=\{-1\}$.}
+	{$B=\{4\}$.}
+	{$B=(-1;4)$.}
+	{\True $B=\{-1;4\}$.}
+	\loigiai{$x^2-3x-4=0\Leftrightarrow x=-1$ hoặc $x=4$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\left\{x\in\mathbb{N}\mid x^2+8x+15=0\right\}$. Khẳng định nào sau đây đúng?
+	\choice
+	{$A=\{-3;-5\}$.}
+	{\True $A=\varnothing$.}
+	{$A=\{\varnothing\}$.}
+	{$A=\{0\}$.}
+	\loigiai{$x^2+8x+15=0\Leftrightarrow x=-3$ hoặc $x=-5$, đều không thuộc $\mathbb{N}$. Vậy $A=\varnothing$.}
+\end{ex}
+
+\begin{ex}
+	Tập hợp $Y=\{a\}$ có bao nhiêu tập hợp con?
+	\choice
+	{\True $2$.}
+	{$4$.}
+	{$1$.}
+	{$0$.}
+	\loigiai{Các tập con của $Y$ là $\varnothing$ và $\{a\}$. Có $2^1=2$ tập con.\\
+		\textbf{Ghi chú:} Bảng đáp án Bài 2 của bản gốc thiếu Câu 7.}
+\end{ex}
+
+\begin{ex}
+	Tập hợp $A=\{1;2;3\}$ có bao nhiêu tập con gồm hai phần tử?
+	\choice
+	{$1$.}
+	{$2$.}
+	{\True $3$.}
+	{$4$.}
+	\loigiai{Các tập con hai phần tử: $\{1;2\}$, $\{1;3\}$, $\{2;3\}$ ($\mathrm{C}_3^2=3$).}
+\end{ex}
+
+\begin{ex}
+	Tập hợp $\{a;b;c\}$ có bao nhiêu tập con?
+	\choice
+	{$3$.}
+	{$6$.}
+	{$7$.}
+	{\True $8$.}
+	\loigiai{Tập có $3$ phần tử có $2^3=8$ tập con.}
+\end{ex}
+
+\begin{ex}
+	Trong các tập hợp sau, tập hợp nào bằng tập $\varnothing$?
+	\choice
+	{$A=\left\{n\in\mathbb{N}\mid n^2-1<0\right\}$.}
+	{$B=\{x\in\mathbb{R}\mid 2x+1=0\}$.}
+	{$C=\{n\in\mathbb{Z}\mid -2<n<5\}$.}
+	{\True $D=\left\{x\in\mathbb{R}\mid x^2+2x+2=0\right\}$.}
+	\loigiai{$x^2+2x+2=(x+1)^2+1>0$ nên $D=\varnothing$. Các tập còn lại: $A=\{0\}$, $B=\left\{-\dfrac{1}{2}\right\}$, $C=\{-1;0;1;2;3;4\}$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $B=\{(x;y)\mid x,y\in\mathbb{N}\text{ và } x+y=2\}$. Tập hợp $B$ có bao nhiêu phần tử?
+	\choice
+	{$4$.}
+	{$8$.}
+	{\True $3$.}
+	{$9$.}
+	\loigiai{$B=\{(0;2);(1;1);(2;0)\}$ có $3$ phần tử.}
+\end{ex}
+
+\begin{ex}
+	Có bao nhiêu tập hợp $X$ thoả mãn điều kiện $\{a;b\}\subset X\subset\{a;b;c;d;e\}$?
+	\choice
+	{$2$.}
+	{$4$.}
+	{\True $8$.}
+	{$10$.}
+	\loigiai{$X=\{a;b\}\cup Y$ với $Y\subset\{c;d;e\}$. Có $2^3=8$ tập $X$.}
+\end{ex}
+
+\begin{ex}
+	Ta gọi $H$ là tập hợp các hình bình hành, $V$ là tập hợp tất cả các hình vuông, $N$ là tập hợp tất cả các hình chữ nhật và $T$ là tập hợp tất cả các hình tứ giác. Hãy tìm mệnh đề sai trong các mệnh đề sau:
+	\choice
+	{$H\subset T$.}
+	{$V\subset N$.}
+	{$V\subset H$.}
+	{\True $N\subset V$.}
+	\loigiai{Ta có $V\subset N\subset H\subset T$. Hình chữ nhật chưa chắc là hình vuông nên $N\subset V$ sai.}
+\end{ex}
+
+\begin{ex}
+	Tập hợp $X=[-1;4]$ có bao nhiêu phần tử?
+	\choice
+	{$2$.}
+	{$1$.}
+	{$5$.}
+	{\True Vô số.}
+	\loigiai{Đoạn $[-1;4]$ chứa vô số số thực.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\{x\in\mathbb{R}\mid -1<x\le 4\}$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $A=(-1;4]$.}
+	{$A=\{-1;4\}$.}
+	{$A=(-1;4)$.}
+	{$A=[-1;4]$.}
+	\loigiai{$-1<x\le 4$ ứng với nửa khoảng $(-1;4]$.\\
+		\textbf{Ghi chú:} Trong bản gốc, phương án A của câu này bị in lệch sang Câu 16 (và ngược lại); đã đặt lại đúng vị trí.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $X=\{x\in\mathbb{R}\mid -2\le x\le 5\}$. Khẳng định nào sau đây đúng?
+	\choice
+	{$X=(-2;5)$.}
+	{$X=\{-2;5\}$.}
+	{$X=[-2;5)$.}
+	{\True $X=[-2;5]$.}
+	\loigiai{$-2\le x\le 5$ ứng với đoạn $[-2;5]$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\{x\in\mathbb{R}\mid |x-1|\le 1\}$. Tập $A$ bằng tập nào trong các tập hợp sau?
+	\choice
+	{$(0;1)$.}
+	{$[0;1]$.}
+	{\True $[0;2]$.}
+	{$[-1;2]$.}
+	\loigiai{$|x-1|\le 1\Leftrightarrow -1\le x-1\le 1\Leftrightarrow 0\le x\le 2$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=[-2;1)$. Tập hợp $A$ là tập con của tập hợp nào sau đây?
+	\choice
+	{$B=[-1;2)$.}
+	{\True $C=\{x\in\mathbb{R}\mid -2\le x<1\}$.}
+	{$D=\{x\in\mathbb{Z}\mid -2\le x<1\}$.}
+	{$E=\{x\in\mathbb{N}\mid -2\le x<1\}$.}
+	\loigiai{$C=[-2;1)=A$ nên $A\subset C$. Các tập $D$, $E$ hữu hạn, còn $B$ không chứa $-2$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $X=\{x\in\mathbb{R}\mid x>-1\}$. Tập hợp nào trong các tập hợp sau đây không chứa tập hợp $X$?
+	\choice
+	{\True $A=[-3;7)$.}
+	{$\mathbb{R}$.}
+	{$B=[-3;+\infty)$.}
+	{$C=[-1;+\infty)$.}
+	\loigiai{$X=(-1;+\infty)$. Ta có $8\in X$ nhưng $8\notin[-3;7)$ nên $A$ không chứa $X$. Các tập còn lại đều chứa $X$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $X=[-3;5]$. Biểu diễn tập hợp $X$ trên trục số ta được hình biểu diễn nào trong các hình sau (phần không bị gạch chéo)?
+	\choice
+	{\True \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $[$};
+	\node[below=3pt] at (1.5,0) {$-3$};
+	\node[inner sep=0pt] at (4,0.02) {\large $]$};
+	\node[below=3pt] at (4,0) {$5$};
+\end{tikzpicture}}
+	{\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$-3$};
+	\node[inner sep=0pt] at (4,0.02) {\large $)$};
+	\node[below=3pt] at (4,0) {$5$};
+\end{tikzpicture}}
+	{\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $[$};
+	\node[below=3pt] at (1.5,0) {$-3$};
+	\node[inner sep=0pt] at (4,0.02) {\large $)$};
+	\node[below=3pt] at (4,0) {$5$};
+\end{tikzpicture}}
+	{\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$-3$};
+	\node[inner sep=0pt] at (4,0.02) {\large $]$};
+	\node[below=3pt] at (4,0) {$5$};
+\end{tikzpicture}}
+	\loigiai{Đoạn $[-3;5]$ lấy cả hai đầu mút nên dùng ngoặc vuông ở cả $-3$ và $5$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A$ được biểu diễn trên trục số như sau (phần không bị gạch chéo).
+	\begin{center}
+		\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $[$};
+	\node[below=3pt] at (1.5,0) {$3$};
+	\node[inner sep=0pt] at (4,0.02) {\large $)$};
+	\node[below=3pt] at (4,0) {$5$};
+\end{tikzpicture}
+	\end{center}
+	Khẳng định nào sau đây đúng?
+	\choice
+	{$A=(3;5)$.}
+	{\True $A=[3;5)$.}
+	{$A=[3;5]$.}
+	{$A=(3;5]$.}
+	\loigiai{Ngoặc vuông tại $3$ (lấy $3$), ngoặc tròn tại $5$ (không lấy $5$) nên $A=[3;5)$.}
+\end{ex}
+
+\begin{ex}
+	Cho các số thực $a$, $b$, $c$, $d$ thoả mãn $a<b<c<d$. Hãy chọn mệnh đề \textbf{sai} trong các mệnh đề sau:
+	\choice
+	{\True $(a;c)\subset(c;d)$.}
+	{$(b;c)\subset(b;d)$.}
+	{$(b;c)\subset(a;d)$.}
+	{$(a;c)\subset(a;d)$.}
+	\loigiai{Lấy $x=b\in(a;c)$ nhưng $b\notin(c;d)$ nên A sai.}
+\end{ex}
+
+\begin{ex}
+	Tìm tất cả các giá trị nguyên của tham số $m$ để tập hợp $(1;m)$ chứa đúng $1$ số nguyên dương.
+	\choice
+	{$m=2$.}
+	{$m>2$.}
+	{\True $m=3$.}
+	{$m=4$.}
+	\loigiai{$(1;m)$ chứa đúng một số nguyên dương (là số $2$) khi $2<m\le 3$. Vì $m$ nguyên nên $m=3$.}
+\end{ex}
+
+\begin{ex}
+	Xác định tất cả các giá trị của $m$ sao cho $(m-7;m)\subset(-4;3)$?
+	\choice
+	{$m>3$.}
+	{$m<3$.}
+	{\True $m=3$.}
+	{Không tồn tại $m$.}
+	\loigiai{$(m-7;m)\subset(-4;3)\Leftrightarrow\heva{&m-7\ge -4\\&m\le 3}\Leftrightarrow m=3$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=[1;3]$ và $B=[m;m+1]$. Tìm tất cả các giá trị của tham số $m$ để $B\subset A$.
+	\choice
+	{$m=1$.}
+	{$m=2$.}
+	{$1<m<2$.}
+	{\True $1\leqslant m\leqslant 2$.}
+	\loigiai{$B\subset A\Leftrightarrow\heva{&m\ge 1\\&m+1\le 3}\Leftrightarrow 1\le m\le 2$.}
+\end{ex}
+
+\cauds
+\begin{ex}
+	Cho tập hợp $A=\{n\in\mathbb{Z}\mid -2<n\le 3\}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$-2$ là một phần tử thuộc tập $A$.}
+	{\True Tập $A$ có tất cả $5$ tập con gồm $1$ phần tử.}
+	{\True Tập $A$ có tất cả $5$ tập con gồm $4$ phần tử.}
+	{Tập $A$ có tất cả $16$ tập con.}
+	\loigiai{
+		$A=\{-1;0;1;2;3\}$ có $5$ phần tử.
+		\begin{itemchoice}
+			\itemch $-2\notin A$. Khẳng định sai.
+			\itemch Số tập con $1$ phần tử là $\mathrm{C}_5^1=5$. Khẳng định đúng.
+			\itemch Số tập con $4$ phần tử là $\mathrm{C}_5^4=5$. Khẳng định đúng.
+			\itemch Số tập con là $2^5=32$. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\{n\in\mathbb{N}^*\mid n\le 3\}$ và $B=\{1,2,3,4,5\}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $A=\{1;2;3\}$.}
+	{\True $n(A)+n(B)=8$.}
+	{\True Tập hợp $A$ là con của tập hợp $B$.}
+	{Số các tập $X$ thỏa mãn $A\subset X\subset B$ là $3$ tập.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Khẳng định đúng.
+			\itemch $n(A)+n(B)=3+5=8$. Khẳng định đúng.
+			\itemch Mọi phần tử của $A$ đều thuộc $B$. Khẳng định đúng.
+			\itemch $X=A\cup Y$ với $Y\subset\{4;5\}$ nên có $2^2=4$ tập $X$. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=\left\{x\in\mathbb{Z}\mid x^2<5\right\}$ và $B=\left\{x\in\mathbb{N}\mid(x-1)(x+2)\left(x^3+4x\right)=0\right\}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$n(A)=4$.}
+	{$n(B)=5$.}
+	{\True Tồn tại ít nhất một phần tử thuộc cả hai tập $A$ và $B$.}
+	{Tập hợp $A$ là con của tập hợp $B$.}
+	\loigiai{
+		$A=\{-2;-1;0;1;2\}$. $(x-1)(x+2)x\left(x^2+4\right)=0\Leftrightarrow x\in\{1;-2;0\}$, mà $x\in\mathbb{N}$ nên $B=\{0;1\}$.
+		\begin{itemchoice}
+			\itemch $n(A)=5$. Khẳng định sai.
+			\itemch $n(B)=2$. Khẳng định sai.
+			\itemch $0$ và $1$ thuộc cả hai tập. Khẳng định đúng.
+			\itemch $-2\in A$ nhưng $-2\notin B$. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp số được biểu diễn trên trục số như hai hình bên dưới:
+	\begin{center}
+		\begin{tabular}{cc}
+			\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $[$};
+	\node[below=3pt] at (1.5,0) {$1$};
+	\node[inner sep=0pt] at (4,0.02) {\large $)$};
+	\node[below=3pt] at (4,0) {$6$};
+\end{tikzpicture} & \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $[$};
+	\node[below=3pt] at (1.5,0) {$1$};
+	\node[inner sep=0pt] at (4,0.02) {\large $]$};
+	\node[below=3pt] at (4,0) {$6$};
+\end{tikzpicture}\\
+			Tập hợp $A$ & Tập hợp $B$
+		\end{tabular}
+	\end{center}
+	Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Tập $B=[1;6]$.}
+	{Tập hợp $B$ có $5$ số nguyên.}
+	{Tập $A=\{1;2;3;4;5\}$.}
+	{\True Tập hợp $A$ là con của tập hợp $B$.}
+	\loigiai{
+		Từ hình vẽ: $A=[1;6)$, $B=[1;6]$.
+		\begin{itemchoice}
+			\itemch Khẳng định đúng.
+			\itemch $B$ chứa các số nguyên $1;2;3;4;5;6$ (có $6$ số). Khẳng định sai.
+			\itemch $A=[1;6)$ là nửa khoảng, có vô số phần tử. Khẳng định sai.
+			\itemch $[1;6)\subset[1;6]$. Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=\{x\in\mathbb{R}\mid -1\le x\le 1\}$ và $B=\{m;m+3\}$, với $m\in\mathbb{Z}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{Tập $A=\{-1;0;1\}$.}
+	{\True Biểu diễn trên trục số của tập $A$ là hình bên dưới
+		\begin{center}
+			\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $[$};
+	\node[below=3pt] at (1.5,0) {$-1$};
+	\node[inner sep=0pt] at (4,0.02) {\large $]$};
+	\node[below=3pt] at (4,0) {$1$};
+\end{tikzpicture}
+	\end{center}}
+	{Với $m=-1$ thì $B\subset A$.}
+	{\True Không tồn tại giá trị của $m$ để $A\subset B$.}
+	\loigiai{
+		$A=[-1;1]$.
+		\begin{itemchoice}
+			\itemch $A$ là đoạn $[-1;1]$ có vô số phần tử. Khẳng định sai.
+			\itemch Hình vẽ biểu diễn đúng đoạn $[-1;1]$. Khẳng định đúng.
+			\itemch Với $m=-1$: $B=\{-1;2\}$, mà $2\notin A$. Khẳng định sai.
+			\itemch $B$ có hữu hạn phần tử còn $A$ có vô số phần tử nên $A\not\subset B$ với mọi $m$. Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+%==========================================================================
+\section{Các phép toán trên tập hợp}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+%==========================================================================
+\subsection{Tóm tắt lý thuyết}
+%--------------------------------------------------------------------------
+\subsubsection{Hợp của hai tập hợp}
+\begin{dn}
+	\immini{
+		\begin{itemize}
+			\item $A\cup B=\{x\mid x\in A\text{ hoặc } x\in B\}$.
+			\item Ghi nhớ: Gom hết phần tử của cả hai tập, các phần tử trùng nhau thì ta ghi $1$ lần.
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[font=\small]
+			\fill[orange!40] (0,0) ellipse (1 and 0.7) (1.1,0) ellipse (1 and 0.7);
+			\draw (0,0) ellipse (1 and 0.7) (1.1,0) ellipse (1 and 0.7);
+			\node at (-0.4,0.15) {$A$}; \node at (1.5,0.15) {$B$};
+			\node[below,font=\footnotesize] at (0.55,-0.75) {Biểu đồ Ven minh họa $A\cup B$};
+		\end{tikzpicture}
+	}
+\end{dn}
+%--------------------------------------------------------------------------
+\subsubsection{Giao của hai tập hợp}
+\begin{dn}
+	\immini{
+		\begin{itemize}
+			\item $A\cap B=\{x\mid x\in A\text{ và } x\in B\}$.
+			\item Ghi nhớ: Lấy phần chung của $2$ tập hợp.
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[font=\small]
+			\begin{scope}
+				\clip (0,0) ellipse (1 and 0.7);
+				\fill[orange!40] (1.1,0) ellipse (1 and 0.7);
+			\end{scope}
+			\draw (0,0) ellipse (1 and 0.7) (1.1,0) ellipse (1 and 0.7);
+			\node at (-0.4,0.15) {$A$}; \node at (1.5,0.15) {$B$};
+			\node[below,font=\footnotesize] at (0.55,-0.75) {Biểu đồ Ven minh họa $A\cap B$};
+		\end{tikzpicture}
+	}
+\end{dn}
+%--------------------------------------------------------------------------
+\subsubsection{Hiệu của hai tập hợp, phần bù của tập con}
+\begin{dn}
+	\begin{itemize}
+		\item $A\setminus B=\{x\mid x\in A\text{ và } x\notin B\}$.
+		\item Ghi nhớ: Lấy phần riêng (thuộc A mà không thuộc B)
+		\item Đặc biệt: Nếu $B\subset A$ thì $A\setminus B$ được kí hiệu là \fbox{$C_AB$} (gọi là phần bù của $B$ trong $A$).
+	\end{itemize}
+	\begin{center}
+		\begin{tikzpicture}[font=\small]
+			\fill[orange!40] (0,0) ellipse (1 and 0.7);
+			\fill[white] (1.1,0) ellipse (1 and 0.7);
+			\draw (0,0) ellipse (1 and 0.7) (1.1,0) ellipse (1 and 0.7);
+			\node at (-0.4,0.15) {$A$}; \node at (1.5,0.15) {$B$};
+			\node[below,font=\footnotesize] at (0.55,-0.75) {Biểu đồ Ven minh họa $A\setminus B$};
+			\begin{scope}[xshift=6cm]
+				\fill[orange!40] (0,0) ellipse (1.4 and 0.9);
+				\draw (0,0) ellipse (1.4 and 0.9);
+				\draw[fill=white] (0,0.1) ellipse (0.6 and 0.4);
+				\node at (0,0.1) {$B$}; \node at (1.15,0.65) {$A$}; \node at (0,-0.6) {$C_AB$};
+				\node[below,font=\footnotesize] at (0,-0.95) {Biểu đồ Ven minh họa phần bù của $B$ trong $A$};
+			\end{scope}
+		\end{tikzpicture}
+	\end{center}
+\end{dn}
+%==========================================================================
+\subsection{Rèn luyện kĩ năng giải toán}
+%--------------------------------------------------------------------------
+\begin{dang}{Các phép toán trên tập hợp}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Liệt kê phần tử của mỗi tập (nếu cần), sau đó:
+	\begin{itemize}
+		\item $A\cup B$: gom tất cả phần tử của $A$ và $B$ (phần tử chung ghi một lần).
+		\item $A\cap B$: lấy các phần tử chung; $A\setminus B$: lấy các phần tử thuộc $A$ mà không thuộc $B$.
+		\item $C_EA=E\setminus A$ (với $A\subset E$). Có thể dùng biểu đồ Ven để kiểm tra.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho hai tập hợp $A=\{0;1;2;3;4\}$ và $B=\{2;3;4;5;6\}$. Tìm các tập hợp $A\cup B$, $A\cap B$, $A\setminus B$, $B\setminus A$.
+	\loigiai{
+		$A\cup B=\{0;1;2;3;4;5;6\}$;\quad $A\cap B=\{2;3;4\}$;\quad $A\setminus B=\{0;1\}$;\quad $B\setminus A=\{5;6\}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $A=\{x\in\mathbb{N}\mid x\le 5\}$, $B=\{x\in\mathbb{N}\mid x=3k-1,\ k\in\mathbb{N},\ k\le 3\}$. Xác định tập $A$, $B$, $A\cap B$, $A\cup B$, $A\setminus B$, $B\setminus A$.
+	\loigiai{
+		$A=\{0;1;2;3;4;5\}$.\\
+		Với $k\in\{0;1;2;3\}$ thì $3k-1\in\{-1;2;5;8\}$; vì $x\in\mathbb{N}$ nên $B=\{2;5;8\}$.\\
+		$A\cap B=\{2;5\}$;\quad $A\cup B=\{0;1;2;3;4;5;8\}$;\quad $A\setminus B=\{0;1;3;4\}$;\quad $B\setminus A=\{8\}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tập hợp $E=\{1;2;3;4;5;6;7;8;9\}$ và các tập hợp con $A=\{1;2;3;4\}$, $B=\{2;4;6;8\}$. Xác định $C_EA$, $C_EB$, $C_E(A\cup B)$, $C_EA\cap C_EB$.
+	\loigiai{
+		$C_EA=\{5;6;7;8;9\}$;\quad $C_EB=\{1;3;5;7;9\}$.\\
+		$A\cup B=\{1;2;3;4;6;8\}$ nên $C_E(A\cup B)=\{5;7;9\}$.\\
+		$C_EA\cap C_EB=\{5;7;9\}$. (Ta thấy $C_E(A\cup B)=C_EA\cap C_EB$.)
+	}
+\end{vd}
+
+\begin{vd}
+	Xác định hai tập $A$, $B$ biết rằng $A\setminus B=\{1;5;7;8\}$, $B\setminus A=\{2;10\}$, $A\cap B=\{3;6;9\}$.
+	\loigiai{
+		$A=(A\setminus B)\cup(A\cap B)=\{1;3;5;6;7;8;9\}$;\quad $B=(B\setminus A)\cup(A\cap B)=\{2;3;6;9;10\}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai tập hợp $A=\{1;2\}$ và $B=\{1;2;3;4\}$. Tìm tất cả các tập hợp $X$ sao cho $A\cup X=B$.
+	\loigiai{
+		$A\cup X=B$ nên $X\subset B$ và $X$ phải chứa $3$, $4$ (vì $3,4\notin A$). Do đó $X=\{3;4\}\cup Y$ với $Y\subset\{1;2\}$:
+		\[X\in\big\{\{3;4\};\ \{1;3;4\};\ \{2;3;4\};\ \{1;2;3;4\}\big\}.\]
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Các phép toán trên tập hợp con của tập số thực}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Biểu diễn các tập trên trục số (gạch bỏ phần không thuộc tập).
+	\begin{itemize}
+		\item Giao: phần không bị gạch của cả hai tập; hợp: phần thuộc ít nhất một tập.
+		\item $A\setminus B$: phần thuộc $A$ sau khi bỏ đi các điểm của $B$ (chú ý đầu mút).
+		\item $C_{\mathbb{R}}A=\mathbb{R}\setminus A$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Xác định các tập hợp sau đây và biểu diễn chúng trên trục số.
+	\begin{enumerate}[a)]
+		\item $(0;3)\cap(2;4)$.
+		\item $[-1;4]\cap(2;5)$.
+		\item $\mathbb{R}\cap(-1;1)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $(0;3)\cap(2;4)=(2;3)$.\quad \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$2$};
+	\node[inner sep=0pt] at (4,0.02) {\large $)$};
+	\node[below=3pt] at (4,0) {$3$};
+\end{tikzpicture}
+			\item $[-1;4]\cap(2;5)=(2;4]$.\quad \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$2$};
+	\node[inner sep=0pt] at (4,0.02) {\large $]$};
+	\node[below=3pt] at (4,0) {$4$};
+\end{tikzpicture}
+			\item $\mathbb{R}\cap(-1;1)=(-1;1)$.\quad \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$-1$};
+	\node[inner sep=0pt] at (4,0.02) {\large $)$};
+	\node[below=3pt] at (4,0) {$1$};
+\end{tikzpicture}
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai tập hợp $A=\{x\in\mathbb{R}\mid -1\le x\le 3\}$, $B=\{x\in\mathbb{R}\mid -2<x<2\}$. Tìm $A\cap B$.
+	\loigiai{
+		$A=[-1;3]$, $B=(-2;2)$ nên $A\cap B=[-1;2)$.
+	}
+\end{vd}
+
+\begin{vd}
+	Xác định các tập hợp sau đây và biểu diễn chúng trên trục số.
+	\begin{enumerate}[a)]
+		\item $(0;3)\setminus(2;4)$.
+		\item $(-4;2]\setminus[2;4)$.
+		\item $\mathbb{R}\setminus(-1;1)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $(0;3)\setminus(2;4)=(0;2]$.\quad \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$0$};
+	\node[inner sep=0pt] at (4,0.02) {\large $]$};
+	\node[below=3pt] at (4,0) {$2$};
+\end{tikzpicture}
+			\item $(-4;2]\setminus[2;4)=(-4;2)$.\quad \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (4,0) rectangle (5.3,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$-4$};
+	\node[inner sep=0pt] at (4,0.02) {\large $)$};
+	\node[below=3pt] at (4,0) {$2$};
+\end{tikzpicture}
+			\item $\mathbb{R}\setminus(-1;1)=(-\infty;-1]\cup[1;+\infty)$.\quad \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (1.8,0) rectangle (3.7,0.16);
+	\draw[->] (0,0)--(5.5,0);
+	\node[inner sep=0pt] at (1.8,0.02) {\large $]$};
+	\node[below=3pt] at (1.8,0) {$-1$};
+	\node[inner sep=0pt] at (3.7,0.02) {\large $[$};
+	\node[below=3pt] at (3.7,0) {$1$};
+\end{tikzpicture}
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai tập hợp $A=\{x\in\mathbb{R}\mid -1\le x\le 3\}$, $B=\{x\in\mathbb{R}\mid -2<x<2\}$. Tìm $A\setminus B$, $B\setminus A$.
+	\loigiai{
+		$A=[-1;3]$, $B=(-2;2)$. Do đó $A\setminus B=[2;3]$ và $B\setminus A=(-2;-1)$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai tập hợp $A=\{x\in\mathbb{R}\mid 1<x\le 4\}$, $B=\{x\in\mathbb{R}\mid -3<x\}$. Tìm $C_BA$.
+	\loigiai{
+		$A=(1;4]\subset B=(-3;+\infty)$. Do đó $C_BA=B\setminus A=(-3;1]\cup(4;+\infty)$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai nửa khoảng $A=(-1;0]$, $B=[0;1)$. Tìm $A\setminus B$ và $C_{\mathbb{R}}A$.
+	\loigiai{
+		$A\setminus B=(-1;0)$ (bỏ điểm $0$);\quad $C_{\mathbb{R}}A=(-\infty;-1]\cup(0;+\infty)$.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Các bài toán biện luận theo tham số}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Biểu diễn các tập trên trục số theo tham số, so sánh vị trí các đầu mút.
+	\begin{itemize}
+		\item $(-\infty;a)\cap(b;+\infty)\ne\varnothing\Leftrightarrow b<a$; $[a;b]\cap[c;d]\ne\varnothing\Leftrightarrow a\le d$ và $c\le b$.
+		\item Đặc biệt chú ý đầu mút được lấy hay không để quyết định dấu “$<$” hay “$\le$”.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho hai tập hợp $A=(-3;5]$, $B=[a;+\infty)$. Tìm $a$ để
+	\begin{enumerate}[a)]
+		\item $A\cap B=[-2;5]$.
+		\item $A\cap B$ có đúng một phần tử.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Nếu $-3<a\le 5$ thì $A\cap B=[a;5]$. Do đó $A\cap B=[-2;5]\Leftrightarrow a=-2$.
+			\item $A\cap B$ có đúng một phần tử $\Leftrightarrow A\cap B=\{5\}\Leftrightarrow a=5$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $A=(-\infty;m+1]$; $B=(-1;+\infty)$. Tìm tất cả giá trị của tham số $m$ để $A\cup B=\mathbb{R}$.
+	\loigiai{
+		$A\cup B=\mathbb{R}\Leftrightarrow m+1\ge -1\Leftrightarrow m\ge -2$ (khi $m+1=-1$ thì $A\cup B=(-\infty;-1]\cup(-1;+\infty)=\mathbb{R}$).
+	}
+\end{vd}
+
+\begin{vd}
+	Cho số thực $a<0$ và hai tập hợp $A=(-\infty;9a)$, $B=\left(\dfrac{4}{a};+\infty\right)$. Tìm $a$ để $A\cap B\ne\varnothing$.
+	\loigiai{
+		$A\cap B\ne\varnothing\Leftrightarrow\dfrac{4}{a}<9a\Leftrightarrow 4>9a^2$ (nhân hai vế với $a<0$) $\Leftrightarrow a^2<\dfrac{4}{9}\Leftrightarrow -\dfrac{2}{3}<a<\dfrac{2}{3}$.\\
+		Kết hợp $a<0$ ta được $-\dfrac{2}{3}<a<0$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai tập hợp $A=[-2;m]$, $B=(1;5]$. Tùy theo $m$, xác định tập $B\setminus A$.
+	\loigiai{
+		\textit{Giả thiết: $m\ge -2$ để $A=[-2;m]$ là một đoạn (nếu $m<-2$ thì xem $A=\varnothing$ và $B\setminus A=B$).}
+		\begin{itemize}
+			\item Nếu $m\le 1$ thì $A\cap B=\varnothing$ nên $B\setminus A=(1;5]$.
+			\item Nếu $1<m<5$ thì $B\setminus A=(m;5]$.
+			\item Nếu $m\ge 5$ thì $B\subset A$ nên $B\setminus A=\varnothing$.
+		\end{itemize}
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\begin{dang}{Ứng dụng thực tế các phép toán tập hợp}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}
+	\hspace*{14mm}Dùng biểu đồ Ven và các công thức:
+	\begin{itemize}
+		\item $n(A\cup B)=n(A)+n(B)-n(A\cap B)$.
+		\item $n(A\cup B\cup C)=n(A)+n(B)+n(C)-n(A\cap B)-n(B\cap C)-n(C\cap A)+n(A\cap B\cap C)$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Trong kì thi học sinh giỏi cấp trường, lớp 10C1 có $45$ học sinh trong đó có $17$ bạn đạt học sinh giỏi Văn, $25$ bạn đạt học sinh giỏi Toán và $13$ bạn học sinh không đạt học sinh giỏi. Tìm số học sinh giỏi cả Văn và Toán của lớp 10C1.
+	\loigiai{
+		Gọi $V$, $T$ lần lượt là tập học sinh giỏi Văn, giỏi Toán. Số học sinh đạt học sinh giỏi là $n(V\cup T)=45-13=32$.\\
+		$n(V\cap T)=n(V)+n(T)-n(V\cup T)=17+25-32=10$.\\
+		Vậy có $10$ học sinh giỏi cả Văn và Toán.
+		\begin{center}
+			\begin{tikzpicture}[font=\small]
+				\draw (-0.6,0) circle (1.1) (0.6,0) circle (1.1);
+				\node at (-1.2,0) {$7$}; \node at (0,0) {$10$}; \node at (1.2,0) {$15$};
+				\node at (-1.5,1) {$V$}; \node at (1.5,1) {$T$};
+				\draw (-2.2,-1.4) rectangle (2.2,1.4); \node[above left] at (2.2,-1.4) {$13$};
+			\end{tikzpicture}
+		\end{center}
+	}
+\end{vd}
+
+\begin{vd}
+	Một lớp học có $50$ học sinh trong đó có $30$ em biết chơi bóng chuyền, $25$ em biết chơi bóng đá, $10$ em biết chơi cả bóng đá và bóng chuyền. Hỏi có bao nhiêu em không biết chơi môn nào trong hai môn ở trên?
+	\loigiai{
+		Số em biết chơi ít nhất một môn là $30+25-10=45$. Số em không biết chơi môn nào là $50-45=5$.
+	}
+\end{vd}
+
+\begin{vd}
+	Lớp 10A có $15$ bạn thích môn Văn, $20$ bạn thích môn Toán. Trong số các bạn thích văn hoặc toán có $8$ bạn thích cả $2$ môn. Trong lớp vẫn còn $10$ bạn không thích môn nào trong $2$ môn Văn và Toán. Hỏi lớp 10A có bao nhiêu học sinh?
+	\loigiai{
+		Số bạn thích ít nhất một môn là $15+20-8=27$. Số học sinh của lớp là $27+10=37$.
+	}
+\end{vd}
+
+\begin{vd}
+	Kết quả thi học kì một của một trường THPT có $48$ thí sinh giỏi môn Toán, $37$ thí sinh giỏi môn Vật Lí, $42$ thí sinh giỏi môn Văn. Biết rằng có $75$ thí sinh giỏi môn Toán hoặc môn Vật lí, $76$ thí sinh giỏi môn Toán hoặc môn Văn, $66$ thí sinh giỏi môn Vật lí hoặc môn Văn và có $4$ thí sinh giỏi cả ba môn. Hỏi
+	\begin{enumerate}[a)]
+		\item có bao nhiêu học sinh chỉ giỏi $1$ môn.
+		\item có bao nhiêu học sinh chỉ giỏi $2$ môn.
+		\item có bao nhiêu học sinh giỏi ít nhất $1$ môn.
+	\end{enumerate}
+	\loigiai{
+		Gọi $T$, $L$, $V$ là tập thí sinh giỏi Toán, Lí, Văn.
+		\begin{itemize}
+			\item $n(T\cap L)=48+37-75=10$; $n(T\cap V)=48+42-76=14$; $n(L\cap V)=37+42-66=13$; $n(T\cap L\cap V)=4$.
+		\end{itemize}
+		Do đó:
+		\begin{itemize}
+			\item Số học sinh giỏi ít nhất $1$ môn: $n(T\cup L\cup V)=48+37+42-10-14-13+4=94$.
+			\item Số học sinh chỉ giỏi đúng $2$ môn: $(10-4)+(14-4)+(13-4)=25$.
+			\item Số học sinh chỉ giỏi $1$ môn: $94-25-4=65$.
+		\end{itemize}
+		Vậy: a) $65$ học sinh;\quad b) $25$ học sinh;\quad c) $94$ học sinh.
+	}
+\end{vd}
+%--------------------------------------------------------------------------
+\tieude{BÀI TẬP TỔNG HỢP TỰ LUYỆN}
+\begin{bt}
+	Cho các tập hợp sau
+	\begin{align*}
+		&A=\{x\in\mathbb{Z}\mid -1\le x<6\};\\
+		&B=\left\{x\in\mathbb{Q}\mid(1-3x)\left(x^4-3x^2+2\right)=0\right\};\\
+		&C=\{0;1;2;3;4;5;6\}.
+	\end{align*}
+	\begin{enumerate}[a)]
+		\item Viết các tập hợp $A$, $B$ dưới dạng liệt kê các phần tử.
+		\item Tìm $A\cap B$, $A\cup B$, $A\setminus B$, $C_{B\cup A}A\cap B$.
+		\item Chứng minh rằng $A\cap(B\cup C)=A$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $A=\{-1;0;1;2;3;4;5\}$.\\
+			$(1-3x)\left(x^2-1\right)\left(x^2-2\right)=0\Leftrightarrow x=\dfrac{1}{3}$ hoặc $x=\pm 1$ hoặc $x=\pm\sqrt{2}$. Vì $x\in\mathbb{Q}$ nên $B=\left\{-1;\dfrac{1}{3};1\right\}$.
+			\item $A\cap B=\{-1;1\}$;\quad $A\cup B=\left\{-1;0;\dfrac{1}{3};1;2;3;4;5\right\}$;\quad $A\setminus B=\{0;2;3;4;5\}$;\\
+			$C_{B\cup A}(A\cap B)=(A\cup B)\setminus(A\cap B)=\left\{0;\dfrac{1}{3};2;3;4;5\right\}$.\\
+			\textit{(Hiểu kí hiệu $C_{B\cup A}A\cap B$ của đề là phần bù của $A\cap B$ trong $A\cup B$.)}
+			\item $B\cup C=\left\{-1;0;\dfrac{1}{3};1;2;3;4;5;6\right\}$ chứa mọi phần tử của $A$, tức là $A\subset B\cup C$. Do đó $A\cap(B\cup C)=A$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho các tập hợp
+	\begin{align*}
+		&A=\left\{x\in\mathbb{R}\mid\left(x^2+7x+6\right)\left(x^2-4\right)=0\right\}\\
+		&B=\{x\in\mathbb{N}\mid 2x\le 8\}\\
+		&C=\{2x+1\mid x\in\mathbb{Z}\text{ và } -2\le x\le 4\}.
+	\end{align*}
+	\begin{enumerate}[a)]
+		\item Hãy viết lại các tập hợp $A$, $B$, $C$ dưới dạng liệt kê các phần tử.
+		\item Tìm $A\cup B$, $A\cap B$, $B\setminus C$, $C_{A\cup B}(B\setminus C)$.
+		\item Tìm $(A\cup C)\setminus B$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $x^2+7x+6=0\Leftrightarrow x=-1$ hoặc $x=-6$; $x^2-4=0\Leftrightarrow x=\pm 2$. Vậy $A=\{-6;-2;-1;2\}$.\\
+			$2x\le 8\Leftrightarrow x\le 4$ nên $B=\{0;1;2;3;4\}$.\\
+			$x\in\{-2;-1;0;1;2;3;4\}$ nên $C=\{-3;-1;1;3;5;7;9\}$.
+			\item $A\cup B=\{-6;-2;-1;0;1;2;3;4\}$;\quad $A\cap B=\{2\}$;\quad $B\setminus C=\{0;2;4\}$;\\
+			$C_{A\cup B}(B\setminus C)=\{-6;-2;-1;1;3\}$.
+			\item $A\cup C=\{-6;-3;-2;-1;1;2;3;5;7;9\}$ nên $(A\cup C)\setminus B=\{-6;-3;-2;-1;5;7;9\}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho đoạn $A=[-5;1]$ và khoảng $B=(-3;2)$. Xác định $A\cup B$, $A\cap B$, $A\setminus B$, $C_{\mathbb{R}}B$.
+	\loigiai{
+		$A\cup B=[-5;2)$;\quad $A\cap B=(-3;1]$;\quad $A\setminus B=[-5;-3]$;\quad $C_{\mathbb{R}}B=(-\infty;-3]\cup[2;+\infty)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho các tập hợp $A=\left\{x\in\mathbb{R}\mid x^2\leqslant 4\right\}$, $B=\{x\in\mathbb{R}\mid x<1\}$. Viết các tập hợp sau đây $A\cup B$, $A\cap B$, $A\setminus B$, $C_{\mathbb{R}}B$ dưới dạng các khoảng, nửa khoảng, đoạn.
+	\loigiai{
+		$A=[-2;2]$, $B=(-\infty;1)$.\\
+		$A\cup B=(-\infty;2]$;\quad $A\cap B=[-2;1)$;\quad $A\setminus B=[1;2]$;\quad $C_{\mathbb{R}}B=[1;+\infty)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho các tập hợp $A=(-\infty;m)$ và $B=[3m-1;3m+3]$. Tìm tất cả những giá trị thực của tham số $m$ để $A\cap B=\varnothing$
+	\loigiai{
+		$A\cap B=\varnothing\Leftrightarrow m\le 3m-1\Leftrightarrow m\ge\dfrac{1}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho các nửa khoảng $A=(a;a+1]$, $B=[b;b+2)$.
+	\begin{enumerate}[a)]
+		\item Gọi $C=A\cup B$. Với điều kiện nào của $a$, $b$ thì $C$ là một đoạn. Tính độ dài của $C$ khi đó.
+		\item Gọi $C=A\cap B$. Với điều kiện nào của $a$, $b$ thì $C$ là một đoạn. Tính độ dài của $C$ khi đó.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $C=A\cup B$ là một đoạn khi hai nửa khoảng “nối liền” nhau, đầu mút trái được lấy (của $B$) và đầu mút phải được lấy (của $A$):
+			\[b\le a<b+2\ \text{ và }\ a+1\ge b+2\Leftrightarrow b+1\le a<b+2.\]
+			Khi đó $C=[b;a+1]$ có độ dài $a+1-b$.
+			\item $C=A\cap B$ là một đoạn khi đầu mút trái là $b$ (cần $b>a$), đầu mút phải là $a+1$ (cần $a+1<b+2$) và $b\le a+1$:
+			\[a<b\le a+1.\]
+			Khi đó $C=[b;a+1]$ có độ dài $a+1-b$ (khi $b=a+1$ thì $C=\{b\}$ là đoạn suy biến có độ dài $0$).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hai tập hợp $A=[a;a+2]$, $B=[b;b+1]$. Tìm điều kiện của $a$, $b$ để $A\cap B\ne\varnothing$.
+	\loigiai{
+		$A\cap B\ne\varnothing\Leftrightarrow\heva{&b\le a+2\\&a\le b+1}\Leftrightarrow a-1\le b\le a+2$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hai tập hợp $A=[2;m+1]$ và $B=\left[\dfrac{1}{2};+\infty\right)$. Tìm $m$ để $A\cap B$ chỉ có đúng $1$ phần tử.
+	\loigiai{
+		Điều kiện để $A$ là tập khác rỗng: $m+1\ge 2\Leftrightarrow m\ge 1$. Khi đó $A\subset B$ nên $A\cap B=A$.\\
+		$A$ có đúng một phần tử $\Leftrightarrow m+1=2\Leftrightarrow m=1$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một nhóm học sinh giỏi các bộ môn: Anh, Toán, Văn. Có $18$ em giỏi Văn, $10$ em giỏi Anh, $12$ em giỏi Toán, $3$ em giỏi Văn và Toán, $4$ em giỏi Toán và Anh, $5$ em giỏi Văn và Anh, $2$ em giỏi cả ba môn. Hỏi nhóm đó có bao nhiêu em?
+	\loigiai{
+		Số em của nhóm là $18+10+12-3-4-5+2=30$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một lớp có $40$ học sinh, mỗi học sinh đều đăng ký chơi ít nhất $1$ trong $2$ môn thể thao là bóng đá hoặc cầu lông. Có $30$ học sinh có đăng ký môn bóng đá, $25$ học sinh có đăng ký môn cầu lông. Hỏi có bao nhiêu em đăng ký cả $2$ môn.
+	\loigiai{
+		Số em đăng ký cả hai môn là $30+25-40=15$.
+	}
+\end{bt}
+
+\begin{bt}
+	Mỗi học sinh của lớp $10A$ đều chơi bóng đá hoặc bóng chuyền. Biết rằng có $25$ bạn chơi bóng đá, $20$ bạn chơi bóng chuyền và $10$ bạn chơi cả $2$ môn thể thao. Hỏi lớp $10A$ có bao nhiêu học sinh.
+	\loigiai{
+		Số học sinh lớp $10A$ là $25+20-10=35$.
+	}
+\end{bt}
+
+\begin{bt}
+	Lớp 10A có $45$ học sinh, có $15$ học sinh giỏi và $20$ học sinh xếp hạnh kiểm tốt, trong đó có $10$ bạn vừa học giỏi vừa xếp hạnh kiểm tốt. Các học sinh được học sinh giỏi hoặc hạnh kiểm tốt đều được khen thưởng. Số học sinh được khen thưởng của lớp 10A là là bao nhiêu?
+	\loigiai{
+		Số học sinh được khen thưởng là $15+20-10=25$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong số $42$ học sinh của lớp 10A có $13$ bạn được xếp loại học lực giỏi, $22$ bạn được xếp loại hạnh kiểm tốt, trong đó $7$ bạn vừa học lực giỏi, vừa có hạnh kiểm tốt. Hỏi lớp 10A có bao nhiêu bạn được khen thưởng? Biết rằng muốn được khen thưởng thì bạn đó phải có học lực giỏi hoặc có hạnh kiểm tốt.
+	\loigiai{
+		Số bạn được khen thưởng là $13+22-7=28$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một nhóm học sinh giỏi các bộ môn: Anh, Toán, Văn. Có $18$ em giỏi Văn, $10$ em giỏi Anh, $12$ em giỏi Toán, $3$ em giỏi Văn và Toán, $4$ em giỏi Toán và Anh, $5$ em giỏi Văn và Anh, $2$ em giỏi cả ba môn. Hỏi nhóm đó có bao nhiêu em?
+	\loigiai{
+		Số em của nhóm là $18+10+12-3-4-5+2=30$.\\
+		\textbf{Ghi chú:} Bài này trùng hoàn toàn với Bài 9.
+	}
+\end{bt}
+
+\begin{bt}
+	Có $45$ học sinh giỏi, mỗi em giỏi ít nhất một môn. Có $22$ em giỏi Văn, $25$ em giỏi Toán, $20$ em giỏi Anh. Có $8$ em giỏi đúng hai môn Văn, Toán; Có $7$ em giỏi đúng hai môn Toán, Anh; Có $6$ em giỏi đúng hai môn Anh, Văn. Hỏi có bao nhiêu em giỏi cả ba môn Văn, Toán, Anh?
+	\loigiai{
+		Gọi $x$ là số em giỏi cả ba môn. Số em chỉ giỏi một môn:
+		\begin{itemize}
+			\item Chỉ giỏi Văn: $22-8-6-x=8-x$;
+			\item Chỉ giỏi Toán: $25-8-7-x=10-x$;
+			\item Chỉ giỏi Anh: $20-7-6-x=7-x$.
+		\end{itemize}
+		Tổng số học sinh: $(8-x)+(10-x)+(7-x)+(8+7+6)+x=46-2x$.\\
+		Theo đề $46-2x=45\Leftrightarrow x=\dfrac{1}{2}$, không phải số tự nhiên.\\
+		\textbf{Ghi chú:} Số liệu của đề gốc mâu thuẫn, bài toán không có đáp án hợp lí. Chẳng hạn nếu tổng số học sinh là $44$ thì $x=1$; nếu hiểu “$8$, $7$, $6$ em giỏi hai môn” (không phải “đúng hai môn”) thì $45=22+25+20-8-7-6+x\Leftrightarrow x=-1$, cũng vô lí.
+	}
+\end{bt}
+%==========================================================================
+\subsection{Bài tập trắc nghiệm}
+\cautn
+\begin{ex}
+	Cho tập hợp $A\ne\varnothing$. Trong các mệnh đề sau, mệnh đề nào là mệnh đề đúng?
+	\choice
+	{\True $A\cup\varnothing=A$.}
+	{$A\cup\varnothing=\varnothing$.}
+	{$A\cup A=\varnothing$.}
+	{$\varnothing\cup A=\varnothing$.}
+	\loigiai{Hợp của $A$ với tập rỗng bằng chính $A$.}
+\end{ex}
+
+\begin{ex}
+	\immini[thm]{
+		Cho các tập hợp $A$, $B$ được minh họa bằng biểu đồ Ven như hình bên. Phần tô màu xám trong hình là biểu diễn của tập hợp nào sau đây?
+		\choice
+		{$A\cup B$.}
+		{\True $A\cap B$.}
+		{$A\setminus B$.}
+		{$B\setminus A$.}
+	}{
+		\begin{tikzpicture}[font=\small]
+			\begin{scope}
+				\clip (0,0) circle (0.8);
+				\fill[gray!50] (1,0) circle (0.8);
+			\end{scope}
+			\draw (0,0) circle (0.8) (1,0) circle (0.8);
+			\node at (-0.2,0.5) {$A$}; \node at (1.2,0.5) {$B$};
+			\draw (-1.1,-1) rectangle (2.1,1);
+		\end{tikzpicture}
+	}
+	\loigiai{Phần tô xám là phần chung của hai tập nên biểu diễn $A\cap B$.}
+\end{ex}
+
+\begin{ex}
+	\immini[thm]{
+		Cho các tập hợp $A$, $B$ được minh họa bằng biểu đồ Ven như hình bên. Phần tô màu xám trong hình là biểu diễn của tập hợp nào sau đây?
+		\choice
+		{\True $A\cup B$.}
+		{$A\cap B$.}
+		{$A\setminus B$.}
+		{$B\setminus A$.}
+	}{
+		\begin{tikzpicture}[font=\small]
+			\fill[gray!50] (0,0) circle (0.8) (1,0) circle (0.8);
+			\draw (0,0) circle (0.8) (1,0) circle (0.8);
+			\node at (-0.2,0.5) {$A$}; \node at (1.2,0.5) {$B$};
+			\draw (-1.1,-1) rectangle (2.1,1);
+		\end{tikzpicture}
+	}
+	\loigiai{Phần tô xám gồm toàn bộ hai tập nên biểu diễn $A\cup B$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $X=\{7,2,8,4,9,12\}$ và $Y=\{1,3,7,4\}$. Tìm tập hợp $X\cap Y$.
+	\choice
+	{$\{1,2,3,4,8,9,7,12\}$.}
+	{$\{2,8,9,12\}$.}
+	{\True $\{4,7\}$.}
+	{$\{1,3\}$.}
+	\loigiai{Các phần tử chung của $X$ và $Y$ là $4$ và $7$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $X=\{2,4,6,9\}$ và $Y=\{1,2,3,4\}$. Tìm tập hợp $X\cup Y$.
+	\choice
+	{$\{1,3\}$.}
+	{$\{6,9\}$.}
+	{\True $\{1,2,3,4,6,9\}$.}
+	{$\{2,4\}$.}
+	\loigiai{$X\cup Y=\{1,2,3,4,6,9\}$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $X=\{0,1,2,3,4\}$ và $Y=\{2,3,4,5,6\}$. Tìm tập hợp $X\setminus Y$.
+	\choice
+	{$\{0\}$.}
+	{\True $\{0,1\}$.}
+	{$\{1,2\}$.}
+	{$\{1,5\}$.}
+	\loigiai{Các phần tử thuộc $X$ mà không thuộc $Y$ là $0$ và $1$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $X=\{1,5\}$ và $Y=\{1,3,5\}$. Chọn khẳng định đúng trong các khẳng định sau.
+	\choice
+	{\True $C_YX=\{3\}$.}
+	{$C_YX=\{1\}$.}
+	{$C_YX=\{1,3,5\}$.}
+	{$C_YX=\{1,3,5\}$.}
+	\loigiai{$X\subset Y$ nên $C_YX=Y\setminus X=\{3\}$.\\
+		\textbf{Ghi chú:} Trong bản gốc, phương án C và D trùng nhau.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=\{1,2,3,4\}$ và $B=\{2,4,6,8\}$. Tìm tập hợp $A\setminus B$.
+	\choice
+	{$\{1,2,3\}$.}
+	{\True $\{1,3\}$.}
+	{$\{6,8\}$.}
+	{$\{2,4,6\}$.}
+	\loigiai{$A\setminus B=\{1,3\}$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=\{1,2,3,4,5,6,7\}$ và $B=\{2,4,6\}$. Tìm tập hợp $C_AB$.
+	\choice
+	{$\{2,4,6\}$.}
+	{$\{1,2,3,4,5,6,7\}$.}
+	{$\{1,2,3,4,5,6\}$.}
+	{\True $\{1,3,5,7\}$.}
+	\loigiai{$C_AB=A\setminus B=\{1,3,5,7\}$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=\left\{x\in\mathbb{R}\mid\left(x^2-1\right)\left(x^2-3x-4\right)=0\right\}$ và $B=\{x\in\mathbb{Z}\mid |x|\le 2\}$. Tìm tập hợp $A\cup B$.
+	\choice
+	{\True $\{-2,-1,0,1,2,4\}$.}
+	{$\{-2,-1,0,1,2,-4\}$.}
+	{$\{-1,1\}$.}
+	{$\{-2,0,2\}$.}
+	\loigiai{$x^2-1=0\Leftrightarrow x=\pm 1$; $x^2-3x-4=0\Leftrightarrow x=-1$ hoặc $x=4$. Vậy $A=\{-1;1;4\}$, $B=\{-2;-1;0;1;2\}$ và $A\cup B=\{-2,-1,0,1,2,4\}$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $B=\{x\in\mathbb{N}^*\mid x\le 4\}$ và tập hợp $A$ gồm những số tự nhiên lẻ không lớn hơn $8$. Tìm tập hợp $A\cap B$.
+	\choice
+	{\True $\{1,3\}$.}
+	{$\{1,2,3,4\}$.}
+	{$\{0,1,3,5\}$.}
+	{$\{0,1,2,3,4,5,7\}$.}
+	\loigiai{$B=\{1;2;3;4\}$, $A=\{1;3;5;7\}$ nên $A\cap B=\{1;3\}$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập $A=\{1,2,3\}$ và $B=\{0,1,3,5\}$. Tất cả các tập $X$ thỏa mãn $X\subset(A\cap B)$ là
+	\choice
+	{$\varnothing;\{1\};\{1,3\};\{3\};\{1,3,5\}$.}
+	{$\{1\};\{3\};\{1,3\}$.}
+	{$\varnothing;\{1\};\{3\}$.}
+	{\True $\varnothing;\{1\};\{3\};\{1,3\}$.}
+	\loigiai{$A\cap B=\{1;3\}$ có $4$ tập con: $\varnothing;\{1\};\{3\};\{1,3\}$.}
+\end{ex}
+
+\begin{ex}
+	Biểu diễn trên trục số của tập hợp $[-3;1)\cap(-2;4]$ là hình nào?
+	\choice
+	{\True \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (3,0) rectangle (5.8,0.16);
+	\draw[->] (0,0)--(6.0,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$-2$};
+	\node[inner sep=0pt] at (3,0.02) {\large $)$};
+	\node[below=3pt] at (3,0) {$1$};
+\end{tikzpicture}}
+	{\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1,0.16);
+	\path[pattern=north east lines] (5,0) rectangle (5.8,0.16);
+	\draw[->] (0,0)--(6.0,0);
+	\node[inner sep=0pt] at (1,0.02) {\large $[$};
+	\node[below=3pt] at (1,0) {$-3$};
+	\node[inner sep=0pt] at (5,0.02) {\large $]$};
+	\node[below=3pt] at (5,0) {$4$};
+\end{tikzpicture}}
+	{\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1,0.16);
+	\path[pattern=north east lines] (3,0) rectangle (5.8,0.16);
+	\draw[->] (0,0)--(6.0,0);
+	\node[inner sep=0pt] at (1,0.02) {\large $[$};
+	\node[below=3pt] at (1,0) {$-3$};
+	\node[inner sep=0pt] at (3,0.02) {\large $)$};
+	\node[below=3pt] at (3,0) {$1$};
+\end{tikzpicture}}
+	{\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (1.5,0.16);
+	\path[pattern=north east lines] (5,0) rectangle (5.8,0.16);
+	\draw[->] (0,0)--(6.0,0);
+	\node[inner sep=0pt] at (1.5,0.02) {\large $($};
+	\node[below=3pt] at (1.5,0) {$-2$};
+	\node[inner sep=0pt] at (5,0.02) {\large $]$};
+	\node[below=3pt] at (5,0) {$4$};
+\end{tikzpicture}}
+	\loigiai{$[-3;1)\cap(-2;4]=(-2;1)$ nên chọn hình A.}
+\end{ex}
+
+\begin{ex}
+	Biểu diễn trên trục số của tập hợp $(0;2)\cup[-1;1)$ là hình nào?
+	\choice
+	{\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (2.5,0.16);
+	\path[pattern=north east lines] (3.5,0) rectangle (5.8,0.16);
+	\draw[->] (0,0)--(6.0,0);
+	\node[inner sep=0pt] at (2.5,0.02) {\large $($};
+	\node[below=3pt] at (2.5,0) {$-1$};
+	\node[inner sep=0pt] at (3.5,0.02) {\large $]$};
+	\node[below=3pt] at (3.5,0) {$2$};
+\end{tikzpicture}}
+	{\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (2.5,0.16);
+	\path[pattern=north east lines] (3.5,0) rectangle (5.8,0.16);
+	\draw[->] (0,0)--(6.0,0);
+	\node[inner sep=0pt] at (2.5,0.02) {\large $[$};
+	\node[below=3pt] at (2.5,0) {$-1$};
+	\node[inner sep=0pt] at (3.5,0.02) {\large $]$};
+	\node[below=3pt] at (3.5,0) {$2$};
+\end{tikzpicture}}
+	{\begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (2.5,0.16);
+	\path[pattern=north east lines] (3.5,0) rectangle (5.8,0.16);
+	\draw[->] (0,0)--(6.0,0);
+	\node[inner sep=0pt] at (2.5,0.02) {\large $($};
+	\node[below=3pt] at (2.5,0) {$-1$};
+	\node[inner sep=0pt] at (3.5,0.02) {\large $)$};
+	\node[below=3pt] at (3.5,0) {$2$};
+\end{tikzpicture}}
+	{\True \begin{tikzpicture}[font=\small,line cap=round,baseline={(0,-0.1)}]
+	\path[pattern=north east lines] (0,0) rectangle (2.5,0.16);
+	\path[pattern=north east lines] (3.5,0) rectangle (5.8,0.16);
+	\draw[->] (0,0)--(6.0,0);
+	\node[inner sep=0pt] at (2.5,0.02) {\large $[$};
+	\node[below=3pt] at (2.5,0) {$-1$};
+	\node[inner sep=0pt] at (3.5,0.02) {\large $)$};
+	\node[below=3pt] at (3.5,0) {$2$};
+\end{tikzpicture}}
+	\loigiai{$(0;2)\cup[-1;1)=[-1;2)$ nên chọn hình D.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=\{x\in\mathbb{R}\mid x+2\ge 0\}$ và $B=\{x\in\mathbb{R}\mid 5-x\ge 0\}$. Tìm tập hợp $A\cap B$.
+	\choice
+	{\True $[-2;5]$.}
+	{$[-2;6]$.}
+	{$[-5;2]$.}
+	{$(-2;+\infty)$.}
+	\loigiai{$A=[-2;+\infty)$, $B=(-\infty;5]$ nên $A\cap B=[-2;5]$.}
+\end{ex}
+
+\begin{ex}
+	Cho các số thực $a$, $b$, $c$, $d$ và $a<b<c<d$. Trong các mệnh đề sau, mệnh đề nào đúng?
+	\choice
+	{\True $(a;c)\cap(b;d)=(b;c)$.}
+	{$(a;c)\cap[b;d)=[b;c]$.}
+	{$(a;c)\cap[b;d)=[b;c]$.}
+	{$(a;c)\cup(b;d)=(b;c)$.}
+	\loigiai{$(a;c)\cap(b;d)=(b;c)$ nên A đúng. Ta có $(a;c)\cap[b;d)=[b;c)$ nên B, C sai; $(a;c)\cup(b;d)=(a;d)$ nên D sai.\\
+		\textbf{Ghi chú:} Trong bản gốc, phương án B và C trùng nhau.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=\{x\in\mathbb{R}\mid x+2\ge 0\}$ và $B=\{x\in\mathbb{R}\mid 5-x\ge 0\}$. Tìm tập hợp $A\setminus B$.
+	\choice
+	{$[-2;5]$.}
+	{$[-2;6]$.}
+	{\True $(5;+\infty)$.}
+	{$(2;+\infty)$.}
+	\loigiai{$A=[-2;+\infty)$, $B=(-\infty;5]$ nên $A\setminus B=(5;+\infty)$.}
+\end{ex}
+
+\begin{ex}
+	Cho các tập hợp sau $A=(-1;5]$, $B=(2;7)$. Tìm tập hợp $A\setminus B$.
+	\choice
+	{\True $(-1;2]$.}
+	{$(2;5]$.}
+	{$(-1;7)$.}
+	{$(-1;2)$.}
+	\loigiai{Bỏ khỏi $(-1;5]$ các điểm của $(2;7)$ ta được $(-1;2]$.}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=(2;+\infty)$. Tìm tập hợp $C_{\mathbb{R}}A$.
+	\choice
+	{$[2;+\infty)$.}
+	{$(2;+\infty)$.}
+	{\True $(-\infty;2]$.}
+	{$(-\infty;-2]$.}
+	\loigiai{$C_{\mathbb{R}}A=\mathbb{R}\setminus(2;+\infty)=(-\infty;2]$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tâp hợp $A=[-5;3)$; $B=[0;2)$. Tìm tập hợp $\mathbb{R}\setminus(B\cap A)$.
+	\choice
+	{\True $(-\infty;0)\cup[2;+\infty)$.}
+	{$[0;2)$.}
+	{$[2;+\infty)$.}
+	{$(-\infty;0)$.}
+	\loigiai{$B\cap A=[0;2)$ nên $\mathbb{R}\setminus(B\cap A)=(-\infty;0)\cup[2;+\infty)$.}
+\end{ex}
+
+\begin{ex}
+	Trong kì thi học sinh giỏi cấp trường, lớp 10A có $45$ học sinh trong đó có $17$ bạn được công nhận học sinh giỏi Văn, $25$ bạn học sinh giỏi Toán và $13$ bạn học sinh không đạt học sinh giỏi. Tìm số học sinh giỏi cả Văn và Toán của lớp 10A.
+	\choice
+	{$42$.}
+	{$32$.}
+	{$17$.}
+	{\True $10$.}
+	\loigiai{Số học sinh giỏi ít nhất một môn là $45-13=32$. Số học sinh giỏi cả hai môn là $17+25-32=10$.}
+\end{ex}
+
+\begin{ex}
+	Lớp 10A có $10$ học sinh giỏi Toán, $15$ học sinh giỏi Văn, $5$ học sinh giỏi cả $2$ môn Toán Văn và $2$ học sinh không giỏi môn nào. Hỏi lớp 10A có bao nhiêu học sinh?
+	\choice
+	{$20$.}
+	{\True $22$.}
+	{$25$.}
+	{$28$.}
+	\loigiai{Số học sinh của lớp là $10+15-5+2=22$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai đa thức $f(x)$ và $g(x)$. Xét các tập hợp $A=\{x\in\mathbb{R}\mid f(x)=0\}$, $B=\{x\in\mathbb{R}\mid g(x)=0\}$, $C=\left\{x\in\mathbb{R}\mid\dfrac{f(x)}{g(x)}=0\right\}$. Trong các mệnh đề sau, mệnh đề nào đúng?
+	\choice
+	{$C=A\cup B$.}
+	{$C=A\cap B$.}
+	{\True $C=A\setminus B$.}
+	{$C=B\setminus A$.}
+	\loigiai{$\dfrac{f(x)}{g(x)}=0\Leftrightarrow f(x)=0$ và $g(x)\ne 0\Leftrightarrow x\in A$ và $x\notin B$. Vậy $C=A\setminus B$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai đa thức $f(x)$ và $g(x)$. Xét các tập hợp $A=\{x\in\mathbb{R}\mid f(x)=0\}$, $B=\{x\in\mathbb{R}\mid g(x)=0\}$, $C=\left\{x\in\mathbb{R}\mid f^2(x)+g^2(x)=0\right\}$. Trong các mệnh đề sau, mệnh đề nào đúng?
+	\choice
+	{$C=A\cup B$.}
+	{\True $C=A\cap B$.}
+	{$C=A\setminus B$.}
+	{$C=B\setminus A$.}
+	\loigiai{$f^2(x)+g^2(x)=0\Leftrightarrow f(x)=0$ và $g(x)=0$. Vậy $C=A\cap B$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=(-\infty;m-1]$, $B=[1;+\infty)$. Tìm tất cả các giá trị thực của tham số $m$ để $A\cap B=\varnothing$.
+	\choice
+	{$m>-1$.}
+	{$m\ge -1$.}
+	{$m\le 2$.}
+	{\True $m<2$.}
+	\loigiai{$A\cap B=\varnothing\Leftrightarrow m-1<1\Leftrightarrow m<2$.}
+\end{ex}
+
+\cauds
+\begin{ex}
+	Cho hai tập hợp $A=\left\{x\in\mathbb{R}\mid x^2-6x+5=0\right\}$, $B=\left\{x\in\mathbb{N}\mid x^2=1\right\}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $A=\{1;5\}$.}
+	{$B=\{-1;1\}$.}
+	{\True $A\cap B=\{1\}$.}
+	{$B\setminus A=\{-1\}$.}
+	\loigiai{
+		$A=\{1;5\}$; $x^2=1\Leftrightarrow x=\pm 1$, mà $x\in\mathbb{N}$ nên $B=\{1\}$.
+		\begin{itemchoice}
+			\itemch Khẳng định đúng.
+			\itemch $-1\notin\mathbb{N}$. Khẳng định sai.
+			\itemch Khẳng định đúng.
+			\itemch $B\setminus A=\varnothing$. Khẳng định sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=\{x\in\mathbb{N}\mid x\text{ là số lẻ, } x<8\}$, $B=\{x\in\mathbb{N}\mid x\text{ là các ước của } 12\}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$A=\{0;1;3;5;7\}$.}
+	{\True $B=\{1;2;3;4;6;12\}$.}
+	{\True $A\cup B=\{1;2;3;4;5;6;7;12\}$.}
+	{\True $A\setminus B=\{5;7\}$.}
+	\loigiai{
+		$A=\{1;3;5;7\}$, $B=\{1;2;3;4;6;12\}$.
+		\begin{itemchoice}
+			\itemch $0$ không phải số lẻ. Khẳng định sai.
+			\itemch Khẳng định đúng.
+			\itemch Khẳng định đúng.
+			\itemch Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tập hợp $A=(-7;5]$, $B=(3;+\infty)$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$A\cap B=[3;5]$.}
+	{$A\cup B=(7;+\infty)$.}
+	{\True $A\setminus B=(-7;3]$.}
+	{\True $C_{\mathbb{R}}B=(-\infty;3]$.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $A\cap B=(3;5]$. Khẳng định sai.
+			\itemch $A\cup B=(-7;+\infty)$. Khẳng định sai.
+			\itemch Khẳng định đúng.
+			\itemch Khẳng định đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Để phục vụ cho một hội nghị quốc tế, ban tổ chức huy động $40$ người phiên dịch tiếng Anh, $45$ người phiên dịch tiếng Pháp, trong đó có $26$ người phiên dịch được cả hai thứ tiếng Anh và Pháp. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Số người phiên dịch được cả Tiếng Anh và tiếng Pháp là $26$ người.}
+	{Số người chỉ phiên dịch được tiếng Anh là $40$ người.}
+	{Số người phiên dịch được tiếng Pháp là $19$ người.}
+	{Ban tổ chức đã huy động $85$ người phiên dịch cho hội nghị.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Theo giả thiết. Khẳng định đúng.
+			\itemch Số người chỉ phiên dịch tiếng Anh là $40-26=14$. Khẳng định sai.
+			\itemch Số người phiên dịch được tiếng Pháp là $45$ (chỉ tiếng Pháp là $19$). Khẳng định sai.
+			\itemch Số người được huy động là $40+45-26=59$. Khẳng định sai.
+		\end{itemchoice}
+		\textbf{Ghi chú:} Bảng đáp án gốc ghi Câu 29 là “Đ Đ S S”, nhưng ý b) sai (đáp số $14$), nên đáp án đúng là “Đ S S S”.
+	}
+\end{ex}
+
+\begin{ex}
+	Một lớp học có $50$ học sinh, trong đó có $35$ học sinh giỏi toán, $25$ học sinh giỏi văn. Biết rằng mỗi học sinh trong lớp đều giỏi ít nhất $1$ môn Toán hoặc Văn. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{Lớp có tổng cộng $60$ học sinh giỏi.}
+	{\True Lớp có $10$ học sinh giỏi cả $2$ môn Văn và Toán.}
+	{\True Lớp có $15$ học sinh giỏi Văn mà không giỏi Toán.}
+	{\True Lớp có $35$ học sinh giỏi Toán.}
+	\loigiai{
+		Số học sinh giỏi cả hai môn là $35+25-50=10$.
+		\begin{itemchoice}
+			\itemch Lớp chỉ có $50$ học sinh (đều là học sinh giỏi). Khẳng định sai.
+			\itemch Khẳng định đúng.
+			\itemch Số học sinh giỏi Văn mà không giỏi Toán là $25-10=15$. Khẳng định đúng.
+			\itemch Theo giả thiết. Khẳng định đúng.
+		\end{itemchoice}
+		\textbf{Ghi chú:} Bảng đáp án gốc ghi Câu 30 là “S Đ Đ S”, nhưng ý d) đúng theo giả thiết, nên đáp án đúng là “S Đ Đ Đ”.
+	}
+\end{ex}
+
+\cautln
+\begin{ex}
+	Cho $U=\left\{3;5;a^2\right\}$, $A=\{3;a+4\}$. Tìm giá trị của $a$ sao cho $C_UA=\{1\}$.
+	\shortans{1}
+	\loigiai{
+		$C_UA=\{1\}$ nên $1\in U$ và $A=U\setminus\{1\}$. Do đó $a^2=1$ và $A=\{3;5\}$, suy ra $a+4=5\Leftrightarrow a=1$ (thỏa $a^2=1$).\\
+		Thử lại: $U=\{3;5;1\}$, $A=\{3;5\}$, $C_UA=\{1\}$. Vậy $a=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hai tập hợp $A=\{(x;y)\mid 3x-2y=11\}$, $B=\{(x;y)\mid 2x+3y=3\}$. Biết $A\cap B=\{(x_0;y_0)\}$. Tính $x_0+y_0$.
+	\shortans{2}
+	\loigiai{
+		$(x_0;y_0)$ là nghiệm của hệ $\heva{&3x-2y=11\\&2x+3y=3}\Leftrightarrow\heva{&x=3\\&y=-1.}$ Vậy $x_0+y_0=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Lớp 10A có $25$ em thích bóng đá, $23$ em thích bóng chuyền, $11$ em thích cả bóng đá và bóng chuyền. Hỏi lớp 10A có bao nhiêu em thích đúng một môn trong hai môn trên?
+	\shortans{26}
+	\loigiai{
+		Số em chỉ thích bóng đá: $25-11=14$; chỉ thích bóng chuyền: $23-11=12$. Số em thích đúng một môn: $14+12=26$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một Cung Thiếu nhi có $40$ thành viên, trong đó có $30$ bạn vẽ đẹp, $17$ bạn vừa vẽ đẹp vừa hát hay. Hỏi Cung Thiếu nhi đó có bao nhiêu bạn hát hay biết bạn nào cũng vẽ đẹp hoặc hát hay?
+	\shortans{27}
+	\loigiai{
+		Gọi $x$ là số bạn hát hay. Ta có $40=30+x-17\Leftrightarrow x=27$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một nhóm có $12$ học sinh chuẩn bị cho hội diễn văn nghệ. Trong danh sách đăng kí tham gia tiết mục múa và tiết mục hát của nhóm đó, có $5$ học sinh tham gia tiết mục múa, $3$ học sinh tham gia cả hai tiết mục. Hỏi có bao nhiêu học sinh trong nhóm tham gia tiết mục hát? Biết có $4$ học sinh của nhóm không tham gia tiết mục nào.
+	\shortans{6}
+	\loigiai{
+		Số học sinh tham gia ít nhất một tiết mục là $12-4=8$. Gọi $x$ là số học sinh tham gia tiết mục hát: $8=5+x-3\Leftrightarrow x=6$.
+	}
+\end{ex}
