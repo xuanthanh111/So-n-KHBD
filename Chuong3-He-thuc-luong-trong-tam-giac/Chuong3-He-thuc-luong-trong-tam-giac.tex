@@ -1,0 +1,1247 @@
+% Chương 3 - Hệ thức lượng trong tam giác. Giải tam giác. Nội dung để \input vào Main (thư mục Data).
+\chapter{Hệ thức lượng trong tam giác. Giải tam giác}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+\section{Giá trị lượng giác của một góc từ $0^\circ$ đến $180^\circ$}
+\subsection{Tóm tắt lý thuyết}
+%=====================================================================
+\subsubsection{Giá trị lượng giác của một góc}
+\begin{dn}
+	Với mỗi góc $\alpha$ $\left(0^\circ\le\alpha\le 180^\circ\right)$, ta xác định duy nhất một điểm $M$ trên nửa đường tròn đơn vị sao cho $\widehat{xOM}=\alpha$. Giả sử điểm $M$ có tọa độ $M(x_0;y_0)$, khi đó ta có định nghĩa:\\
+	\immini{
+		\begin{itemize}
+			\item sin của góc $\alpha$ là $y_0$, kí hiệu $\sin\alpha$.
+			\item cosin của góc $\alpha$ là $x_0$, kí hiệu $\cos\alpha$.
+			\item tang của góc $\alpha$ là $\dfrac{y_0}{x_0}$ $(x_0\ne 0)$, kí hiệu $\tan\alpha$.
+			\item cotang của góc $\alpha$ là $\dfrac{x_0}{y_0}$ $(y_0\ne 0)$, kí hiệu $\cot\alpha$.
+	\end{itemize}}
+	{\begin{tikzpicture}[scale=1.6,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};\node[below] at (1,0){$1$};\node[below] at (-1,0){$-1$};\node[above right] at (0,1){$1$};
+\draw[thick,blue] (0,0)--(-0.643,0.766);
+\draw[dashed] (-0.643,0.766)--(-0.643,0) node[below]{$x_0$};
+\draw[dashed] (-0.643,0.766)--(0,0.766) node[right]{$y_0$};
+\draw[->] (0.25,0) arc (0:130:0.25);
+\node at (65:0.4){$\alpha$};
+\fill (-0.643,0.766) circle (0.9pt) node[above left]{$M$};
+\end{tikzpicture}}
+\end{dn}
+
+\begin{note}
+	\textbf{Bảng giá trị lượng giác của góc đặc biệt:}
+	\begin{center}
+		\renewcommand{\arraystretch}{1.6}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			& $0^\circ$ & $30^\circ$ & $45^\circ$ & $60^\circ$ & $90^\circ$ & $180^\circ$\\ \hline
+			$\sin\alpha$ & $0$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ & $1$ & $0$\\ \hline
+			$\cos\alpha$ & $1$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{1}{2}$ & $0$ & $-1$\\ \hline
+			$\tan\alpha$ & $0$ & $\dfrac{1}{\sqrt{3}}$ & $1$ & $\sqrt{3}$ & $\parallel$ & $0$\\ \hline
+			$\cot\alpha$ & $\parallel$ & $\sqrt{3}$ & $1$ & $\dfrac{1}{\sqrt{3}}$ & $0$ & $\parallel$\\ \hline
+		\end{tabular}
+	\end{center}
+	(Kí hiệu ``$\parallel$'' chỉ giá trị lượng giác không xác định.)
+\end{note}
+
+\begin{tc}
+	Các công thức cơ bản:
+	\begin{tasks}(3)
+		\task[\ding{172}] $\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}$;
+		\task[\ding{173}] $\cot\alpha=\dfrac{\cos\alpha}{\sin\alpha}$;
+		\task[\ding{174}] $\tan\alpha=\dfrac{1}{\cot\alpha}$;
+		\task[\ding{175}] $\sin^2\alpha+\cos^2\alpha=1$;
+		\task[\ding{176}] $1+\tan^2\alpha=\dfrac{1}{\cos^2\alpha}$;
+		\task[\ding{177}] $1+\cot^2\alpha=\dfrac{1}{\sin^2\alpha}$.
+	\end{tasks}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	(Áp dụng các công thức \ding{172}, \ding{174}, \ding{175}, \ding{176}) Cho góc $\alpha$ với $0^\circ<\alpha<90^\circ$ và $\tan\alpha=2$.
+	\begin{enumerate}
+		\item Tính $\cot\alpha$, $\cos\alpha$, $\sin\alpha$.
+		\item Chứng minh rằng với mọi góc $\alpha$ ($0^\circ\le\alpha\le 180^\circ$) ta có $(\sin\alpha+\cos\alpha)^2+(\sin\alpha-\cos\alpha)^2=2$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Theo \ding{174}: $\cot\alpha=\dfrac{1}{\tan\alpha}=\dfrac{1}{2}$.\\
+			Theo \ding{176}: $\dfrac{1}{\cos^2\alpha}=1+\tan^2\alpha=5\Rightarrow\cos^2\alpha=\dfrac{1}{5}$. Vì $0^\circ<\alpha<90^\circ$ nên $\cos\alpha>0$, suy ra $\cos\alpha=\dfrac{\sqrt{5}}{5}$.\\
+			Theo \ding{172}: $\sin\alpha=\tan\alpha\cdot\cos\alpha=\dfrac{2\sqrt{5}}{5}$ (kiểm tra bằng \ding{175}: $\dfrac{4}{5}+\dfrac{1}{5}=1$).
+			\item $(\sin\alpha+\cos\alpha)^2+(\sin\alpha-\cos\alpha)^2=2\left(\sin^2\alpha+\cos^2\alpha\right)=2\cdot 1=2$ (theo \ding{175}).
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Giá trị lượng giác của góc $\alpha$ cho trước $\left(0^\circ\le\alpha\le 180^\circ\right)$}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Xác định điểm $M(x_0;y_0)$ trên nửa đường tròn đơn vị với $\widehat{xOM}=\alpha$; khi đó $\sin\alpha=y_0$, $\cos\alpha=x_0$, $\tan\alpha=\dfrac{y_0}{x_0}$, $\cot\alpha=\dfrac{x_0}{y_0}$. Ngược lại, biết một giá trị lượng giác thì xác định được điểm $M$ và suy ra góc $\alpha$.
+\end{pp}
+
+\begin{vd}
+	Bằng cách vẽ nửa đường tròn đơn vị, hãy tính các giá trị lượng giác của góc $\alpha$ với
+	\begin{tasks}(4)
+		\task $\alpha=60^\circ$.
+		\task $\alpha=90^\circ$.
+		\task $\alpha=120^\circ$.
+		\task $\alpha=135^\circ$.
+	\end{tasks}
+	\loigiai{
+		\begin{center}
+			a)\,\begin{tikzpicture}[scale=1.25,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};
+\node[below] at (1,0){$1$};
+\node[below left] at (-1,0){$-1$};
+\draw[thick,blue] (0,0)--(0.5,0.866);
+\draw[dashed] (0.5,0.866)--(0.5,0);
+\node[below] at (0.5,-0.05){\scriptsize $\frac12$};
+\draw[dashed] (0.5,0.866)--(0,0.866);
+\node[left] at (0,0.866){\scriptsize $\frac{\sqrt3}2$};
+\draw[->] (0.18,0) arc (0:60:0.18);
+\node at (30:0.4){\scriptsize $60^\circ$};
+\fill (0.5,0.866) circle (0.9pt) node[above right]{$M$};
+\end{tikzpicture}\hfill b)\,\begin{tikzpicture}[scale=1.25,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};
+\node[below] at (1,0){$1$};
+\node[below left] at (-1,0){$-1$};
+\draw[thick,blue] (0,0)--(0,1);
+\draw[->] (0.18,0) arc (0:90:0.18);
+\node at (45:0.4){\scriptsize $90^\circ$};
+\fill (0,1) circle (0.9pt) node[above right]{$M$};
+\end{tikzpicture}\hfill c)\,\begin{tikzpicture}[scale=1.25,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};
+\node[below] at (1,0){$1$};
+\node[below left] at (-1,0){$-1$};
+\draw[thick,blue] (0,0)--(-0.5,0.866);
+\draw[dashed] (-0.5,0.866)--(-0.5,0);
+\node[below] at (-0.5,-0.05){\scriptsize $-\frac12$};
+\draw[dashed] (-0.5,0.866)--(0,0.866);
+\node[right] at (0,0.866){\scriptsize $\frac{\sqrt3}2$};
+\draw[->] (0.18,0) arc (0:120:0.18);
+\node at (50:0.4){\scriptsize $120^\circ$};
+\fill (-0.5,0.866) circle (0.9pt) node[above left]{$M$};
+\end{tikzpicture}\hfill d)\,\begin{tikzpicture}[scale=1.25,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};
+\node[below] at (1,0){$1$};
+\node[below left] at (-1,0){$-1$};
+\draw[thick,blue] (0,0)--(-0.707,0.707);
+\draw[dashed] (-0.707,0.707)--(-0.707,0);
+\node[below] at (-0.707,-0.05){\scriptsize $-\frac{\sqrt2}2$};
+\draw[dashed] (-0.707,0.707)--(0,0.707);
+\node[right] at (0,0.707){\scriptsize $\frac{\sqrt2}2$};
+\draw[->] (0.18,0) arc (0:135:0.18);
+\node at (57:0.4){\scriptsize $135^\circ$};
+\fill (-0.707,0.707) circle (0.9pt) node[above left]{$M$};
+\end{tikzpicture}
+		\end{center}
+		\begin{enumerate}
+			\item $M\left(\dfrac{1}{2};\dfrac{\sqrt{3}}{2}\right)$ nên $\sin 60^\circ=\dfrac{\sqrt{3}}{2}$, $\cos 60^\circ=\dfrac{1}{2}$, $\tan 60^\circ=\sqrt{3}$, $\cot 60^\circ=\dfrac{\sqrt{3}}{3}$.
+			\item $M(0;1)$ nên $\sin 90^\circ=1$, $\cos 90^\circ=0$, $\cot 90^\circ=0$; $\tan 90^\circ$ không xác định.
+			\item $M\left(-\dfrac{1}{2};\dfrac{\sqrt{3}}{2}\right)$ nên $\sin 120^\circ=\dfrac{\sqrt{3}}{2}$, $\cos 120^\circ=-\dfrac{1}{2}$, $\tan 120^\circ=-\sqrt{3}$, $\cot 120^\circ=-\dfrac{\sqrt{3}}{3}$.
+			\item $M\left(-\dfrac{\sqrt{2}}{2};\dfrac{\sqrt{2}}{2}\right)$ nên $\sin 135^\circ=\dfrac{\sqrt{2}}{2}$, $\cos 135^\circ=-\dfrac{\sqrt{2}}{2}$, $\tan 135^\circ=-1$, $\cot 135^\circ=-1$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Bằng cách vẽ nửa đường tròn đơn vị, hãy tìm góc $\alpha$ $\left(0^\circ\le\alpha\le 180^\circ\right)$ trong các trường hợp sau:
+	\begin{tasks}(4)
+		\task $\cos\alpha=-\dfrac{\sqrt{2}}{2}$
+		\task $\cos\alpha=\dfrac{1}{2}$
+		\task $\sin\alpha=\dfrac{\sqrt{2}}{2}$
+		\task $\sin\alpha=1$
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item Điểm $M$ có hoành độ $-\dfrac{\sqrt{2}}{2}$ là $M\left(-\dfrac{\sqrt{2}}{2};\dfrac{\sqrt{2}}{2}\right)$ nên $\alpha=135^\circ$.
+			\item Điểm $M$ có hoành độ $\dfrac{1}{2}$ là $M\left(\dfrac{1}{2};\dfrac{\sqrt{3}}{2}\right)$ nên $\alpha=60^\circ$.
+			\item \immini{Đường thẳng $y=\dfrac{\sqrt{2}}{2}$ cắt nửa đường tròn đơn vị tại hai điểm $M_1\left(\dfrac{\sqrt{2}}{2};\dfrac{\sqrt{2}}{2}\right)$ và $M_2\left(-\dfrac{\sqrt{2}}{2};\dfrac{\sqrt{2}}{2}\right)$.\\
+				Vậy $\alpha=45^\circ$ hoặc $\alpha=135^\circ$.}{\begin{tikzpicture}[scale=1.15,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};
+\node[below] at (1,0){$1$};
+\node[below left] at (-1,0){$-1$};
+\node[above left] at (0,1){$1$};
+\draw[dashed] (-1.1,0.707)--(1.1,0.707) node[right]{\scriptsize $y=\frac{\sqrt2}{2}$};
+\draw[thick,blue] (0,0)--(0.707,0.707) (0,0)--(-0.707,0.707);
+\fill (0.707,0.707) circle (0.9pt) node[above right]{$M_1$};
+\fill (-0.707,0.707) circle (0.9pt) node[above left]{$M_2$};
+\end{tikzpicture}}
+			\item Điểm $M$ có tung độ $1$ là $M(0;1)$ nên $\alpha=90^\circ$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Trên mặt phẳng toạ độ $Oxy$, lấy điểm $M$ thuộc nửa đường tròn đơn vị sao cho $\widehat{xOM}=120^\circ$. Gọi $N$ là điểm đối xứng với $M$ qua trục tung. Tính giá trị của $\tan\widehat{xON}$.
+	\loigiai{
+		\immini{$M\left(-\dfrac{1}{2};\dfrac{\sqrt{3}}{2}\right)$, $N$ đối xứng với $M$ qua $Oy$ nên $N\left(\dfrac{1}{2};\dfrac{\sqrt{3}}{2}\right)$, $N$ thuộc nửa đường tròn đơn vị và $\widehat{xON}=180^\circ-120^\circ=60^\circ$.\\
+			Vậy $\tan\widehat{xON}=\dfrac{\sqrt{3}/2}{1/2}=\sqrt{3}$.}
+		{\begin{tikzpicture}[scale=1.6,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};
+\node[below] at (1,0){$1$};
+\node[below left] at (-1,0){$-1$};
+\node[above left] at (0,1){$1$};
+\draw[thick,blue] (0,0)--(-0.5,0.866) (0,0)--(0.5,0.866);
+\draw[dashed] (-0.5,0.866)--(0.5,0.866);
+\draw (0.25,0) arc (0:60:0.25);
+\node at (30:0.42){\scriptsize $60^\circ$};
+\fill (-0.5,0.866) circle (0.9pt) node[above left]{$M$};
+\fill (0.5,0.866) circle (0.9pt) node[above right]{$N$};
+\end{tikzpicture}}
+	}
+\end{vd}
+%=====================================================================
+\subsubsection{Mối quan hệ giữa các giá trị lượng giác}
+\begin{tc}
+	\textbf{Hai góc bù nhau:} Trên hình bên ta có dây cung $NM$ song song với trục $Ox$ và nếu $\widehat{xOM}=\alpha$ thì $\widehat{xON}=180^\circ-\alpha$. Ta có $y_M=y_N=y_0$, $x_M=-x_N=x_0$. Do đó\\
+	\immini{
+		\begin{itemize}
+			\item[\ding{172}] $\sin\left(180^\circ-\alpha\right)=\sin\alpha$
+			\item[\ding{173}] $\cos\left(180^\circ-\alpha\right)=-\cos\alpha$
+			\item[\ding{174}] $\tan\left(180^\circ-\alpha\right)=-\tan\alpha$
+			\item[\ding{175}] $\cot\left(180^\circ-\alpha\right)=-\cot\alpha$
+	\end{itemize}}
+	{\begin{tikzpicture}[scale=1.6,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below] at (0,0){$O$};\node[below] at (1.08,0){$1$};\node[below] at (-1.1,0){$-1$};\node[above right] at (0,1){$1$};
+\draw[thick,blue] (0,0)--(0.766,0.643) (0,0)--(-0.766,0.643);
+\draw (-0.766,0.643)--(0.766,0.643);
+\draw[dashed] (0.766,0.643)--(0.766,0) node[below]{$x_0$};
+\draw[dashed] (-0.766,0.643)--(-0.766,0) node[below]{$-x_0$};
+\node[below right] at (0,0.643){$y_0$};
+\draw (0.22,0) arc (0:40:0.22);
+\node at (20:0.36){$\alpha$};
+\draw[->] (0.12,0) arc (0:140:0.12);
+\node at (150:0.5){\scriptsize $180^\circ-\alpha$};
+\fill (0.766,0.643) circle (0.9pt) node[above right]{$M$};
+\fill (-0.766,0.643) circle (0.9pt) node[above left]{$N$};
+\end{tikzpicture}}
+\end{tc}
+
+\begin{tc}
+	\textbf{Hai góc phụ nhau:} Hình vẽ bên, hai điểm $M$ và $N$ ứng với hai góc phụ nhau $\alpha$ và $90^\circ-\alpha$ $\left(\widehat{xOM}=\alpha,\ \widehat{xON}=90^\circ-\alpha\right)$\\
+	\immini{
+		\begin{itemize}
+			\item $\cos\left(90^\circ-\alpha\right)=\sin\alpha$
+			\item $\sin\left(90^\circ-\alpha\right)=\cos\alpha$
+			\item $\tan\left(90^\circ-\alpha\right)=\cot\alpha$
+			\item $\cot\left(90^\circ-\alpha\right)=\tan\alpha$
+	\end{itemize}}
+	{\begin{tikzpicture}[scale=1.6,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};\node[below] at (1.08,0){$1$};\node[below] at (-1,0){$-1$};\node[above left] at (0,1){$1$};
+\draw[thick,blue] (0,0)--(0.866,0.5) (0,0)--(0.5,0.866);
+\draw[dashed] (0.866,0.5)--(0.866,0) node[below]{$x_0$};
+\draw[dashed] (0.5,0.866)--(0,0.866) node[left]{$y_0$};
+\draw[dashed] (0.866,0.5)--(0.5,0.866);
+\draw (0.3,0) arc (0:30:0.3);
+\node at (15:0.45){$\alpha$};
+\draw (0,0.22) arc (90:60:0.22);
+\node[above] at (75:0.3){\scriptsize $\alpha$};
+\draw[->] (0.6,0) arc (0:60:0.6);
+\node at (45:0.78){\scriptsize $90^\circ-\alpha$};
+\fill (0.866,0.5) circle (0.9pt) node[right]{$M$};
+\fill (0.5,0.866) circle (0.9pt) node[above right]{$N$};
+\end{tikzpicture}}
+\end{tc}
+
+\begin{dang}{Tính giá trị biểu thức}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Dùng bảng giá trị lượng giác của các góc đặc biệt và các công thức góc bù nhau, góc phụ nhau để đưa về các góc quen thuộc hoặc làm triệt tiêu các số hạng.
+\end{pp}
+
+\begin{vd}
+	Tính giá trị biểu thức sau
+	\begin{tasks}(2)
+		\task $A=2\cos 30^\circ+3\sin 120^\circ$.
+		\task $B=a\cdot\cos 60^\circ+2a\tan 45^\circ-3a\sin 30^\circ$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item $\sin 120^\circ=\sin 60^\circ=\dfrac{\sqrt{3}}{2}$ nên $A=2\cdot\dfrac{\sqrt{3}}{2}+3\cdot\dfrac{\sqrt{3}}{2}=\dfrac{5\sqrt{3}}{2}$.
+			\item $B=a\cdot\dfrac{1}{2}+2a\cdot 1-3a\cdot\dfrac{1}{2}=a$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Biết $\sin 15^\circ=\dfrac{\sqrt{3}-1}{2\sqrt{2}}$. Tính giá trị biểu thức
+	\begin{tasks}(2)
+		\task $P=\sin 165^\circ+\cos 75^\circ$.
+		\task $Q=\cos 165^\circ+\cos 75^\circ$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item $\sin 165^\circ=\sin\left(180^\circ-15^\circ\right)=\sin 15^\circ$; $\cos 75^\circ=\cos\left(90^\circ-15^\circ\right)=\sin 15^\circ$.\\
+			$P=2\sin 15^\circ=\dfrac{\sqrt{3}-1}{\sqrt{2}}=\dfrac{\sqrt{6}-\sqrt{2}}{2}$.
+			\item $\cos 165^\circ=-\cos 15^\circ$. Ta có $\sin^2 15^\circ=\dfrac{4-2\sqrt{3}}{8}$ nên
+			\[\cos^2 15^\circ=1-\dfrac{4-2\sqrt{3}}{8}=\dfrac{4+2\sqrt{3}}{8}=\left(\dfrac{\sqrt{3}+1}{2\sqrt{2}}\right)^2.\]
+			Vì $\cos 15^\circ>0$ nên $\cos 15^\circ=\dfrac{\sqrt{3}+1}{2\sqrt{2}}$.\\
+			$Q=-\cos 15^\circ+\sin 15^\circ=\dfrac{\sqrt{3}-1-\sqrt{3}-1}{2\sqrt{2}}=-\dfrac{1}{\sqrt{2}}=-\dfrac{\sqrt{2}}{2}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính giá trị đúng của các biểu thức sau (không dùng máy tính cầm tay).
+	\begin{tasks}(2)
+		\task $A=\cos 0^\circ+\cos 40^\circ+\cos 120^\circ+\cos 140^\circ$;
+		\task $B=\sin 5^\circ+\sin 150^\circ-\sin 175^\circ+\sin 180^\circ$;
+		\task $C=\cos 15^\circ+\cos 35^\circ-\sin 75^\circ-\sin 55^\circ$;
+		\task $D=\tan 25^\circ\cdot\tan 45^\circ\cdot\tan 115^\circ$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item $\cos 140^\circ=-\cos 40^\circ$ nên $A=1+\cos 40^\circ-\dfrac{1}{2}-\cos 40^\circ=\dfrac{1}{2}$.
+			\item $\sin 175^\circ=\sin 5^\circ$, $\sin 150^\circ=\dfrac{1}{2}$, $\sin 180^\circ=0$ nên $B=\sin 5^\circ+\dfrac{1}{2}-\sin 5^\circ+0=\dfrac{1}{2}$.
+			\item $\sin 75^\circ=\cos 15^\circ$, $\sin 55^\circ=\cos 35^\circ$ nên $C=0$.
+			\item $\tan 115^\circ=-\tan 65^\circ=-\cot 25^\circ$ nên $D=\tan 25^\circ\cdot 1\cdot\left(-\cot 25^\circ\right)=-1$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Rút gọn, chứng minh biểu thức}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Sử dụng các công thức cơ bản \ding{172}--\ding{177} (chú ý dấu của các giá trị lượng giác theo vị trí của góc: với $90^\circ<\alpha<180^\circ$ thì $\sin\alpha>0$, $\cos\alpha<0$, $\tan\alpha<0$, $\cot\alpha<0$) và các công thức góc bù, góc phụ. Trong tam giác $ABC$ luôn có $A+B+C=180^\circ$.
+\end{pp}
+
+\begin{vd}
+	Tính các giá trị lượng giác còn lại của góc $\alpha$, biết
+	\begin{tasks}(2)
+		\task $\sin\alpha=\dfrac{1}{3}$ và $90^\circ<\alpha<180^\circ$;
+		\task $\cos\alpha=\dfrac{3}{5}$ và $0^\circ<\alpha<90^\circ$;
+		\task $\tan\alpha=\sqrt{3}$ và $0^\circ<\alpha<90^\circ$;
+		\task $\tan\alpha=3$ và $90^\circ<\alpha<180^\circ$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item $\cos^2\alpha=1-\dfrac{1}{9}=\dfrac{8}{9}$, mà $\cos\alpha<0$ nên $\cos\alpha=-\dfrac{2\sqrt{2}}{3}$.\\
+			$\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}=-\dfrac{1}{2\sqrt{2}}=-\dfrac{\sqrt{2}}{4}$; $\cot\alpha=-2\sqrt{2}$.
+			\item $\sin^2\alpha=1-\dfrac{9}{25}=\dfrac{16}{25}$, mà $\sin\alpha>0$ nên $\sin\alpha=\dfrac{4}{5}$; $\tan\alpha=\dfrac{4}{3}$; $\cot\alpha=\dfrac{3}{4}$.
+			\item $\tan\alpha=\sqrt{3}$, $0^\circ<\alpha<90^\circ$ nên $\alpha=60^\circ$. Do đó $\sin\alpha=\dfrac{\sqrt{3}}{2}$, $\cos\alpha=\dfrac{1}{2}$, $\cot\alpha=\dfrac{\sqrt{3}}{3}$.
+			\item Với $90^\circ<\alpha<180^\circ$ thì $\sin\alpha>0$, $\cos\alpha<0$ nên $\tan\alpha<0$. Giả thiết $\tan\alpha=3>0$ mâu thuẫn, vậy \textbf{không tồn tại} góc $\alpha$ thỏa mãn đề bài.\\
+			\textit{Ghi chú: Đề gốc có mâu thuẫn ở ý d). Có thể đề muốn cho $\tan\alpha=-3$; khi đó $\cos^2\alpha=\dfrac{1}{1+9}=\dfrac{1}{10}$, $\cos\alpha=-\dfrac{\sqrt{10}}{10}$, $\sin\alpha=\tan\alpha\cdot\cos\alpha=\dfrac{3\sqrt{10}}{10}$, $\cot\alpha=-\dfrac{1}{3}$.}
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $A$, $B$, $C$ là các góc của tam giác. Chứng minh các đẳng thức sau:
+	\begin{tasks}(2)
+		\task $\sin(A+B)=\sin C$.
+		\task $\cos(A+B)+\cos C=0$.
+		\task $\sin\dfrac{A+B}{2}=\cos\dfrac{C}{2}$.
+		\task $\tan(A-B+C)=-\tan 2B$.
+	\end{tasks}
+	\loigiai{
+		Vì $A+B+C=180^\circ$ nên:
+		\begin{enumerate}
+			\item $A+B=180^\circ-C\Rightarrow\sin(A+B)=\sin\left(180^\circ-C\right)=\sin C$.
+			\item $\cos(A+B)=\cos\left(180^\circ-C\right)=-\cos C\Rightarrow\cos(A+B)+\cos C=0$.
+			\item $\dfrac{A+B}{2}=90^\circ-\dfrac{C}{2}\Rightarrow\sin\dfrac{A+B}{2}=\sin\left(90^\circ-\dfrac{C}{2}\right)=\cos\dfrac{C}{2}$.
+			\item $A-B+C=180^\circ-2B\Rightarrow\tan(A-B+C)=\tan\left(180^\circ-2B\right)=-\tan 2B$.\\
+			\textit{Ghi chú: Đẳng thức có nghĩa khi $2B\ne 90^\circ$, tức là $B\ne 45^\circ$ (đề gốc không nêu điều kiện này).}
+		\end{enumerate}
+	}
+\end{vd}
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\cautn
+
+\textit{Học sinh trả lời từ câu $1$ đến câu $12$. Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+\begin{ex}
+	Giá trị $\cos 45^\circ+\sin 45^\circ$ bằng bao nhiêu?
+	\choice
+	{$1$}
+	{\True $\sqrt{2}$}
+	{$\sqrt{3}$}
+	{$0$}
+	\loigiai{$\cos 45^\circ+\sin 45^\circ=\dfrac{\sqrt{2}}{2}+\dfrac{\sqrt{2}}{2}=\sqrt{2}$.}
+\end{ex}
+
+\begin{ex}
+	Giá trị của $\tan 30^\circ+\cot 30^\circ$ bằng bao nhiêu?
+	\choice
+	{\True $\dfrac{4}{\sqrt{3}}$}
+	{$\dfrac{1+\sqrt{3}}{3}$}
+	{$\dfrac{2}{\sqrt{3}}$}
+	{$2$}
+	\loigiai{$\tan 30^\circ+\cot 30^\circ=\dfrac{1}{\sqrt{3}}+\sqrt{3}=\dfrac{4}{\sqrt{3}}$.}
+\end{ex}
+
+\begin{ex}
+	Trong các đẳng thức sau đây đẳng thức nào là đúng?
+	\choice
+	{$\sin 150^\circ=-\dfrac{\sqrt{3}}{2}$}
+	{$\cos 150^\circ=\dfrac{\sqrt{3}}{2}$}
+	{\True $\tan 150^\circ=-\dfrac{1}{\sqrt{3}}$}
+	{$\cot 150^\circ=\sqrt{3}$}
+	\loigiai{$\sin 150^\circ=\dfrac{1}{2}$, $\cos 150^\circ=-\dfrac{\sqrt{3}}{2}$, $\tan 150^\circ=-\tan 30^\circ=-\dfrac{1}{\sqrt{3}}$, $\cot 150^\circ=-\sqrt{3}$.}
+\end{ex}
+
+\begin{ex}
+	Tính giá trị biểu thức $P=\cos 30^\circ\cos 60^\circ-\sin 30^\circ\sin 60^\circ$.
+	\choice
+	{$P=\sqrt{3}$}
+	{$P=\dfrac{\sqrt{3}}{2}$}
+	{$P=1$}
+	{\True $P=0$}
+	\loigiai{$P=\dfrac{\sqrt{3}}{2}\cdot\dfrac{1}{2}-\dfrac{1}{2}\cdot\dfrac{\sqrt{3}}{2}=0$.}
+\end{ex}
+
+\begin{ex}
+	Trong các khẳng định sau đây, khẳng định nào sai?
+	\choice
+	{$\cos 45^\circ=\sin 45^\circ$}
+	{$\cos 45^\circ=\sin 135^\circ$}
+	{$\cos 30^\circ=\sin 120^\circ$}
+	{\True $\sin 60^\circ=\cos 120^\circ$}
+	\loigiai{$\sin 60^\circ=\dfrac{\sqrt{3}}{2}$ còn $\cos 120^\circ=-\dfrac{1}{2}$. Các khẳng định A, B, C đều đúng.}
+\end{ex}
+
+\begin{ex}
+	Cho $\alpha$ là góc tù. Khẳng định nào sau đây là đúng?
+	\choice
+	{$\sin\alpha<0$}
+	{$\cos\alpha>0$}
+	{\True $\tan\alpha<0$}
+	{$\cot\alpha>0$}
+	\loigiai{Góc tù có $\sin\alpha>0$, $\cos\alpha<0$ nên $\tan\alpha<0$, $\cot\alpha<0$.}
+\end{ex}
+
+\begin{ex}
+	Trong các đẳng thức sau, đẳng thức nào đúng?
+	\choice
+	{$\sin\left(180^\circ-\alpha\right)=-\cos\alpha$}
+	{$\sin\left(180^\circ-\alpha\right)=-\sin\alpha$}
+	{\True $\sin\left(180^\circ-\alpha\right)=\sin\alpha$}
+	{$\sin\left(180^\circ-\alpha\right)=\cos\alpha$}
+	\loigiai{Hai góc bù nhau có sin bằng nhau.}
+\end{ex}
+
+\begin{ex}
+	Cho hai góc nhọn $\alpha$ và $\beta$ phụ nhau. Hệ thức nào sau đây là sai?
+	\choice
+	{\True $\sin\alpha=-\cos\beta$}
+	{$\cos\alpha=\sin\beta$}
+	{$\tan\alpha=\cot\beta$}
+	{$\cot\alpha=\tan\beta$}
+	\loigiai{$\alpha$, $\beta$ phụ nhau nên $\sin\alpha=\cos\beta$ (không có dấu trừ).}
+\end{ex}
+
+\begin{ex}
+	Tam giác $ABC$ vuông ở $A$ có góc $\widehat{B}=30^\circ$ Khẳng định nào sau đây là sai?
+	\choice
+	{\True $\cos B=\dfrac{1}{\sqrt{3}}$}
+	{$\sin C=\dfrac{\sqrt{3}}{2}$}
+	{$\cos C=\dfrac{1}{2}$}
+	{$\sin B=\dfrac{1}{2}$}
+	\loigiai{$\widehat{C}=60^\circ$. $\cos B=\cos 30^\circ=\dfrac{\sqrt{3}}{2}\ne\dfrac{1}{\sqrt{3}}$; các khẳng định còn lại đúng.}
+\end{ex}
+
+\begin{ex}
+	Cho biết $\sin\alpha+\cos\alpha=a$. Tính giá trị của $\sin\alpha\cos\alpha$.
+	\choice
+	{$\sin\alpha\cos\alpha=a^2$}
+	{$\sin\alpha\cos\alpha=2a$}
+	{\True $\sin\alpha\cos\alpha=\dfrac{a^2-1}{2}$}
+	{$\sin\alpha\cos\alpha=\dfrac{a^2-11}{2}$}
+	\loigiai{$a^2=(\sin\alpha+\cos\alpha)^2=1+2\sin\alpha\cos\alpha\Rightarrow\sin\alpha\cos\alpha=\dfrac{a^2-1}{2}$.}
+\end{ex}
+
+\begin{ex}
+	Cho góc $\alpha$ thỏa mãn $\sin\alpha=\dfrac{12}{13}$ và $90^\circ<\alpha<180^\circ$. Tính $\cos\alpha$.
+	\choice
+	{$\cos\alpha=\dfrac{1}{13}$}
+	{$\cos\alpha=\dfrac{5}{13}$}
+	{\True $\cos\alpha=-\dfrac{5}{13}$}
+	{$\cos\alpha=-\dfrac{1}{13}$}
+	\loigiai{$\cos^2\alpha=1-\dfrac{144}{169}=\dfrac{25}{169}$, mà $\cos\alpha<0$ nên $\cos\alpha=-\dfrac{5}{13}$.}
+\end{ex}
+
+\begin{ex}
+	Trên mặt phẳng toạ độ $Oxy$, lấy điểm $M$ thuộc nửa đường tròn đơn vị sao cho $\widehat{xOM}=150^\circ$. Gọi $N$ là điểm đối xứng với $M$ qua trục tung. Giá trị của $\tan\widehat{xON}$ bằng
+	\choice
+	{\True $\dfrac{1}{\sqrt{3}}$}
+	{$-\dfrac{1}{\sqrt{3}}$}
+	{$\sqrt{3}$}
+	{$-\sqrt{3}$}
+	\loigiai{$\widehat{xON}=180^\circ-150^\circ=30^\circ$ nên $\tan\widehat{xON}=\tan 30^\circ=\dfrac{1}{\sqrt{3}}$.}
+\end{ex}
+
+\cauds
+
+\textit{Học sinh trả lời từ câu $13$ đến câu $16$. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+\begin{ex}
+	Biết $\sin\alpha=\dfrac{2}{7}$ và $0^\circ<\alpha<90^\circ$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\cos\alpha=\dfrac{3\sqrt{5}}{7}$}
+	{$\tan\alpha=-\dfrac{3\sqrt{5}}{2}$}
+	{$\cos\left(180^\circ-\alpha\right)=\dfrac{3\sqrt{5}}{7}$}
+	{\True $\cos\left(90^\circ-\alpha\right)=\dfrac{2}{7}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\cos^2\alpha=1-\dfrac{4}{49}=\dfrac{45}{49}$, $\cos\alpha>0$ nên $\cos\alpha=\dfrac{3\sqrt{5}}{7}$.
+			\itemch $\tan\alpha=\dfrac{2}{3\sqrt{5}}=\dfrac{2\sqrt{5}}{15}>0$.
+			\itemch $\cos\left(180^\circ-\alpha\right)=-\cos\alpha=-\dfrac{3\sqrt{5}}{7}$.
+			\itemch $\cos\left(90^\circ-\alpha\right)=\sin\alpha=\dfrac{2}{7}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Biết $\cos x=-\dfrac{5}{13}$ và $90^\circ<x<180^\circ$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\sin x=\dfrac{12}{13}$}
+	{$\cot x=\dfrac{12}{5}$}
+	{\True $\sin\left(180^\circ-x\right)=\dfrac{12}{13}$}
+	{$\cos\left(180^\circ-x\right)=-\dfrac{12}{13}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\sin^2x=1-\dfrac{25}{169}=\dfrac{144}{169}$, $\sin x>0$ nên $\sin x=\dfrac{12}{13}$.
+			\itemch $\cot x=\dfrac{\cos x}{\sin x}=-\dfrac{5}{12}$.
+			\itemch $\sin\left(180^\circ-x\right)=\sin x=\dfrac{12}{13}$.
+			\itemch $\cos\left(180^\circ-x\right)=-\cos x=\dfrac{5}{13}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tam giác $ABC$, biết $\widehat{A}$ là góc tù. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\cos A<0$}
+	{\True $\widehat{A}+\widehat{B}+\widehat{C}=180^\circ$}
+	{$\cos(A+B)=\cos C$}
+	{\True $\sin(A+B)=\sin C$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $A$ là góc tù nên $\cos A<0$.
+			\itemch Tổng ba góc trong tam giác bằng $180^\circ$.
+			\itemch $\cos(A+B)=\cos\left(180^\circ-C\right)=-\cos C$, mà $\cos C\ne 0$ (vì $C$ nhọn) nên khẳng định sai.
+			\itemch $\sin(A+B)=\sin\left(180^\circ-C\right)=\sin C$.
+		\end{itemchoice}
+		\textit{Ghi chú: Trong đề gốc, bốn ý của câu này được đánh nhãn A, B, C, D thay cho a), b), c), d).}
+	}
+\end{ex}
+
+\begin{ex}
+	\immini[thm]{Trên mặt phẳng toạ độ $Oxy$ lấy điểm $M$ thuộc nửa đường tròn đơn vị, sao cho $\widehat{xOM}=150^\circ$. Lấy $N$ đối xứng với $M$ qua trục tung. Xét tính đúng sai của các khẳng định sau:}
+	{\begin{tikzpicture}[scale=1.6,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};
+\node[below] at (1,0){$1$};
+\node[below left] at (-1,0){$-1$};
+\node[above left] at (0,1){$1$};
+\fill[pattern=dots,pattern color=gray] (-0.866,0.5)--(0.866,0.5)--(1,0)--cycle;
+\draw (-0.866,0.5)--(0.866,0.5)--(1,0)--cycle;
+\draw[thick,blue] (0,0)--(-0.866,0.5) (0,0)--(0.866,0.5);
+\fill (-0.866,0.5) circle (0.9pt) node[above left]{$M$};
+\fill (0.866,0.5) circle (0.9pt) node[above right]{$N$};
+\fill (1,0) circle (0.9pt) node[above right]{$A$};
+\end{tikzpicture}}
+	\choiceTF
+	{$\widehat{xON}=45^\circ$}
+	{\True $M\left(-\dfrac{\sqrt{3}}{2};\dfrac{1}{2}\right)$}
+	{\True $N\left(\dfrac{\sqrt{3}}{2};\dfrac{1}{2}\right)$}
+	{\True $S_{\triangle MAN}=\dfrac{\sqrt{3}}{4}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\widehat{xON}=180^\circ-150^\circ=30^\circ$.
+			\itemch $M\left(\cos 150^\circ;\sin 150^\circ\right)=\left(-\dfrac{\sqrt{3}}{2};\dfrac{1}{2}\right)$.
+			\itemch $N$ đối xứng với $M$ qua $Oy$ nên $N\left(\dfrac{\sqrt{3}}{2};\dfrac{1}{2}\right)$.
+			\itemch $A(1;0)$, $MN=\sqrt{3}$, khoảng cách từ $A$ đến $MN$ là $\dfrac{1}{2}$ nên $S_{\triangle MAN}=\dfrac{1}{2}\cdot\sqrt{3}\cdot\dfrac{1}{2}=\dfrac{\sqrt{3}}{4}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln
+
+\textit{Học sinh trả lời từ câu $17$ đến câu $20$ vào ô kết quả.}
+\begin{ex}
+	Cho hai góc $\alpha$ và $\beta$ với $\alpha+\beta=90^\circ$. Tính giá trị của biểu thức $P=\sin\alpha\cos\beta+\sin\beta\cos\alpha$.
+	\par\shortans{1}
+	\loigiai{$\cos\beta=\sin\alpha$, $\sin\beta=\cos\alpha$ nên $P=\sin^2\alpha+\cos^2\alpha=1$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai góc $\alpha$ và $\beta$ với $\alpha+\beta=180^\circ$. Tính giá trị của biểu thức $P=\cos\alpha\cos\beta-\sin\beta\sin\alpha$.
+	\par\shortans{-1}
+	\loigiai{$\cos\beta=-\cos\alpha$, $\sin\beta=\sin\alpha$ nên $P=-\cos^2\alpha-\sin^2\alpha=-1$.}
+\end{ex}
+
+\begin{ex}
+	Trên mặt phẳng toạ độ $Oxy$, lấy điểm $M$ thuộc nửa đường tròn đơn vị sao cho $\widehat{xOM}=135^\circ$. Tích hoành độ và tung độ của điểm $M$ bằng bao nhiêu?
+	\par\shortans{-0,5}
+	\loigiai{$M\left(-\dfrac{\sqrt{2}}{2};\dfrac{\sqrt{2}}{2}\right)$ nên tích hoành độ và tung độ là $-\dfrac{1}{2}=-0{,}5$.}
+\end{ex}
+
+\begin{ex}
+	\immini[thm]{Trên mặt phẳng toạ độ $Oxy$ lấy điểm $M$ thuộc nửa đường tròn đơn vị, sao cho $\cos\widehat{xOM}=-\dfrac{3}{5}$. Diện tích của tam giác $AOM$ bằng bao nhiêu?
+		\par\shortans{0,4}}
+	{\begin{tikzpicture}[scale=1.6,font=\footnotesize,>=stealth,line join=round]
+\draw[->] (-1.3,0)--(1.4,0) node[below]{$x$};
+\draw[->] (0,-0.15)--(0,1.35) node[left]{$y$};
+\draw[thick] (1,0) arc (0:180:1);
+\node[below left] at (0,0){$O$};
+\node[below] at (1,0){$1$};
+\node[below left] at (-1,0){$-1$};
+\node[above left] at (0,1){$1$};
+\fill[gray!25] (0,0)--(-0.6,0.8)--(1,0)--cycle;
+\draw (0,0)--(-0.6,0.8)--(1,0)--cycle;
+\draw[dashed] (-0.6,0.8)--(-0.6,0) node[below]{\scriptsize $-\frac35$};
+\fill (-0.6,0.8) circle (0.9pt) node[above left]{$M$};
+\fill (1,0) circle (0.9pt) node[above right]{$A$};
+\end{tikzpicture}}
+	\loigiai{$M\left(-\dfrac{3}{5};y_M\right)$ với $y_M>0$, $y_M^2=1-\dfrac{9}{25}$ nên $y_M=\dfrac{4}{5}$. Với $A(1;0)$: $S_{AOM}=\dfrac{1}{2}\cdot OA\cdot y_M=\dfrac{1}{2}\cdot 1\cdot\dfrac{4}{5}=0{,}4$.}
+\end{ex}
+%#####################################################################
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+\section{Hệ thức lượng trong tam giác. Giải tam giác}
+\subsection{Tóm tắt lý thuyết}
+%=====================================================================
+\subsubsection{Định lý cô-sin}
+\begin{dl}
+	Cho tam giác $ABC$ có $BC=a$, $AC=b$ và $AB=c$.\\
+	\immini{
+		\begin{itemize}
+			\item $a^2=b^2+c^2-2bc\cdot\cos A$.
+			\item $b^2=c^2+a^2-2ca\cdot\cos B$.
+			\item $c^2=a^2+b^2-2ab\cdot\cos C$.
+	\end{itemize}}
+	{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,>=stealth]
+\coordinate (A) at (1.1,2); \coordinate (B) at (0,0); \coordinate (C) at (3.3,0);
+\draw[thick] (A)--(B)--(C)--cycle;
+\node[above] at (A){$A$}; \node[below left] at (B){$B$}; \node[below right] at (C){$C$};
+\path (A)--(B) node[midway,left]{$c$} (A)--(C) node[midway,above right]{$b$} (B)--(C) node[midway,below]{$a$};
+\end{tikzpicture}}
+	Áp dụng để tính góc:
+	\begin{tasks}(3)
+		\task[\ding{172}] $\cos A=\dfrac{b^2+c^2-a^2}{2bc}$.
+		\task[\ding{173}] $\cos B=\dfrac{c^2+a^2-b^2}{2ca}$.
+		\task[\ding{174}] $\cos C=\dfrac{a^2+b^2-c^2}{2ab}$.
+	\end{tasks}
+\end{dl}
+
+\begin{dang}{Vận dụng định lý cô-sin}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\textbf{Nhận dạng:}
+	\begin{itemize}
+		\item Cho tam giác biết trước độ dài hai cạnh và số đo của một góc.
+		\item Cho tam giác biết trước độ dài ba cạnh.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho tam giác $ABC$ có $b=5$, $c=7$ và $\cos A=\dfrac{3}{5}$. Tính cạnh $a$ và cosin các góc còn lại của tam giác đó.
+	\loigiai{
+		$a^2=b^2+c^2-2bc\cos A=25+49-2\cdot 5\cdot 7\cdot\dfrac{3}{5}=32\Rightarrow a=4\sqrt{2}$.\\
+		$\cos B=\dfrac{c^2+a^2-b^2}{2ca}=\dfrac{49+32-25}{2\cdot 7\cdot 4\sqrt{2}}=\dfrac{56}{56\sqrt{2}}=\dfrac{\sqrt{2}}{2}$.\\
+		$\cos C=\dfrac{a^2+b^2-c^2}{2ab}=\dfrac{32+25-49}{2\cdot 4\sqrt{2}\cdot 5}=\dfrac{8}{40\sqrt{2}}=\dfrac{\sqrt{2}}{10}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Giải tam giác $ABC$ trong các trường hợp sau:
+	\begin{tasks}(2)
+		\task $AB=3$, $BC=5$, $\widehat{B}=60^\circ$.
+		\task $\widehat{A}=120^\circ$, $AC=8$, $AB=5$
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item $AC^2=AB^2+BC^2-2\cdot AB\cdot BC\cos B=9+25-15=19\Rightarrow AC=\sqrt{19}\approx 4{,}36$.\\
+			$\cos A=\dfrac{AB^2+AC^2-BC^2}{2\cdot AB\cdot AC}=\dfrac{9+19-25}{6\sqrt{19}}=\dfrac{1}{2\sqrt{19}}\Rightarrow\widehat{A}\approx 83{,}41^\circ$.\\
+			$\widehat{C}=180^\circ-60^\circ-83{,}41^\circ\approx 36{,}59^\circ$.
+			\item $BC^2=AB^2+AC^2-2\cdot AB\cdot AC\cos A=25+64+40=129\Rightarrow BC=\sqrt{129}\approx 11{,}36$.\\
+			$\cos B=\dfrac{AB^2+BC^2-AC^2}{2\cdot AB\cdot BC}=\dfrac{25+129-64}{10\sqrt{129}}=\dfrac{9}{\sqrt{129}}\Rightarrow\widehat{B}\approx 37{,}59^\circ$.\\
+			$\widehat{C}\approx 180^\circ-120^\circ-37{,}59^\circ=22{,}41^\circ$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$ có $BC=3$, $CA=4$ và $AB=6$, Tính cosin của góc có số đo lớn nhất của tam giác đã cho.
+	\loigiai{
+		Cạnh lớn nhất là $AB=6$ nên góc lớn nhất là $\widehat{C}$.\\
+		$\cos C=\dfrac{CA^2+CB^2-AB^2}{2\cdot CA\cdot CB}=\dfrac{16+9-36}{2\cdot 4\cdot 3}=-\dfrac{11}{24}$.
+	}
+\end{vd}
+%=====================================================================
+\subsubsection{Định lý sin}
+\begin{dl}
+	\immini{Cho tam giác $ABC$ có $BC=a$, $AC=b$, $AB=c$ và $R$ là bán kính đường tròn ngoại tiếp. Ta có
+		\[\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R\]}
+	{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,>=stealth]
+\coordinate (A) at (0.9,2.1); \coordinate (B) at (0,0); \coordinate (C) at (3,0);
+\draw[thick] (A)--(B)--(C)--cycle;
+\node[above] at (A){$A$}; \node[below left] at (B){$B$}; \node[below right] at (C){$C$};
+\draw (1.5,0.6) circle (1.616);
+\fill (1.5,0.6) circle (1pt) node[above right]{$I$};
+\draw[dashed] (1.5,0.6)--(C) node[pos=0.5,above]{$R$};
+\path (A)--(B) node[midway,left]{$c$} (A)--(C) node[midway,above right]{$b$} (B)--(C) node[midway,below]{$a$};
+\end{tikzpicture}}
+\end{dl}
+\begin{note}
+	\textbf{Ghi nhớ:} Tỉ lệ ``cạnh chia sin góc đối'' thì bằng nhau.
+\end{note}
+
+\begin{dang}{Vận dụng định lý sin}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\textbf{Nhận dạng:} Cho tam giác biết trước độ dài một cạnh và số đo của hai góc.
+\end{pp}
+
+\begin{vd}
+	Cho tam giác $ABC$ có $\widehat{B}=45^\circ$, $\widehat{C}=75^\circ$ và cạnh $BC=5$.
+	\begin{enumerate}
+		\item Tính độ dài $AB$ và $AC$.
+		\item Tính bán kính đường tròn ngoại tiếp tam giác $ABC$
+	\end{enumerate}
+	\loigiai{
+		$\widehat{A}=180^\circ-45^\circ-75^\circ=60^\circ$. Theo định lý sin: $\dfrac{BC}{\sin A}=\dfrac{5}{\sin 60^\circ}=\dfrac{10}{\sqrt{3}}=2R$.
+		\begin{enumerate}
+			\item $AC=2R\sin B=\dfrac{10}{\sqrt{3}}\cdot\dfrac{\sqrt{2}}{2}=\dfrac{5\sqrt{6}}{3}\approx 4{,}08$.\\
+			Dùng $\sin 75^\circ=\cos 15^\circ=\dfrac{\sqrt{3}+1}{2\sqrt{2}}=\dfrac{\sqrt{6}+\sqrt{2}}{4}$ (đã tính ở ví dụ về $\sin 15^\circ$ trong bài trước), ta được
+			$AB=2R\sin C=\dfrac{10}{\sqrt{3}}\cdot\dfrac{\sqrt{6}+\sqrt{2}}{4}=\dfrac{5\left(3\sqrt{2}+\sqrt{6}\right)}{6}\approx 5{,}58$.
+			\item $R=\dfrac{5}{\sqrt{3}}=\dfrac{5\sqrt{3}}{3}\approx 2{,}89$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Giải tam giác $ABC$ trong các trường hợp sau:
+	\begin{tasks}(2)
+		\task $BC=100$, $\widehat{B}=60^\circ$, $\widehat{C}=40^\circ$.
+		\task $AB=100$, $\widehat{B}=100^\circ$, $\widehat{C}=45^\circ$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item $\widehat{A}=180^\circ-60^\circ-40^\circ=80^\circ$.\\
+			$AC=\dfrac{BC\sin B}{\sin A}=\dfrac{100\sin 60^\circ}{\sin 80^\circ}\approx 87{,}94$; $AB=\dfrac{BC\sin C}{\sin A}=\dfrac{100\sin 40^\circ}{\sin 80^\circ}\approx 65{,}27$.
+			\item $\widehat{A}=180^\circ-100^\circ-45^\circ=35^\circ$.\\
+			$BC=\dfrac{AB\sin A}{\sin C}=\dfrac{100\sin 35^\circ}{\sin 45^\circ}\approx 81{,}12$; $AC=\dfrac{AB\sin B}{\sin C}=\dfrac{100\sin 100^\circ}{\sin 45^\circ}\approx 139{,}27$.
+		\end{enumerate}
+	}
+\end{vd}
+%=====================================================================
+\subsubsection{Công thức tính diện tích tam giác}
+\begin{tc}
+	Gọi $S$ là diện tích tam giác $ABC$. Ta có
+	\begin{tasks}(2)
+		\task[\ding{172}] $S=\dfrac{1}{2}a\cdot h_a=\dfrac{1}{2}b\cdot h_b=\dfrac{1}{2}c\cdot h_c$.
+		\task[\ding{173}] $S=\dfrac{1}{2}bc\sin A=\dfrac{1}{2}ca\sin B=\dfrac{1}{2}ab\sin C$
+		\task[\ding{174}] $S=\dfrac{abc}{4R}$.
+		\task[\ding{175}] $S=p\cdot r$
+		\task[\ding{176}] $S=\sqrt{p(p-a)(p-b)(p-c)}$.
+	\end{tasks}
+	Trong đó:
+	\begin{itemize}
+		\item $h_a$, $h_b$, $h_c$ là độ dài đường cao lần lượt tương ứng với các cạnh $BC$, $CA$, $AB$.
+		\item $R$ là bán kính đường tròn ngoại tiếp tam giác.
+		\item $r$ là bán kính đường tròn nội tiếp tam giác.
+		\item $p=\dfrac{a+b+c}{2}$ là nửa chu vi tam giác.
+	\end{itemize}
+\end{tc}
+
+\begin{dang}{Diện tích tam giác và các bài toán liên quan}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Biết hai cạnh và góc xen giữa thì dùng \ding{173}; biết ba cạnh thì dùng công thức Hê-rông \ding{176}. Sau khi có $S$, tính đường cao bằng \ding{172}, bán kính ngoại tiếp bằng \ding{174} (hoặc định lý sin), bán kính nội tiếp bằng \ding{175}.
+\end{pp}
+
+\begin{vd}
+	Cho tam giác $ABC$ vuông tại $B$, $BC=15$ cm và $\widehat{ACB}=30^\circ$. Tính diện tích $S$ của tam giác $ABC$.
+	\loigiai{
+		$AB=BC\cdot\tan 30^\circ=15\cdot\dfrac{1}{\sqrt{3}}=5\sqrt{3}$ (cm).\\
+		$S=\dfrac{1}{2}\cdot AB\cdot BC=\dfrac{1}{2}\cdot 5\sqrt{3}\cdot 15=\dfrac{75\sqrt{3}}{2}$ (cm$^2$).
+	}
+\end{vd}
+
+\begin{vd}
+	Tam giác $ABC$ có $a=8$, $c=3$; $\widehat{B}=60^\circ$.
+	\begin{enumerate}
+		\item Tính diện tích tam giác $ABC$.
+		\item Tính độ dài đường cao kẻ từ $A$ của tam giác $ABC$.
+		\item Tính bán kính đường tròn ngoại tiếp, nội tiếp của tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $S=\dfrac{1}{2}ac\sin B=\dfrac{1}{2}\cdot 8\cdot 3\cdot\dfrac{\sqrt{3}}{2}=6\sqrt{3}$.
+			\item $h_a=\dfrac{2S}{a}=\dfrac{12\sqrt{3}}{8}=\dfrac{3\sqrt{3}}{2}$.
+			\item $b^2=a^2+c^2-2ac\cos B=64+9-24=49\Rightarrow b=7$.\\
+			$R=\dfrac{b}{2\sin B}=\dfrac{7}{\sqrt{3}}=\dfrac{7\sqrt{3}}{3}$; $p=\dfrac{8+7+3}{2}=9$, $r=\dfrac{S}{p}=\dfrac{6\sqrt{3}}{9}=\dfrac{2\sqrt{3}}{3}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$ có độ dài ba cạnh lần lượt là $13$, $14$, $15$.
+	\begin{enumerate}
+		\item Tính diện tích tam giác $ABC$.
+		\item Tính độ dài đường cao kẻ từ $A$ của tam giác $ABC$.
+		\item Tính bán kính đường tròn ngoại tiếp tam giác $ABC$.
+		\item Tính bán kính đường tròn nội tiếp tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\textit{Giả thiết: Đề không nói rõ cạnh nào ứng với đỉnh nào; ta chọn $a=BC=13$, $b=CA=14$, $c=AB=15$.}
+		\begin{enumerate}
+			\item $p=\dfrac{13+14+15}{2}=21$, $S=\sqrt{21\cdot 8\cdot 7\cdot 6}=\sqrt{7056}=84$.
+			\item $h_a=\dfrac{2S}{a}=\dfrac{168}{13}\approx 12{,}92$.
+			\item $R=\dfrac{abc}{4S}=\dfrac{13\cdot 14\cdot 15}{4\cdot 84}=\dfrac{65}{8}$.
+			\item $r=\dfrac{S}{p}=\dfrac{84}{21}=4$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$ có độ dài ba cạnh lần lượt là $26$, $28$, $30$.
+	\begin{enumerate}
+		\item Tính diện tích tam giác $ABC$.
+		\item Tính bán kính đường tròn nội tiếp tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $p=42$, $S=\sqrt{42\cdot 16\cdot 14\cdot 12}=\sqrt{112896}=336$.
+			\item $r=\dfrac{S}{p}=\dfrac{336}{42}=8$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tam giác $ABC$ có $c=3$, $b=4$; $S=3\sqrt{3}$.
+	\begin{enumerate}
+		\item Tính độ dài $BC$.
+		\item Tính độ dài đường cao kẻ từ $B$ của tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $S=\dfrac{1}{2}bc\sin A\Rightarrow\sin A=\dfrac{2S}{bc}=\dfrac{6\sqrt{3}}{12}=\dfrac{\sqrt{3}}{2}\Rightarrow\widehat{A}=60^\circ$ hoặc $\widehat{A}=120^\circ$.
+			\begin{itemize}
+				\item $\widehat{A}=60^\circ$: $BC^2=16+9-2\cdot 4\cdot 3\cdot\dfrac{1}{2}=13\Rightarrow BC=\sqrt{13}$.
+				\item $\widehat{A}=120^\circ$: $BC^2=16+9+12=37\Rightarrow BC=\sqrt{37}$.
+			\end{itemize}
+			\textit{Ghi chú: Đề không cho biết góc $A$ nhọn hay tù nên bài toán có hai đáp số.}
+			\item $h_b=\dfrac{2S}{b}=\dfrac{6\sqrt{3}}{4}=\dfrac{3\sqrt{3}}{2}$ (trong cả hai trường hợp).
+		\end{enumerate}
+	}
+\end{vd}
+%=====================================================================
+\begin{dang}{Tổng hợp chứng minh, tính toán}
+\end{dang}
+\begin{tc}
+	\textbf{Công thức độ dài đường trung tuyến:} Cho tam giác $ABC$ có $m_a$, $m_b$, $m_c$ lần lượt là các trung tuyến kẻ từ $A$, $B$, $C$. Ta có\\
+	\immini{
+		\begin{itemize}
+			\item $m_a^2=\dfrac{b^2+c^2}{2}-\dfrac{a^2}{4}$.
+			\item $m_b^2=\dfrac{a^2+c^2}{2}-\dfrac{b^2}{4}$.
+			\item $m_c^2=\dfrac{a^2+b^2}{2}-\dfrac{c^2}{4}$.
+	\end{itemize}}
+	{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round,>=stealth]
+\coordinate (A) at (1.2,2.2); \coordinate (B) at (0,0); \coordinate (C) at (4,0);
+\draw[thick] (A)--(B)--(C)--cycle;
+\node[above] at (A){$A$}; \node[below left] at (B){$B$}; \node[below right] at (C){$C$};
+\coordinate (Ma) at ($(B)!0.5!(C)$); \coordinate (Mb) at ($(A)!0.5!(C)$); \coordinate (Mc) at ($(A)!0.5!(B)$);
+\draw (A)--(Ma) node[pos=0.3,right]{$m_a$};
+\draw (B)--(Mb) node[pos=0.25,below right]{$m_b$};
+\draw (C)--(Mc) node[pos=0.25,below]{$m_c$};
+\path (A)--(B) node[midway,left]{$c$} (A)--(C) node[midway,above right]{$b$} (B)--(C) node[midway,below=2pt]{$a$};
+\end{tikzpicture}}
+\end{tc}
+
+\begin{vd}
+	Cho tam giác $ABC$ có $AB=4$ cm, $AC=3$ cm và $BC=6$ cm. Tính độ dài trung tuyến kẻ từ $C$ của tam giác $ABC$.
+	\loigiai{
+		$a=6$, $b=3$, $c=4$. $m_c^2=\dfrac{a^2+b^2}{2}-\dfrac{c^2}{4}=\dfrac{36+9}{2}-4=\dfrac{37}{2}\Rightarrow m_c=\dfrac{\sqrt{74}}{2}\approx 4{,}30$ (cm).
+	}
+\end{vd}
+
+\begin{vd}
+	Tam giác $ABC$ có $b=6$, $c=8$ và $m_a=5$. Tính $a$, $\widehat{A}$.
+	\loigiai{
+		$m_a^2=\dfrac{b^2+c^2}{2}-\dfrac{a^2}{4}\Rightarrow 25=50-\dfrac{a^2}{4}\Rightarrow a^2=100\Rightarrow a=10$.\\
+		Vì $b^2+c^2=36+64=100=a^2$ nên tam giác $ABC$ vuông tại $A$, tức $\widehat{A}=90^\circ$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$ có $a^2=\dfrac{a^3-b^3-c^3}{a-b-c}$. Tính số đo góc $A$.
+	\loigiai{
+		Ta có $a-b-c<0$ (bất đẳng thức tam giác). Biến đổi
+		\[a^3-a^2b-a^2c=a^3-b^3-c^3\Leftrightarrow b^3+c^3=a^2(b+c)\Leftrightarrow(b+c)\left(b^2-bc+c^2\right)=a^2(b+c)\Leftrightarrow a^2=b^2+c^2-bc.\]
+		Suy ra $\cos A=\dfrac{b^2+c^2-a^2}{2bc}=\dfrac{bc}{2bc}=\dfrac{1}{2}$, vậy $\widehat{A}=60^\circ$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$ có $BC=a$, $AC=b$ và $AB=c$ thỏa $a^3=b^3+c^3$. Chứng minh $60^\circ<\widehat{A}<90^\circ$.
+	\loigiai{
+		Từ $a^3=b^3+c^3$ suy ra $a>b$ và $a>c$.
+		\begin{itemize}
+			\item Vì $b<a$, $c<a$ nên $b^3<ab^2$, $c^3<ac^2$. Do đó $a^3<a\left(b^2+c^2\right)\Rightarrow a^2<b^2+c^2\Rightarrow\cos A>0\Rightarrow\widehat{A}<90^\circ$.
+			\item $a^3=(b+c)\left(b^2-bc+c^2\right)$ mà $b+c>a$ nên $b^2-bc+c^2<a^2$, tức là $b^2+c^2-a^2<bc$. Suy ra $\cos A=\dfrac{b^2+c^2-a^2}{2bc}<\dfrac{1}{2}\Rightarrow\widehat{A}>60^\circ$.
+		\end{itemize}
+		Vậy $60^\circ<\widehat{A}<90^\circ$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$ thỏa mãn $a\sin B=c\sin A$. Chứng minh rằng tam giác $ABC$ cân.
+	\loigiai{
+		Theo định lý sin, $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}\Rightarrow a\sin B=b\sin A$.\\
+		Kết hợp giả thiết: $b\sin A=c\sin A$, mà $\sin A>0$ nên $b=c$. Vậy tam giác $ABC$ cân tại $A$.
+	}
+\end{vd}
+%=====================================================================
+\begin{dang}{Một số bài toán thực tiễn}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG (ô dạng toán trong bản gốc để trống) -----
+\begin{pp}
+	\hspace*{14mm}Vẽ hình mô tả bài toán, xác định tam giác chứa đại lượng cần tìm cùng các cạnh, góc đã biết; áp dụng định lý cô-sin, định lý sin (kết hợp tỉ số lượng giác trong tam giác vuông) để tính.
+\end{pp}
+
+\begin{vd}
+	\immini{Hai chiếc tàu thủy cùng xuất phát từ một vị trí $A$, đi thẳng theo hai hướng tạo với nhau góc $60^\circ$. Tàu $B$ chạy với tốc độ $20$ hải lí một giờ. Tàu $C$ chạy với tốc độ $15$ hải lí một giờ. Hỏi sau hai giờ, hai tàu cách nhau bao nhiêu hải lí?}
+	{\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round]
+\foreach \y in {0.6,1.3,2,2.7}{\foreach \x in {-0.4,0.6,...,4.6}{\draw[blue!50] (\x,\y)--++(0.35,0);}}
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (60:3);
+\draw[thick] (C)--(A)--(B);
+\draw[dashed] (B)--(C);
+\draw (0.45,0) arc (0:60:0.45); \node at (30:0.7){$60^\circ$};
+\node[below] at (A){$A$}; \node[below] at (B){$B$}; \node[left] at (C){$C$};
+\node[below] at (2,0){$40$}; \node[left] at (30:1.6){$30$};
+\fill[gray!70] ($(B)+(-0.25,0.05)$)--++(0.5,0)--++(-0.08,-0.12)--++(-0.34,0)--cycle;
+\fill[gray!70] ($(C)+(-0.25,0.05)$)--++(0.5,0)--++(-0.08,-0.12)--++(-0.34,0)--cycle;
+\end{tikzpicture}}
+	\loigiai{
+		Sau $2$ giờ: $AB=2\cdot 20=40$ (hải lí), $AC=2\cdot 15=30$ (hải lí), $\widehat{BAC}=60^\circ$.\\
+		$BC^2=AB^2+AC^2-2\cdot AB\cdot AC\cos 60^\circ=1600+900-1200=1300\Rightarrow BC=10\sqrt{13}\approx 36{,}06$ (hải lí).
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{Để đo khoảng cách từ một điểm $A$ trên bờ sông đến gốc cây $C$ trên cù lao giữa sông, người ta chọn một điểm $B$ cùng ở trên bờ với $A$ sao cho từ $A$ và $B$ có thể nhìn thấy điểm $C$. Ta đo được khoảng cách $AB=40$ m, $\widehat{CAB}=45^\circ$ và $\widehat{CBA}=70^\circ$. Tính độ dài $AC$.}
+	{\begin{tikzpicture}[scale=0.9,font=\footnotesize,line join=round]
+\fill[pattern=north east lines,pattern color=gray!70] (-0.8,0.7) .. controls (1.5,1.1) and (3,0.4) .. (4.8,1.2)--(4.8,4)--(-0.8,4)--cycle;
+\draw (-0.8,0.7) .. controls (1.5,1.1) and (3,0.4) .. (4.8,1.2);
+\fill[white] (1.07,3.05) ellipse (0.8 and 0.45); \draw (1.07,3.05) ellipse (0.8 and 0.45);
+\coordinate (B) at (0,0); \coordinate (A) at (4,0); \coordinate (C) at (1.068,2.932);
+\fill[green!50!black] (C)++(0,0.1) circle (0.18);
+\draw[thick] (B)--(A)--(C)--cycle;
+\fill (A) circle (1pt) (B) circle (1pt) (C) circle (1pt);
+\node[below right] at (A){$A$}; \node[below left] at (B){$B$}; \node[above left] at (C){$C$};
+\node[below] at (2,0){$40$ m};
+\pic[draw,"$\beta$",angle radius=0.45cm,angle eccentricity=1.5]{angle=A--B--C};
+\pic[draw,"$\alpha$",angle radius=0.55cm,angle eccentricity=1.45]{angle=C--A--B};
+\end{tikzpicture}}
+	\loigiai{
+		$\widehat{ACB}=180^\circ-45^\circ-70^\circ=65^\circ$. Theo định lý sin:
+		\[AC=\dfrac{AB\sin B}{\sin C}=\dfrac{40\sin 70^\circ}{\sin 65^\circ}\approx 41{,}47\ \text{(m)}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{Muốn đo chiều cao của tháp chàm Por Klong Garai ở Ninh Thuận người ta lấy hai điểm $A$ và $B$ trên mặt đất có khoảng cách $AB=12$ m cùng thẳng hàng với chân $C$ của tháp để đặt hai giác kế có chiều cao $h=1{,}2$ m. Gọi $D$ là đỉnh tháp và hai điểm $A_1$, $B_1$ cùng thẳng hàng với $C_1$ thuộc chiều cao $CD$ của tháp. Người ta đo được góc $\widehat{DA_1C_1}=49^\circ$ và $\widehat{DB_1C_1}=35^\circ$. Chiều cao $CD$ của tháp gần với kết quả nào nhất.}
+	{\begin{tikzpicture}[scale=0.9,font=\footnotesize,line join=round]
+\coordinate (C) at (0,0); \coordinate (C1) at (0,0.5); \coordinate (D) at (0,3.08);
+\coordinate (A) at (2.24,0); \coordinate (B) at (3.68,0);
+\coordinate (A1) at (2.24,0.5); \coordinate (B1) at (3.68,0.5);
+\fill[brown!60] (-0.25,0)--(0.25,0)--(0.25,2.6)--(0,3.08)--(-0.25,2.6)--cycle;
+\draw (-0.5,0)--(4.2,0);
+\draw[dashed] (C1)--(B1);
+\draw (A)--(A1) (B)--(B1);
+\draw (D)--(A1) (D)--(B1);
+\draw (A1)--++(-0.15,-0.5) (A1)--++(0.15,-0.5) (B1)--++(-0.15,-0.5) (B1)--++(0.15,-0.5);
+\node[above] at (D){$D$}; \node[left] at (C1){$C_1$}; \node[left] at (C){$C$};
+\node[below] at (A){$A$}; \node[below] at (B){$B$};
+\node[below right=-1pt] at (A1){\scriptsize $A_1$}; \node[right] at (B1){$B_1$};
+\pic[draw,"\scriptsize $49^\circ$",angle radius=0.4cm,angle eccentricity=1.9]{angle=D--A1--C1};
+\pic[draw,"\scriptsize $35^\circ$",angle radius=0.55cm,angle eccentricity=1.5]{angle=D--B1--A1};
+\node at (2.96,-0.2){\scriptsize $12$ m}; \node at (1.2,0.25){\scriptsize $1{,}2$ m};
+\end{tikzpicture}}
+	\loigiai{
+		Trong tam giác $DA_1B_1$: $\widehat{DA_1B_1}=180^\circ-49^\circ=131^\circ$, $\widehat{A_1DB_1}=49^\circ-35^\circ=14^\circ$, $A_1B_1=AB=12$ m.\\
+		Theo định lý sin: $DA_1=\dfrac{A_1B_1\sin 35^\circ}{\sin 14^\circ}=\dfrac{12\sin 35^\circ}{\sin 14^\circ}\approx 28{,}45$ (m).\\
+		Trong tam giác vuông $DC_1A_1$: $DC_1=DA_1\sin 49^\circ\approx 21{,}47$ (m).\\
+		Vậy $CD=DC_1+C_1C\approx 21{,}47+1{,}2=22{,}67$ (m).\\
+		\textit{Ghi chú: Đề gốc hỏi ``gần với kết quả nào nhất'' nhưng không đưa ra các phương án; lời giải nêu giá trị $CD\approx 22{,}67$ m.}
+	}
+\end{vd}
+%=====================================================================
+\subsection{Bài tập tự luyện}
+\begin{bt}
+	Cho tam giác $ABC$ có cạnh $a=2\sqrt{3}$ cm, $b=2$ cm và $\widehat{C}=30^\circ$.
+	\begin{enumerate}
+		\item Tính diện tích tam giác $ABC$.
+		\item Tính bán kính đường tròn ngoại tiếp tam giác $ABC$.
+		\item Tính bán kính đường tròn nội tiếp tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $S=\dfrac{1}{2}ab\sin C=\dfrac{1}{2}\cdot 2\sqrt{3}\cdot 2\cdot\dfrac{1}{2}=\sqrt{3}$ (cm$^2$).
+			\item $c^2=a^2+b^2-2ab\cos C=12+4-2\cdot 2\sqrt{3}\cdot 2\cdot\dfrac{\sqrt{3}}{2}=4\Rightarrow c=2$.\\
+			$R=\dfrac{c}{2\sin C}=\dfrac{2}{2\cdot\frac{1}{2}}=2$ (cm).
+			\item $p=\dfrac{2\sqrt{3}+2+2}{2}=\sqrt{3}+2$; $r=\dfrac{S}{p}=\dfrac{\sqrt{3}}{\sqrt{3}+2}=2\sqrt{3}-3\approx 0{,}46$ (cm).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tam giác $ABC$ có $a=24$ cm, $b=26$ cm, $c=30$ cm.
+	\begin{enumerate}
+		\item Tính diện tích tam giác $ABC$.
+		\item Tính độ dài đường cao kẻ từ $B$ của tam giác $ABC$.
+		\item Tính bán kính đường tròn nội tiếp tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item $p=40$, $S=\sqrt{40\cdot 16\cdot 14\cdot 10}=80\sqrt{14}\approx 299{,}33$ (cm$^2$).
+			\item $h_b=\dfrac{2S}{b}=\dfrac{160\sqrt{14}}{26}=\dfrac{80\sqrt{14}}{13}\approx 23{,}03$ (cm).
+			\item $r=\dfrac{S}{p}=\dfrac{80\sqrt{14}}{40}=2\sqrt{14}\approx 7{,}48$ (cm).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Giải tam giác $ABC$, biết
+	\begin{tasks}(2)
+		\task $a=b=6$; $\widehat{C}=54^\circ$
+		\task $c=7$ ; $b=23$; $\widehat{A}=130^\circ$
+		\task $c=14$; $\widehat{A}=60^\circ$; $\widehat{B}=40^\circ$
+		\task $b=35$; $\widehat{A}=40^\circ$; $\widehat{C}=120^\circ$
+		\task $a=14$; $b=18$; $c=20$
+		\task $a=6$; $b=7{,}3$; $c=4{,}8$
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}
+			\item Tam giác cân tại $C$ nên $\widehat{A}=\widehat{B}=\dfrac{180^\circ-54^\circ}{2}=63^\circ$; $c^2=36+36-72\cos 54^\circ\Rightarrow c\approx 5{,}45$.
+			\item $a^2=49+529-2\cdot 7\cdot 23\cos 130^\circ\approx 784{,}98\Rightarrow a\approx 28{,}02$; $\sin B=\dfrac{b\sin A}{a}\approx 0{,}6288\Rightarrow\widehat{B}\approx 38{,}97^\circ$ ($B$ nhọn vì $A$ tù); $\widehat{C}\approx 11{,}03^\circ$.
+			\item $\widehat{C}=80^\circ$; $a=\dfrac{c\sin A}{\sin C}=\dfrac{14\sin 60^\circ}{\sin 80^\circ}\approx 12{,}31$; $b=\dfrac{14\sin 40^\circ}{\sin 80^\circ}\approx 9{,}14$.
+			\item $\widehat{B}=20^\circ$; $a=\dfrac{b\sin A}{\sin B}=\dfrac{35\sin 40^\circ}{\sin 20^\circ}\approx 65{,}78$; $c=\dfrac{35\sin 120^\circ}{\sin 20^\circ}\approx 88{,}62$.
+			\item $\cos A=\dfrac{18^2+20^2-14^2}{2\cdot 18\cdot 20}=\dfrac{11}{15}\Rightarrow\widehat{A}\approx 42{,}83^\circ$; $\cos B=\dfrac{20^2+14^2-18^2}{2\cdot 20\cdot 14}=\dfrac{17}{35}\Rightarrow\widehat{B}\approx 60{,}94^\circ$; $\widehat{C}\approx 76{,}23^\circ$.
+			\item $\cos A=\dfrac{7{,}3^2+4{,}8^2-6^2}{2\cdot 7{,}3\cdot 4{,}8}\approx 0{,}5752\Rightarrow\widehat{A}\approx 54{,}87^\circ$; $\cos B=\dfrac{4{,}8^2+6^2-7{,}3^2}{2\cdot 4{,}8\cdot 6}\approx 0{,}1003\Rightarrow\widehat{B}\approx 84{,}27^\circ$; $\widehat{C}\approx 40{,}86^\circ$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $\Delta ABC$ có $\widehat{A}=90^\circ$, bán kính đường tròn ngoại tiếp $R=7$ và bán kính đường tròn nội tiếp là $r=3$. Tính diện tích $S$ của tam giác.
+	\loigiai{
+		Tam giác vuông tại $A$ nên $a=2R=14$ và $r=\dfrac{b+c-a}{2}\Rightarrow b+c=2r+a=20$.\\
+		$b^2+c^2=a^2=196\Rightarrow 2bc=(b+c)^2-\left(b^2+c^2\right)=400-196=204\Rightarrow bc=102$.\\
+		$S=\dfrac{1}{2}bc=51$.
+	}
+\end{bt}
+
+\begin{bt}
+	Tam giác $ABC$ có $AB=c$; $BC=a$; $CA=b$. Các cạnh $a$, $b$, $c$ liên hệ với nhau bởi đẳng thức $b\left(b^2-a^2\right)=c\left(a^2-c^2\right)$. Tính số đo góc $\widehat{BAC}$.
+	\loigiai{
+		$b^3-a^2b=a^2c-c^3\Leftrightarrow b^3+c^3=a^2(b+c)\Leftrightarrow b^2-bc+c^2=a^2$.\\
+		Suy ra $\cos A=\dfrac{b^2+c^2-a^2}{2bc}=\dfrac{1}{2}$, vậy $\widehat{BAC}=60^\circ$.
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{Để đo chiều rộng $AB$ của một khúc sông, người ta chọn điểm $C$. Sau đó, đo khoảng cách $BC$, các góc $B$ và $C$. Biết rằng $BC=200$ m, $\widehat{B}=107^\circ$, $\widehat{C}=28^\circ$. Tìm chiều rộng $AB$ của khúc sông đó (làm tròn đến chữ số thập phân thứ nhất).}
+	{\begin{tikzpicture}[scale=0.9,font=\footnotesize,line join=round]
+\draw (-0.5,1.3)--(3.5,1.3) (-0.5,0)--(3.5,0);
+\foreach \y in {0.35,0.95}{\foreach \x in {-0.3,0.4,...,3.2}{\draw[blue!50] (\x,\y)--++(0.25,0);}}
+\coordinate (A) at (1,1.3); \coordinate (B) at (1,0); \coordinate (C) at (2.4,-0.3);
+\draw[thick] (A)--(B)--(C)--cycle;
+\fill (A) circle (1pt) (B) circle (1pt) (C) circle (1pt);
+\node[above] at (A){$A$}; \node[below left] at (B){$B$}; \node[right] at (C){$C$};
+\end{tikzpicture}}
+	\loigiai{
+		$\widehat{A}=180^\circ-107^\circ-28^\circ=45^\circ$. $AB=\dfrac{BC\sin C}{\sin A}=\dfrac{200\sin 28^\circ}{\sin 45^\circ}\approx 132{,}8$ (m).
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{Trên nóc một tòa nhà có một cột ăng-ten cao $7$ m. Từ một vị trí quan sát $A$ cao $10$ m so với mặt đất có thể nhìn thấy định $B$ và chân $C$ của cột ăng-ten, với các góc tương ứng là $75^\circ$ và $45^\circ$ so với phương nằm ngang.
+		\begin{enumerate}
+			\item Tính các góc của tam giác $ABC$.
+			\item Tính chiều cao của tòa nhà.
+		\end{enumerate}
+		\textbf{Đáp số:}
+		\begin{itemize}
+			\item $\widehat{A}=15^\circ$; $\widehat{B}=45^\circ$; $\widehat{C}=120^\circ$.
+			\item $h=23{,}5$ m.
+	\end{itemize}}
+	{\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round]
+\fill[pattern=north east lines] (-0.3,-0.15) rectangle (4.6,0); \draw (-0.3,0)--(4.6,0);
+\coordinate (A) at (0.3,1); \coordinate (C) at (3.7,3); \coordinate (B) at (3.7,4);
+\fill[cyan!70] (3,0) rectangle (4.4,3); \draw (3,0) rectangle (4.4,3);
+\foreach \x in {3.25,3.85}{\foreach \y in {0.4,1.1,1.8,2.45}{\draw[fill=white] (\x,\y) rectangle ++(0.3,0.4);}}
+\draw[very thick] (C)--(B);
+\draw[dashed] (A)--(B) (A)--(C) (A)--(3,1);
+\draw (A)--(0.3,0); \draw[<->] (0,0)--(0,1) node[midway,left]{$10$ m};
+\node[right] at (3.7,3.5){$7$ m};
+\node[left] at (A){$A$}; \node[above] at (B){$B$}; \node[above left] at (C){$C$};
+\coordinate (H) at (3,1);
+\pic[draw,"\scriptsize $75^\circ$",angle radius=1.1cm,angle eccentricity=1.25]{angle=H--A--B};
+\pic[draw,"\scriptsize $45^\circ$",angle radius=0.7cm,angle eccentricity=1.4]{angle=H--A--C};
+\end{tikzpicture}}
+	\loigiai{
+		Gọi $H$ là hình chiếu của $A$ lên đường thẳng chứa cột ăng-ten ($AH$ nằm ngang).
+		\begin{enumerate}
+			\item $\widehat{BAC}=75^\circ-45^\circ=30^\circ$. Trong tam giác vuông $AHB$: $\widehat{ABH}=90^\circ-75^\circ=15^\circ$, tức $\widehat{ABC}=15^\circ$. Suy ra $\widehat{ACB}=180^\circ-30^\circ-15^\circ=135^\circ$.
+			\item Theo định lý sin: $AC=\dfrac{BC\sin B}{\sin A}=\dfrac{7\sin 15^\circ}{\sin 30^\circ}\approx 3{,}62$ (m).\\
+			$CH=AC\sin 45^\circ\approx 2{,}56$ (m). Chiều cao tòa nhà: $10+CH\approx 12{,}56$ (m).
+		\end{enumerate}
+		\textit{Ghi chú: Với số liệu của đề ($75^\circ$ và $45^\circ$) ta được $\widehat{A}=30^\circ$, $\widehat{B}=15^\circ$, $\widehat{C}=135^\circ$ và chiều cao tòa nhà khoảng $12{,}56$ m; kết quả này \textbf{không khớp} với đáp số in trong đề ($\widehat{A}=15^\circ$, $\widehat{B}=45^\circ$, $\widehat{C}=120^\circ$, $h=23{,}5$ m). Đáp số gốc có thể ứng với bộ số liệu khác.}
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{Để đo khoảng cách từ vị trí $A$ đến vị trí $B$ ở hai bên bờ một cái ao, bạn An đi dọc bờ ao từ vị trí $A$ đến vị trí $C$ và tiến hành đo các góc $BAC$, $BCA$. Biết $AC=25$ m, $\widehat{BAC}=59{,}95^\circ$, $\widehat{BCA}=82{,}15^\circ$ (hình vẽ bên). Hỏi khoảng cách từ vị trí $A$ đến vị trí $B$ là bao nhiêu mét (làm tròn kết quả đến hàng đơn vị)?}
+	{\begin{tikzpicture}[scale=0.9,font=\footnotesize,line join=round]
+\fill[cyan!40] plot[smooth cycle] coordinates {(0.2,1.5) (0.8,2.6) (1.9,2.7) (2.9,2.1) (2.8,0.8) (1.8,0.4) (0.6,0.5)};
+\coordinate (A) at (0,0); \coordinate (C) at (2.5,0); \coordinate (B) at (2.02,3.49);
+\draw[thick] (A)--(B)--(C)--cycle;
+\node[below left] at (A){$A$}; \node[below right] at (C){$C$}; \node[above] at (B){$B$};
+\node[below] at (1.25,0){$25$ m};
+\pic[draw,"\scriptsize $59{,}95^\circ$",angle radius=0.45cm,angle eccentricity=2]{angle=C--A--B};
+\pic[draw,"\scriptsize $82{,}15^\circ$",angle radius=0.35cm,angle eccentricity=2.4]{angle=B--C--A};
+\end{tikzpicture}}
+	\loigiai{
+		$\widehat{ABC}=180^\circ-59{,}95^\circ-82{,}15^\circ=37{,}9^\circ$.\\
+		$AB=\dfrac{AC\sin C}{\sin B}=\dfrac{25\sin 82{,}15^\circ}{\sin 37{,}9^\circ}\approx 40$ (m).
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{Để đo chiều cao $CH$ của một tháp truyền hình, người ta chọn hai điểm quan sát $A$, $B$ trên mặt đất (hình vẽ). Biết $\widehat{CAH}=51^\circ$, $\widehat{CBH}=66^\circ$ và $AB=75$ m, tính chiều cao của tháp.}
+	{\begin{tikzpicture}[scale=1,font=\footnotesize,line join=round]
+\coordinate (A) at (0,0); \coordinate (B) at (0.9,0); \coordinate (H) at (2,0); \coordinate (C) at (2,2.47);
+\draw (-0.3,0)--(2.4,0);
+\draw[thick] (A)--(C) (B)--(C) (C)--(H);
+\draw (1.85,0)--(1.85,0.15)--(2,0.15);
+\node[below] at (A){$A$}; \node[below] at (B){$B$}; \node[below] at (H){$H$}; \node[above] at (C){$C$};
+\pic[draw,"\scriptsize $51^\circ$",angle radius=0.45cm,angle eccentricity=1.6]{angle=H--A--C};
+\pic[draw,"\scriptsize $66^\circ$",angle radius=0.35cm,angle eccentricity=1.8]{angle=H--B--C};
+\end{tikzpicture}}
+	\loigiai{
+		Trong tam giác $ABC$: $\widehat{CAB}=51^\circ$, $\widehat{ABC}=180^\circ-66^\circ=114^\circ$, $\widehat{ACB}=66^\circ-51^\circ=15^\circ$.\\
+		$BC=\dfrac{AB\sin 51^\circ}{\sin 15^\circ}\approx 225{,}2$ (m). $CH=BC\sin 66^\circ\approx 205{,}7$ (m).
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{Trên ngọn đồi có một cái tháp cao $120$ m. Đỉnh tháp $B$ và chân tháp $C$ nhìn điểm $A$ ở chân đồi dưới các góc tương ứng bằng $35^\circ$ và $60^\circ$ so với phương thẳng đứng. Xác định chiều cao $HA$ của ngọn đồi. (Làm tròn đến phần mười).}
+	{\begin{tikzpicture}[scale=1.1,font=\footnotesize,line join=round]
+\coordinate (C) at (0,0); \coordinate (B) at (0,1.44); \coordinate (A) at (1.69,-0.98); \coordinate (H) at (1.69,0);
+\draw (-1.2,-0.98)--(-0.3,0)--(0.3,0)--(A)--cycle;
+\draw[very thick] (C)--(B);
+\draw (C)--(A) (B)--(A);
+\draw[dashed] (0.3,0)--(2.1,0); \draw[dashed] (A)--(H) node[midway,right]{$h$};
+\draw[dashed] (C)--(0,-0.8);
+\coordinate (D) at (0,-0.8);
+\node[left] at (B){$B$}; \node[left] at (C){$C$}; \node[below] at (A){$A$}; \node[above] at (H){$H$};
+\pic[draw,"\scriptsize $35^\circ$",angle radius=0.5cm,angle eccentricity=1.4]{angle=A--B--C};
+\pic[draw,"\scriptsize $60^\circ$",angle radius=0.35cm,angle eccentricity=1.6]{angle=D--C--A};
+\end{tikzpicture}}
+	\loigiai{
+		Trong tam giác $ABC$: $\widehat{ABC}=35^\circ$, $\widehat{BCA}=180^\circ-60^\circ=120^\circ$, $\widehat{BAC}=25^\circ$.\\
+		$AC=\dfrac{BC\sin 35^\circ}{\sin 25^\circ}=\dfrac{120\sin 35^\circ}{\sin 25^\circ}\approx 162{,}9$ (m).\\
+		$AC$ tạo với phương thẳng đứng góc $60^\circ$ nên $HA=AC\cos 60^\circ\approx 81{,}4$ (m).
+	}
+\end{bt}
+
+\begin{bt}
+	Một tàu cá xuất phát từ đảo $A$, chạy $50$ km theo hướng $N24^\circ E$ đến đảo $B$ để lấy thêm ngư cụ, rồi chuyển hướng $N36^\circ W$ chạy tiếp $130$ km đến ngư trường $C$.
+	\begin{center}
+		\begin{tikzpicture}[scale=0.8,font=\scriptsize,>=stealth]
+\draw[->] (0,0)--(0,1.2) node[above]{$N$}; \draw[->] (0,0)--(0,-1.2) node[below]{$S$};
+\draw[->] (0,0)--(1.2,0) node[right]{$E$}; \draw[->] (0,0)--(-1.2,0) node[left]{$W$};
+\draw[->,blue] (0,0)--(66:1.1) node[above right]{$N24^\circ E$};
+\draw[->,blue] (0,0)--(126:1.1) node[above left]{$N36^\circ W$};
+\end{tikzpicture}\hspace{2cm}\begin{tikzpicture}[scale=0.9,font=\footnotesize,line join=round]
+\coordinate (A) at (0,0); \coordinate (B) at (0.41,0.91); \coordinate (C) at (-1.12,3.02);
+\draw[dashed] (A)--(0,1.5) (B)--(0.41,2.4);
+\draw[thick] (A)--(B) node[midway,right]{\scriptsize $50$ km} (B)--(C) node[midway,right]{\scriptsize $130$ km};
+\draw[dashed,blue] (A)--(C);
+\fill[cyan] (A) circle (1.5pt) (B) circle (1.5pt) (C) circle (1.5pt);
+\node[below] at (A){$A$}; \node[right] at (B){$B$}; \node[above] at (C){$C$};
+\coordinate (NA) at (0,1); \coordinate (NB) at (0.41,1.9);
+\pic[draw,"\scriptsize $24^\circ$",angle radius=0.45cm,angle eccentricity=1.5]{angle=B--A--NA};
+\pic[draw,"\scriptsize $36^\circ$",angle radius=0.45cm,angle eccentricity=1.5]{angle=NB--B--C};
+\end{tikzpicture}
+	\end{center}
+	\begin{enumerate}
+		\item Tính khoảng cách từ vị trí xuất phát $A$ đến $C$ (làm tròn đến hàng đơn vị, theo đơn vị đo kilômét).
+		\item Tìm hướng từ $A$ đến $C$ (làm tròn đến hàng đơn vị, theo đơn vị độ).
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}
+			\item Tại $B$, hướng $BA$ là $S24^\circ W$ và hướng $BC$ là $N36^\circ W$ nên $\widehat{ABC}=180^\circ-24^\circ-36^\circ=120^\circ$.\\
+			$AC^2=50^2+130^2-2\cdot 50\cdot 130\cos 120^\circ=25900\Rightarrow AC\approx 161$ (km).
+			\item $\sin\widehat{BAC}=\dfrac{BC\sin 120^\circ}{AC}\approx\dfrac{130\cdot 0{,}866}{160{,}9}\approx 0{,}6996\Rightarrow\widehat{BAC}\approx 44{,}4^\circ$.\\
+			Hướng $AB$ lệch về phía Đông $24^\circ$ so với hướng Bắc, nên hướng $AC$ lệch về phía Tây $44{,}4^\circ-24^\circ\approx 20^\circ$. Vậy hướng từ $A$ đến $C$ là khoảng $N20^\circ W$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Một tàu du lịch xuất phát từ bãi biển Đồ Sơn (Hải Phòng), chạy theo hướng $N80^\circ E$ với vận tốc $20$ km/h. Sau khi đỉ được $30$ phút, tàu chuyển sang hướng $E20^\circ S$ giữ nguyên vận tốc và chạy tiếp $36$ phút nữa đến đảo Cát Bà. Hỏi khi đó tàu du lịch cách vị trí xuất phát bao nhiêu kilômet?
+	\loigiai{
+		Gọi $A$ là Đồ Sơn, $B$ là chỗ đổi hướng, $C$ là Cát Bà. $AB=20\cdot 0{,}5=10$ km, $BC=20\cdot 0{,}6=12$ km.\\
+		Hướng $AB$ ứng với góc phương vị $80^\circ$, hướng $BC$ ($E20^\circ S$) ứng với góc phương vị $110^\circ$; tàu rẽ một góc $30^\circ$ nên $\widehat{ABC}=180^\circ-30^\circ=150^\circ$.\\
+		$AC^2=10^2+12^2-2\cdot 10\cdot 12\cos 150^\circ=244+120\sqrt{3}\approx 451{,}85\Rightarrow AC\approx 21{,}26$ (km).\\
+		\textit{Ghi chú: Đề gốc có lỗi chính tả ``đỉ được''.}
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{Bạn A đứng ở đỉnh của tòa nhà và quan sát chiếc diều, nhận thấy góc nâng (góc nghiêng giữa phương từ mắt của bạn A tới chiếc diều và phương nằm ngang) là $\alpha=35^\circ$; khoảng cách từ đỉnh tòa nhà tới mắt bạn A là $1{,}5$ m. Cùng lúc đó ở dưới chân tòa nhà, bạn B cũng quan sát chiếc diều và thấy góc nâng là $\beta=75^\circ$; khoảng cách từ mặt đất tới mắt bạn B cũng là $1{,}5$ m. Biết chiều cao của tòa nhà là $h=20$ m (minh họa ở hình bên). Chiếc diều bay cao bao nhiêu mét so với mặt đất (làm tròn kết quả đến hàng đơn vị)?}
+	{\begin{tikzpicture}[scale=1.1,font=\footnotesize,line join=round]
+\draw (-1.6,0)--(1.2,0);
+\draw (-0.8,0) rectangle (0,2);
+\foreach \y in {0.4,0.8,1.2,1.6}{\draw (-0.8,\y)--(0,\y);} \draw (-0.4,0)--(-0.4,2);
+\coordinate (A) at (0,2.15); \coordinate (B) at (0.05,0.15); \coordinate (K) at (0.71,2.61);
+\fill[blue!60] (K)--++(0.12,0.12)--++(0.12,-0.12)--++(-0.12,-0.12)--cycle;
+\draw (A)--(K) (B)--(K);
+\draw[dashed] (A)--++(1,0) coordinate (A2); \draw[dashed] (B)--++(1,0) coordinate (B2);
+\draw (0,2)--(A) (0.05,0)--(B);
+\fill (A) circle (1pt) (B) circle (1pt);
+\node[left] at (A){$A$}; \node[below left] at (B){$B$};
+\draw[<->] (-1,0)--(-1,2) node[midway,left]{$h$};
+\pic[draw,"\scriptsize $\alpha$",angle radius=0.45cm,angle eccentricity=1.4]{angle=A2--A--K};
+\pic[draw,"\scriptsize $\beta$",angle radius=0.35cm,angle eccentricity=1.5]{angle=B2--B--K};
+\end{tikzpicture}}
+	\loigiai{
+		\textit{Giả thiết: mắt hai bạn A, B nằm trên cùng một đường thẳng đứng sát tường tòa nhà.} Gọi $K$ là vị trí chiếc diều. Khi đó $AB=20$ m (mắt A cao $21{,}5$ m, mắt B cao $1{,}5$ m).\\
+		Trong tam giác $ABK$: $\widehat{ABK}=90^\circ-75^\circ=15^\circ$, $\widehat{BAK}=90^\circ+35^\circ=125^\circ$, $\widehat{AKB}=40^\circ$.\\
+		$BK=\dfrac{AB\sin 125^\circ}{\sin 40^\circ}\approx 25{,}49$ (m). Độ cao của diều so với mắt B: $BK\sin 75^\circ\approx 24{,}62$ (m).\\
+		Vậy diều bay cao khoảng $24{,}62+1{,}5\approx 26$ (m) so với mặt đất.
+	}
+\end{bt}
