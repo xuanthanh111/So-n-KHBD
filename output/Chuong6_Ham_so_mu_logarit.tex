@@ -1,0 +1,3968 @@
+%=====================================================================
+% CHƯƠNG 6. HÀM SỐ MŨ VÀ HÀM SỐ LÔGARIT
+%=====================================================================
+%\setcounter{chapter}{5}% Bỏ % nếu muốn đánh số Chương 6
+\chapter{Hàm số mũ và hàm số lôgarit}
+
+%=====================================================================
+\section{Lũy thừa với số mũ thực}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Lũy thừa với số mũ nguyên}
+\begin{itemize}
+	\item Lũy thừa với số mũ nguyên dương: Cho $a\in\mathbb{R}$, $n\in\mathbb{N}^*$, khi đó: $a^n=\underbrace{a.a.a\ldots a}_{n\text{ thừa số}}$.
+	\item Lũy thừa với số mũ nguyên âm: Cho $a\neq 0$, $n\in\mathbb{N}^*$, khi đó: $a^{-n}=\dfrac{1}{a^n}$.
+	\item Với $a\neq 0$, ta quy ước $a^0=1$;\quad $0^0$ và $0^{-n}$ $(n\in\mathbb{N}^*)$ không có nghĩa.
+\end{itemize}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính giá trị của các biểu thức sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $(-2)^5$. & b) $\left(\dfrac{2}{3}\right)^{-3}$. & c) $(-2026)^0+0^{2026}$.
+		\end{tabular}
+	\end{center}
+	d) $A=\left(\dfrac{1}{3}\right)^{-2}\cdot 3^{-4}+(0{,}5)^{-3}-5^0$.
+	\loigiai{
+		a) $(-2)^5=(-2)\cdot(-2)\cdot(-2)\cdot(-2)\cdot(-2)=-32$ (số mũ nguyên dương).\\
+		b) $\left(\dfrac{2}{3}\right)^{-3}=\dfrac{1}{\left(\frac{2}{3}\right)^3}=\dfrac{1}{\frac{8}{27}}=\dfrac{27}{8}$ (số mũ nguyên âm).\\
+		c) $(-2026)^0=1$ (vì $-2026\neq 0$), $0^{2026}=0$. Do đó $(-2026)^0+0^{2026}=1$.\\
+		d) $\left(\dfrac{1}{3}\right)^{-2}=3^2=9$; $3^{-4}=\dfrac{1}{81}$; $(0{,}5)^{-3}=\left(\dfrac{1}{2}\right)^{-3}=2^3=8$; $5^0=1$.\\
+		Vậy $A=9\cdot\dfrac{1}{81}+8-1=\dfrac{1}{9}+7=\dfrac{64}{9}$.
+	}
+\end{vd}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Trong các biểu thức sau, biểu thức nào có nghĩa? Tính giá trị của biểu thức có nghĩa.
+	\begin{center}
+		\begin{tabular}{p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}}
+			a) $0^{-3}$. & b) $\left(\sqrt{3}-\sqrt{3}\right)^0$. & c) $\left(\sqrt{2}-1\right)^0$. & d) $(-0{,}1)^{-2}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $0^{-3}$ không có nghĩa (lũy thừa số mũ nguyên âm của $0$).\\
+		b) $\left(\sqrt{3}-\sqrt{3}\right)^0=0^0$ không có nghĩa.\\
+		c) Vì $\sqrt{2}-1\neq 0$ nên $\left(\sqrt{2}-1\right)^0=1$.\\
+		d) $(-0{,}1)^{-2}=\dfrac{1}{(-0{,}1)^2}=\dfrac{1}{0{,}01}=100$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Căn bậc n}
+\begin{dn}
+	Cho số thực $a$ và số nguyên dương $n$ $(n\geq 2)$. Số $b$ được gọi là \textit{căn bậc $n$ của số $a$} nếu $b^n=a$.
+\end{dn}
+
+\begin{chuy}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Với $n$ lẻ và $a\in\mathbb{R}$: Có duy nhất một căn bậc $n$ của $a$, ký hiệu là $\sqrt[n]{a}$.
+		\item Với $n$ chẵn, ta xét ba trường hợp sau:
+		\begin{itemize}
+			\item $a<0$: Không tồn tại căn bậc $n$ của $a$;
+			\item $a=0$: Có một căn bậc $n$ của $a$ là số $0$;
+			\item $a>0$: Có hai căn bậc $n$ của $a$ là hai số đối nhau, kí hiệu giá trị dương là $\sqrt[n]{a}$, còn giá trị âm là $-\sqrt[n]{a}$.
+		\end{itemize}
+	\end{enumerate}
+\end{chuy}
+
+\begin{tc}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item $\sqrt[n]{a^n}=\begin{cases}a&\text{nếu } n \text{ lẻ}\\ |a|&\text{nếu } n\text{ chẵn};\end{cases}$
+	\end{enumerate}
+	\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+		\circled{2} $\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab}$; & \circled{3} $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\dfrac{a}{b}}$;\\[10pt]
+		\circled{4} $\left(\sqrt[n]{a}\right)^m=\sqrt[n]{a^m}$; & \circled{5} $\sqrt[n]{\sqrt[k]{a}}=\sqrt[nk]{a}$.
+	\end{tabular}
+\end{tc}
+(\textit{Ở mỗi công thức trên, ta giả sử các biểu thức xuất hiện trong đó có nghĩa}).
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tìm các căn bậc $n$ (nếu có) của mỗi số sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Căn bậc ba của $-8$. & b) Căn bậc bốn của $-16$.\\
+			c) Căn bậc sáu của $0$. & d) Căn bậc bốn của $81$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $n=3$ lẻ nên $-8$ có duy nhất một căn bậc ba là $\sqrt[3]{-8}=-2$ (vì $(-2)^3=-8$).\\
+		b) $n=4$ chẵn và $-16<0$ nên không tồn tại căn bậc bốn của $-16$ (vì $b^4\geq 0$ với mọi $b$).\\
+		c) $n=6$ chẵn và $a=0$ nên $0$ có một căn bậc sáu là $0$.\\
+		d) $n=4$ chẵn và $81>0$ nên $81$ có hai căn bậc bốn là hai số đối nhau: $\sqrt[4]{81}=3$ và $-\sqrt[4]{81}=-3$ (vì $3^4=(-3)^4=81$).
+	}
+\end{vd}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Sử dụng các tính chất của căn bậc $n$, tính:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\sqrt[3]{(-5)^3}$. & b) $\sqrt[4]{(-3)^4}$. & c) $\sqrt[3]{4}\cdot\sqrt[3]{-16}$.\\[8pt]
+			d) $\dfrac{\sqrt[5]{64}}{\sqrt[5]{2}}$. & e) $\left(\sqrt[6]{8}\right)^2$. & f) $\sqrt{\sqrt[3]{729}}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $n=3$ lẻ nên $\sqrt[3]{(-5)^3}=-5$.\\
+		b) $n=4$ chẵn nên $\sqrt[4]{(-3)^4}=|-3|=3$.\\
+		c) $\sqrt[3]{4}\cdot\sqrt[3]{-16}=\sqrt[3]{4\cdot(-16)}=\sqrt[3]{-64}=-4$.\\
+		d) $\dfrac{\sqrt[5]{64}}{\sqrt[5]{2}}=\sqrt[5]{\dfrac{64}{2}}=\sqrt[5]{32}=2$.\\
+		e) $\left(\sqrt[6]{8}\right)^2=\sqrt[6]{8^2}=\sqrt[6]{64}=2$.\\
+		f) $\sqrt{\sqrt[3]{729}}=\sqrt[6]{729}=\sqrt[6]{3^6}=3$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Lũy thừa với số mũ hữu tỉ}
+\begin{dn}
+	Cho $a>0$ và số hữu tỉ $r=\dfrac{m}{n}$; trong đó $m\in\mathbb{Z}$, $n\in\mathbb{N}$, $n\geq 2$. Khi đó: $a^r=a^{\frac{m}{n}}=\sqrt[n]{a^m}$.
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	\begin{enumerate}[label=\alph*)]
+		\item Tính $8^{\frac{2}{3}}$; $\;81^{-\frac{3}{4}}$; $\;\left(\dfrac{1}{32}\right)^{\frac{3}{5}}$.
+		\item Viết các biểu thức $\sqrt[5]{a^3}$; $\;\dfrac{1}{\sqrt[3]{a^2}}$ $(a>0)$ dưới dạng lũy thừa với số mũ hữu tỉ.
+		\item Biểu thức $(-8)^{\frac{1}{3}}$ có nghĩa không? So sánh với $\sqrt[3]{-8}$.
+	\end{enumerate}
+	\loigiai{
+		a) $8^{\frac{2}{3}}=\sqrt[3]{8^2}=\sqrt[3]{64}=4$;\quad $81^{-\frac{3}{4}}=\sqrt[4]{81^{-3}}=\dfrac{1}{\left(\sqrt[4]{81}\right)^3}=\dfrac{1}{27}$;\quad $\left(\dfrac{1}{32}\right)^{\frac{3}{5}}=\left(\sqrt[5]{\dfrac{1}{32}}\right)^3=\left(\dfrac{1}{2}\right)^3=\dfrac{1}{8}$.\\
+		b) $\sqrt[5]{a^3}=a^{\frac{3}{5}}$;\quad $\dfrac{1}{\sqrt[3]{a^2}}=\dfrac{1}{a^{\frac{2}{3}}}=a^{-\frac{2}{3}}$.\\
+		c) Lũy thừa với số mũ hữu tỉ chỉ được định nghĩa khi cơ số dương, mà $-8<0$ nên $(-8)^{\frac{1}{3}}$ không có nghĩa. Trong khi đó $\sqrt[3]{-8}=-2$ vẫn có nghĩa (căn bậc lẻ của số âm). Do đó không được viết $\sqrt[3]{-8}=(-8)^{\frac{1}{3}}$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Công thức biến đổi lũy thừa cần nhớ}
+\begin{tc}
+	Cho cơ số $a,b>0$ và hai số thực $m,n$. Khi đó, ta có:\\[4pt]
+	\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+		\circled{1} $a^0=1$; $a^1=a$. & \circled{2} $a^{-1}=\dfrac{1}{a}$; $a^{-n}=\dfrac{1}{a^n}$. & \circled{3} $\sqrt{a}=a^{\frac{1}{2}}$; $\sqrt[n]{a^m}=a^{\frac{m}{n}}$.\\[12pt]
+		\circled{4} $a^{m+n}=a^m\cdot a^n$. & \circled{5} $a^{m-n}=\dfrac{a^m}{a^n}$. & \circled{6} $a^{m\cdot n}=\left(a^m\right)^n=\left(a^n\right)^m$.\\[12pt]
+		\circled{7} $(ab)^n=a^n\cdot b^n$. & \circled{8} $\left(\dfrac{a}{b}\right)^n=\dfrac{a^n}{b^n}$. & \circled{9} $\left(\dfrac{a}{b}\right)^n=\left(\dfrac{b}{a}\right)^{-n}$.
+	\end{tabular}
+\end{tc}
+
+\begin{dang}{Tính giá trị biểu thức}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par
+	\begin{itemize}
+		\item Đưa các cơ số về cùng một cơ số (hoặc tích các cơ số nguyên tố), đổi căn thức sang lũy thừa với số mũ hữu tỉ.
+		\item Áp dụng các công thức biến đổi lũy thừa để thu gọn rồi tính.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Tính
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $25^{\frac{3}{2}}$. & b) $32^{-\frac{2}{5}}$. & c) $\left(\dfrac{27}{8}\right)^{\frac{2}{3}}$.\\[10pt]
+			d) $\sqrt[3]{-27}$. & e) $\sqrt[5]{9}\cdot\sqrt[5]{27}$. & f) $\dfrac{\sqrt[3]{128}}{\sqrt[3]{2}}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $25^{\frac{3}{2}}=\left(5^2\right)^{\frac{3}{2}}=5^3=125$.\\
+		b) $32^{-\frac{2}{5}}=\left(2^5\right)^{-\frac{2}{5}}=2^{-2}=\dfrac{1}{4}$.\\
+		c) $\left(\dfrac{27}{8}\right)^{\frac{2}{3}}=\left[\left(\dfrac{3}{2}\right)^3\right]^{\frac{2}{3}}=\left(\dfrac{3}{2}\right)^2=\dfrac{9}{4}$.\\
+		d) $\sqrt[3]{-27}=\sqrt[3]{(-3)^3}=-3$.\\
+		e) $\sqrt[5]{9}\cdot\sqrt[5]{27}=\sqrt[5]{9\cdot 27}=\sqrt[5]{3^5}=3$.\\
+		f) $\dfrac{\sqrt[3]{128}}{\sqrt[3]{2}}=\sqrt[3]{\dfrac{128}{2}}=\sqrt[3]{64}=4$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tính
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $A=\left(\sqrt{2}\right)^{86}-2^{43}$. & b) $B=\left(\dfrac{1}{16}\right)^{-0{,}75}+\left(\dfrac{1}{8}\right)^{-\frac{4}{3}}$.\\[12pt]
+			c) $C=\left(\dfrac{3}{7}\right)^{-1}-\dfrac{3}{4}\cdot\left(\dfrac{9}{4}\right)^{-1}$. & d) $D=\dfrac{6^{3+\sqrt{5}}}{2^{2+\sqrt{5}}\cdot 3^{1+\sqrt{5}}}$.\\[12pt]
+			e) $E=\left(\dfrac{1}{625}\right)^{-\frac{1}{4}}+16^{\frac{3}{4}}-2^{-2}.64^{\frac{1}{3}}$. & f) $F=64^{\frac{1}{2}}\cdot 64^{\frac{1}{3}}\cdot\sqrt[6]{64}+4^{2+2\sqrt[3]{5}}:16^{\sqrt[3]{5}}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $A=\left(2^{\frac{1}{2}}\right)^{86}-2^{43}=2^{43}-2^{43}=0$.\\
+		b) $B=\left(2^{-4}\right)^{-\frac{3}{4}}+\left(2^{-3}\right)^{-\frac{4}{3}}=2^3+2^4=8+16=24$.\\
+		c) $C=\dfrac{7}{3}-\dfrac{3}{4}\cdot\dfrac{4}{9}=\dfrac{7}{3}-\dfrac{1}{3}=2$.\\
+		d) $D=\dfrac{2^{3+\sqrt{5}}\cdot 3^{3+\sqrt{5}}}{2^{2+\sqrt{5}}\cdot 3^{1+\sqrt{5}}}=2^{(3+\sqrt{5})-(2+\sqrt{5})}\cdot 3^{(3+\sqrt{5})-(1+\sqrt{5})}=2\cdot 3^2=18$.\\
+		e) $E=\left(5^{-4}\right)^{-\frac{1}{4}}+\left(2^4\right)^{\frac{3}{4}}-\dfrac{1}{4}\cdot\left(4^3\right)^{\frac{1}{3}}=5+8-\dfrac{1}{4}\cdot 4=12$.\\
+		f) $64^{\frac{1}{2}}\cdot 64^{\frac{1}{3}}\cdot\sqrt[6]{64}=64^{\frac{1}{2}+\frac{1}{3}+\frac{1}{6}}=64^1=64$;\quad $4^{2+2\sqrt[3]{5}}:16^{\sqrt[3]{5}}=4^{2+2\sqrt[3]{5}}:4^{2\sqrt[3]{5}}=4^2=16$.\\
+		Vậy $F=64+16=80$.
+	}
+\end{vd}
+
+\begin{vd}
+	Biết rằng $3^x=2$. Tính giá trị của biểu thức:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $A=3^{2x-1}\cdot\left(\dfrac{1}{3}\right)^{2x-1}+9^{x+1}$. & b) $B=81^x+\sqrt[4]{3^x}\cdot\sqrt[4]{27^x}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $3^{2x-1}\cdot\left(\dfrac{1}{3}\right)^{2x-1}=\left(3\cdot\dfrac{1}{3}\right)^{2x-1}=1$; $9^{x+1}=9\cdot\left(3^x\right)^2=9\cdot 4=36$.\\
+		Vậy $A=1+36=37$.\\
+		b) $81^x=\left(3^x\right)^4=2^4=16$; $\sqrt[4]{3^x}\cdot\sqrt[4]{27^x}=\sqrt[4]{3^x\cdot 3^{3x}}=\sqrt[4]{3^{4x}}=3^x=2$.\\
+		Vậy $B=16+2=18$.
+	}
+\end{vd}
+
+\begin{dang}{Rút gọn biểu thức liên quan đến lũy thừa}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par
+	\begin{itemize}
+		\item Đổi các căn thức về lũy thừa với số mũ hữu tỉ: $\sqrt[n]{a^m}=a^{\frac{m}{n}}$ $(a>0)$.
+		\item Dùng các công thức $a^m\cdot a^n=a^{m+n}$, $\dfrac{a^m}{a^n}=a^{m-n}$, $\left(a^m\right)^n=a^{mn}$ để thu gọn; với căn lồng nhau thì biến đổi từ trong ra ngoài.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Viết mỗi biễu thức sau dưới dạng một luỹ thừa $(a>0)$
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\sqrt[4]{2^{-3}}$; & b) $\dfrac{1}{\sqrt[5]{2^3}}$; & c) $\left(\sqrt[5]{3}\right)^4$;\\[10pt]
+			d) $\sqrt{a\sqrt[3]{a}}$; & e) $\sqrt[3]{a}\cdot\sqrt[4]{a^3}:\left(\sqrt[6]{a}\right)^5$; & f) $a^{\frac{1}{3}}:a^{-\frac{3}{2}}\cdot a^{\frac{2}{3}}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\sqrt[4]{2^{-3}}=2^{-\frac{3}{4}}$.\\
+		b) $\dfrac{1}{\sqrt[5]{2^3}}=\dfrac{1}{2^{\frac{3}{5}}}=2^{-\frac{3}{5}}$.\\
+		c) $\left(\sqrt[5]{3}\right)^4=\left(3^{\frac{1}{5}}\right)^4=3^{\frac{4}{5}}$.\\
+		d) $\sqrt{a\sqrt[3]{a}}=\sqrt{a\cdot a^{\frac{1}{3}}}=\left(a^{\frac{4}{3}}\right)^{\frac{1}{2}}=a^{\frac{2}{3}}$.\\
+		e) $\sqrt[3]{a}\cdot\sqrt[4]{a^3}:\left(\sqrt[6]{a}\right)^5=a^{\frac{1}{3}}\cdot a^{\frac{3}{4}}:a^{\frac{5}{6}}=a^{\frac{1}{3}+\frac{3}{4}-\frac{5}{6}}=a^{\frac{1}{4}}$.\\
+		f) $a^{\frac{1}{3}}:a^{-\frac{3}{2}}\cdot a^{\frac{2}{3}}=a^{\frac{1}{3}+\frac{3}{2}+\frac{2}{3}}=a^{\frac{5}{2}}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Viết các biểu thức sau về dạng lũy thừa với số mũ hữu tỉ
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $A=a^{\frac{1}{6}}\sqrt[3]{a}$, với $a>0$. & b) $B=a^{\frac{5}{3}}:\sqrt[3]{a}$, với $a>0$.\\[10pt]
+			c) $C=\dfrac{\sqrt[3]{a^2\sqrt{a}}}{a^3}$, với $a>0$. & d) $D=\dfrac{a^{\sqrt{7}+1}a^{2-\sqrt{7}}}{\left(a^{\sqrt{2}-2}\right)^{\sqrt{2}+2}}$ với $a>0$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $A=a^{\frac{1}{6}}\cdot a^{\frac{1}{3}}=a^{\frac{1}{6}+\frac{1}{3}}=a^{\frac{1}{2}}$.\\
+		b) $B=a^{\frac{5}{3}}:a^{\frac{1}{3}}=a^{\frac{4}{3}}$.\\
+		c) $\sqrt[3]{a^2\sqrt{a}}=\sqrt[3]{a^{\frac{5}{2}}}=a^{\frac{5}{6}}$ nên $C=\dfrac{a^{\frac{5}{6}}}{a^3}=a^{\frac{5}{6}-3}=a^{-\frac{13}{6}}$.\\
+		d) Tử số: $a^{\sqrt{7}+1}\cdot a^{2-\sqrt{7}}=a^3$. Mẫu số: $\left(a^{\sqrt{2}-2}\right)^{\sqrt{2}+2}=a^{(\sqrt{2}-2)(\sqrt{2}+2)}=a^{-2}$.\\
+		Vậy $D=\dfrac{a^3}{a^{-2}}=a^5$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{So sánh hai lũy thừa cùng cơ số}
+\begin{tc}
+	Cho cơ số $a>0$ và hai số thực $x,y$. Khi đó, ta có:\\[4pt]
+	\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+		\circled{1} Nếu $a>1$ thì $a^x>a^y\Leftrightarrow x>y$. & \circled{2} Nếu $0<a<1$ thì $a^x>a^y\Leftrightarrow x<y$.
+	\end{tabular}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Không dùng máy tính cầm tay, hãy so sánh các cặp số sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $3^{\sqrt{2}}$ và $3^{1{,}4}$. & b) $(0{,}2)^{\sqrt{3}}$ và $(0{,}2)^{1{,}7}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) Cơ số $a=3>1$ (trường hợp \circled{1}) và $\sqrt{2}\approx 1{,}414>1{,}4$ nên $3^{\sqrt{2}}>3^{1{,}4}$.\\
+		b) Cơ số $a=0{,}2\in(0;1)$ (trường hợp \circled{2}) và $\sqrt{3}\approx 1{,}732>1{,}7$ nên $(0{,}2)^{\sqrt{3}}<(0{,}2)^{1{,}7}$.
+	}
+\end{vd}
+
+\begin{dang}{So sánh hai lũy thừa}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par
+	\begin{itemize}
+		\item Đưa hai lũy thừa về cùng cơ số $a$, rồi so sánh hai số mũ.
+		\item Nếu đã biết quan hệ giữa hai lũy thừa và hai số mũ: cùng chiều thì $a>1$; ngược chiều thì $0<a<1$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho $a>0$ và $a\neq 1$. Hãy so sánh cơ số $a$ với $1$, biết rằng
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $a^{\frac{3}{4}}>a^{\frac{5}{6}}$. & b) $a^{\frac{11}{6}}<a^{\frac{15}{8}}$. & c) $\sqrt[15]{a^7}>\sqrt[5]{a^2}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) Ta có $\dfrac{3}{4}=\dfrac{9}{12}<\dfrac{10}{12}=\dfrac{5}{6}$ mà $a^{\frac{3}{4}}>a^{\frac{5}{6}}$ (ngược chiều) nên $0<a<1$.\\
+		b) Ta có $\dfrac{11}{6}=\dfrac{44}{24}<\dfrac{45}{24}=\dfrac{15}{8}$ mà $a^{\frac{11}{6}}<a^{\frac{15}{8}}$ (cùng chiều) nên $a>1$.\\
+		c) Ta có $\sqrt[15]{a^7}=a^{\frac{7}{15}}$, $\sqrt[5]{a^2}=a^{\frac{2}{5}}=a^{\frac{6}{15}}$. Vì $\dfrac{7}{15}>\dfrac{6}{15}$ và $a^{\frac{7}{15}}>a^{\frac{6}{15}}$ (cùng chiều) nên $a>1$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Rèn luyện kĩ năng giải toán}
+
+\begin{dang}{Vận dụng, thực tiễn}
+\end{dang}
+
+\begin{vd}
+	Tính giá trị các biểu thức sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $A=(7+4\sqrt{3})^{2020}(4\sqrt{3}-7)^{2019}$. & b) $B=\dfrac{\left(4+2\sqrt{3}\right)^{2018}\cdot\left(1-\sqrt{3}\right)^{2017}}{\left(1+\sqrt{3}\right)^{2019}}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) Ta có $(7+4\sqrt{3})(4\sqrt{3}-7)=48-49=-1$. Do đó
+		\[A=(7+4\sqrt{3})\cdot\left[(7+4\sqrt{3})(4\sqrt{3}-7)\right]^{2019}=(7+4\sqrt{3})\cdot(-1)^{2019}=-7-4\sqrt{3}.\]
+		b) Ta có $4+2\sqrt{3}=\left(1+\sqrt{3}\right)^2$ nên $\left(4+2\sqrt{3}\right)^{2018}=\left(1+\sqrt{3}\right)^{4036}$. Do đó
+		\[B=\left(1+\sqrt{3}\right)^{4036-2019}\left(1-\sqrt{3}\right)^{2017}=\left[\left(1+\sqrt{3}\right)\left(1-\sqrt{3}\right)\right]^{2017}=(-2)^{2017}=-2^{2017}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $4^x+4^{-x}=14$. Tính giá trị của biểu thức $M=\dfrac{2+2^x+2^{-x}}{7-2^x-2^{-x}}$.
+	\loigiai{
+		Ta có $\left(2^x+2^{-x}\right)^2=4^x+2+4^{-x}=14+2=16$. Vì $2^x+2^{-x}>0$ nên $2^x+2^{-x}=4$.\\
+		Vậy $M=\dfrac{2+4}{7-4}=2$.
+	}
+\end{vd}
+
+\begin{vd}
+	Rút gọn các biểu thức sau (với $a,b>0$ và $a,b\neq 1$):
+	\begin{center}
+		\begin{tabular}{p{0.4\linewidth}p{0.5\linewidth}}
+			a) $A=\dfrac{a^{\frac{1}{3}}\sqrt{b}+b^{\frac{1}{3}}\sqrt{a}}{\sqrt[6]{a}+\sqrt[6]{b}}$. & b) $B=\dfrac{a-3a^{\frac{1}{3}}+2}{\sqrt[3]{a}-1}+\dfrac{\sqrt{a}-a^{\frac{5}{6}}+\sqrt[6]{a}}{\sqrt[6]{a}}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) Tử số: $a^{\frac{1}{3}}b^{\frac{1}{2}}+b^{\frac{1}{3}}a^{\frac{1}{2}}=a^{\frac{1}{3}}b^{\frac{1}{3}}\left(b^{\frac{1}{6}}+a^{\frac{1}{6}}\right)$.\\
+		Do đó $A=a^{\frac{1}{3}}b^{\frac{1}{3}}=\sqrt[3]{ab}$.\\
+		b) Đặt $t=\sqrt[6]{a}>0$, $t\neq 1$. Khi đó $a=t^6$, $a^{\frac{1}{3}}=t^2$, $\sqrt{a}=t^3$, $a^{\frac{5}{6}}=t^5$.
+		\begin{itemize}
+			\item $\dfrac{a-3a^{\frac{1}{3}}+2}{\sqrt[3]{a}-1}=\dfrac{t^6-3t^2+2}{t^2-1}=\dfrac{\left(t^2-1\right)^2\left(t^2+2\right)}{t^2-1}=\left(t^2-1\right)\left(t^2+2\right)=t^4+t^2-2$.
+			\item $\dfrac{\sqrt{a}-a^{\frac{5}{6}}+\sqrt[6]{a}}{\sqrt[6]{a}}=\dfrac{t^3-t^5+t}{t}=t^2-t^4+1$.
+		\end{itemize}
+		Suy ra $B=t^4+t^2-2+t^2-t^4+1=2t^2-1=2\sqrt[3]{a}-1$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $x>0$, $y>0$ và số thực $a$ thoả $a=\sqrt{x^2+\sqrt[3]{x^4y^2}}+\sqrt{y^2+\sqrt[3]{x^2y^4}}$. Chứng minh rằng $a^{\frac{2}{3}}=x^{\frac{2}{3}}+y^{\frac{2}{3}}$.
+	\loigiai{
+		Đặt $u=x^{\frac{1}{3}}>0$, $v=y^{\frac{1}{3}}>0$. Khi đó $x^2=u^6$, $\sqrt[3]{x^4y^2}=u^4v^2$, $y^2=v^6$, $\sqrt[3]{x^2y^4}=u^2v^4$. Suy ra
+		\[a=\sqrt{u^6+u^4v^2}+\sqrt{v^6+u^2v^4}=u^2\sqrt{u^2+v^2}+v^2\sqrt{u^2+v^2}=\left(u^2+v^2\right)^{\frac{3}{2}}.\]
+		Do đó $a^{\frac{2}{3}}=u^2+v^2=x^{\frac{2}{3}}+y^{\frac{2}{3}}$ (điều phải chứng minh).
+	}
+\end{vd}
+
+\begin{vd}
+	Cường độ ánh sáng tại độ sâu $h$ (m) dưới một mặt hồ được tính bằng công thức $I_h=I_0\left(\dfrac{1}{2}\right)^{\frac{h}{4}}$, trong đó $I_0$ là cường độ ánh sáng tại mặt hồ đó.
+	\begin{enumerate}[label=\alph*)]
+		\item Cường độ ánh sáng tại độ sâu $1$ m bằng bao nhiêu phần trăm so với cường độ ánh sáng tại mặt hồ?
+		\item Cường độ ánh sáng tại độ sâu $3$ m gấp bao nhiêu lần cường độ ánh sáng tại độ sâu $6$ m?
+	\end{enumerate}
+	\loigiai{
+		a) Tại độ sâu $1$ m: $\dfrac{I_1}{I_0}=\left(\dfrac{1}{2}\right)^{\frac{1}{4}}\approx 0{,}8409$. Vậy cường độ ánh sáng tại độ sâu $1$ m bằng khoảng $84{,}09\%$ cường độ ánh sáng tại mặt hồ.\\
+		b) $\dfrac{I_3}{I_6}=\dfrac{I_0\left(\frac{1}{2}\right)^{\frac{3}{4}}}{I_0\left(\frac{1}{2}\right)^{\frac{6}{4}}}=\left(\dfrac{1}{2}\right)^{\frac{3}{4}-\frac{3}{2}}=\left(\dfrac{1}{2}\right)^{-\frac{3}{4}}=2^{\frac{3}{4}}\approx 1{,}68$.\\
+		Vậy cường độ ánh sáng tại độ sâu $3$ m gấp khoảng $1{,}68$ lần cường độ ánh sáng tại độ sâu $6$ m.
+	}
+\end{vd}
+
+\begin{vd}
+	Để dự báo dân số của một quốc gia, người ta sử dụng công thức $S=A(2{,}71)^{nr}$; trong đó $A$ là dân số của năm lấy làm mốc tính, $S$ là dân số sau $n$ năm, $r$ là tỉ lệ tăng dân số hàng năm. Năm $2017$, dân số Việt Nam là $93\,671\,600$ người (Tổng cục Thống kê, Niên giám thống kê 2017, Nhà xuất bản Thống kê, Tr.79). Giả sử tỉ lệ tăng dân số hàng năm không đổi là $0{,}81\%$, dự báo dân số Việt Nam năm $2035$ là bao nhiêu người (kết quả làm tròn đến chữ số hàng trăm)?
+	\loigiai{
+		Ta có $A=93\,671\,600$, $r=0{,}81\%=0{,}0081$, $n=2035-2017=18$. Dân số Việt Nam năm $2035$ là
+		\[S=93\,671\,600\cdot(2{,}71)^{18\cdot 0{,}0081}=93\,671\,600\cdot(2{,}71)^{0{,}1458}\approx 108\,326\,500\ \text{(người)}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Một chất phóng xạ có chu kì bán rã là $25$ năm, tức là cứ sau $25$ năm, khối lượng của chất phóng xạ đó giảm đi một nửa. Giả sử lúc đầu có $10$ g chất phóng xạ đó. Viết công thức tính khối lượng của chất đó còn lại sau $t$ năm và tính khối lượng của chất đó còn lại sau $120$ năm (làm tròn kết quả đến hàng phần nghìn theo đơn vị gam).
+	\loigiai{
+		Sau mỗi chu kì $25$ năm, khối lượng giảm một nửa nên sau $t$ năm (tức là $\dfrac{t}{25}$ chu kì), khối lượng chất phóng xạ còn lại là
+		\[m(t)=10\cdot\left(\dfrac{1}{2}\right)^{\frac{t}{25}}\ \text{(g)}.\]
+		Sau $120$ năm: $m(120)=10\cdot\left(\dfrac{1}{2}\right)^{\frac{120}{25}}=10\cdot\left(\dfrac{1}{2}\right)^{4{,}8}\approx 0{,}359$ (g).
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Bài tập tự luyện}
+
+\begin{bt}
+	Tính giá trị của các biểu thức sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\sqrt[4]{125}\cdot\sqrt[4]{5}$; & b) $\dfrac{\sqrt[4]{243}}{\sqrt[4]{3}}$; & c) $\dfrac{\sqrt[3]{3}}{\sqrt[3]{24}}$;\\[10pt]
+			d) $\sqrt{\sqrt[3]{64}}$; & e) $\sqrt[4]{3\sqrt[3]{3}}$; & f) $\left(-\sqrt[6]{4}\right)^3$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\sqrt[4]{125}\cdot\sqrt[4]{5}=\sqrt[4]{625}=\sqrt[4]{5^4}=5$.\\
+		b) $\dfrac{\sqrt[4]{243}}{\sqrt[4]{3}}=\sqrt[4]{81}=3$.\\
+		c) $\dfrac{\sqrt[3]{3}}{\sqrt[3]{24}}=\sqrt[3]{\dfrac{3}{24}}=\sqrt[3]{\dfrac{1}{8}}=\dfrac{1}{2}$.\\
+		d) $\sqrt{\sqrt[3]{64}}=\sqrt[6]{64}=\sqrt[6]{2^6}=2$.\\
+		e) $\sqrt[4]{3\sqrt[3]{3}}=\sqrt[4]{3^{\frac{4}{3}}}=3^{\frac{1}{3}}=\sqrt[3]{3}$.\\
+		f) $\left(-\sqrt[6]{4}\right)^3=-\left(4^{\frac{1}{6}}\right)^3=-4^{\frac{1}{2}}=-2$.
+	}
+\end{bt}
+
+\begin{bt}
+	Tính giá trị của biểu thức
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $A=4^4\cdot 8^{11}\cdot 2^{2017}$. & b) $B=3^{1-\sqrt{2}}\cdot 3^{2+\sqrt{2}}\cdot 9^{\frac{1}{2}}$\\[10pt]
+			c) $C=2018^{\sin^2\alpha}\cdot 2018^{\cos^2\alpha}$ & d) $D=\dfrac{6^{2+\sqrt{5}}}{2^{2+\sqrt{5}}\cdot 3^{1+\sqrt{5}}}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $A=\left(2^2\right)^4\cdot\left(2^3\right)^{11}\cdot 2^{2017}=2^8\cdot 2^{33}\cdot 2^{2017}=2^{2058}$.\\
+		b) $B=3^{(1-\sqrt{2})+(2+\sqrt{2})}\cdot\left(3^2\right)^{\frac{1}{2}}=3^3\cdot 3=81$.\\
+		c) $C=2018^{\sin^2\alpha+\cos^2\alpha}=2018^1=2018$.\\
+		d) $D=\dfrac{2^{2+\sqrt{5}}\cdot 3^{2+\sqrt{5}}}{2^{2+\sqrt{5}}\cdot 3^{1+\sqrt{5}}}=3^{(2+\sqrt{5})-(1+\sqrt{5})}=3$.
+	}
+\end{bt}
+
+\begin{bt}
+	Viết các biểu thức sau về dạng lũy thừa của số mũ hữu tỉ
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $A=a^{\frac{8}{3}}:\sqrt[3]{a^4}$ & b) $B=a^{\frac{1}{3}}\cdot\sqrt[4]{a}$\\[10pt]
+			c) $C=\dfrac{a^2a^{\frac{5}{2}}\sqrt[3]{a^4}}{\sqrt[6]{a^5}}$ $(a>0)$ & d) $D=\dfrac{7^{5+2020\sqrt{5}}.7^{5-2020\sqrt{5}}}{\left(7^{\sqrt{3}-2}\right)^{\sqrt{3}+2}}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		(Giả thiết $a>0$ cho các câu a, b.)\\
+		a) $A=a^{\frac{8}{3}}:a^{\frac{4}{3}}=a^{\frac{4}{3}}$.\\
+		b) $B=a^{\frac{1}{3}}\cdot a^{\frac{1}{4}}=a^{\frac{7}{12}}$.\\
+		c) $C=a^{2+\frac{5}{2}+\frac{4}{3}-\frac{5}{6}}=a^{\frac{12+15+8-5}{6}}=a^{5}$.\\
+		d) Tử số bằng $7^{(5+2020\sqrt{5})+(5-2020\sqrt{5})}=7^{10}$; mẫu số bằng $7^{(\sqrt{3}-2)(\sqrt{3}+2)}=7^{-1}$.\\
+		Vậy $D=\dfrac{7^{10}}{7^{-1}}=7^{11}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $a$ là số thực dương. Rút gọn các biểu thức sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\left(a^{\sqrt{6}}\right)^{\sqrt{24}}$. & b) $a^{\sqrt{2}}\left(\dfrac{1}{a}\right)^{\sqrt{2}-1}$.\\[10pt]
+			c) $a^{-\sqrt{3}}:a^{\left(\sqrt{3}-1\right)^2}$. & d) $\sqrt[3]{a}\cdot\sqrt[4]{a}\cdot\sqrt[12]{a^5}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\left(a^{\sqrt{6}}\right)^{\sqrt{24}}=a^{\sqrt{6}\cdot\sqrt{24}}=a^{\sqrt{144}}=a^{12}$.\\
+		b) $a^{\sqrt{2}}\left(\dfrac{1}{a}\right)^{\sqrt{2}-1}=a^{\sqrt{2}}\cdot a^{1-\sqrt{2}}=a$.\\
+		c) $a^{-\sqrt{3}}:a^{\left(\sqrt{3}-1\right)^2}=a^{-\sqrt{3}-(4-2\sqrt{3})}=a^{\sqrt{3}-4}$.\\
+		d) $\sqrt[3]{a}\cdot\sqrt[4]{a}\cdot\sqrt[12]{a^5}=a^{\frac{4}{12}+\frac{3}{12}+\frac{5}{12}}=a^1=a$.
+	}
+\end{bt}
+
+\begin{bt}
+	Biết rằng $5^{2x}=3$. Tính giá trị của biểu thức $\dfrac{5^{3x}+5^{-3x}}{5^x+5^{-x}}$.
+	\loigiai{
+		Áp dụng $u^3+v^3=(u+v)\left(u^2-uv+v^2\right)$ với $u=5^x$, $v=5^{-x}$ ($uv=1$):
+		\[\dfrac{5^{3x}+5^{-3x}}{5^x+5^{-x}}=5^{2x}-1+5^{-2x}=3-1+\dfrac{1}{3}=\dfrac{7}{3}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $9^x+9^{-x}=23$. Tính giá trị biểu thức $A=\dfrac{5+3^x+3^{-x}}{1-3^x-3^{-x}}$.
+	\loigiai{
+		Ta có $\left(3^x+3^{-x}\right)^2=9^x+2+9^{-x}=25$, mà $3^x+3^{-x}>0$ nên $3^x+3^{-x}=5$.\\
+		Vậy $A=\dfrac{5+5}{1-5}=-\dfrac{5}{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Với $0<a$ và $a\neq 1$, hãy tìm $a$ để
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $(a-1)^{\frac{-2}{3}}<(a-1)^{\frac{-1}{3}}$ & b) $(a-1)^{-2}>(a-1)^{\sqrt{2}}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		Vì các số mũ $\dfrac{-2}{3}$, $\dfrac{-1}{3}$, $\sqrt{2}$ không nguyên nên cơ số phải dương: $a-1>0\Leftrightarrow a>1$.\\
+		a) Ta có $\dfrac{-2}{3}<\dfrac{-1}{3}$ và $(a-1)^{\frac{-2}{3}}<(a-1)^{\frac{-1}{3}}$ (cùng chiều) nên $a-1>1\Leftrightarrow a>2$.\\
+		b) Ta có $-2<\sqrt{2}$ và $(a-1)^{-2}>(a-1)^{\sqrt{2}}$ (ngược chiều) nên $0<a-1<1\Leftrightarrow 1<a<2$.
+	}
+\end{bt}
+
+\begin{bt}
+	Xác định các giá trị cùa số thực $a$ thoả mãn
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $a^{\frac{1}{2}}>a^{\sqrt{3}}$; & b) $a^{-\frac{3}{2}}<a^{\frac{2}{3}}$; & c) $(\sqrt{2})^a>(\sqrt{3})^a$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) Điều kiện $a>0$. Vì $\dfrac{1}{2}<\sqrt{3}$ mà $a^{\frac{1}{2}}>a^{\sqrt{3}}$ (ngược chiều) nên $0<a<1$.\\
+		b) Điều kiện $a>0$. Vì $-\dfrac{3}{2}<\dfrac{2}{3}$ mà $a^{-\frac{3}{2}}<a^{\frac{2}{3}}$ (cùng chiều) nên $a>1$.\\
+		c) $(\sqrt{2})^a>(\sqrt{3})^a\Leftrightarrow\left(\sqrt{\dfrac{2}{3}}\right)^a>1=\left(\sqrt{\dfrac{2}{3}}\right)^0$. Vì $0<\sqrt{\dfrac{2}{3}}<1$ nên $a<0$.
+	}
+\end{bt}
+
+\begin{bt}
+	Nếu một khoản tiền gốc $P$ được gửi ngân hàng với lãi suất hằng năm $r$ ($r$ được biểu thị dưới dạng số thập phân), được tính lãi $n$ lần trong một năm, thì tổng số tiền $A$ nhận được (cả vốn lẫn lãi) sau $N$ kì gửi cho bởi công thức sau:
+	\[A=P\left(1+\dfrac{r}{n}\right)^N.\]
+	Hỏi nếu bác An gửi tiết kiệm số tiền $120$ triệu đồng theo kì hạn $6$ tháng với lãi suất không đổi là $5\%$ một năm, thì số tiền thu được (cả vốn lẫn lãi) của bác An sau $2$ năm là bao nhiêu?
+	\loigiai{
+		Kì hạn $6$ tháng nên $n=2$ lần/năm; sau $2$ năm có $N=4$ kì; $P=120$ (triệu đồng), $r=0{,}05$.
+		\[A=120\left(1+\dfrac{0{,}05}{2}\right)^4=120\cdot 1{,}025^4\approx 132{,}458\ \text{(triệu đồng)}.\]
+		Vậy sau $2$ năm bác An thu được khoảng $132\,457\,547$ đồng.
+	}
+\end{bt}
+
+\begin{bt}
+	Định luật thứ ba của Kepler nói rằng bình phương của chu kì quỹ đạo $p$ (tính bằng năm Trái Đất) của một hành tỉnh chuyển động xung quanh Mặt Trời (theo quỹ đạo là một đường elip với Mặt Trời nằm ở một tiêu điểm) bẳng lập phương của bán trục lớn d (tính bằng đơn vị thiên văn $AU$).
+	\begin{enumerate}[label=\alph*)]
+		\item Tinh $p$ theo $d$.
+		\item Nếu Sao Thỗ có chu kì quỹ đạo là $29{,}46$ năm Trái Đất, hãy tính bán trục lớn quỹ đạo của Sao Thổ đến Mặt Trời (\textit{kết quả tính theo đơn vị thiên văn và làm tròn đến hàng phần trăm}).
+	\end{enumerate}
+	\loigiai{
+		a) Theo giả thiết $p^2=d^3$, với $p>0$, $d>0$ nên $p=d^{\frac{3}{2}}=\sqrt{d^3}$.\\
+		b) Từ $p^2=d^3$ suy ra $d=p^{\frac{2}{3}}=(29{,}46)^{\frac{2}{3}}\approx 9{,}54$ (AU).
+	}
+\end{bt}
+
+\begin{bt}
+	Khoảng cách từ một hành tinh đến Mặt Trời có thể xấp xỉ bằng một hàm số của độ dài năm của hành tinh đó. Công thức của hàm số đó là $d=\sqrt[3]{6t^2}$, trong đó $d$ là khoảng cách từ hành tinh đó đến Mặt Trời (tính bằng triệu dặm) và $t$ là độ dài năm của hành tinh đó (tính bằng số ngày Trái Đất).
+	\begin{flushright}
+		\textit{(Theo Algebra 2, NXB MacGraw-Hill, 2008).}
+	\end{flushright}
+	\begin{enumerate}[label=\alph*)]
+		\item Nếu độ dài của một năm trên Sao Hoả là $687$ ngày Trái Đất thì khoảng cách từ Sao Hoả đến Mặt Trời là bao nhiêu?
+		\item Tính khoảng cách từ Trái Đất đến Mặt Trời (coi một năm trên Trái Đất có $365$ ngày).
+	\end{enumerate}
+	\loigiai{
+		a) Với $t=687$: $d=\sqrt[3]{6\cdot 687^2}=\sqrt[3]{2\,831\,814}\approx 141{,}48$ (triệu dặm).\\
+		b) Với $t=365$: $d=\sqrt[3]{6\cdot 365^2}=\sqrt[3]{799\,350}\approx 92{,}81$ (triệu dặm).
+	}
+\end{bt}
+
+\begin{bt}
+	Tại một vùng biển, giả sử cường độ ánh sáng $I$ thay đổi theo độ sâu theo công thức $I=I_0\cdot 10^{-0{,}3d}$, trong đó $d$ là độ sâu (tính bằng mét) so với mặt hồ, $I_0$ là cường độ ánh sáng tại mặt hồ.
+	\begin{enumerate}[label=\alph*)]
+		\item Tại độ sâu $1$ m, cường độ ánh sáng gấp bao nhiêu lần $I_0$?
+		\item Cường độ ánh sáng tại độ sâu $2$ m gấp bao nhiêu lần so với tại độ sâu $10$ m? Làm tròn kết quả đến hai chữ số thập phân.
+	\end{enumerate}
+	\loigiai{
+		a) Tại $d=1$: $I=I_0\cdot 10^{-0{,}3}\approx 0{,}50\,I_0$. Vậy cường độ ánh sáng gấp khoảng $0{,}50$ lần $I_0$ (tức là bằng khoảng một nửa).\\
+		b) $\dfrac{I(2)}{I(10)}=\dfrac{I_0\cdot 10^{-0{,}6}}{I_0\cdot 10^{-3}}=10^{2{,}4}\approx 251{,}19$ (lần).
+	}
+\end{bt}
+
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\setcounter{ex}{0}
+
+\cautn\par
+\noindent Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	Cho $a$ là số thực dương. Đẳng thức nào sau đây đúng?
+	\choice
+	{$a^{x+y}=a^x+a^y$}
+	{\True $\left(a^x\right)^y=a^{xy}$}
+	{$\left(a^x\right)^y=a^x.a^y$}
+	{$a^{x-y}=a^x-a^y$}
+	\loigiai{
+		Theo công thức lũy thừa của lũy thừa: $\left(a^x\right)^y=a^{xy}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $a,b$ là các số thực dương khác $1$ và $x,y$ là các số thực. Đẳng thức nào sau đây đúng?
+	\choice
+	{\True $a^xa^y=a^{x+y}$}
+	{$\dfrac{a^x}{a^y}=a^{\frac{x}{y}}$}
+	{$a^xb^y=(ab)^{x+y}$}
+	{$\left(a^x\right)^y=a^{x+y}$}
+	\loigiai{
+		Ta có $a^x\cdot a^y=a^{x+y}$. Các đẳng thức còn lại sai vì $\dfrac{a^x}{a^y}=a^{x-y}$, $\left(a^x\right)^y=a^{xy}$, còn $a^xb^y$ nói chung không bằng $(ab)^{x+y}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm số nhỏ hơn $1$ trong các số sau đây
+	\choice
+	{\True $(0{,}7)^{2017}$}
+	{$(0{,}7)^{-2017}$}
+	{$(1{,}7)^{2017}$}
+	{$(2{,}7)^{2017}$}
+	\loigiai{
+		Vì $0<0{,}7<1$ và $2017>0$ nên $(0{,}7)^{2017}<(0{,}7)^0=1$.\\
+		Các số còn lại đều lớn hơn $1$: $(0{,}7)^{-2017}>(0{,}7)^0=1$; $(1{,}7)^{2017}>1$; $(2{,}7)^{2017}>1$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $(0{,}25\pi)^\alpha>(0{,}25\pi)^\beta$. Kết luận nào sau đây đúng?
+	\choice
+	{$\alpha\cdot\beta=1$}
+	{$\alpha>\beta$}
+	{$\alpha+\beta=0$}
+	{\True $\alpha<\beta$}
+	\loigiai{
+		Vì $0<0{,}25\pi\approx 0{,}785<1$ nên $(0{,}25\pi)^\alpha>(0{,}25\pi)^\beta\Leftrightarrow\alpha<\beta$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tính giá trị biểu thức $A=\dfrac{6^{3+\sqrt{5}}}{2^{2+\sqrt{5}}\cdot 3^{1+\sqrt{5}}}$.
+	\choice
+	{$1$}
+	{$6^{-\sqrt{5}}$}
+	{\True $18$}
+	{$9$}
+	\loigiai{
+		$A=\dfrac{2^{3+\sqrt{5}}\cdot 3^{3+\sqrt{5}}}{2^{2+\sqrt{5}}\cdot 3^{1+\sqrt{5}}}=2^1\cdot 3^2=18$.
+	}
+\end{ex}
+
+\begin{ex}
+	Giả sử $a$ là số thực dương. Biểu thức $\sqrt{a\sqrt[3]{a}}$ được viết dưới dạng $a^\alpha$. Khi đó giá trị $\alpha$ bằng bao nhiêu?
+	\choice
+	{\True $\alpha=\dfrac{2}{3}$}
+	{$\alpha=\dfrac{11}{6}$}
+	{$\alpha=\dfrac{1}{6}$}
+	{$\alpha=\dfrac{5}{3}$}
+	\loigiai{
+		$\sqrt{a\sqrt[3]{a}}=\left(a^{1+\frac{1}{3}}\right)^{\frac{1}{2}}=a^{\frac{2}{3}}$. Vậy $\alpha=\dfrac{2}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Giả sử $x$ là số thực dương. Biểu thức $P=x\sqrt[5]{x}$ được viết dưới dạng lũy thừa với số mũ hữu tỉ là
+	\choice
+	{$x^{\frac{11}{10}}$}
+	{\True $x^{\frac{6}{5}}$}
+	{$x^{\frac{1}{5}}$}
+	{$x^{\frac{4}{5}}$}
+	\loigiai{
+		$P=x\cdot x^{\frac{1}{5}}=x^{\frac{6}{5}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Rút gọn biểu thức $P=x^{\frac{1}{3}}.\sqrt[6]{x}$ với $x>0$.
+	\choice
+	{$P=x^{\frac{1}{8}}$}
+	{$P=x^2$}
+	{\True $P=\sqrt{x}$}
+	{$P=x^{\frac{2}{3}}$}
+	\loigiai{
+		$P=x^{\frac{1}{3}}\cdot x^{\frac{1}{6}}=x^{\frac{1}{2}}=\sqrt{x}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Rút gọn biểu thức $Q=b^{\frac{5}{3}}:\sqrt[3]{b}$, với $b>0$.
+	\choice
+	{$Q=b^2$}
+	{$Q=b^{\frac{5}{9}}$}
+	{$Q=b^{-\frac{4}{3}}$}
+	{\True $Q=b^{\frac{4}{3}}$}
+	\loigiai{
+		$Q=b^{\frac{5}{3}}:b^{\frac{1}{3}}=b^{\frac{4}{3}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Rút gọn biểu thức $Q=\dfrac{b^{\frac{1}{3}}}{\sqrt[5]{b}}$, với $b>0$.
+	\choice
+	{$Q=b^{\frac{1}{15}}$}
+	{$Q=b^{-\frac{2}{15}}$}
+	{\True $Q=b^{\frac{2}{15}}$}
+	{$Q=b^{\frac{5}{3}}$}
+	\loigiai{
+		$Q=b^{\frac{1}{3}-\frac{1}{5}}=b^{\frac{2}{15}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Hãy viết biểu thức $L=\sqrt[3]{7.\sqrt[3]{7}}$ dưới dạng lũy thừa với số mũ hữu tỉ.
+	\choice
+	{$7^{\frac{1}{2}}$}
+	{$7^{\frac{1}{18}}$}
+	{\True $7^{\frac{4}{9}}$}
+	{$7^{\frac{1}{27}}$}
+	\loigiai{
+		$L=\left(7\cdot 7^{\frac{1}{3}}\right)^{\frac{1}{3}}=\left(7^{\frac{4}{3}}\right)^{\frac{1}{3}}=7^{\frac{4}{9}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Biến đổi $\sqrt[3]{x^5.\sqrt[4]{x}}$, $(x>0)$ thành dạng lũy thừa với số mũ hữu tỉ ta được
+	\choice
+	{$x^{\frac{20}{3}}$}
+	{$x^{\frac{23}{12}}$}
+	{\True $x^{\frac{21}{12}}$}
+	{$x^{\frac{12}{5}}$}
+	\loigiai{
+		$\sqrt[3]{x^5\cdot x^{\frac{1}{4}}}=\left(x^{\frac{21}{4}}\right)^{\frac{1}{3}}=x^{\frac{21}{12}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Viết biểu thức $A=\sqrt{a\sqrt{a\sqrt{a}}}:a^{\frac{11}{6}}$ $(a>0)$ dưới dạng số mũ lũy thừa hữu tỉ.
+	\choice
+	{\True $A=a^{-\frac{23}{24}}$}
+	{$A=a^{\frac{21}{24}}$}
+	{$A=a^{\frac{23}{24}}$}
+	{$A=a^{-\frac{1}{12}}$}
+	\loigiai{
+		Ta có $a\sqrt{a}=a^{\frac{3}{2}}$; $a\sqrt{a\sqrt{a}}=a\cdot a^{\frac{3}{4}}=a^{\frac{7}{4}}$; $\sqrt{a\sqrt{a\sqrt{a}}}=a^{\frac{7}{8}}$.\\
+		Do đó $A=a^{\frac{7}{8}-\frac{11}{6}}=a^{\frac{21-44}{24}}=a^{-\frac{23}{24}}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $a^{2b}=5$. Tính $2.a^{6b}$.
+	\choice
+	{$120$}
+	{\True $250$}
+	{$15$}
+	{$125$}
+	\loigiai{
+		$2\cdot a^{6b}=2\cdot\left(a^{2b}\right)^3=2\cdot 5^3=250$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hai số dương $a$ và $b$ thỏa mãn $a^{\frac{1}{2}}=3$, $b^{\frac{1}{3}}=2$. Tính giá trị của tổng $S=a+b$.
+	\choice
+	{$5$}
+	{$13$}
+	{\True $17$}
+	{$31$}
+	\loigiai{
+		$a=\left(a^{\frac{1}{2}}\right)^2=9$; $b=\left(b^{\frac{1}{3}}\right)^3=8$. Vậy $S=17$.
+	}
+\end{ex}
+
+\begin{ex}
+	Giá trị của biểu thức $P=\left(7+4\sqrt{3}\right)^{2017}\left(7-4\sqrt{3}\right)^{2016}$ bằng
+	\choice
+	{$1$}
+	{$7-4\sqrt{3}$}
+	{\True $7+4\sqrt{3}$}
+	{$\left(7+4\sqrt{3}\right)^{2016}$}
+	\loigiai{
+		$P=\left(7+4\sqrt{3}\right)\left[\left(7+4\sqrt{3}\right)\left(7-4\sqrt{3}\right)\right]^{2016}=\left(7+4\sqrt{3}\right)\cdot 1^{2016}=7+4\sqrt{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Giá trị của biểu thức $P=\left(9+4\sqrt{5}\right)^{2017}\left(9-4\sqrt{5}\right)^{2016}$ bằng
+	\choice
+	{\True $9+4\sqrt{5}$}
+	{$1$}
+	{$\left(9-4\sqrt{5}\right)^{2016}$}
+	{$9-4\sqrt{5}$}
+	\loigiai{
+		Vì $\left(9+4\sqrt{5}\right)\left(9-4\sqrt{5}\right)=81-80=1$ nên $P=\left(9+4\sqrt{5}\right)\cdot 1^{2016}=9+4\sqrt{5}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Giá trị của biểu thức $P=\left(1+\sqrt{3}\right)^{2016}\left(3-\sqrt{3}\right)^{2016}$ bằng
+	\choice
+	{\True $12^{1008}$}
+	{$4^{1008}$}
+	{$\left(1+\sqrt{3}\right)^{1008}$}
+	{$\left(3-\sqrt{3}\right)^{1008}$}
+	\loigiai{
+		$\left(1+\sqrt{3}\right)\left(3-\sqrt{3}\right)=3-\sqrt{3}+3\sqrt{3}-3=2\sqrt{3}$.\\
+		Do đó $P=\left(2\sqrt{3}\right)^{2016}=\left[\left(2\sqrt{3}\right)^2\right]^{1008}=12^{1008}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Nếu $\left(a-2\right)^{-\frac{1}{4}}\leq\left(a-2\right)^{-\frac{1}{3}}$ thì khẳng định nào sau đây đúng?
+	\choice
+	{$a>3$}
+	{$a<3$}
+	{\True $2<a<3$}
+	{$a>2$}
+	\loigiai{
+		Điều kiện: $a-2>0\Leftrightarrow a>2$. Ta có $-\dfrac{1}{4}>-\dfrac{1}{3}$.
+		\begin{itemize}
+			\item Nếu $a-2>1$ thì $\left(a-2\right)^{-\frac{1}{4}}>\left(a-2\right)^{-\frac{1}{3}}$: không thỏa mãn.
+			\item Nếu $a-2=1$ thì hai vế bằng $1$: thỏa mãn dấu ``$=$''.
+			\item Nếu $0<a-2<1$ thì $\left(a-2\right)^{-\frac{1}{4}}<\left(a-2\right)^{-\frac{1}{3}}$: thỏa mãn.
+		\end{itemize}
+		Vậy điều kiện đúng là $2<a\leq 3$. Trong các phương án, phương án gần đúng nhất là C.\\
+		\textbf{Ghi chú:} Đề gốc dùng dấu ``$\leq$'' nên tập đúng là $2<a\leq 3$; phương án C ($2<a<3$) thiếu giá trị $a=3$. Nếu đề là dấu ``$<$'' thì C đúng chính xác.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $\left(a+1\right)^{-\frac{2}{3}}<\left(a+1\right)^{-\frac{1}{3}}$. Kết luận nào sau đây đúng?
+	\choice
+	{\True $a>0$}
+	{$-1<a<0$}
+	{$a\geq -1$}
+	{$a\geq 0$}
+	\loigiai{
+		Điều kiện $a+1>0$. Vì $-\dfrac{2}{3}<-\dfrac{1}{3}$ và bất đẳng thức cùng chiều nên $a+1>1\Leftrightarrow a>0$.
+	}
+\end{ex}
+
+\cauds\par
+\noindent Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Cho $a$ là số thực dương tùy ý. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\sqrt[12]{a^6}=a^{\frac{1}{2}}$}
+	{\True $\left(a^4\right)^{11}=a^{44}$}
+	{$a^{14}.a^5=a^{70}$}
+	{$\dfrac{a^2}{a^6}=a^{\frac{1}{3}}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $\sqrt[12]{a^6}=a^{\frac{6}{12}}=a^{\frac{1}{2}}$.
+			\itemch Đúng. $\left(a^4\right)^{11}=a^{4\cdot 11}=a^{44}$.
+			\itemch Sai. $a^{14}\cdot a^5=a^{19}$.
+			\itemch Sai. $\dfrac{a^2}{a^6}=a^{-4}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $a=2$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $a^3=8$}
+	{\True $a^{-1}=\dfrac{1}{a}$}
+	{$a^{\frac{1}{2}}\cdot a^{\frac{3}{2}}=a^3$}
+	{\True Viết biểu thức $\dfrac{\sqrt{2\sqrt[3]{4}}}{16^{0{,}75}}$ về dạng lũy thừa $a^m$ ta được $m=-\dfrac{13}{6}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $a^3=2^3=8$.
+			\itemch Đúng. $a^{-1}=\dfrac{1}{a}$ với mọi $a\neq 0$.
+			\itemch Sai. $a^{\frac{1}{2}}\cdot a^{\frac{3}{2}}=a^2$.
+			\itemch Đúng. $\dfrac{\sqrt{2\sqrt[3]{4}}}{16^{0{,}75}}=\dfrac{\left(2^{1+\frac{2}{3}}\right)^{\frac{1}{2}}}{2^{4\cdot 0{,}75}}=\dfrac{2^{\frac{5}{6}}}{2^3}=2^{-\frac{13}{6}}$, nên $m=-\dfrac{13}{6}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $a,b$ là các số thực dương tùy ý. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\sqrt[7]{\sqrt[10]{a}}=\sqrt[70]{a}$}
+	{$\sqrt[3]{a}.\sqrt[3]{b}=\sqrt[3]{a+b}$}
+	{\True $\sqrt[7]{a^2}=a^{\frac{2}{7}}$}
+	{\True $\dfrac{\sqrt[4]{a}}{\sqrt[4]{b}}=\sqrt[4]{\dfrac{a}{b}}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $\sqrt[7]{\sqrt[10]{a}}=\sqrt[7\cdot 10]{a}=\sqrt[70]{a}$.
+			\itemch Sai. $\sqrt[3]{a}\cdot\sqrt[3]{b}=\sqrt[3]{ab}$.
+			\itemch Đúng. $\sqrt[7]{a^2}=a^{\frac{2}{7}}$.
+			\itemch Đúng. Theo tính chất $\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}=\sqrt[n]{\dfrac{a}{b}}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho các biều thức $A=\left(a^2\right)^{3+2\sqrt{2}}\cdot a^{1-\sqrt{2}}\cdot a^{-4-\sqrt{2}}$ với $a>0$ và $B=\sqrt[4]{x\cdot\sqrt[3]{x^2\cdot\sqrt{x^3}}}$ với $x>0$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Với $a=2$ thì $A<57$}
+	{Với $x=2$ thì $B>2$}
+	{Khi $x=a$ thì $A\cdot B=a^{\frac{39+26\sqrt{2}}{24}}$}
+	{Khi $x=a$ thì $A:B=a^{\frac{72+48\sqrt{2}}{13}}$}
+	\loigiai{
+		$A=a^{6+4\sqrt{2}+1-\sqrt{2}-4-\sqrt{2}}=a^{3+2\sqrt{2}}$.\\
+		$\sqrt{x^3}=x^{\frac{3}{2}}$; $x^2\cdot x^{\frac{3}{2}}=x^{\frac{7}{2}}$; $\sqrt[3]{x^{\frac{7}{2}}}=x^{\frac{7}{6}}$; $x\cdot x^{\frac{7}{6}}=x^{\frac{13}{6}}$; $B=\left(x^{\frac{13}{6}}\right)^{\frac{1}{4}}=x^{\frac{13}{24}}$.
+		\begin{itemchoice}
+			\itemch Đúng. Với $a=2$: $A=2^{3+2\sqrt{2}}\approx 56{,}82<57$.
+			\itemch Sai. Với $x=2$: $B=2^{\frac{13}{24}}<2^1=2$ (vì $\dfrac{13}{24}<1$).
+			\itemch Sai. $A\cdot B=a^{3+2\sqrt{2}+\frac{13}{24}}=a^{\frac{85+48\sqrt{2}}{24}}$.
+			\itemch Sai. $A:B=a^{3+2\sqrt{2}-\frac{13}{24}}=a^{\frac{59+48\sqrt{2}}{24}}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln\par
+
+\begin{ex}
+	Biết rằng $4^x=25^y=10$, với $x,y\in\mathbb{R}$. Tính giá trị của biểu thức $\dfrac{1}{x}+\dfrac{1}{y}$.
+	\shortans{2}
+	\loigiai{
+		Từ $4^x=10\Rightarrow x=\log_4 10\Rightarrow\dfrac{1}{x}=\log 4$; từ $25^y=10\Rightarrow\dfrac{1}{y}=\log 25$.\\
+		Vậy $\dfrac{1}{x}+\dfrac{1}{y}=\log 4+\log 25=\log 100=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong năm $2\,022$, diện tích rừng trồng mới của tỉnh $A$ là $800$ ha. Giả sử diện tích rừng trồng mới của tỉnh $A$ mỗi năm tiếp theo đều tăng $7\%$ so với diện tích rừng trồng mới của năm liền trước. Hỏi năm $2\,030$, diện tích rừng trồng mới của tỉnh $A$ là bao nhiêu ha? (kết quả làm tròn đến hàng đơn vị)
+	\shortans{1375}
+	\loigiai{
+		Từ năm $2022$ đến năm $2030$ có $8$ lần tăng $7\%$. Diện tích rừng trồng mới năm $2030$ là
+		\[800\cdot(1+0{,}07)^8\approx 1374{,}55\approx 1375\ \text{(ha)}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	Năm $2\,020$ một hãng xe ô tô niêm yết giá bán loại xe $X$ là $850\,000\,000$ đồng và dự định trong năm tiếp theo, mỗi năm giảm $2\%$ giá bán của năm liền trước. Theo dự định đó, năm $2\,025$ hãng xe ô tô niêm yết giá bán xe $X$ là bao nhiêu triệu (kết quả làm tròn đến hàng đơn vị)?
+	\shortans{768}
+	\loigiai{
+		Từ năm $2020$ đến năm $2025$ có $5$ lần giảm $2\%$. Giá bán xe $X$ năm $2025$ là
+		\[850\cdot(1-0{,}02)^5\approx 768{,}33\approx 768\ \text{(triệu đồng)}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	Định luật thứ ba của Kepler về quỹ đạo chuyển động cho biết cách ước tính khoảng thời gian $P$ (tính theo năm Trái Đất) mà một hành tinh cần để hoàn thành một quỹ đạo quay quanh Mặt Trời. Khoảng thời gian đó được xác định bởi hàm số $P=d^{\frac{3}{2}}$, trong đó $d$ là khoảng cách từ hành tinh đó đến Mặt Trời tính theo đơn vị thiên văn $AU$ ($1\,AU$ là khoảng cách từ Trái Đất đến Mặt Trời, tức là $1\,AU$ khoảng $93\,000\,000$ dặm) (\textit{Nguồn: R.I.Charles et al., Algebra 2, Pearson}).\\
+	Hỏi Sao Hỏa quay quanh Mặt Trời thì mất bao nhiêu năm Trái Đất (làm tròn kết quả đến hàng phần chục)? Biết khoảng cách từ Sao Hỏa đến Mặt Trời là $1{,}52$ AU.
+	\shortans{1,9}
+	\loigiai{
+		Với $d=1{,}52$: $P=(1{,}52)^{\frac{3}{2}}\approx 1{,}874\approx 1{,}9$ (năm Trái Đất).
+	}
+\end{ex}
+
+\begin{ex}
+	Tại một xí nghiệp, công thức $P(t)=500\cdot\left(\dfrac{1}{2}\right)^{\frac{t}{3}}$ được dùng để tính giá trị còn lại (tính theo triệu đồng) của một chiếc máy sau thời gian $t$ (tính theo năm) kể từ khi đưa vào sử dụng. Hỏi sau $1$ năm đưa vào sử dụng, giá trị còn lại của máy bằng bao nhiêu phần trăm so với ban đầu? (làm tròn kết quả đến hàng phần chục)
+	\shortans{79,4}
+	\loigiai{
+		Giá trị ban đầu $P(0)=500$; sau $1$ năm $P(1)=500\cdot\left(\dfrac{1}{2}\right)^{\frac{1}{3}}$.\\
+		Tỉ lệ: $\dfrac{P(1)}{P(0)}=\left(\dfrac{1}{2}\right)^{\frac{1}{3}}\approx 0{,}7937\approx 79{,}4\%$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $f(x)=e^{\sqrt{1+\frac{1}{x^2}+\frac{1}{(x+1)^2}}}$. Biết rằng $f(1)\cdot f(2)\cdot f(3)\cdots f(2\,025)=e^{\frac{m}{n}}$ với $m,n$ là các số tự nhiên và $\dfrac{m}{n}$ là phân số tối giản. Tính $m-n^2$.
+	\shortans{-1}
+	\loigiai{
+		Với $x>0$: $1+\dfrac{1}{x^2}+\dfrac{1}{(x+1)^2}=\dfrac{\left(x^2+x+1\right)^2}{x^2(x+1)^2}$ nên
+		\[\sqrt{1+\dfrac{1}{x^2}+\dfrac{1}{(x+1)^2}}=\dfrac{x^2+x+1}{x(x+1)}=1+\dfrac{1}{x}-\dfrac{1}{x+1}.\]
+		Do đó $f(1)\cdot f(2)\cdots f(2025)=e^{S}$ với
+		\[S=\sum_{x=1}^{2025}\left(1+\dfrac{1}{x}-\dfrac{1}{x+1}\right)=2025+1-\dfrac{1}{2026}=\dfrac{2026^2-1}{2026}.\]
+		Vì $\gcd\left(2026^2-1,2026\right)=1$ nên $m=2026^2-1$, $n=2026$. Vậy $m-n^2=-1$.
+	}
+\end{ex}
+
+%=====================================================================
+\section{Lôgarit}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Định nghĩa và tính chất}
+\begin{dn}
+	Cho hai số dương $a,b$ với $a\neq 1$. Số $\alpha$ thỏa mãn đẳng thức $a^\alpha=b$ được gọi là lôgarit cơ số $a$ của $b$ và kí hiệu là $\log_a b$.
+	\[\alpha=\log_a b\Leftrightarrow a^\alpha=b.\]
+\end{dn}
+
+\begin{tc}
+	Cho hai số dương $a,b$ với $a\neq 1$, ta có tính chất sau:\\[4pt]
+	\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+		\circled{1} $\log_a 1=0$. & \circled{2} $\log_a a=1$.\\[4pt]
+		\circled{3} $a^{\log_a b}=b$. & \circled{4} $\log_a a^\alpha=\alpha$.
+	\end{tabular}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Dùng định nghĩa và tính chất của lôgarit, tính:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\log_2 32$; & b) $\log_3\dfrac{1}{81}$; & c) $\log_{\frac{1}{2}}8$;\\[10pt]
+			d) $\log_{2026}1$; & e) $\log_{\sqrt{5}}\sqrt{5}$; & f) $5^{\log_5 7}$;
+		\end{tabular}
+	\end{center}
+	g) $\log_{0{,}3}(0{,}3)^{\sqrt{2}}$.
+	\loigiai{
+		a) Vì $2^5=32$ nên $\log_2 32=5$ (định nghĩa).\\
+		b) Vì $3^{-4}=\dfrac{1}{81}$ nên $\log_3\dfrac{1}{81}=-4$ (định nghĩa).\\
+		c) Vì $\left(\dfrac{1}{2}\right)^{-3}=8$ nên $\log_{\frac{1}{2}}8=-3$ (định nghĩa).\\
+		d) $\log_{2026}1=0$ (tính chất \circled{1}).\\
+		e) $\log_{\sqrt{5}}\sqrt{5}=1$ (tính chất \circled{2}).\\
+		f) $5^{\log_5 7}=7$ (tính chất \circled{3}).\\
+		g) $\log_{0{,}3}(0{,}3)^{\sqrt{2}}=\sqrt{2}$ (tính chất \circled{4}).
+	}
+\end{vd}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tìm điều kiện của $x$ để mỗi biểu thức sau có nghĩa: a) $\log_3(x-1)$;\quad b) $\log_x 5$.
+	\loigiai{
+		a) $\log_3(x-1)$ có nghĩa khi $x-1>0\Leftrightarrow x>1$.\\
+		b) $\log_x 5$ có nghĩa khi cơ số $x>0$ và $x\neq 1$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Các công thức lôgarit cần nhớ}
+Cho các số dương $a$, $b$, $b_1$, $b_2$,\ldots$b_n$ với $a\neq 1$, ta có các quy tắc sau:
+\begin{tc}
+	\textbf{Công thức biến đổi tích thương:}\\[4pt]
+	\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+		\circled{1} $\log_a\left(b_1b_2\right)=\log_a b_1+\log_a b_2$; & \circled{2} $\log_a\left(\dfrac{b_1}{b_2}\right)=\log_a b_1-\log_a b_2$.
+	\end{tabular}
+\end{tc}
+\begin{luuy}
+	\textit{Ghi nhớ: Lô ga của một tích thành một tổng; Lô ga của một thương thành một hiệu.}
+\end{luuy}
+
+\begin{tc}
+	\textbf{Công thức biến đổi số mũ:}\\[4pt]
+	\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+		\circled{1} $\log_a b^m=m\cdot\log_a b$. & \circled{2} $\log_a\left(\dfrac{1}{b}\right)=-\log_a b$.
+	\end{tabular}
+\end{tc}
+\begin{luuy}
+	\textit{Ghi nhớ: Với điều kiện $b\neq 0$ thì $\log_a b^{2n}=2n\cdot\log_a|b|$.}
+\end{luuy}
+
+\begin{tc}
+	\textbf{Công thức đổi cơ số:}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item $\log_a b=\dfrac{1}{\log_b a}$, với $b\neq 1$
+		\item $\log_a b=\dfrac{\log_c b}{\log_c a}$, với $a,b,c>0$ và $a\neq 1$, $c\neq 1$
+		\item $\log_a b\cdot\log_b c=\log_a c$, với $a,b,c>0$ và $a\neq 1$, $b\neq 1$
+	\end{enumerate}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	\begin{enumerate}[label=\alph*)]
+		\item Tính $\log_3(-9)^2$.
+		\item Với $x<0$, rút gọn biểu thức $P=\log_2 x^4-\log_2 x^2$.
+	\end{enumerate}
+	\loigiai{
+		a) $\log_3(-9)^2=2\log_3|-9|=2\log_3 9=4$. (Không được viết $\log_3(-9)^2=2\log_3(-9)$ vì $\log_3(-9)$ không có nghĩa.)\\
+		b) Vì $x\neq 0$ nên $P=4\log_2|x|-2\log_2|x|=2\log_2|x|=2\log_2(-x)$ (do $x<0$).
+	}
+\end{vd}
+
+\begin{dang}{Tính toán biểu thức chứa lôgarit}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par
+	\begin{itemize}
+		\item Đưa các số về lũy thừa của cùng cơ số rồi dùng $\log_a a^\alpha=\alpha$, $a^{\log_a b}=b$.
+		\item Dùng các công thức tích -- thương, số mũ, đổi cơ số để gộp hoặc tách các lôgarit.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Không sử dụng máy tính cầm tay, hãy tính:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\log_3\sqrt[3]{9}$; & b) $\log_{\sqrt{2}}8$; & c) $9^{\log_3 12}$;\\[6pt]
+			d) $2^{\log_4 9}$; & e) $\log_2 5\cdot\log_5 64$; & f) $\log\sqrt{1000}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\log_3\sqrt[3]{9}=\log_3 3^{\frac{2}{3}}=\dfrac{2}{3}$.\\
+		b) $\log_{\sqrt{2}}8=\log_{2^{\frac{1}{2}}}2^3=\dfrac{3}{\frac{1}{2}}=6$.\\
+		c) $9^{\log_3 12}=\left(3^{\log_3 12}\right)^2=12^2=144$.\\
+		d) $2^{\log_4 9}=2^{\log_{2^2}3^2}=2^{\log_2 3}=3$.\\
+		e) $\log_2 5\cdot\log_5 64=\log_2 64=6$.\\
+		f) $\log\sqrt{1000}=\log 10^{\frac{3}{2}}=\dfrac{3}{2}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Với $a$ là số thực dương và $a\neq 1$. Tính
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\log_a\sqrt[3]{a}$. & b) $\log_a\left(a\sqrt[3]{a\sqrt{a}}\right)$; & c) $\log_a\dfrac{1}{a^3}$;\\[10pt]
+			d) $\log_{\frac{a}{3}}\left(\dfrac{a^2}{9}\right)$; & e) $\log_{a\sqrt{a}}a\sqrt[3]{a}$; & f) $\log_{a^2}\sqrt[4]{a^3}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\log_a\sqrt[3]{a}=\log_a a^{\frac{1}{3}}=\dfrac{1}{3}$.\\
+		b) $a\sqrt{a}=a^{\frac{3}{2}}$ nên $\sqrt[3]{a\sqrt{a}}=a^{\frac{1}{2}}$, suy ra $a\sqrt[3]{a\sqrt{a}}=a^{\frac{3}{2}}$. Vậy giá trị bằng $\dfrac{3}{2}$.\\
+		c) $\log_a\dfrac{1}{a^3}=\log_a a^{-3}=-3$.\\
+		d) (Giả thiết thêm $a\neq 3$ để cơ số khác $1$.) $\log_{\frac{a}{3}}\left(\dfrac{a^2}{9}\right)=\log_{\frac{a}{3}}\left(\dfrac{a}{3}\right)^2=2$.\\
+		e) $\log_{a\sqrt{a}}a\sqrt[3]{a}=\log_{a^{\frac{3}{2}}}a^{\frac{4}{3}}=\dfrac{\frac{4}{3}}{\frac{3}{2}}=\dfrac{8}{9}$.\\
+		f) $\log_{a^2}\sqrt[4]{a^3}=\log_{a^2}a^{\frac{3}{4}}=\dfrac{1}{2}\cdot\dfrac{3}{4}=\dfrac{3}{8}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tính giá trị của các biểu thức sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\log_3\dfrac{9}{10}+\log_3 30$; & b) $\log_5 75-\log_5 3$;\\[10pt]
+			c) $\log_3\dfrac{5}{9}-2\log_3\sqrt{5}$; & d) $4\log_{12}2+2\log_{12}3$;\\[10pt]
+			e) $2\log_5 2-\log_5 4\sqrt{10}+\log_5\sqrt{2}$; & f) $\log_3\sqrt{3}-\log_3\sqrt[3]{9}+2\log_3\sqrt[4]{27}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\log_3\dfrac{9}{10}+\log_3 30=\log_3\left(\dfrac{9}{10}\cdot 30\right)=\log_3 27=3$.\\
+		b) $\log_5 75-\log_5 3=\log_5 25=2$.\\
+		c) $\log_3\dfrac{5}{9}-2\log_3\sqrt{5}=\log_3\dfrac{5}{9}-\log_3 5=\log_3\dfrac{1}{9}=-2$.\\
+		d) $4\log_{12}2+2\log_{12}3=\log_{12}\left(2^4\cdot 3^2\right)=\log_{12}144=2$.\\
+		e) $2\log_5 2-\log_5 4\sqrt{10}+\log_5\sqrt{2}=\log_5\dfrac{4\cdot\sqrt{2}}{4\sqrt{10}}=\log_5\dfrac{1}{\sqrt{5}}=-\dfrac{1}{2}$.\\
+		f) $\log_3\sqrt{3}-\log_3\sqrt[3]{9}+2\log_3\sqrt[4]{27}=\dfrac{1}{2}-\dfrac{2}{3}+2\cdot\dfrac{3}{4}=\dfrac{4}{3}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $\log_2 x=\dfrac{1}{2}$. Tính giá trị của biểu thức $P=\dfrac{\log_2(4x)+\log_2\dfrac{x}{2}}{x^2-\log_{\sqrt{2}}x}$.
+	\loigiai{
+		Từ $\log_2 x=\dfrac{1}{2}$ suy ra $x=\sqrt{2}$, $x^2=2$.
+		\begin{itemize}
+			\item Tử số: $\log_2(4x)+\log_2\dfrac{x}{2}=\left(2+\log_2 x\right)+\left(\log_2 x-1\right)=1+2\log_2 x=2$.
+			\item Mẫu số: $x^2-\log_{\sqrt{2}}x=2-2\log_2 x=2-1=1$.
+		\end{itemize}
+		Vậy $P=2$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $a$ và $b$ là hai số thực dương thỏa mãn $\sqrt{a}b^3=27$. Tính giá trị của $\log_3 a+6\log_3 b$.
+	\loigiai{
+		Lấy lôgarit cơ số $3$ hai vế: $\log_3\left(\sqrt{a}b^3\right)=\log_3 27\Leftrightarrow\dfrac{1}{2}\log_3 a+3\log_3 b=3$.\\
+		Nhân hai vế với $2$: $\log_3 a+6\log_3 b=6$.
+	}
+\end{vd}
+
+\begin{dang}{Phân tích một logarit theo hai logarit cho trước}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par
+	\begin{itemize}
+		\item Phân tích các số về tích các thừa số nguyên tố, chọn cơ số chung thích hợp (thường là cơ số của các lôgarit đã cho).
+		\item Dùng công thức đổi cơ số để đưa lôgarit cần tính về các lôgarit đã biết.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho $a=\log_2 5$, $b=\log_2 9$. Tính $\log_2\dfrac{40}{3}$ theo $a$ và $b$.
+	\loigiai{
+		Ta có $b=\log_2 9=2\log_2 3\Rightarrow\log_2 3=\dfrac{b}{2}$. Do đó
+		\[\log_2\dfrac{40}{3}=\log_2\left(2^3\cdot 5\right)-\log_2 3=3+a-\dfrac{b}{2}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $\log_3 2=a$, $\log_3 5=b$. Tính $\log_6 20$ theo $a$ và $b$.
+	\loigiai{
+		\[\log_6 20=\dfrac{\log_3 20}{\log_3 6}=\dfrac{\log_3\left(2^2\cdot 5\right)}{\log_3(2\cdot 3)}=\dfrac{2a+b}{a+1}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Đặt $a=\log_3 5$; $b=\log_4 5$. Hãy biểu diễn $\log_{15}20$ theo $a$ và $b$.
+	\loigiai{
+		Ta có $\log_5 3=\dfrac{1}{a}$, $\log_5 4=\dfrac{1}{b}$. Do đó
+		\[\log_{15}20=\dfrac{\log_5 20}{\log_5 15}=\dfrac{\log_5 4+1}{\log_5 3+1}=\dfrac{\frac{1}{b}+1}{\frac{1}{a}+1}=\dfrac{a(b+1)}{b(a+1)}.\]
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Lôgarít thập phân và lôgarit tự nhiên}
+\begin{dn}
+	\begin{itemize}
+		\item \textbf{Lôgarit thập phân:} Lôgarit cơ số $10$ gọi là lôgarit thập phân.\\
+		$\log_{10}N$, $(N>0)$ được viết là $\log N$ hay $\lg N$.
+		\item \textbf{Lôgarít tự nhiên:} Lôgarit cơ số $e$ gọi là lôgarit tự nhiên.\\
+		$\log_e N$, $(N>0)$ được viết là $\ln N$.
+	\end{itemize}
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\log 0{,}001$; & b) $\lg 10000+\log\sqrt[3]{10}$; & c) $\ln e^3$;\\[6pt]
+			d) $\ln\dfrac{1}{\sqrt{e}}$; & e) $e^{\ln 5}+10^{\log 2}$; & f) $\log_2 10\cdot\log 2$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\log 0{,}001=\log 10^{-3}=-3$.\\
+		b) $\lg 10000+\log\sqrt[3]{10}=4+\dfrac{1}{3}=\dfrac{13}{3}$.\\
+		c) $\ln e^3=3$.\\
+		d) $\ln\dfrac{1}{\sqrt{e}}=\ln e^{-\frac{1}{2}}=-\dfrac{1}{2}$.\\
+		e) $e^{\ln 5}+10^{\log 2}=5+2=7$.\\
+		f) $\log_2 10\cdot\log 2=\log_2 10\cdot\log_{10}2=\log_2 2=1$.
+	}
+\end{vd}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Sử dụng máy tính cầm tay, tính (làm tròn đến hàng phần nghìn): a) $\log 25$;\quad b) $\ln 10$;\quad c) $\log_3 7$.
+	\loigiai{
+		a) $\log 25\approx 1{,}398$.\quad b) $\ln 10\approx 2{,}303$.\quad c) $\log_3 7=\dfrac{\ln 7}{\ln 3}\approx 1{,}771$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Rèn luyện kĩ năng giải toán}
+
+\begin{dang}{Vận dụng, thực tiễn}
+\end{dang}
+
+\begin{vd}
+	Cho $\log_a b=4$. Tính:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\log_a\left(a^{\frac{1}{2}}b^5\right)$; & b) $\log_a\left(\dfrac{a\sqrt{b}}{b\sqrt[3]{a}}\right)$;\\[12pt]
+			c) $\log_{a^3b^2}\left(a^2b^3\right)$; & d) $\log_{a\sqrt[3]{b}}(\sqrt[4]{a\sqrt{b}})$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\log_a\left(a^{\frac{1}{2}}b^5\right)=\dfrac{1}{2}+5\log_a b=\dfrac{1}{2}+20=\dfrac{41}{2}$.\\
+		b) $\log_a\left(\dfrac{a\sqrt{b}}{b\sqrt[3]{a}}\right)=1+\dfrac{1}{2}\log_a b-\log_a b-\dfrac{1}{3}=1+2-4-\dfrac{1}{3}=-\dfrac{4}{3}$.\\
+		c) $\log_{a^3b^2}\left(a^2b^3\right)=\dfrac{\log_a\left(a^2b^3\right)}{\log_a\left(a^3b^2\right)}=\dfrac{2+3\cdot 4}{3+2\cdot 4}=\dfrac{14}{11}$.\\
+		d) $\log_a\sqrt[4]{a\sqrt{b}}=\dfrac{1}{4}+\dfrac{1}{8}\log_a b=\dfrac{3}{4}$; $\log_a\left(a\sqrt[3]{b}\right)=1+\dfrac{1}{3}\log_a b=\dfrac{7}{3}$.\\
+		Vậy $\log_{a\sqrt[3]{b}}\sqrt[4]{a\sqrt{b}}=\dfrac{3}{4}:\dfrac{7}{3}=\dfrac{9}{28}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $a>0$, $b>0$ thỏa mãn $a^2+9b^2=10ab$. Chứng minh
+	\[\log\dfrac{a+3b}{4}=\dfrac{\log a+\log b}{2}.\]
+	\loigiai{
+		Ta có $a^2+9b^2=10ab\Leftrightarrow a^2+6ab+9b^2=16ab\Leftrightarrow(a+3b)^2=16ab\Leftrightarrow\left(\dfrac{a+3b}{4}\right)^2=ab$.\\
+		Vì hai vế dương, lấy lôgarit thập phân hai vế: $2\log\dfrac{a+3b}{4}=\log a+\log b$, tức là $\log\dfrac{a+3b}{4}=\dfrac{\log a+\log b}{2}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Trong hóa học, độ pH của một dung dịch được tính theo công thức $\mathrm{pH}=-\log[\mathrm{H}^+]$, trong đó $[\mathrm{H}^+]$ là nồng độ $\mathrm{H}^+$ (ion hydro) tính bằng mol/L. Các dung dịch có pH bé hơn $7$ thì có tính acid, có pH lớn hơn $7$ thì có tính kiềm, có pH bằng $7$ thì trung tính.
+	\begin{enumerate}[label=\alph*)]
+		\item Tính độ pH của dung dịch có nồng độ $\mathrm{H}^+$ là $0{,}0001$ mol/L. Dung dịch này có tính acid, hay kiềm hay trung tính?
+		\item Dung dịch $A$ có nồng độ $\mathrm{H}^+$ gấp đôi nồng độ $\mathrm{H}^+$ của dung dịch $B$.\\
+		Độ pH của dung dịch nào lớn hơn và lớn hơn bao nhiêu? Làm tròn kết quả đến hàng phần nghìn.
+	\end{enumerate}
+	\loigiai{
+		a) $\mathrm{pH}=-\log 0{,}0001=-\log 10^{-4}=4<7$ nên dung dịch có tính acid.\\
+		b) Gọi $x$ là nồng độ $\mathrm{H}^+$ của dung dịch $B$, khi đó nồng độ $\mathrm{H}^+$ của $A$ là $2x$.\\
+		$\mathrm{pH}_A=-\log(2x)=-\log 2-\log x=\mathrm{pH}_B-\log 2$.\\
+		Vậy độ pH của dung dịch $B$ lớn hơn độ pH của dung dịch $A$ một lượng $\log 2\approx 0{,}301$.
+	}
+\end{vd}
+
+\begin{vd}
+	Để đặc trưng cho độ to nhỏ của âm, người ta đưa ra khái niệm mức cường độ của âm. Một đơn vị thường dùng để đo mức cường độ của âm là đềxinben (viết tắt là dB). Khi đó mức cường độ $L$ của âm được tính theo công thức: $L(I)=10\log\left(\dfrac{I}{I_0}\right)$ trong đó, $I$ là cường độ của âm tại thời điểm đang xét, $I_0$ cường độ âm ở ngưỡng nghe $\left(I_0=10^{-12}\,w/\mathrm{m}^2\right)$. Một cuộc trò chuyện bình thường trong lớp học có mức cường độ âm trung bình là $68$ dB. Hãy tính cường độ âm tương ứng ra đơn vị $w/m^2$.
+	\loigiai{
+		Ta có $10\log\dfrac{I}{10^{-12}}=68\Leftrightarrow\log\dfrac{I}{10^{-12}}=6{,}8\Leftrightarrow I=10^{6{,}8}\cdot 10^{-12}=10^{-5{,}2}\approx 6{,}31\cdot 10^{-6}$ ($w/m^2$).
+	}
+\end{vd}
+
+\begin{vd}
+	Độ lớn $M$ của một trận động đất theo thang Richter được tính theo công thức $M=\log\dfrac{A}{A_0}$, trong đó $A$ là biên độ lớn nhất ghi được bởi máy đo địa chấn, $A_0$ là biên độ tiêu chuẩn được sử dụng để hiệu chỉnh độ lệch gây ra bởi khoảng cách của máy đo địa chấn so với tâm chấn ($\mathrm{A}_0=1\,\mu m$).
+	\begin{enumerate}[label=\alph*)]
+		\item Tính độ lớn của trận động đất có biên độ $A$ bằng\\
+		i) $10^{5{,}1}A_0$;\hspace{4cm} ii) $65\,000A_0$.
+		\item Một trận động đất tại địa điểm $N$ có biên độ lớn nhất gấp ba lần biên độ lớn nhất của trận động đất tại địa điểm $P$. So sánh độ lớn của hai trận động đất.
+	\end{enumerate}
+	\loigiai{
+		a) i) $M=\log\dfrac{10^{5{,}1}A_0}{A_0}=\log 10^{5{,}1}=5{,}1$ (độ Richter).\\
+		ii) $M=\log\dfrac{65\,000A_0}{A_0}=\log 65\,000\approx 4{,}8$ (độ Richter).\\
+		b) Gọi $A_P$ là biên độ lớn nhất của trận động đất tại $P$, khi đó $A_N=3A_P$.\\
+		$M_N=\log\dfrac{3A_P}{A_0}=\log 3+\log\dfrac{A_P}{A_0}=\log 3+M_P$.\\
+		Vậy trận động đất tại $N$ có độ lớn lớn hơn trận động đất tại $P$ là $\log 3\approx 0{,}48$ độ Richter.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Bài tập tự luyện}
+
+\begin{bt}
+	Cho $\log_a b=2$. Tính
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\log_a\left(a^2b^3\right)$; & b) $\log_a\dfrac{a\sqrt{a}}{b\sqrt[3]{b}}$;\\[12pt]
+			c) $\log_a(2b)+\log_a\left(\dfrac{b^2}{2}\right)$; & d) $\log_{ab}\left(a^2b^3\right)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\log_a\left(a^2b^3\right)=2+3\log_a b=2+6=8$.\\
+		b) $\log_a\dfrac{a\sqrt{a}}{b\sqrt[3]{b}}=\log_a a^{\frac{3}{2}}-\log_a b^{\frac{4}{3}}=\dfrac{3}{2}-\dfrac{4}{3}\cdot 2=-\dfrac{7}{6}$.\\
+		c) $\log_a(2b)+\log_a\left(\dfrac{b^2}{2}\right)=\log_a\left(2b\cdot\dfrac{b^2}{2}\right)=\log_a b^3=6$.\\
+		d) $\log_{ab}\left(a^2b^3\right)=\dfrac{\log_a\left(a^2b^3\right)}{\log_a(ab)}=\dfrac{2+6}{1+2}=\dfrac{8}{3}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Biết $\log_2 3\approx 1{,}585$. Hãy tính
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\log_2 48$; & b) $\log_4 27$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\log_2 48=\log_2\left(2^4\cdot 3\right)=4+\log_2 3\approx 5{,}585$.\\
+		b) $\log_4 27=\log_{2^2}3^3=\dfrac{3}{2}\log_2 3\approx 2{,}378$.
+	}
+\end{bt}
+
+\begin{bt}
+	\begin{enumerate}[label=\alph*)]
+		\item Cho $1\neq a,b>0$ thỏa mãn $\log_a b=3$. Tính $T=\log_{\frac{\sqrt{b}}{a}}\dfrac{\sqrt[3]{b}}{\sqrt{a}}$.
+		\item Cho $\log_a b=2$; $\log_a c=3$. Tính giá trị của biểu thức $P=\log_a\left(ab^3c^5\right)$.
+		\item Cho $\log_a x=2$, $\log_b x=3$ với $a,b$ là các số thực lớn hơn $1$. Tính $P=\log_{\frac{a}{b^2}}x$.
+		\item Cho $\log_a c=3$, $\log_b c=4$ với $a$, $b$, $c$ là các số thực lớn hơn $1$. Tính $P=\log_{ab}c$.
+	\end{enumerate}
+	\loigiai{
+		a) $\log_a\dfrac{\sqrt[3]{b}}{\sqrt{a}}=\dfrac{1}{3}\log_a b-\dfrac{1}{2}=\dfrac{1}{2}$; $\log_a\dfrac{\sqrt{b}}{a}=\dfrac{1}{2}\log_a b-1=\dfrac{1}{2}$. Vậy $T=\dfrac{\frac{1}{2}}{\frac{1}{2}}=1$.\\
+		b) $P=1+3\log_a b+5\log_a c=1+6+15=22$.\\
+		c) Ta có $\log_x a=\dfrac{1}{2}$, $\log_x b=\dfrac{1}{3}$. Do đó
+		\[P=\dfrac{1}{\log_x\frac{a}{b^2}}=\dfrac{1}{\log_x a-2\log_x b}=\dfrac{1}{\frac{1}{2}-\frac{2}{3}}=-6.\]
+		d) $P=\dfrac{1}{\log_c(ab)}=\dfrac{1}{\log_c a+\log_c b}=\dfrac{1}{\frac{1}{3}+\frac{1}{4}}=\dfrac{12}{7}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Biết $\log_2 3=a$; $\log_2 5=b$. Tính $\log_5 360$ theo $a$ và $b$.
+	\loigiai{
+		Ta có $360=2^3\cdot 3^2\cdot 5$. Do đó
+		\[\log_5 360=\dfrac{\log_2 360}{\log_2 5}=\dfrac{3+2\log_2 3+\log_2 5}{\log_2 5}=\dfrac{3+2a+b}{b}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	Chứng minh rằng
+	\begin{enumerate}[label=\alph*)]
+		\item $\log_a\left(x+\sqrt{x^2-1}\right)+\log_a\left(x-\sqrt{x^2-1}\right)=0$;
+		\item $\ln\left(1+\mathrm{e}^{2x}\right)=2x+\ln\left(1+\mathrm{e}^{-2x}\right)$.
+	\end{enumerate}
+	\loigiai{
+		a) (Giả sử các biểu thức có nghĩa, tức là $0<a\neq 1$, $x\geq 1$.) Ta có
+		\[\log_a\left(x+\sqrt{x^2-1}\right)+\log_a\left(x-\sqrt{x^2-1}\right)=\log_a\left[x^2-\left(x^2-1\right)\right]=\log_a 1=0.\]
+		b) $\ln\left(1+\mathrm{e}^{2x}\right)=\ln\left[\mathrm{e}^{2x}\left(\mathrm{e}^{-2x}+1\right)\right]=\ln\mathrm{e}^{2x}+\ln\left(1+\mathrm{e}^{-2x}\right)=2x+\ln\left(1+\mathrm{e}^{-2x}\right)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $a$, $b$ là các số thực dương thỏa mãn $a^2+b^2=14ab$. Chứng minh rằng
+	\[\log_2(a+b)=\dfrac{1}{2}\left(4+\log_2 a+\log_2 b\right).\]
+	\loigiai{
+		$a^2+b^2=14ab\Leftrightarrow(a+b)^2=16ab$. Lấy lôgarit cơ số $2$ hai vế (hai vế dương):
+		\[2\log_2(a+b)=\log_2 16+\log_2 a+\log_2 b=4+\log_2 a+\log_2 b.\]
+		Suy ra điều phải chứng minh.
+	}
+\end{bt}
+
+\begin{bt}
+	Với mọi số thực dương $a$ và $b$ thỏa mãn $a^2+b^2=8ab$. Chứng minh rằng
+	\[\log(a+b)=\dfrac{1}{2}(1+\log a+\log b).\]
+	\loigiai{
+		$a^2+b^2=8ab\Leftrightarrow(a+b)^2=10ab$. Lấy lôgarit thập phân hai vế:
+		\[2\log(a+b)=\log 10+\log a+\log b=1+\log a+\log b.\]
+		Suy ra điều phải chứng minh.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong nuôi trồng thuỷ sản, độ pH của môi trường nước sẽ ảnh hưởng đến sức khỏe và sự phát triển của thuỷ sản. Độ pH thích hợp cho nước trong đầm nuôi tôm sú là từ $7{,}2$ đến $8{,}8$ và tốt nhất là trong khoảng từ $7{,}8$ đến $8{,}5$. Phân tích nồng độ $[\mathrm{H}^+]$ $\left(\mathrm{mol\,L^{-1}}\right)$ trong một đầm nuôi tôm sú, ta thu được $[\mathrm{H}^+]=8\cdot 10^{-8}$ (Nguồn: https://nongnghiep.farmvina.com).\\
+	Hỏi độ pH của đầm đó có thích hợp cho tôm sú phát triển không? Biết $\mathrm{pH}=-\log[\mathrm{H}^+]$.
+	\loigiai{
+		$\mathrm{pH}=-\log\left(8\cdot 10^{-8}\right)=8-\log 8\approx 7{,}1$.\\
+		Vì $7{,}1<7{,}2$ nên độ pH của đầm đó không thích hợp cho tôm sú phát triển.
+	}
+\end{bt}
+
+\begin{bt}
+	Cường độ một trận động đất M (Richte) được cho bởi công thức $M=\log A-\log A_0$, với A là biên độ rung chấn tối đa và $A_0$ là một biên độ chuẩn (hằng số). Đầu thế kỷ $20$, một trận động đất ở San Francisco có cường độ $8$ độ Richter. Trong cùng năm đó, trận động đất khác ở Nhật Bản có cường độ đo được $6$ độ Richte. Hỏi trận động đất ở San Francisco có biên độ gấp bao nhiêu lần biên độ trận động đất ở Nhật Bản.
+	\loigiai{
+		Gọi $A_1$, $A_2$ lần lượt là biên độ của trận động đất ở San Francisco và ở Nhật Bản.\\
+		Ta có $8=\log A_1-\log A_0$, $6=\log A_2-\log A_0$. Trừ vế theo vế: $\log\dfrac{A_1}{A_2}=2\Leftrightarrow\dfrac{A_1}{A_2}=100$.\\
+		Vậy biên độ trận động đất ở San Francisco gấp $100$ lần biên độ trận động đất ở Nhật Bản.
+	}
+\end{bt}
+
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\setcounter{ex}{0}
+
+\cautn\par
+\noindent Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	Cho $a$ là số thực dương khác $1$. Khẳng định nào dưới đây là \textbf{sai}?
+	\choice
+	{$\log_a 2\cdot\log_2 a=1$}
+	{$\log_a 1=0$}
+	{$\log_a a=1$}
+	{\True $\log_a 2=\dfrac{1}{\log_a 2}$}
+	\loigiai{
+		Theo công thức đổi cơ số $\log_a 2=\dfrac{1}{\log_2 a}$, nên khẳng định $\log_a 2=\dfrac{1}{\log_a 2}$ là sai (chỉ đúng khi $\log_a 2=\pm1$).
+	}
+\end{ex}
+
+\begin{ex}
+	Cho các số thực $a,b>1$. Mệnh đề nào sau đây là mệnh đề đúng?
+	\choice
+	{$\log_a\dfrac{a}{b}=\log_b a$}
+	{$\log_a\dfrac{a}{b}=1+\log_a b$}
+	{$\log_a\dfrac{a}{b}=\log_a b$}
+	{\True $\log_a\dfrac{a}{b}=1-\log_a b$}
+	\loigiai{
+		$\log_a\dfrac{a}{b}=\log_a a-\log_a b=1-\log_a b$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $a$ là số thực dương tùy ý khác $1$. Mệnh đề nào dưới đây đúng?
+	\choice
+	{$\log_2 a=\log_a 2$}
+	{$\log_2 a=\dfrac{1}{\log_2 a}$}
+	{\True $\log_2 a=\dfrac{1}{\log_a 2}$}
+	{$\log_2 a=-\log_a 2$}
+	\loigiai{
+		Theo công thức đổi cơ số: $\log_2 a=\dfrac{1}{\log_a 2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Với $a,b,c$ là các số thực dương khác $1$, mệnh đề nào dưới đây là mệnh đề \textbf{sai}?
+	\choice
+	{$\log_a b=\dfrac{\log b}{\log a}$}
+	{\True $\log_a b=\dfrac{\log_c a}{\log_c b}$}
+	{$\log_a b=\dfrac{1}{\log_b a}$}
+	{$\log_a b=\dfrac{\ln b}{\ln a}$}
+	\loigiai{
+		Theo công thức đổi cơ số $\log_a b=\dfrac{\log_c b}{\log_c a}$, nên mệnh đề B sai.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $a,b>0$. Tìm mệnh dề đúng trong các mệnh đề sau.
+	\choice
+	{\True $\ln\dfrac{a}{b}=\ln a+\ln\dfrac{1}{b}$}
+	{$\ln\dfrac{a}{b}=\ln b-\ln a$}
+	{$\ln\dfrac{a}{b}=\dfrac{\ln a}{\ln b}$}
+	{$\ln\dfrac{a}{b}=\ln a-\ln\dfrac{1}{b}$}
+	\loigiai{
+		$\ln\dfrac{a}{b}=\ln\left(a\cdot\dfrac{1}{b}\right)=\ln a+\ln\dfrac{1}{b}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Giá trị của biểu thức $A=4^{\log_2 7}$ bằng
+	\choice
+	{$14$}
+	{$28$}
+	{$2$}
+	{\True $49$}
+	\loigiai{
+		$A=4^{\log_2 7}=\left(2^{\log_2 7}\right)^2=7^2=49$.
+	}
+\end{ex}
+
+\begin{ex}
+	Biết $\log_6 a=2$. Tính $I=\log_a 6$.
+	\choice
+	{$I=36$}
+	{\True $I=\dfrac{1}{2}$}
+	{$I=64$}
+	{$I=\dfrac{1}{4}$}
+	\loigiai{
+		$I=\log_a 6=\dfrac{1}{\log_6 a}=\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tính giá trị của biểu thức $I=a\cdot\log_2\sqrt{8}$.
+	\choice
+	{$I=\dfrac{2}{3}$}
+	{\True $I=\dfrac{3a}{2}$}
+	{$I=\dfrac{2a}{3}$}
+	{$I=\dfrac{3}{2}$}
+	\loigiai{
+		$\log_2\sqrt{8}=\log_2 2^{\frac{3}{2}}=\dfrac{3}{2}$ nên $I=\dfrac{3a}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tính giá trị của biểu thức $N=\log_a\sqrt{a\sqrt{a}}$ với $0<a\neq 1$.
+	\choice
+	{$N=\dfrac{-3}{4}$}
+	{$N=\dfrac{4}{3}$}
+	{$N=\dfrac{3}{2}$}
+	{\True $N=\dfrac{3}{4}$}
+	\loigiai{
+		$\sqrt{a\sqrt{a}}=\left(a^{\frac{3}{2}}\right)^{\frac{1}{2}}=a^{\frac{3}{4}}$ nên $N=\dfrac{3}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Biểu thức $\log_2\left(2\sin\dfrac{\pi}{12}\right)+\log_2\left(\cos\dfrac{\pi}{12}\right)$ có giá trị bằng
+	\choice
+	{$-2$}
+	{\True $-1$}
+	{$1$}
+	{$\log_2\sqrt{3}-1$}
+	\loigiai{
+		Tổng bằng $\log_2\left(2\sin\dfrac{\pi}{12}\cos\dfrac{\pi}{12}\right)=\log_2\left(\sin\dfrac{\pi}{6}\right)=\log_2\dfrac{1}{2}=-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	Biết $\log_2 x=a$, tính theo $a$ giá trị của biểu thức $P=\log_2\left(4x^2\right)$.
+	\choice
+	{$P=2+a$}
+	{$P=4+2a$}
+	{$P=4+a$}
+	{\True $P=2+2a$}
+	\loigiai{
+		$P=\log_2 4+\log_2 x^2=2+2\log_2 x=2+2a$ (với $x>0$ do $\log_2 x$ xác định).
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $\log_c a=2$ và $\log_c b=4$. Tính $P=\log_a b^4$.
+	\choice
+	{\True $P=8$}
+	{$P=\dfrac{1}{32}$}
+	{$P=\dfrac{1}{8}$}
+	{$P=32$}
+	\loigiai{
+		$P=4\log_a b=4\cdot\dfrac{\log_c b}{\log_c a}=4\cdot\dfrac{4}{2}=8$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $\log_a b=5$, $\log_a c=-3$. Giá trị biểu thức $\log_a\left(\dfrac{a^4\sqrt[3]{b}}{c^2}\right)$ là
+	\choice
+	{$-\dfrac{1}{3}$}
+	{$-40$}
+	{$40$}
+	{\True $\dfrac{35}{3}$}
+	\loigiai{
+		$\log_a\left(\dfrac{a^4\sqrt[3]{b}}{c^2}\right)=4+\dfrac{1}{3}\log_a b-2\log_a c=4+\dfrac{5}{3}+6=\dfrac{35}{3}$.
+	}
+\end{ex}
+
+\begin{ex}
+	(TN -- 2021) Với mọi $a,b$ thỏa mãn $\log_2 a^3+\log_2 b=6$. Khẳng định nào dưới đây đúng?
+	\choice
+	{\True $a^3b=64$}
+	{$a^3b=36$}
+	{$a^3+b=64$}
+	{$a^3+b=36$}
+	\loigiai{
+		$\log_2 a^3+\log_2 b=6\Leftrightarrow\log_2\left(a^3b\right)=6\Leftrightarrow a^3b=2^6=64$.
+	}
+\end{ex}
+
+\begin{ex}
+	Nếu $a=\log_{30}3$ và $b=\log_{30}5$ thì
+	\choice
+	{$\log_{30}1350=a+2b+1$}
+	{\True $\log_{30}1350=2a+b+1$}
+	{$\log_{30}1350=a+2b+2$}
+	{$\log_{30}1350=2a+b+2$}
+	\loigiai{
+		$1350=30\cdot 3^2\cdot 5$ nên $\log_{30}1350=1+2\log_{30}3+\log_{30}5=2a+b+1$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $\log_2 7=a$, $\log_3 7=b$. Tính $\log_6 7$ theo $a$ và $b$.
+	\choice
+	{$\dfrac{1}{a+b}$}
+	{$a^2+b^2$}
+	{$a+b$}
+	{\True $\dfrac{ab}{a+b}$}
+	\loigiai{
+		$\log_6 7=\dfrac{1}{\log_7 6}=\dfrac{1}{\log_7 2+\log_7 3}=\dfrac{1}{\frac{1}{a}+\frac{1}{b}}=\dfrac{ab}{a+b}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $a=\log_3 15$, $b=\log_3 10$. Tính $\log_{\sqrt{3}}50$ theo $a$ và $b$.
+	\choice
+	{\True $\log_{\sqrt{3}}50=2(a+b-1)$}
+	{$\log_{\sqrt{3}}50=4(a+b+1)$}
+	{$\log_{\sqrt{3}}50=a+b-1$}
+	{$\log_{\sqrt{3}}50=3(a+b+1)$}
+	\loigiai{
+		$50=\dfrac{15\cdot 10}{3}$ nên $\log_{\sqrt{3}}50=2\log_3 50=2\left(\log_3 15+\log_3 10-1\right)=2(a+b-1)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $\log_2 6=a$; $\log_2 7=b$. Tính $\log_3 7$ theo $a$ và $b$.
+	\choice
+	{\True $\log_3 7=\dfrac{b}{a-1}$}
+	{$\log_3 7=\dfrac{a}{b-1}$}
+	{$\log_3 7=\dfrac{b}{1-a}$}
+	{$\log_3 7=\dfrac{a}{1-b}$}
+	\loigiai{
+		$\log_2 3=\log_2 6-1=a-1$ nên $\log_3 7=\dfrac{\log_2 7}{\log_2 3}=\dfrac{b}{a-1}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Đặt $a=\log_{12}6$, $b=\log_{12}7$. Hãy biểu diễn $\log_2 7$ theo $a$ và $b$.
+	\choice
+	{$\dfrac{b}{a+1}$}
+	{\True $\dfrac{b}{1-a}$}
+	{$\dfrac{a}{b-1}$}
+	{$\dfrac{a}{b+1}$}
+	\loigiai{
+		$\log_{12}2=\log_{12}\dfrac{12}{6}=1-a$. Do đó $\log_2 7=\dfrac{\log_{12}7}{\log_{12}2}=\dfrac{b}{1-a}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Đặt $a=\ln 2$; $b=\ln 5$. Hãy biểu diễn $I=\ln\dfrac{1}{2}+\ln\dfrac{2}{3}+\ldots+\ln\dfrac{98}{99}+\ln\dfrac{99}{100}$ theo $a$ và $b$.
+	\choice
+	{\True $I=-2(a+b)$}
+	{$I=2(a+b)$}
+	{$I=-2(a-b)$}
+	{$I=2(a-b)$}
+	\loigiai{
+		$I=\ln\left(\dfrac{1}{2}\cdot\dfrac{2}{3}\cdots\dfrac{99}{100}\right)=\ln\dfrac{1}{100}=-2\ln 10=-2(\ln 2+\ln 5)=-2(a+b)$.
+	}
+\end{ex}
+
+\cauds\par
+\noindent Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Cho biểu thức $B=2\ln\sqrt{ex}-\ln\dfrac{e^2}{\sqrt{x}}+\ln 3\cdot\log_3\left(ex^2\right)$.
+	\choiceTF
+	{\True Nếu $\ln x=2$ thì $B=7$}
+	{\True Nếu $\ln x=4$ thì $B=14$}
+	{Nếu $\ln x=3$ thì $B=\dfrac{15}{2}$}
+	{Nếu $\ln x=6$ thì $B=18$}
+	\loigiai{
+		Đặt $t=\ln x$ ($x>0$). Ta có $2\ln\sqrt{ex}=\ln(ex)=1+t$; $\ln\dfrac{e^2}{\sqrt{x}}=2-\dfrac{t}{2}$; $\ln 3\cdot\log_3\left(ex^2\right)=\ln\left(ex^2\right)=1+2t$.\\
+		Suy ra $B=1+t-2+\dfrac{t}{2}+1+2t=\dfrac{7t}{2}$.
+		\begin{itemchoice}
+			\itemch Đúng. $t=2\Rightarrow B=7$.
+			\itemch Đúng. $t=4\Rightarrow B=14$.
+			\itemch Sai. $t=3\Rightarrow B=\dfrac{21}{2}$.
+			\itemch Sai. $t=6\Rightarrow B=21$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho các biểu thức sau $P=\log_2 8+\log_3 27-\log_5 5^3$; $Q=\ln(2e)-\log 100$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$P+Q=2\ln 2$}
+	{\True $Q-P=\ln 2-4$}
+	{\True $3Q+P=3\ln 2$}
+	{\True $2Q+P=2\ln 2+1$}
+	\loigiai{
+		$P=3+3-3=3$; $Q=\ln 2+1-2=\ln 2-1$.
+		\begin{itemchoice}
+			\itemch Sai. $P+Q=\ln 2+2$.
+			\itemch Đúng. $Q-P=\ln 2-1-3=\ln 2-4$.
+			\itemch Đúng. $3Q+P=3\ln 2-3+3=3\ln 2$.
+			\itemch Đúng. $2Q+P=2\ln 2-2+3=2\ln 2+1$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho các biểu thức sau $A=\log_{2^{2030}}4-\dfrac{1}{1015}+\ln e^{2035}$; $B=\log_5 3\cdot\log_2 5-\dfrac{\ln 9}{\ln 4}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $A$ chia hết cho $5$}
+	{$A-B=2036$}
+	{\True $A+2024B=2035$}
+	{\True $A-2024B=2035$}
+	\loigiai{
+		$\log_{2^{2030}}4=\dfrac{2}{2030}=\dfrac{1}{1015}$ nên $A=\dfrac{1}{1015}-\dfrac{1}{1015}+2035=2035$.\\
+		$B=\log_2 3-\log_4 9=\log_2 3-\log_2 3=0$.
+		\begin{itemchoice}
+			\itemch Đúng. $2035=5\cdot 407$.
+			\itemch Sai. $A-B=2035$.
+			\itemch Đúng. $A+2024B=2035$.
+			\itemch Đúng. $A-2024B=2035$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Nồng độ cồn trong máu (BAC) là chỉ số dùng để đo lượng cồn trong máu của một người. Chẳng hạn, BAC $0{,}02\%$ hay $0{,}2$mg/ml, nghĩa là có $0{,}02$ g cồn trong $100$ml máu. Nếu một người với BAC bằng $0{,}02\%$ có nguy cơ bị tai nạn ô tô cao gấp $1{,}4$ lần so với một người không uống rượu, thì nguy cơ tương đối của tai nạn với BAC $0{,}02\%$ là $1{,}4$. Nghiên cứu y tế gần đây cho thấy rằng nguy cơ tương đối của việc gặp tai nạn khi đang lái ô tô có thể được mô hình hóa bằng một phương trình có dạng
+	\[R=\mathrm{e}^{kx},\]
+	trong đó $x(\%)$ là nồng độ cồn trong máu và $k$ là một hằng số.\\
+	Với giá trị của $k$ được làm tròn đến hàng phần trăm, hãy xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{Giá trị của $k$ là $1682{,}36$}
+	{Nguy cơ tương đối của việc gặp tai nạn giao thông là $16{,}8$ khi nồng độ cồn trong máu là $0{,}17\%$}
+	{\True BAC tương ứng với nguy cơ tương đối là $100$ là $0{,}27\%$ (làm tròn đến hàng phần trăm)}
+	{Biết rằng một người có nguy cơ tương đối từ $5$ trở lên sẽ không được phép lái xe, thì một người có nồng độ cồn trong máu từ $0{,}87\%$ trở lên sẽ không được phép lái xe}
+	\loigiai{
+		Với $x=0{,}02$ thì $R=1{,}4$: $\mathrm{e}^{0{,}02k}=1{,}4\Leftrightarrow k=\dfrac{\ln 1{,}4}{0{,}02}\approx 16{,}82$. Vậy $R=\mathrm{e}^{16{,}82x}$.
+		\begin{itemchoice}
+			\itemch Sai. $k\approx 16{,}82$.
+			\itemch Sai. Với $x=0{,}17$: $R=\mathrm{e}^{16{,}82\cdot 0{,}17}\approx 17{,}45$.
+			\itemch Đúng. $\mathrm{e}^{16{,}82x}=100\Leftrightarrow x=\dfrac{\ln 100}{16{,}82}\approx 0{,}27$ ($\%$).
+			\itemch Sai. $\mathrm{e}^{16{,}82x}\geq 5\Leftrightarrow x\geq\dfrac{\ln 5}{16{,}82}\approx 0{,}096$ ($\%$). Vậy ngưỡng không được phép lái xe là nồng độ cồn từ khoảng $0{,}096\%$ trở lên, không phải $0{,}87\%$.\\
+			\textbf{Ghi chú:} Nếu hiểu ý d) theo nghĩa logic ``mọi người có BAC $\geq 0{,}87\%$ đều không được lái xe'' thì mệnh đề vẫn đúng (vì $0{,}87>0{,}096$). Đáp án Sai ở đây hiểu theo nghĩa ``ngưỡng'' mà đề muốn kiểm tra.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln\par
+
+\begin{ex}
+	Cho $a,b$ là hai số thực dương, khác $1$. Đặt $\log_a b=2$, tính giá trị của $P=\log_{a^2}b-\log_{\sqrt{b}}a^3$.
+	\shortans{-2}
+	\loigiai{
+		$\log_{a^2}b=\dfrac{1}{2}\log_a b=1$; $\log_{\sqrt{b}}a^3=2\cdot 3\log_b a=6\cdot\dfrac{1}{2}=3$.\\
+		Vậy $P=1-3=-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $\log_a x=-1$ và $\log_a y=4$. Tính giá trị của $P=\log_a(x^2y^3)$.
+	\shortans{10}
+	\loigiai{
+		$P=2\log_a x+3\log_a y=-2+12=10$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $x,y$ là các số dương lớn hơn $1$ thỏa mãn $x^2+9y^2=6xy$. Tính $M=\dfrac{1+\log_{12}x+\log_{12}y}{2\log_{12}(x+3y)}$.
+	\shortans{1}
+	\loigiai{
+		$x^2+9y^2=6xy\Leftrightarrow(x-3y)^2=0\Leftrightarrow x=3y$.\\
+		Tử số: $\log_{12}(12xy)=\log_{12}\left(36y^2\right)$; mẫu số: $\log_{12}(x+3y)^2=\log_{12}\left(36y^2\right)$ (khác $0$ vì $y>1$).\\
+		Vậy $M=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	Biết rằng số chữ số của một số nguyên dương $N$ viết trong hệ thập phân được cho bởi công thức $[\log N]+1$, ở đó $[\log N]$ là phần nguyên của số thực dương $\log N$. Tìm số các chữ số của $2^{2023}$ khi viết trong hệ thập phân.
+	\shortans{609}
+	\loigiai{
+		$\log 2^{2023}=2023\log 2\approx 608{,}98$ nên $\left[\log 2^{2023}\right]=608$.\\
+		Vậy $2^{2023}$ có $608+1=609$ chữ số.
+	}
+\end{ex}
+
+\begin{ex}
+	Để đặc trưng đo độ to nhỏ của âm, người ta đưa ra khái niệm mức cường độ âm. Một đơn vị thường dùng để đo mức cường độ âm là đề xin ben (dB). Khi đó, mức cường độ âm $L$ của âm được tính theo công thức $L(I)=10\log\left(\dfrac{I}{I_0}\right)$, trong đó $I$ là cường độ âm tại thời điểm đang xét, $I_0$ là cường độ âm ở ngưỡng nghe ($I_0=10^{-12}\,w/m^2$). Hai cây đàn ghi ta giống nhau, cùng hoà tấu một bản nhạc. Mỗi cây đàn phát ra âm có mức cường độ âm trung bình là $60$ dB. Hỏi mức cường độ âm tổng cộng do hai chiếc đàn cùng phát ra là bao nhiêu đề xin ben (dB)?
+	\shortans{63}
+	\loigiai{
+		Mỗi cây đàn: $10\log\dfrac{I}{I_0}=60\Rightarrow I=10^6I_0$. Hai cây đàn cùng phát: cường độ âm tổng là $2I=2\cdot 10^6I_0$.\\
+		Mức cường độ âm tổng cộng: $L=10\log\left(2\cdot 10^6\right)=60+10\log 2\approx 63{,}01$ (dB).\\
+		\textbf{Ghi chú:} Đề không yêu cầu làm tròn; đáp án ghi $63$ (làm tròn đến hàng đơn vị).
+	}
+\end{ex}
+
+\begin{ex}
+	Để tính độ tuổi của mẫu vật bằng gỗ, người ta đo độ phóng xạ của $^{14}_{\ 6}\mathrm{C}$ có trong mẫu vật tại thời điểm $t$ (năm) (so với thời điểm ban đầu $t=0$), sau đó sử dụng công thức tính độ phóng xạ $H=H_0\mathrm{e}^{-\lambda t}$ (đơn vị là Becquerel, kí hiệu Bq) với $H_0$ là độ phóng xạ ban đầu (tại thời điểm $t=0$); $\lambda=\dfrac{\ln 2}{T}$ là hằng số phóng xạ, $T=5730$ (năm) (Nguồn: Vật lí 12 Nâng cao, NXBGD Việt Nam, 2014).\\
+	Khảo sát một mẫu gỗ cổ, các nhà khoa học đo được độ phóng xạ là $0{,}215$ Bq. Biết độ phóng xạ của mẫu gỗ tươi cùng loại là $0{,}250$ Bq. Xác định độ tuổi (tính bằng năm) của mẫu gỗ cổ đó (làm tròn kết quả đến hàng đơn vị).
+	\shortans{1247}
+	\loigiai{
+		Ta có $0{,}215=0{,}250\cdot\mathrm{e}^{-\frac{\ln 2}{5730}t}\Leftrightarrow\mathrm{e}^{-\frac{\ln 2}{5730}t}=0{,}86\Leftrightarrow t=-\dfrac{5730\ln 0{,}86}{\ln 2}\approx 1247$ (năm).
+	}
+\end{ex}
+
+%=====================================================================
+\section{Hàm số mũ, hàm số lôgarit}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Hàm số mũ}
+\begin{dn}
+	\textbf{Dạng:} $y=a^x$, trong đó $0<a\neq 1$.
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Tập xác định của hàm số $y=a^x$ là $\mathbb{R}$;
+		\item Tập giá trị của hàm số $y=a^x$ là $(0;+\infty)$.
+	\end{enumerate}
+\end{dn}
+
+\begin{tc}
+	\textbf{Đồ thị hàm số $y=a^x$:}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Khi $a>1$ thì hàm số đồng biến trên $\mathbb{R}$.
+		\item Khi $0<a<1$ thì hàm số nghịch biến trên $\mathbb{R}$.
+		\item Đồ thị luôn qua $(0;1)$ và luôn nằm phía trên trục hoành.
+	\end{enumerate}
+\end{tc}
+\begin{center}
+	\begin{minipage}{0.45\linewidth}\centering
+		\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round]
+			\draw[->] (-2.2,0)--(2.2,0) node[below]{$x$};
+			\draw[->] (0,-0.3)--(0,3.4) node[left]{$y$};
+			\node[below left] at (0,0){$O$};
+			\draw[dashed] (0,2)--(1,2)--(1,0);
+			\node[left] at (0,2){$a$}; \node[below] at (1,0){$1$};
+			\node[above left] at (0,1){$1$};
+			\draw[blue,thick,smooth,samples=50,domain=-2.2:1.65] plot(\x,{2^(\x)});
+			\fill (1,2) circle(1pt) (0,1) circle(1pt);
+		\end{tikzpicture}\\
+		\fbox{$a>1$}
+	\end{minipage}
+	\begin{minipage}{0.45\linewidth}\centering
+		\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round]
+			\draw[->] (-2.2,0)--(2.2,0) node[below]{$x$};
+			\draw[->] (0,-0.3)--(0,3.4) node[left]{$y$};
+			\node[below right] at (0,0){$O$};
+			\draw[dashed] (0,2)--(-1,2)--(-1,0);
+			\node[right] at (0,2){$\frac{1}{a}$}; \node[below] at (-1,0){$-1$};
+			\node[above right] at (0,1){$1$};
+			\draw[orange,thick,smooth,samples=50,domain=-1.65:2.2] plot(\x,{2^(-\x)});
+			\fill (-1,2) circle(1pt) (0,1) circle(1pt);
+		\end{tikzpicture}\\
+		\fbox{$0<a<1$}
+	\end{minipage}
+\end{center}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hai hàm số $y=3^x$ và $y=\left(\dfrac{1}{2}\right)^x$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm tập xác định, tập giá trị và xét tính đồng biến, nghịch biến của mỗi hàm số.
+		\item Vẽ đồ thị hai hàm số trên cùng một hệ trục tọa độ.
+	\end{enumerate}
+	\loigiai{
+		a) Cả hai hàm số đều có tập xác định $\mathbb{R}$ và tập giá trị $(0;+\infty)$.
+		\begin{itemize}
+			\item $y=3^x$ có cơ số $3>1$ nên đồng biến trên $\mathbb{R}$ (trường hợp $a>1$).
+			\item $y=\left(\dfrac{1}{2}\right)^x$ có cơ số $0<\dfrac{1}{2}<1$ nên nghịch biến trên $\mathbb{R}$ (trường hợp $0<a<1$).
+		\end{itemize}
+		b) Bảng giá trị:
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|c|}
+				\hline
+				$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$\\ \hline
+				$y=3^x$ & $\frac{1}{9}$ & $\frac{1}{3}$ & $1$ & $3$ & $9$\\ \hline
+				$y=\left(\frac{1}{2}\right)^x$ & $4$ & $2$ & $1$ & $\frac{1}{2}$ & $\frac{1}{4}$\\ \hline
+			\end{tabular}
+		\end{center}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.7,font=\footnotesize,line join=round]
+				\draw[->] (-3,0)--(3,0) node[below]{$x$};
+				\draw[->] (0,-0.4)--(0,4.6) node[left]{$y$};
+				\node[below left] at (0,0){$O$};
+				\foreach \x in {-2,-1,1,2} \draw (\x,0.05)--(\x,-0.05) node[below]{$\x$};
+				\foreach \y in {1,2,3,4} \draw (0.05,\y)--(-0.05,\y) node[left]{$\y$};
+				\draw[blue,thick,smooth,samples=60,domain=-3:1.36] plot(\x,{3^(\x)}) node[right]{$y=3^x$};
+				\draw[red,thick,smooth,samples=60,domain=-2.15:3] plot(\x,{2^(-\x)});
+				\node[red] at (-2.3,4.4){$y=\left(\frac{1}{2}\right)^x$};
+				\fill (0,1) circle(1.5pt) (1,3) circle(1.2pt) (-1,2) circle(1.2pt) (-2,4) circle(1.2pt) (1,0.5) circle(1.2pt);
+			\end{tikzpicture}
+		\end{center}
+		Hai đồ thị cùng đi qua điểm $(0;1)$ và nằm phía trên trục hoành.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Hàm số lôgarit}
+\begin{dn}
+	\textbf{Dạng:} $y=\log_a x$, trong đó $0<a\neq 1$ và $x>0$.
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Tập xác định của hàm số $y=\log_a x$ là $(0;+\infty)$;
+		\item Tập giá trị của hàm số $y=\log_a x$ là $\mathbb{R}$.
+	\end{enumerate}
+\end{dn}
+
+\begin{tc}
+	\textbf{Đồ thị hàm số $y=\log_a x$:}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Khi $a>1$ thì hàm số đồng biến trên $(0;+\infty)$
+		\item Khi $0<a<1$ thì hàm số nghịch biến trên $(0;+\infty)$.
+		\item Đồ thị luôn qua $(1;0)$ và luôn nằm bên phải trục tung.
+	\end{enumerate}
+\end{tc}
+\begin{center}
+	\begin{minipage}{0.45\linewidth}\centering
+		\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round]
+			\draw[->] (-0.6,0)--(3.6,0) node[below]{$x$};
+			\draw[->] (0,-2)--(0,2) node[left]{$y$};
+			\node[below left] at (0,0){$O$};
+			\draw[dashed] (0,1)--(2,1)--(2,0);
+			\node[left] at (0,1){$1$}; \node[below] at (2,0){$a$}; \node[below right] at (1,0){$1$};
+			\draw[violet,thick,smooth,samples=80,domain=0.26:3.4] plot(\x,{ln(\x)/ln(2)});
+			\fill (2,1) circle(1pt) (1,0) circle(1pt);
+		\end{tikzpicture}\\
+		\fbox{$a>1$}
+	\end{minipage}
+	\begin{minipage}{0.45\linewidth}\centering
+		\begin{tikzpicture}[scale=0.85,font=\footnotesize,line join=round]
+			\draw[->] (-0.6,0)--(3.6,0) node[below]{$x$};
+			\draw[->] (0,-2)--(0,2) node[left]{$y$};
+			\node[below left] at (0,0){$O$};
+			\draw[dashed] (0,-1)--(2,-1)--(2,0);
+			\node[left] at (0,-1){$-1$}; \node[above] at (2,0){$\frac{1}{a}$}; \node[above right] at (1,0){$1$};
+			\draw[violet,thick,smooth,samples=80,domain=0.26:3.4] plot(\x,{-ln(\x)/ln(2)});
+			\fill (2,-1) circle(1pt) (1,0) circle(1pt);
+		\end{tikzpicture}\\
+		\fbox{$0<a<1$}
+	\end{minipage}
+\end{center}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hai hàm số $y=\log_3 x$ và $y=\log_{\frac{1}{3}}x$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm tập xác định, tập giá trị và xét tính đồng biến, nghịch biến của mỗi hàm số.
+		\item Vẽ đồ thị hai hàm số trên cùng một hệ trục tọa độ. Nêu nhận xét về vị trí của hai đồ thị.
+	\end{enumerate}
+	\loigiai{
+		a) Cả hai hàm số đều có tập xác định $(0;+\infty)$ và tập giá trị $\mathbb{R}$.
+		\begin{itemize}
+			\item $y=\log_3 x$ có cơ số $3>1$ nên đồng biến trên $(0;+\infty)$.
+			\item $y=\log_{\frac{1}{3}}x$ có cơ số $0<\dfrac{1}{3}<1$ nên nghịch biến trên $(0;+\infty)$.
+		\end{itemize}
+		b) Bảng giá trị:
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|}
+				\hline
+				$x$ & $\frac{1}{3}$ & $1$ & $3$ & $9$\\ \hline
+				$y=\log_3 x$ & $-1$ & $0$ & $1$ & $2$\\ \hline
+				$y=\log_{\frac{1}{3}}x$ & $1$ & $0$ & $-1$ & $-2$\\ \hline
+			\end{tabular}
+		\end{center}
+		\begin{center}
+			\begin{tikzpicture}[xscale=0.55,yscale=0.8,font=\footnotesize,line join=round]
+				\draw[->] (-0.8,0)--(10,0) node[below]{$x$};
+				\draw[->] (0,-2.6)--(0,2.6) node[left]{$y$};
+				\node[below left] at (0,0){$O$};
+				\foreach \x in {1,3,9} \draw (\x,0.06)--(\x,-0.06) node[below right]{$\x$};
+				\foreach \y in {-2,-1,1,2} \draw (0.1,\y)--(-0.1,\y) node[left]{$\y$};
+				\draw[blue,thick,smooth,samples=100,domain=0.1:9.8] plot(\x,{ln(\x)/ln(3)}) node[above left]{$y=\log_3 x$};
+				\draw[red,thick,smooth,samples=100,domain=0.1:9.8] plot(\x,{-ln(\x)/ln(3)}) node[below left]{$y=\log_{\frac{1}{3}}x$};
+				\fill (1,0) circle(2pt) (3,1) circle(1.5pt) (9,2) circle(1.5pt) (3,-1) circle(1.5pt) (9,-2) circle(1.5pt);
+			\end{tikzpicture}
+		\end{center}
+		Nhận xét: Hai đồ thị cùng đi qua điểm $(1;0)$, cùng nằm bên phải trục tung và đối xứng nhau qua trục hoành (vì $\log_{\frac{1}{3}}x=-\log_3 x$).
+	}
+\end{vd}
+
+\begin{dang}{Tìm tập xác định}
+\end{dang}
+\begin{pp}\par
+	\begin{itemize}
+		\item Đối với hàm số $y=a^{u(x)}$: Ta chỉ cần tìm điều kiện để $u(x)$ có nghĩa.
+		\item Đối với hàm số $y=\log_a u(x)$: Ta tìm điều kiện để $u(x)>0$.
+	\end{itemize}
+	\textit{Với hàm số $y=\log_a b^{2n}$, ta chỉ cần điều kiện $b\neq 0$.}
+\end{pp}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tìm tập xác định $\mathscr{D}$ của các hàm số sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $y=2^{\sqrt{x-1}}$; & b) $y=3^{\frac{1}{x-2}}$; & c) $y=\left(\dfrac{1}{5}\right)^{x^2-3x}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $u(x)=\sqrt{x-1}$ có nghĩa khi $x\geq 1$. Vậy $\mathscr{D}=[1;+\infty)$.\\
+		b) $u(x)=\dfrac{1}{x-2}$ có nghĩa khi $x\neq 2$. Vậy $\mathscr{D}=\mathbb{R}\setminus\{2\}$.\\
+		c) $u(x)=x^2-3x$ có nghĩa với mọi $x$. Vậy $\mathscr{D}=\mathbb{R}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm tập xác định $\mathscr{D}$ của các hàm số sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $y=\log_2 x$; & b) $y=\log_3(x-2)$; & c) $y=\log_{\frac{1}{3}}(4-2x)$;\\[10pt]
+			d) $y=\log_3(x^2-x-2)$; & e) $y=\ln\left(x^2+3x+2\right)$; & f) $y=\log_5\dfrac{x-3}{x+2}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) Điều kiện $x>0$. Vậy $\mathscr{D}=(0;+\infty)$.\\
+		b) Điều kiện $x-2>0\Leftrightarrow x>2$. Vậy $\mathscr{D}=(2;+\infty)$.\\
+		c) Điều kiện $4-2x>0\Leftrightarrow x<2$. Vậy $\mathscr{D}=(-\infty;2)$.\\
+		d) Điều kiện $x^2-x-2>0\Leftrightarrow(x+1)(x-2)>0\Leftrightarrow x<-1$ hoặc $x>2$. Vậy $\mathscr{D}=(-\infty;-1)\cup(2;+\infty)$.\\
+		e) Điều kiện $x^2+3x+2>0\Leftrightarrow(x+1)(x+2)>0\Leftrightarrow x<-2$ hoặc $x>-1$. Vậy $\mathscr{D}=(-\infty;-2)\cup(-1;+\infty)$.\\
+		f) Điều kiện $\dfrac{x-3}{x+2}>0\Leftrightarrow x<-2$ hoặc $x>3$. Vậy $\mathscr{D}=(-\infty;-2)\cup(3;+\infty)$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm tập xác định $\mathscr{D}$ của các hàm số sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $y=\log_3 x^2$; & b) $y=\log_3\left(4-x^2\right)^4$; & c) $y=\dfrac{1}{\log_3 x}$;\\[10pt]
+			d) $y=\dfrac{1}{\log_3(x-1)}$; & e) $y=\log|\sin x|$; & f) $y=\ln\left(1-\cos x\right)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) Điều kiện $x^2>0\Leftrightarrow x\neq 0$. Vậy $\mathscr{D}=\mathbb{R}\setminus\{0\}$.\\
+		b) Điều kiện $\left(4-x^2\right)^4>0\Leftrightarrow 4-x^2\neq 0\Leftrightarrow x\neq\pm 2$. Vậy $\mathscr{D}=\mathbb{R}\setminus\{-2;2\}$.\\
+		c) Điều kiện $\heva{&x>0\\&\log_3 x\neq 0}\Leftrightarrow\heva{&x>0\\&x\neq 1.}$ Vậy $\mathscr{D}=(0;+\infty)\setminus\{1\}$.\\
+		d) Điều kiện $\heva{&x-1>0\\&\log_3(x-1)\neq 0}\Leftrightarrow\heva{&x>1\\&x\neq 2.}$ Vậy $\mathscr{D}=(1;+\infty)\setminus\{2\}$.\\
+		e) Điều kiện $|\sin x|>0\Leftrightarrow\sin x\neq 0\Leftrightarrow x\neq k\pi$. Vậy $\mathscr{D}=\mathbb{R}\setminus\{k\pi\,|\,k\in\mathbb{Z}\}$.\\
+		f) Điều kiện $1-\cos x>0\Leftrightarrow\cos x\neq 1\Leftrightarrow x\neq k2\pi$. Vậy $\mathscr{D}=\mathbb{R}\setminus\{k2\pi\,|\,k\in\mathbb{Z}\}$.
+	}
+\end{vd}
+
+\begin{dang}{Đồ thị hàm số}
+\end{dang}
+\begin{pp}\par
+	Để vẽ đồ thị hàm mũ $y=a^x$ hoặc hàm lôgarit $y=\log_a x$, ta làm như sau:
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Lập bảng giá trị của hàm số cần vẽ;
+		\item Căn cứ vào cơ số và hình dáng đồ thị, ta vẽ đường cong qua các điểm đã cho.
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	Vẽ đồ thị của các hàm số mũ sau:
+	\begin{center}
+		\begin{tabular}{p{0.21\linewidth}p{0.21\linewidth}p{0.21\linewidth}p{0.21\linewidth}}
+			a) $y=2^x$; & b) $y=(\sqrt{3})^x$; & c) $y=\mathrm{e}^x$; & d) $y=\left(\dfrac{1}{4}\right)^x$.\\[10pt]
+			e) $y=\log_2 x$; & f) $y=\log_{\sqrt{3}}x$; & g) $y=\ln x$; & h) $y=\log_{\frac{2}{3}}x$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		Lập bảng giá trị tại một số điểm đặc biệt rồi vẽ đường cong đi qua các điểm đó:
+		\begin{itemize}
+			\item a) $y=2^x$ đi qua $(-1;\frac{1}{2})$, $(0;1)$, $(1;2)$, $(2;4)$; đồng biến.
+			\item b) $y=(\sqrt{3})^x$ đi qua $(0;1)$, $(1;\sqrt{3})$, $(2;3)$, $(-2;\frac{1}{3})$; đồng biến.
+			\item c) $y=\mathrm{e}^x$ đi qua $(0;1)$, $(1;\mathrm{e})$, $(-1;\frac{1}{\mathrm{e}})$; đồng biến.
+			\item d) $y=\left(\frac{1}{4}\right)^x$ đi qua $(-1;4)$, $(0;1)$, $(1;\frac{1}{4})$; nghịch biến.
+			\item e) $y=\log_2 x$ đi qua $(\frac{1}{2};-1)$, $(1;0)$, $(2;1)$, $(4;2)$; đồng biến.
+			\item f) $y=\log_{\sqrt{3}}x$ đi qua $(1;0)$, $(\sqrt{3};1)$, $(3;2)$, $(\frac{1}{3};-2)$; đồng biến.
+			\item g) $y=\ln x$ đi qua $(1;0)$, $(\mathrm{e};1)$, $(\frac{1}{\mathrm{e}};-1)$; đồng biến.
+			\item h) $y=\log_{\frac{2}{3}}x$ đi qua $(1;0)$, $(\frac{2}{3};1)$, $(\frac{3}{2};-1)$, $(\frac{9}{4};-2)$; nghịch biến.
+		\end{itemize}
+		\begin{center}
+			\begin{tabular}{cccc}
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-2.5,0)--(2.5,0) node[below]{$x$}; \draw[->] (0,-0.5)--(0,4.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,2)--(1,2)--(1,0) node[below]{$1$}; \node[left] at (0,2){$2$}; \node[above left] at (0,1){$1$};
+					\draw[blue,thick,smooth,domain=-2.5:2.1] plot(\x,{2^(\x)});
+				\end{tikzpicture} &
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-2.5,0)--(2.5,0) node[below]{$x$}; \draw[->] (0,-0.5)--(0,4.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,3)--(2,3)--(2,0) node[below]{$2$}; \node[left] at (0,3){$3$}; \node[above left] at (0,1){$1$};
+					\draw[blue,thick,smooth,domain=-2.5:2.6] plot(\x,{sqrt(3)^(\x)});
+				\end{tikzpicture} &
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-2.5,0)--(2.5,0) node[below]{$x$}; \draw[->] (0,-0.5)--(0,4.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,2.718)--(1,2.718)--(1,0) node[below]{$1$}; \node[left] at (0,2.718){$\mathrm{e}$}; \node[above left] at (0,1){$1$};
+					\draw[blue,thick,smooth,domain=-2.5:1.45] plot(\x,{exp(\x)});
+				\end{tikzpicture} &
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-2.5,0)--(2.5,0) node[below]{$x$}; \draw[->] (0,-0.5)--(0,4.5) node[left]{$y$};
+					\node[below right] at (0,0){$O$}; \draw[dashed] (0,4)--(-1,4)--(-1,0) node[below]{$-1$}; \node[right] at (0,4){$4$}; \node[above right] at (0,1){$1$};
+					\draw[red,thick,smooth,domain=-1.05:2.5] plot(\x,{4^(-\x)});
+				\end{tikzpicture}\\
+				a) $y=2^x$ & b) $y=(\sqrt{3})^x$ & c) $y=\mathrm{e}^x$ & d) $y=\left(\frac{1}{4}\right)^x$\\[6pt]
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-0.5,0)--(4.8,0) node[below]{$x$}; \draw[->] (0,-2.5)--(0,2.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,2)--(4,2)--(4,0) node[below]{$4$}; \node[left] at (0,2){$2$}; \node[below] at (1,0){$1$};
+					\draw[blue,thick,smooth,samples=80,domain=0.18:4.6] plot(\x,{ln(\x)/ln(2)});
+				\end{tikzpicture} &
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-0.5,0)--(4.8,0) node[below]{$x$}; \draw[->] (0,-2.5)--(0,2.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,2)--(3,2)--(3,0) node[below]{$3$}; \node[left] at (0,2){$2$}; \node[below] at (1,0){$1$};
+					\draw[blue,thick,smooth,samples=80,domain=0.26:4.6] plot(\x,{ln(\x)/ln(sqrt(3))});
+				\end{tikzpicture} &
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-0.5,0)--(4.8,0) node[below]{$x$}; \draw[->] (0,-2.5)--(0,2.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,1)--(2.718,1)--(2.718,0) node[below]{$\mathrm{e}$}; \node[left] at (0,1){$1$}; \node[below] at (1,0){$1$};
+					\draw[blue,thick,smooth,samples=80,domain=0.09:4.6] plot(\x,{ln(\x)});
+				\end{tikzpicture} &
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-0.5,0)--(4.8,0) node[below]{$x$}; \draw[->] (0,-2.5)--(0,2.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,-2)--(2.25,-2)--(2.25,0) node[above]{$\frac{9}{4}$}; \node[left] at (0,-2){$-2$}; \node[above] at (1,0){$1$};
+					\draw[red,thick,smooth,samples=80,domain=0.4:4.6] plot(\x,{ln(\x)/ln(2/3)});
+				\end{tikzpicture}\\
+				e) $y=\log_2 x$ & f) $y=\log_{\sqrt{3}}x$ & g) $y=\ln x$ & h) $y=\log_{\frac{2}{3}}x$
+			\end{tabular}
+		\end{center}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho số thực $a$ dương, khác $1$. Biết rằng bất kỳ đường thẳng nào song song với trục $Ox$ mà cắt các đường $y=4^x$, $y=a^x$, trục tung lần lượt tại $M$, $N$, $A$ thì $AN=2AM$ (hình vẽ bên). Tính $a$.
+	}{
+		\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round]
+			\draw[->] (-2.6,0)--(1.6,0) node[below]{$x$};
+			\draw[->] (0,-0.2)--(0,4.3) node[left]{$y$};
+			\node[below left] at (0,0){O};
+			\draw[thick,smooth,samples=60,domain=-2.6:1.02] plot(\x,{4^(\x)}) node[right]{$y=4^x$};
+			\draw[thick,smooth,samples=60,domain=-2.05:1.5] plot(\x,{2^(-\x)});
+			\node at (1.1,0.85){$y=a^x$};
+			\draw (-1.4,2)--(1,2);
+			\fill (-1,2) circle(1.5pt) node[below left]{$N$} (0.5,2) circle(1.5pt) node[below right]{$M$} (0,2) circle(1.5pt) node[above left]{$A$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Xét đường thẳng $y=m$ $(m>1)$ cắt $y=4^x$ tại $M$, cắt $y=a^x$ tại $N$, cắt trục tung tại $A(0;m)$.\\
+		Khi đó $x_M=\log_4 m>0$ và theo hình vẽ, $N$ nằm bên trái trục tung nên $x_N=\log_a m<0$ (suy ra $0<a<1$).\\
+		$AN=2AM\Leftrightarrow-\log_a m=2\log_4 m\Leftrightarrow-\dfrac{1}{\log_m a}=\dfrac{2}{\log_m 4}\Leftrightarrow\log_m a=-\dfrac{1}{2}\log_m 4=\log_m\dfrac{1}{2}\Leftrightarrow a=\dfrac{1}{2}$.\\
+		Vậy $a=\dfrac{1}{2}$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Rèn luyện kĩ năng giải toán}
+
+\begin{dang}{Vận dụng. Thực tiễn}
+\end{dang}
+
+\begin{vd}
+	Đồ thị Hình bên dưới cho thấy số lượng hươu cao cổ trên thế giới suy giảm nghiêm trọng trong $30$ năm qua (từ năm $1985$ đến $2015$) (nguồn: https://tuoitre.vn/huou-cao-co-sap-vao-danh-sach-loai-gap-nguy-hiem-20190428162017473.htm).
+	\begin{center}
+		\begin{tikzpicture}[xscale=0.13,yscale=0.022,font=\scriptsize,line join=round]
+			\fill[pink!40] (0,0) rectangle (45,165);
+			\draw[->] (0,0)--(47,0) node[below]{$t$};
+			\draw[->] (0,0)--(0,175) node[right]{$n$ (nghìn con)};
+			\node[below left] at (0,0){$0$};
+			\foreach \x in {10,20,30,40} \draw (\x,2)--(\x,-2) node[below]{$\x$};
+			\foreach \y in {20,40,...,160} \draw (0.5,\y)--(-0.5,\y) node[left]{$\y$};
+			\node[left] at (-0.5,152){\tiny $152$};
+			\draw[red,thick,smooth,samples=60,domain=0:45] plot(\x,{152*(97.5/152)^(\x/30)});
+			\node[circle,fill,inner sep=1.2pt,label={above:$(30;97{,}5)$}] at (30,97.5) {};
+			\node[below=12pt] at (22,0){($t$ tính từ năm $1985$)};
+		\end{tikzpicture}
+		\hspace{0.8cm}
+		% Hình minh họa: hươu cao cổ (vẽ đơn giản)
+		\begin{tikzpicture}[scale=0.55,line join=round]
+			\fill[yellow!25] (-1.2,-0.3) rectangle (4.6,5.4);
+			\fill[orange!25] (-1.2,-0.3) rectangle (4.6,0.6);
+			\foreach \dx/\s in {0/1,2.1/0.85}{
+				\begin{scope}[shift={(\dx,0)},scale=\s]
+					\fill[orange!70!yellow,draw=brown!70!black] (0,2) ellipse (1.1 and 0.6);
+					\fill[orange!70!yellow,draw=brown!70!black] (0.55,2.2)--(0.95,2.4)--(1.5,4.6)--(1.1,4.7)--cycle;
+					\fill[orange!70!yellow,draw=brown!70!black] (1.3,4.75) ellipse (0.45 and 0.22);
+					\draw[brown!70!black,thick] (1.2,4.95)--(1.15,5.2) (1.35,4.95)--(1.4,5.2);
+					\foreach \lx in {-0.75,-0.45,0.45,0.75} \draw[brown!70!black,line width=2.2pt] (\lx,1.6)--(\lx,0.1);
+					\foreach \px/\py in {-0.6/2.1,-0.1/1.9,0.4/2.2,0.1/2.35,-0.35/2.35,0.95/2.9,1.1/3.5,1.25/4.1}
+					\fill[brown!80!black] (\px,\py) circle(0.09);
+					\fill (1.45,4.8) circle(0.04);
+				\end{scope}}
+		\end{tikzpicture}
+	\end{center}
+	Giả sử rằng số lượng hươu ở đây giảm theo hàm số $n(t)=C\cdot a^t$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm số lượng hươu vào năm $1985$.
+		\item Tìm hàm số biểu diễn số lượng hươu sau $t$ năm kể từ năm $1985$.
+		\item Dự đoán số lượng hươu vào năm $2025$.
+	\end{enumerate}
+	\loigiai{
+		a) Năm $1985$ ứng với $t=0$. Từ đồ thị, $n(0)=152$ (nghìn con). Vậy năm $1985$ có khoảng $152\,000$ con hươu cao cổ.\\
+		b) $n(0)=C\cdot a^0=C=152$. Đồ thị đi qua điểm $(30;97{,}5)$ nên $152\cdot a^{30}=97{,}5\Leftrightarrow a=\left(\dfrac{97{,}5}{152}\right)^{\frac{1}{30}}\approx 0{,}985$.\\
+		Vậy $n(t)=152\cdot\left(\dfrac{97{,}5}{152}\right)^{\frac{t}{30}}\approx 152\cdot 0{,}985^t$ (nghìn con).\\
+		c) Năm $2025$ ứng với $t=40$: $n(40)=152\cdot\left(\dfrac{97{,}5}{152}\right)^{\frac{40}{30}}\approx 84{,}1$ (nghìn con).\\
+		Vậy dự đoán năm $2025$ còn khoảng $84\,100$ con hươu cao cổ.
+	}
+\end{vd}
+
+\begin{vd}
+	Các nhà khoa học xác định được chu kì bán rã của $^{14}_{\ 6}\mathrm{C}$ là $5730$ năm, tức là sau $5730$ năm thì số nguyên tử $^{14}_{\ 6}\mathrm{C}$ giảm đi một nửa.
+	\begin{enumerate}[label=\alph*)]
+		\item Gọi $m_0$ là khối lượng của $^{14}_{\ 6}\mathrm{C}$ tại thời điểm $t=0$. Viết công thức tính khối lượng $m(t)$ của $^{14}_{\ 6}\mathrm{C}$ tại thời điểm $t$ (năm).
+		\item Một cây còn sống có lượng $^{14}_{\ 6}\mathrm{C}$ trong cây được duy trì không đổi. Nhưng nếu cây chết thì lượng $^{14}_{\ 6}\mathrm{C}$ trong cây phân rã theo chu ki bán rã của nó. Các nhà khảo cồ đã tìm thấy một mẫu gỗ cổ được xác định chết cách đây $2000$ năm. Tính tỉ lệ phần trăm lượng $^{14}_{\ 6}\mathrm{C}$ còn lại trong mẫu gỗ cổ đó so với lúc còn sinh trường (làm tròn kết quả đến hàng phần mười).
+	\end{enumerate}
+	\loigiai{
+		a) Cứ sau $5730$ năm khối lượng giảm một nửa nên $m(t)=m_0\left(\dfrac{1}{2}\right)^{\frac{t}{5730}}$.\\
+		b) Tỉ lệ còn lại sau $2000$ năm: $\dfrac{m(2000)}{m_0}=\left(\dfrac{1}{2}\right)^{\frac{2000}{5730}}\approx 0{,}785=78{,}5\%$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Bài tập tự luyện}
+
+\begin{bt}
+	Lập bảng biến thiên và vẽ đồ thị các hàm số
+	\begin{center}
+		\begin{tabular}{p{0.21\linewidth}p{0.21\linewidth}p{0.21\linewidth}p{0.21\linewidth}}
+			a) $y=\left(\sqrt{2}\right)^x$; & b) $y=\left(\dfrac{1}{\sqrt{2}}\right)^x$; & c) $y=\log_{\sqrt{3}}x$; & d) $y=-\log_2 x$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $y=\left(\sqrt{2}\right)^x$: tập xác định $\mathbb{R}$, cơ số $\sqrt{2}>1$ nên hàm số đồng biến trên $\mathbb{R}$; $\lim\limits_{x\to-\infty}y=0$, $\lim\limits_{x\to+\infty}y=+\infty$.\\
+		b) $y=\left(\dfrac{1}{\sqrt{2}}\right)^x$: tập xác định $\mathbb{R}$, cơ số $0<\dfrac{1}{\sqrt{2}}<1$ nên hàm số nghịch biến trên $\mathbb{R}$; $\lim\limits_{x\to-\infty}y=+\infty$, $\lim\limits_{x\to+\infty}y=0$.
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,font=\small]
+				\tkzTabInit[lgt=1.2,espcl=2]{$x$/0.8,$y$/1.8}{$-\infty$,$0$,$+\infty$}
+				\tkzTabVar{-/$0$,R/,+/$+\infty$}
+				\tkzTabIma{1}{3}{2}{$1$}
+			\end{tikzpicture}\hfill
+			\begin{tikzpicture}[scale=0.8,font=\small]
+				\tkzTabInit[lgt=1.2,espcl=2]{$x$/0.8,$y$/1.8}{$-\infty$,$0$,$+\infty$}
+				\tkzTabVar{+/$+\infty$,R/,-/$0$}
+				\tkzTabIma{1}{3}{2}{$1$}
+			\end{tikzpicture}
+		\end{center}
+		c) $y=\log_{\sqrt{3}}x$: tập xác định $(0;+\infty)$, cơ số $\sqrt{3}>1$ nên đồng biến trên $(0;+\infty)$; $\lim\limits_{x\to 0^+}y=-\infty$, $\lim\limits_{x\to+\infty}y=+\infty$.\\
+		d) $y=-\log_2 x=\log_{\frac{1}{2}}x$: tập xác định $(0;+\infty)$, nghịch biến trên $(0;+\infty)$; $\lim\limits_{x\to 0^+}y=+\infty$, $\lim\limits_{x\to+\infty}y=-\infty$.
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,font=\small]
+				\tkzTabInit[lgt=1.2,espcl=2]{$x$/0.8,$y$/1.8}{$0$,$1$,$+\infty$}
+				\tkzTabVar{D-/$-\infty$,R/,+/$+\infty$}
+				\tkzTabIma{1}{3}{2}{$0$}
+			\end{tikzpicture}\hfill
+			\begin{tikzpicture}[scale=0.8,font=\small]
+				\tkzTabInit[lgt=1.2,espcl=2]{$x$/0.8,$y$/1.8}{$0$,$1$,$+\infty$}
+				\tkzTabVar{D+/$+\infty$,R/,-/$-\infty$}
+				\tkzTabIma{1}{3}{2}{$0$}
+			\end{tikzpicture}
+		\end{center}
+		Đồ thị:
+		\begin{center}
+			\begin{tabular}{cccc}
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-3,0)--(3,0) node[below]{$x$}; \draw[->] (0,-0.5)--(0,4.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,2)--(2,2)--(2,0) node[below]{$2$}; \node[left] at (0,2){$2$}; \node[above left] at (0,1){$1$};
+					\draw[blue,thick,smooth,domain=-3:2.9] plot(\x,{sqrt(2)^(\x)});
+				\end{tikzpicture} &
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-3,0)--(3,0) node[below]{$x$}; \draw[->] (0,-0.5)--(0,4.5) node[left]{$y$};
+					\node[below right] at (0,0){$O$}; \draw[dashed] (0,2)--(-2,2)--(-2,0) node[below]{$-2$}; \node[right] at (0,2){$2$}; \node[above right] at (0,1){$1$};
+					\draw[red,thick,smooth,domain=-2.9:3] plot(\x,{sqrt(2)^(-\x)});
+				\end{tikzpicture} &
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-0.5,0)--(4.8,0) node[below]{$x$}; \draw[->] (0,-2.5)--(0,2.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,2)--(3,2)--(3,0) node[below]{$3$}; \node[left] at (0,2){$2$}; \node[below] at (1,0){$1$};
+					\draw[blue,thick,smooth,samples=80,domain=0.26:4.6] plot(\x,{ln(\x)/ln(sqrt(3))});
+				\end{tikzpicture} &
+				\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+					\draw[->] (-0.5,0)--(4.8,0) node[below]{$x$}; \draw[->] (0,-2.5)--(0,2.5) node[left]{$y$};
+					\node[below left] at (0,0){$O$}; \draw[dashed] (0,-2)--(4,-2)--(4,0) node[above]{$4$}; \node[left] at (0,-2){$-2$}; \node[above] at (1,0){$1$};
+					\draw[red,thick,smooth,samples=80,domain=0.18:4.6] plot(\x,{-ln(\x)/ln(2)});
+				\end{tikzpicture}\\
+				a) & b) & c) & d)
+			\end{tabular}
+		\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	So sánh các cặp số sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $1{,}04^{1{,}7}$ và $1{,}04^2$. & b) $\left(\dfrac{3}{5}\right)^{-\frac{2}{5}}$ và $\left(\dfrac{3}{5}\right)^{-\frac{3}{5}}$.\\[12pt]
+			c) $1{,}2^{0{,}3}$ và $0{,}9^{1{,}8}$. & d) $\left(\dfrac{1}{3}\right)^{-0{,}4}$ và $3^{-0{,}2}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) Cơ số $1{,}04>1$ và $1{,}7<2$ nên $1{,}04^{1{,}7}<1{,}04^2$.\\
+		b) Cơ số $0<\dfrac{3}{5}<1$ và $-\dfrac{2}{5}>-\dfrac{3}{5}$ nên $\left(\dfrac{3}{5}\right)^{-\frac{2}{5}}<\left(\dfrac{3}{5}\right)^{-\frac{3}{5}}$.\\
+		c) $1{,}2^{0{,}3}>1{,}2^0=1$ và $0{,}9^{1{,}8}<0{,}9^0=1$ nên $1{,}2^{0{,}3}>0{,}9^{1{,}8}$.\\
+		d) $\left(\dfrac{1}{3}\right)^{-0{,}4}=3^{0{,}4}$. Vì $3>1$ và $0{,}4>-0{,}2$ nên $\left(\dfrac{1}{3}\right)^{-0{,}4}>3^{-0{,}2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	So sánh các cặp số sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $2\log_{0{,}6}5$ và $3\log_{0{,}6}(2\sqrt[3]{3})$. & b) $6\log_5 2$ và $2\log_5 6$.\\[10pt]
+			c) $\dfrac{1}{2}\log_2 121$ và $2\log_2 2\sqrt{3}$. & d) $2\log_3 7$ và $6\log_9 4$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $2\log_{0{,}6}5=\log_{0{,}6}25$; $3\log_{0{,}6}(2\sqrt[3]{3})=\log_{0{,}6}\left(8\cdot 3\right)=\log_{0{,}6}24$.\\
+		Vì $0<0{,}6<1$ và $25>24$ nên $\log_{0{,}6}25<\log_{0{,}6}24$, tức là $2\log_{0{,}6}5<3\log_{0{,}6}(2\sqrt[3]{3})$.\\
+		b) $6\log_5 2=\log_5 64$; $2\log_5 6=\log_5 36$. Vì $5>1$ và $64>36$ nên $6\log_5 2>2\log_5 6$.\\
+		c) $\dfrac{1}{2}\log_2 121=\log_2 11$; $2\log_2 2\sqrt{3}=\log_2 12$. Vì $11<12$ nên $\dfrac{1}{2}\log_2 121<2\log_2 2\sqrt{3}$.\\
+		d) $2\log_3 7=\log_3 49$; $6\log_9 4=3\log_3 4=\log_3 64$. Vì $49<64$ nên $2\log_3 7<6\log_9 4$.
+	}
+\end{bt}
+
+\begin{bt}
+	Tìm tập xác định của các hàm số sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $y=\log(x-1)$; & b) $y=\log_{\frac{2}{3}}(2020-x)$;\\[8pt]
+			c) $y=\log(2x-x^2)$; & d) $y=\log_2\dfrac{3-x}{2x}$;\\[8pt]
+			e) $y=\ln(x-2)^2+\log(x+1)$; & f) $y=\log_2|x^2-4|$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $x-1>0\Leftrightarrow x>1$. $\mathscr{D}=(1;+\infty)$.\\
+		b) $2020-x>0\Leftrightarrow x<2020$. $\mathscr{D}=(-\infty;2020)$.\\
+		c) $2x-x^2>0\Leftrightarrow 0<x<2$. $\mathscr{D}=(0;2)$.\\
+		d) $\dfrac{3-x}{2x}>0\Leftrightarrow 0<x<3$. $\mathscr{D}=(0;3)$.\\
+		e) $\heva{&(x-2)^2>0\\&x+1>0}\Leftrightarrow\heva{&x\neq 2\\&x>-1.}$ $\mathscr{D}=(-1;+\infty)\setminus\{2\}$.\\
+		f) $|x^2-4|>0\Leftrightarrow x\neq\pm 2$. $\mathscr{D}=\mathbb{R}\setminus\{-2;2\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Dựa vào đồ thị hàm số, cho biết với giá trị nào của $x$ thì đồ thị hàm số $y=\log_3 x$:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Nằm phía trên đường thẳng $y=1$; & b) Nằm phía dưới trục hoành.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\immini{
+			Đồ thị hàm số $y=\log_3 x$ đi qua $(1;0)$ và $(3;1)$, đồng biến trên $(0;+\infty)$.\\
+			a) Đồ thị nằm phía trên đường thẳng $y=1$ khi $\log_3 x>1\Leftrightarrow x>3$.\\
+			b) Đồ thị nằm phía dưới trục hoành khi $\log_3 x<0\Leftrightarrow 0<x<1$.
+		}{
+			\begin{tikzpicture}[scale=0.6,font=\footnotesize]
+				\draw[->] (-0.5,0)--(6,0) node[below]{$x$}; \draw[->] (0,-2.3)--(0,2.2) node[left]{$y$};
+				\node[below left] at (0,0){$O$};
+				\draw[red] (-0.3,1)--(5.8,1) node[above]{$y=1$};
+				\draw[dashed] (3,1)--(3,0) node[below]{$3$}; \node[below] at (1,0){$1$};
+				\draw[blue,thick,smooth,samples=80,domain=0.1:5.8] plot(\x,{ln(\x)/ln(3)});
+				\fill (1,0) circle(1.5pt) (3,1) circle(1.5pt);
+			\end{tikzpicture}
+		}
+	}
+\end{bt}
+
+\begin{bt}
+	Lúc đầu trong ao có một số con ếch. Người ta ghi nhận số lượng ếch trong $5$ năm đầu như Hình bên dưới.
+	\begin{center}
+		% Hình minh họa: con ếch (vẽ đơn giản)
+		\begin{tikzpicture}[scale=0.6,line join=round]
+			\fill[green!55!black!70,draw=green!30!black] (0,0) ellipse (1.6 and 1);
+			\fill[yellow!70!green,draw=green!30!black] (0.5,-0.2) ellipse (0.8 and 0.55);
+			\fill[green!55!black!70,draw=green!30!black] (1.3,0.7) ellipse (0.75 and 0.55);
+			\fill[green!55!black!70,draw=green!30!black] (1.55,1.25) circle (0.32);
+			\fill[yellow,draw=black] (1.6,1.3) circle(0.2); \fill (1.65,1.3) circle(0.09);
+			\draw[green!30!black,thick] (1.4,0.45) arc (200:320:0.4);
+			\fill[green!55!black!70,draw=green!30!black] (-1,-0.6) ellipse (0.9 and 0.4);
+			\fill[green!55!black!70,draw=green!30!black] (-0.6,-1) ellipse (0.9 and 0.18);
+			\fill[green!55!black!70,draw=green!30!black] (0.9,-0.9) ellipse (0.18 and 0.45);
+			\fill[green!55!black!70,draw=green!30!black] (1.1,-1.3) ellipse (0.45 and 0.12);
+		\end{tikzpicture}
+		\hspace{1cm}
+		\begin{tikzpicture}[xscale=0.75,yscale=0.45,font=\scriptsize,line join=round]
+			% trục tung tính theo đơn vị 100 con
+			\fill[cyan!12] (0,0) rectangle (5.4,7.8);
+			\foreach \y in {1,...,7} \draw[cyan!40] (0,\y)--(5.4,\y);
+			\draw[->] (0,0)--(5.7,0) node[right]{$t$ (năm)};
+			\draw[->] (0,0)--(0,8.2) node[left]{$n$};
+			\node[below left] at (0,0){$0$};
+			\foreach \x in {1,2,3,4,5} \draw (\x,0.1)--(\x,-0.1) node[below]{$\x$};
+			\foreach \y in {1,...,7} \draw (0.05,\y)--(-0.05,\y) node[left]{$\y00$};
+			\draw[red,thick,smooth,samples=60,domain=0:5.4] plot(\x,{1.4^(\x)});
+			\node[circle,fill=red,inner sep=1.2pt,label={above left:$(2;196)$}] at (2,1.96) {};
+		\end{tikzpicture}
+	\end{center}
+	Giả sử số lượng ếch tăng theo hàm số $n(t)=C\cdot a^t$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tính số lượng ếch lúc ban đầu.
+		\item Tìm hàm số biểu diễn số lượng ếch sau $t$ năm kể từ khi chúng xuất hiện trong ao.
+		\item Dự đoán số lượng ếch sau $15$ năm.
+	\end{enumerate}
+	\loigiai{
+		a) Từ đồ thị, tại $t=0$ ta có $n(0)=100$. Vậy lúc ban đầu có $100$ con ếch.\\
+		b) $n(0)=C=100$. Đồ thị đi qua $(2;196)$ nên $100a^2=196\Leftrightarrow a^2=1{,}96\Leftrightarrow a=1{,}4$ (do $a>0$).\\
+		Vậy $n(t)=100\cdot 1{,}4^t$.\\
+		c) $n(15)=100\cdot 1{,}4^{15}\approx 15\,557$ (con).
+	}
+\end{bt}
+
+\begin{bt}
+	Tìm tất cả giá trị của tham số $m$ để hàm số $y=\ln\left(x^2-2mx+4\right)$ có tập xác định là $\mathbb{R}$.
+	\loigiai{
+		Yêu cầu bài toán $\Leftrightarrow x^2-2mx+4>0,\ \forall x\in\mathbb{R}\Leftrightarrow\heva{&a=1>0\\&\Delta'=m^2-4<0}\Leftrightarrow-2<m<2$.
+	}
+\end{bt}
+
+\begin{bt}
+	Tìm tất cả giá trị của tham số $m$ để hàm số $y=f(x)=\ln(x^2-2mx+m+2)$ có tập xác định là $\mathbb{R}$.
+	\loigiai{
+		Yêu cầu bài toán $\Leftrightarrow x^2-2mx+m+2>0,\ \forall x\in\mathbb{R}\Leftrightarrow\Delta'=m^2-m-2<0\Leftrightarrow-1<m<2$.
+	}
+\end{bt}
+
+\begin{bt}
+	Tìm tất cả các giá trị của tham số $a$ để hàm số $y=\log_{a^2-2a+1}x$ nghịch biến trên khoảng $(0;+\infty)$.
+	\loigiai{
+		Hàm số nghịch biến trên $(0;+\infty)$ khi $0<a^2-2a+1<1\Leftrightarrow 0<(a-1)^2<1\Leftrightarrow\heva{&a\neq 1\\&0<a<2.}$\\
+		Vậy $a\in(0;2)\setminus\{1\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Chu kì bán rã của đồng vị phóng xạ Radi 226 là khoảng $1600$ năm. Giả sử khối lượng $m$ (tính bằng gam) còn lại sau $t$ năm của một lượng Radi 226 được cho bởi công thức:
+	\[m=25\cdot\left(\dfrac{1}{2}\right)^{\frac{t}{1600}}\]
+	\begin{enumerate}[label=\alph*)]
+		\item Khối lượng ban đầu (khi $t=0$) của lượng Radi 226 đó là bao nhiêu?
+		\item Sau $2500$ năm khối lượng của lượng Radi 226 đó là bao nhiêu?
+	\end{enumerate}
+	\loigiai{
+		a) $m(0)=25\cdot\left(\dfrac{1}{2}\right)^0=25$ (g).\\
+		b) $m(2500)=25\cdot\left(\dfrac{1}{2}\right)^{\frac{2500}{1600}}\approx 8{,}46$ (g).
+	}
+\end{bt}
+
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\setcounter{ex}{0}
+
+\cautn\par
+\noindent Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	(THPTQG 2021 -- Mã đề 101). Tập xác định của hàm số $y=9^x$
+	\choice
+	{\True $\mathbb{R}$}
+	{$[0;+\infty)$}
+	{$\mathbb{R}\setminus\{0\}$}
+	{$(0;+\infty)$}
+	\loigiai{
+		Hàm số mũ $y=a^x$ có tập xác định là $\mathbb{R}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tập xác định của hàm số $y=\log_3 x$ là
+	\choice
+	{$[0;+\infty)$}
+	{$\mathbb{R}\setminus\{0\}$}
+	{$\mathbb{R}$}
+	{\True $(0;+\infty)$}
+	\loigiai{
+		Điều kiện $x>0$. Tập xác định là $(0;+\infty)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Hàm số nào trong các hàm số sau đây có tập xác định là $\mathbb{R}$?
+	\choice
+	{$y=\log_2 x$}
+	{$y=\dfrac{2x-1}{x+1}$}
+	{$y=\tan x$}
+	{\True $y=x^3-3x^2+4x-1$}
+	\loigiai{
+		Hàm đa thức $y=x^3-3x^2+4x-1$ có tập xác định $\mathbb{R}$. Các hàm còn lại có tập xác định lần lượt là $(0;+\infty)$, $\mathbb{R}\setminus\{-1\}$, $\mathbb{R}\setminus\left\{\frac{\pi}{2}+k\pi\right\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tập xác định $\mathscr{D}$ của hàm số $y=\log_{2018}(2x-1)$ là
+	\choice
+	{$\mathscr{D}=(0;+\infty)$}
+	{$\mathscr{D}=\mathbb{R}$}
+	{\True $\mathscr{D}=\left(\dfrac{1}{2};+\infty\right)$}
+	{$\mathscr{D}=\left[\dfrac{1}{2};+\infty\right)$}
+	\loigiai{
+		Điều kiện $2x-1>0\Leftrightarrow x>\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tập xác định $D$ của hàm số $y=\log_2\sqrt{6-x}$.
+	\choice
+	{$D=\mathbb{R}\setminus\{6\}$}
+	{\True $D=(-\infty;6)$}
+	{$D=(6;+\infty)$}
+	{$D=(-\infty;6]$}
+	\loigiai{
+		Điều kiện $\sqrt{6-x}>0\Leftrightarrow 6-x>0\Leftrightarrow x<6$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tập xác định của hàm số $y=\ln|4-x^2|$ là
+	\choice
+	{$\mathbb{R}\setminus[-2;2]$}
+	{\True $\mathbb{R}\setminus\{-2;2\}$}
+	{$\mathbb{R}$}
+	{$(-2;2)$}
+	\loigiai{
+		Điều kiện $|4-x^2|>0\Leftrightarrow x\neq\pm 2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Hàm số $y=\log_5(4x-x^2)$ có tập xác định là
+	\choice
+	{$\mathscr{D}=(0;+\infty)$}
+	{\True $\mathscr{D}=(0;4)$}
+	{$\mathscr{D}=\mathbb{R}$}
+	{$\mathscr{D}=(-\infty;0)\cup(4;+\infty)$}
+	\loigiai{
+		Điều kiện $4x-x^2>0\Leftrightarrow 0<x<4$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tập xác định $\mathscr{D}$ của hàm số $y=\log(x^2+2x+3)$.
+	\choice
+	{$\mathscr{D}=\mathbb{R}\setminus\{-2;-1\}$}
+	{\True $\mathscr{D}=\mathbb{R}$}
+	{$\mathscr{D}=\varnothing$}
+	{$\mathscr{D}=(-\infty;-2)\cup(-1;+\infty)$}
+	\loigiai{
+		$x^2+2x+3=(x+1)^2+2>0$ với mọi $x$ nên $\mathscr{D}=\mathbb{R}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tập xác định của hàm số $y=\dfrac{\sqrt{x+1}}{\ln(5-x)}$ là
+	\choice
+	{$\mathbb{R}\setminus\{4\}$}
+	{\True $[-1;5)\setminus\{4\}$}
+	{$(-1;5)$}
+	{$[-1;5]$}
+	\loigiai{
+		Điều kiện $\heva{&x+1\geq 0\\&5-x>0\\&\ln(5-x)\neq 0}\Leftrightarrow\heva{&x\geq-1\\&x<5\\&x\neq 4.}$ Tập xác định là $[-1;5)\setminus\{4\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Hàm số nào trong các hàm số sau đây nghịch biến trên $\mathbb{R}$?
+	\choice
+	{$y=9^x$}
+	{$y=\log_{0{,}9}x$}
+	{$y=\log_9 x$}
+	{\True $y=(0{,}9)^x$}
+	\loigiai{
+		$y=(0{,}9)^x$ có tập xác định $\mathbb{R}$ và cơ số $0<0{,}9<1$ nên nghịch biến trên $\mathbb{R}$. Hàm $y=\log_{0{,}9}x$ chỉ xác định trên $(0;+\infty)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tất cả các giá trị của $a$ thỏa mãn $(a-1)^{-\frac{2}{3}}<(a-1)^{-\frac{1}{3}}$.
+	\choice
+	{$0<a<1$}
+	{$a>1$}
+	{$1<a<2$}
+	{\True $a>2$}
+	\loigiai{
+		Điều kiện $a-1>0$. Vì $-\dfrac{2}{3}<-\dfrac{1}{3}$ và bất đẳng thức cùng chiều nên $a-1>1\Leftrightarrow a>2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Hàm số nào sau đây đồng biến trên $\mathbb{R}$?
+	\choice
+	{$y=\left(\dfrac{3}{\pi}\right)^x$}
+	{\True $y=\left(\dfrac{\sqrt{2}+\sqrt{3}}{\mathrm{e}}\right)^x$}
+	{$y=\log_7\left(x^4+5\right)$}
+	{$y=\left(\dfrac{\sqrt{2018}-\sqrt{2015}}{10^{-1}}\right)^x$}
+	\loigiai{
+		$\dfrac{\sqrt{2}+\sqrt{3}}{\mathrm{e}}\approx 1{,}157>1$ nên hàm số ở B đồng biến trên $\mathbb{R}$.\\
+		$\dfrac{3}{\pi}<1$; $\dfrac{\sqrt{2018}-\sqrt{2015}}{10^{-1}}=\dfrac{30}{\sqrt{2018}+\sqrt{2015}}\approx 0{,}33<1$; hàm $y=\log_7(x^4+5)$ là hàm chẵn nên không đồng biến trên $\mathbb{R}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho các số thực $a$, $b$ thỏa mãn $0<a<1<b$. Khẳng định nào sau đây đúng?
+	\choice
+	{\True $\log_a b<0$}
+	{$(0{,}5)^a<(0{,}5)^b$}
+	{$\ln a>\ln b$}
+	{$2^a>2^b$}
+	\loigiai{
+		Cơ số $0<a<1$ nên hàm $y=\log_a x$ nghịch biến, mà $b>1$ nên $\log_a b<\log_a 1=0$.\\
+		(B sai vì $a<b$ nên $(0{,}5)^a>(0{,}5)^b$; C, D sai vì $\ln$, $2^x$ đồng biến.)
+	}
+\end{ex}
+
+\begin{ex}
+	Trong các mệnh đề sau, mệnh đề nào là mệnh đề \textbf{sai}?
+	\choice
+	{Nếu $0<a<b$ thì $\ln a<\ln b$}
+	{\True Nếu $0<a<b$ thì $\log_{\frac{\pi}{4}}a<\log_{\frac{\pi}{4}}b$}
+	{Nếu $0<a<b$ thì $\log_{\frac{\mathrm{e}}{2}}a<\log_{\frac{\mathrm{e}}{2}}b$}
+	{Nếu $0<a<b$ thì $\log a<\log b$}
+	\loigiai{
+		Vì $0<\dfrac{\pi}{4}<1$ nên hàm $y=\log_{\frac{\pi}{4}}x$ nghịch biến; do đó $0<a<b\Rightarrow\log_{\frac{\pi}{4}}a>\log_{\frac{\pi}{4}}b$. Mệnh đề B sai.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tất cả các giá trị của $a$ để hàm số $y=(2020-a)^x$ nghịch biến trên $\mathbb{R}$.
+	\choice
+	{$a<2019$}
+	{$a<2020$}
+	{\True $2019<a<2020$}
+	{$0<a<1$}
+	\loigiai{
+		Hàm số nghịch biến trên $\mathbb{R}$ khi $0<2020-a<1\Leftrightarrow 2019<a<2020$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Đồ thị sau đây là của hàm số nào?
+		\choice
+		{\True $y=2^x$}
+		{$y=\log_{\frac{1}{2}}x$}
+		{$y=\left(\dfrac{1}{2}\right)^x$}
+		{$y=\log_2 x$}
+	}{
+		\begin{tikzpicture}[scale=0.6,font=\footnotesize]
+			\draw[->] (-2.5,0)--(2.2,0) node[right]{$x$};
+			\draw[->] (0,-0.4)--(0,3.6) node[left]{$y$};
+			\node[below left] at (0,0){$O$};
+			\node[left] at (0,1){$1$};
+			\draw[thick,smooth,samples=50,domain=-2.5:1.75] plot(\x,{2^(\x)});
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Đồ thị xác định trên $\mathbb{R}$, đi qua $(0;1)$ và đi lên từ trái sang phải nên là đồ thị hàm số mũ đồng biến $y=2^x$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Đồ thị có trong hình vẽ kề bên là của hàm số nào dưới đây?
+		\choice
+		{\True $y=\left(\dfrac{1}{3}\right)^x$}
+		{$y=(\sqrt{2})^x$}
+		{$y=(\sqrt{3})^x$}
+		{$y=\left(\dfrac{1}{2}\right)^x$}
+	}{
+		\begin{tikzpicture}[scale=0.6,font=\footnotesize]
+			\draw[->] (-1.8,0)--(3.2,0) node[right]{$x$};
+			\draw[->] (0,-0.4)--(0,3.8) node[left]{$y$};
+			\node[below right] at (0,0){$O$};
+			\draw[dashed] (-1,0) node[below]{$-1$}--(-1,3)--(0,3) node[right]{$3$};
+			\node[right] at (0,1){$1$};
+			\draw[thick,smooth,samples=50,domain=-1.18:3] plot(\x,{3^(-\x)});
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Đồ thị đi xuống nên $y=a^x$ với $0<a<1$. Đồ thị đi qua $(-1;3)$ nên $a^{-1}=3\Leftrightarrow a=\dfrac{1}{3}$. Vậy $y=\left(\dfrac{1}{3}\right)^x$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Đồ thị hàm số như hình vẽ bên là đồ thị của hàm số nào?
+		\choice
+		{\True $y=\log_{\frac{1}{2}}x$}
+		{$y=2^x$}
+		{$y=\log_2 x$}
+		{$y=\left(\dfrac{1}{2}\right)^x$}
+	}{
+		\begin{tikzpicture}[scale=0.6,font=\footnotesize]
+			\draw[->] (-0.8,0)--(4.5,0) node[below]{$x$};
+			\draw[->] (0,-1.5)--(0,2.6) node[left]{$y$};
+			\node[below left] at (0,0){$O$}; \node[below left] at (1,0){$1$};
+			\draw[thick,smooth,samples=60,domain=0.2:4.2] plot(\x,{-ln(\x)/ln(2)});
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Đồ thị nằm bên phải trục tung, đi qua $(1;0)$ và đi xuống nên là đồ thị hàm số $y=\log_a x$ với $0<a<1$. Chọn $y=\log_{\frac{1}{2}}x$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho $a,b,c$ là các số thực dương, khác $1$. Đồ thị các hàm số $y=a^x$, $y=b^x$, $y=c^x$ được cho trong hình vẽ dưới đây. Mệnh đề nào sau đây đúng?
+		\choice
+		{$1<a<c<b$}
+		{\True $a<1<c<b$}
+		{$a<1<b<c$}
+		{$1<a<b<c$}
+	}{
+		\begin{tikzpicture}[scale=0.6,font=\footnotesize]
+			\draw[->] (-2.5,0)--(2.6,0) node[below]{$x$};
+			\draw[->] (0,-0.4)--(0,4.2) node[left]{$y$};
+			\node[below left] at (0,0){$O$}; \node[above left] at (0,1){$1$};
+			\draw[thick,smooth,samples=50,domain=-2.4:1.05] plot(\x,{4^(\x)}) node[above]{$y=b^x$};
+			\draw[thick,smooth,samples=50,domain=-2.4:2.05] plot(\x,{2^(\x)}) node[right]{$y=c^x$};
+			\draw[thick,smooth,samples=50,domain=-1.6:2.5] plot(\x,{2.4^(-\x)}) node[above]{$y=a^x$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Đồ thị $y=a^x$ đi xuống nên $0<a<1$; đồ thị $y=b^x$, $y=c^x$ đi lên nên $b>1$, $c>1$.\\
+		Với $x>0$, đồ thị $y=b^x$ nằm phía trên đồ thị $y=c^x$ nên $b^x>c^x$, suy ra $b>c$. Vậy $a<1<c<b$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho $a,b,c$ là các số thực dương khác $1$. Hình vẽ bên là đồ thị của hàm số $y=\log_x$, $y=\log_b x$, $y=\log_c x$. Khẳng định nào sau đây đúng?
+		\choice
+		{$a<b<c$}
+		{\True $b<c<a$}
+		{$b<a<c$}
+		{$c<a<b$}
+	}{
+		\begin{tikzpicture}[scale=0.55,font=\footnotesize]
+			\draw[->] (-0.6,0)--(6.2,0) node[below]{$x$};
+			\draw[->] (0,-3.2)--(0,3.2) node[left]{$y$};
+			\node[below left] at (0,0){$O$}; \node[below right] at (1,0){$1$};
+			\draw[thick,smooth,samples=80,domain=0.15:6] plot(\x,{ln(\x)/ln(2)}) node[right]{$y=\log_c x$};
+			\draw[thick,smooth,samples=80,domain=0.07:6] plot(\x,{ln(\x)/ln(4)}) node[right]{$y=\log_a x$};
+			\draw[thick,smooth,samples=80,domain=0.13:6] plot(\x,{-ln(\x)/ln(3)}) node[right]{$y=\log_b x$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		(Trong đề, ``$y=\log_x$'' được hiểu là $y=\log_a x$.)\\
+		Đồ thị $y=\log_b x$ đi xuống nên $0<b<1$; hai đồ thị còn lại đi lên nên $a>1$, $c>1$.\\
+		Với $x>1$: $\log_c x>\log_a x>0\Leftrightarrow\dfrac{1}{\log_x c}>\dfrac{1}{\log_x a}\Leftrightarrow\log_x c<\log_x a\Leftrightarrow c<a$.\\
+		Vậy $b<c<a$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho ba hàm số $y=a^x$, $y=b^x$, $y=\log_c x$ lần lượt có đồ thị $(C_1)$, $(C_2)$, $(C_3)$ như hình bên. Mệnh đề nào sau đây đúng?
+		\choice
+		{\True $a>b>c$}
+		{$b>a>c$}
+		{$c>b>a$}
+		{$c>a>b$}
+	}{
+		\begin{tikzpicture}[scale=0.6,font=\footnotesize]
+			\draw[->] (-1.6,0)--(3.2,0) node[below]{$x$};
+			\draw[->] (0,-1.4)--(0,4.3) node[left]{$y$};
+			\node[below left] at (0,0){$O$}; \node[below] at (1,0){$1$}; \node[left] at (0,1){$1$};
+			\draw[thick,smooth,samples=50,domain=-1.6:1.25] plot(\x,{3^(\x)}) node[above]{$C_1$};
+			\draw[thick,smooth,samples=50,domain=-1.6:2.3] plot(\x,{1.8^(\x)}) node[above right]{$C_2$};
+			\draw[thick,smooth,samples=60,domain=0.08:2.6] plot(\x,{-ln(\x)/ln(2)}) node[below right]{$C_3$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		$(C_1)$, $(C_2)$ đi lên nên $a>1$, $b>1$; với $x>0$, $(C_1)$ nằm trên $(C_2)$ nên $a>b$.\\
+		$(C_3)$ đi xuống nên $0<c<1$. Vậy $a>b>c$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho hàm số $y=\log_a x$ và $y=\log_b x$ có đồ thị lần lượt là $(C)$ và $(C')$ (như hình vẽ bên). Đường thẳng $x=9$ cắt trục hoành và các đồ thị $(C)$ và $(C')$ lần lượt tại $M$, $N$ và $P$. Biết rằng $MN=NP$, hãy xác định biểu thức liên hệ giữa $a$ và $b$
+		\choice
+		{\True $a=b^2$}
+		{$a=9b$}
+		{$a=3b$}
+		{$a=b+3$}
+	}{
+		\begin{tikzpicture}[xscale=0.45,yscale=0.9,font=\footnotesize]
+			\draw[->] (-0.8,0)--(11,0) node[below]{$x$};
+			\draw[->] (0,-1.4)--(0,2.6) node[left]{$y$};
+			\node[below left] at (0,0){$O$};
+			\draw[thick,smooth,samples=80,domain=0.25:10.5] plot(\x,{ln(\x)/ln(3)}) node[above]{$y=\log_b x$};
+			\draw[thick,smooth,samples=80,domain=0.12:10.5] plot(\x,{ln(\x)/ln(9)}) node[right]{$y=\log_a x$};
+			\draw (9,0)--(9,2);
+			\foreach \yy in {0,1,2} \node[circle,fill,inner sep=1pt] at (9,\yy) {};
+			\node[below] at (9,0){$9$}; \node[above left] at (9,0){$M$}; \node[above left] at (9,1){$N$}; \node[above left] at (9,2){$P$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Ta có $M(9;0)$, $N(9;\log_a 9)$, $P(9;\log_b 9)$ với $0<\log_a 9<\log_b 9$ (theo hình).\\
+		$MN=NP\Leftrightarrow\log_a 9=\log_b 9-\log_a 9\Leftrightarrow\log_b 9=2\log_a 9\Leftrightarrow\dfrac{1}{\log_9 b}=\dfrac{2}{\log_9 a}\Leftrightarrow\log_9 a=2\log_9 b\Leftrightarrow a=b^2$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Trong hình vẽ bên các đường cong $(C_1)\colon y=a^x$, $(C_2)\colon y=b^x$, $(C_3)\colon y=c^x$ và đường thẳng $y=4$ cắt các đường cong $(C_1)$, $(C_2)$, $(C_3)$ lần lượt tại các điểm $A$, $B$, $C$, $D$ sao cho $HA=AB=BC$. Khẳng định nào sau đây là đúng?
+		\choice
+		{$ac^2=b^3$}
+		{$a+3c=4b$}
+		{\True $ac^3=b^4$}
+		{$a+2c=3b$}
+	}{
+		\begin{tikzpicture}[scale=0.62,font=\footnotesize]
+			\draw[->] (-0.8,0)--(4.4,0) node[below]{$x$};
+			\draw[->] (0,-0.3)--(0,6.2) node[left]{$y$};
+			\node[below left] at (0,0){$0$}; \node[left] at (0,1){$1$}; \node[left] at (0,4){$4$};
+			\draw[thick,smooth,samples=50,domain=-0.8:1.28] plot(\x,{4^(\x)}) node[above]{$y=c^x$};
+			\draw[thick,smooth,samples=50,domain=-0.8:2.55] plot(\x,{2^(\x)}) node[above]{$y=b^x$};
+			\draw[thick,smooth,samples=50,domain=-0.8:4.1] plot(\x,{4^(\x/3)}) node[right]{$y=a^x$};
+			\draw[dashed] (0,4)--(4,4);
+			\draw[dashed] (1,4)--(1,0) (2,4)--(2,0) (3,4)--(3,0);
+			\node[above left] at (0,4){$H$}; \node[above right] at (1,4){$A$}; \node[above right] at (2,4){$B$}; \node[above right] at (3,4){$C$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Theo giả thiết, $y=4$ cắt $(C_1)$, $(C_2)$, $(C_3)$ lần lượt tại $A$, $B$, $C$ và $HA=AB=BC$. Đặt $HA=t>0$, khi đó $x_A=t$, $x_B=2t$, $x_C=3t$:
+		\[a^t=4,\quad b^{2t}=4,\quad c^{3t}=4\Rightarrow a^t=b^{2t}=c^{3t}\Rightarrow a=b^2=c^3.\]
+		Suy ra $ac^3=b^2\cdot b^2=b^4$.\\
+		\textbf{Ghi chú:} Lời dẫn của đề gốc nhắc tới điểm $D$ nhưng không dùng; đồng thời nhãn trên hình gốc (đường $y=c^x$ cắt $y=4$ gần trục tung nhất, $y=a^x$ xa nhất) không khớp với lời dẫn ``cắt $(C_1),(C_2),(C_3)$ lần lượt tại $A,B,C$''. Lời giải trên làm theo lời dẫn (đáp án C). Nếu làm theo nhãn trên hình thì $c=b^2=a^3$ và không có phương án nào đúng. Hình vẽ lại giữ nguyên nhãn như đề gốc.
+	}
+\end{ex}
+
+\begin{ex}
+	Đồ thị hàm số $y=f(x)$ đối xứng với đồ thị của hàm số $y=a^x$ $(a>0,a\neq 1)$ qua điểm $(1;1)$. Giá trị của biểu thức $f\left(2+\log_a\dfrac{1}{2018}\right)$ bằng
+	\choice
+	{\True $-2016$}
+	{$-2020$}
+	{$2016$}
+	{$2020$}
+	\loigiai{
+		Điểm $(x;y)$ thuộc đồ thị $y=f(x)$ khi và chỉ khi điểm đối xứng $(2-x;2-y)$ thuộc đồ thị $y=a^x$, tức là $2-y=a^{2-x}$. Do đó $f(x)=2-a^{2-x}$.\\
+		Suy ra $f\left(2+\log_a\dfrac{1}{2018}\right)=2-a^{-\log_a\frac{1}{2018}}=2-a^{\log_a 2018}=2-2018=-2016$.
+	}
+\end{ex}
+
+\cauds\par
+\noindent Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Cho hàm số $y=9^x$. Xét tính đúng sai của các khẳng định sau
+	\choiceTF
+	{Đồ thị hàm số đã cho đi qua điểm $(729;3)$}
+	{Hàm số đã cho nghịch biến trên $\mathbb{R}$}
+	{\True Hàm số liên tục trên $\mathbb{R}$}
+	{Hàm số đã cho có tập giá trị là $\mathbb{R}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Sai. $9^{729}\neq 3$ (đồ thị đi qua điểm $(3;729)$ chứ không phải $(729;3)$).
+			\itemch Sai. Cơ số $9>1$ nên hàm số đồng biến trên $\mathbb{R}$.
+			\itemch Đúng. Hàm số mũ liên tục trên $\mathbb{R}$.
+			\itemch Sai. Tập giá trị là $(0;+\infty)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hàm số $y=\left(\dfrac{8}{15}\right)^x$. Xét tính đúng sai của các khẳng định sau
+	\choiceTF
+	{Đồ thị hàm số đã cho luôn nằm bên trái trục tung}
+	{\True Hàm số đã cho liên tục trên $\mathbb{R}$}
+	{\True Hàm số đã cho nghịch biến trên $\mathbb{R}$}
+	{\True Hàm số đã cho có tập xác định là $\mathbb{R}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Sai. Đồ thị luôn nằm phía trên trục hoành (có cả phần bên phải trục tung).
+			\itemch Đúng. Hàm số mũ liên tục trên $\mathbb{R}$.
+			\itemch Đúng. Cơ số $0<\dfrac{8}{15}<1$.
+			\itemch Đúng. Hàm số mũ có tập xác định $\mathbb{R}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hàm số $y=\log_6 x$. Xét tính đúng sai của các khẳng định sau
+	\choiceTF
+	{\True Hàm số đã cho có tập xác định là $(0;+\infty)$}
+	{Đồ thị hàm số đã cho luôn nằm bên trên trục hoành}
+	{\True Hàm số liên tục trên khoảng $(2;+\infty)$}
+	{Trên khoảng $(0;+\infty)$ thì hàm số đã cho nghịch biến}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. Điều kiện $x>0$.
+			\itemch Sai. Với $0<x<1$ thì $\log_6 x<0$, đồ thị nằm dưới trục hoành.
+			\itemch Đúng. Hàm số liên tục trên $(0;+\infty)$ nên liên tục trên $(2;+\infty)$.
+			\itemch Sai. Cơ số $6>1$ nên hàm số đồng biến trên $(0;+\infty)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hàm số $y=\log_{\frac{3}{8}}x$. Xét tính đúng sai của các khẳng định sau
+	\choiceTF
+	{Trên khoảng $(9;+\infty)$ thì hàm số đã cho đồng biến}
+	{\True Đồ thị hàm số đã cho luôn nằm bên phải trục tung}
+	{Hàm số đã cho có tập xác định là $(-\infty;6)$}
+	{\True Hàm số liên tục trên khoảng $(6;+\infty)$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Sai. Cơ số $0<\dfrac{3}{8}<1$ nên hàm số nghịch biến trên $(0;+\infty)$.
+			\itemch Đúng. Tập xác định là $(0;+\infty)$.
+			\itemch Sai. Tập xác định là $(0;+\infty)$.
+			\itemch Đúng. Hàm số liên tục trên $(0;+\infty)\supset(6;+\infty)$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho đồ thị hàm số $y=a^x$ với $a>0$ có đồ thị như hình vẽ. Xét tính đúng sai của các khẳng định sau
+		\choiceTF
+		{Hàm số đã cho có tập giá trị là $\mathbb{R}$}
+		{Hàm số không liên tục trên $\mathbb{R}$}
+		{\True Đồ thị hàm số đã cho đi qua điểm $(-1;\dfrac{1}{4})$}
+		{Hàm số đã cho nghịch biến trên $\mathbb{R}$}
+	}{
+		\begin{tikzpicture}[scale=0.6,font=\footnotesize]
+			\draw[->] (-2.4,0)--(1.8,0) node[below]{$x$};
+			\draw[->] (0,-0.4)--(0,5) node[left]{$y$};
+			\node[below left] at (0,0){$O$}; \node[left] at (0,1){$1$};
+			\draw[dashed] (0,4) node[left]{$4$}--(1,4)--(1,0) node[below]{$1$};
+			\draw[blue,thick,smooth,samples=50,domain=-2.4:1.12] plot(\x,{4^(\x)});
+			\fill (1,4) circle(1.5pt);
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Đồ thị đi qua điểm $(1;4)$ nên $a=4$, tức là $y=4^x$.
+		\begin{itemchoice}
+			\itemch Sai. Tập giá trị là $(0;+\infty)$.
+			\itemch Sai. Hàm số mũ liên tục trên $\mathbb{R}$.
+			\itemch Đúng. $4^{-1}=\dfrac{1}{4}$.
+			\itemch Sai. $a=4>1$ nên hàm số đồng biến trên $\mathbb{R}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho đồ thị hàm số $y=f(x)=\log_a x$ với $a>0$, $a\neq 1$ có đồ thị như hình vẽ. Xét tính đúng sai của các khẳng định sau
+		\choiceTF
+		{\True Hàm số đã cho có tập xác định là $(0;+\infty)$}
+		{\True Trên khoảng $(8;+\infty)$ thì hàm số đã cho đồng biến}
+		{\True Đồ thị hàm số đã cho đi qua điểm $(\dfrac{1}{49};-2)$}
+		{$\lim\limits_{x\to 0^+}f(x)=0$}
+	}{
+		\begin{tikzpicture}[xscale=0.55,yscale=0.9,font=\footnotesize]
+			\draw[->] (-0.6,0)--(8.6,0) node[below]{$x$};
+			\draw[->] (0,-1.7)--(0,1.8) node[left]{$y$};
+			\node[below left] at (0,0){$O$}; \node[below right] at (1,0){$1$};
+			\draw[dashed] (0,1) node[left]{$1$}--(7,1)--(7,0) node[below]{$7$};
+			\draw[blue,thick,smooth,samples=100,domain=0.04:8.2] plot(\x,{ln(\x)/ln(7)});
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Đồ thị đi qua điểm $(7;1)$ nên $\log_a 7=1\Leftrightarrow a=7$, tức là $f(x)=\log_7 x$.
+		\begin{itemchoice}
+			\itemch Đúng. Điều kiện $x>0$.
+			\itemch Đúng. $a=7>1$ nên hàm số đồng biến trên $(0;+\infty)\supset(8;+\infty)$.
+			\itemch Đúng. $\log_7\dfrac{1}{49}=-2$.
+			\itemch Sai. $\lim\limits_{x\to 0^+}\log_7 x=-\infty$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln\par
+
+\begin{ex}
+	Cho hai đồ thị $(C_1)\colon y=2^x$ và $(C_2)\colon y=3^{-x}$. Gọi $M$, $N$ lần lượt là hai điểm thuộc $(C_1)$ và $(C_2)$. Biết $M$ và $N$ đối xứng nhau qua $I\left(0;\frac{5}{2}\right)$. Tính độ dài đoạn $MN$ (kết quả làm tròn đến hàng phần trăm).
+	\shortans{2,24}
+	\loigiai{
+		Gọi $M\left(m;2^m\right)\in(C_1)$. Vì $N$ đối xứng với $M$ qua $I\left(0;\frac{5}{2}\right)$ nên $N\left(-m;5-2^m\right)$.\\
+		$N\in(C_2)\Leftrightarrow 5-2^m=3^{m}\Leftrightarrow 2^m+3^m=5$.\\
+		Hàm số $g(m)=2^m+3^m$ đồng biến trên $\mathbb{R}$ và $g(1)=5$ nên $m=1$. Suy ra $M(1;2)$, $N(-1;3)$.\\
+		Vậy $MN=\sqrt{(-2)^2+1^2}=\sqrt{5}\approx 2{,}24$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cô Yên gửi $10$ triệu đồng vào ngân hàng theo hình thức lãi kép có kì hạn là $12$ tháng với lãi suất $6\%/$năm. Giả sử qua các năm thì lãi suất không thay đồi và cô Yên không gửi thêm tiền vào mỗi năm. Để biết sau $y$ (năm) thì tổng số tiền cả vốn và lãi có được là $x$ (đồng), cô Yên sử dụng công thức $y=\log_{1{,}06}\left(\frac{x}{10}\right)$. Hỏi sau ít nhất bao nhiêu năm thì cô Yên có thể rút ra dược số tiền $15$ triệu đồng từ tài khoản tiết kiệm đó (làm tròn kết quả đến hàng đơn vị)?
+	\shortans{7}
+	\loigiai{
+		(Trong công thức, $x$ được hiểu theo đơn vị triệu đồng để khớp với số tiền gửi $10$ triệu đồng.)\\
+		Với $x=15$: $y=\log_{1{,}06}\dfrac{15}{10}=\log_{1{,}06}1{,}5\approx 6{,}96$.\\
+		Vì kì hạn $12$ tháng nên số năm phải là số nguyên. Vậy sau ít nhất $7$ năm cô Yên rút được $15$ triệu đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	Số lượng của một loại vi khuẩn X trong phòng thí nghiệm được tính theo công thức $x(t)=x(0)\cdot 2^t$, trong đó $x(0)$ là số lượng vi khuẩn X ban đầu, $x(t)$ là số lượng vi khuẩn X sau $t$ (phút). Biết sau $2$ phút thì số lượng vi khuẩn X là $625$ nghìn con. Hỏi sau bao nhiêu phút, kể từ lúc bắt đầu, số lượng vi khuẩn X là $10$ triệu con?
+	\shortans{6}
+	\loigiai{
+		$x(2)=x(0)\cdot 2^2=625\,000\Rightarrow x(0)=156\,250$.\\
+		$x(t)=10\,000\,000\Leftrightarrow 156\,250\cdot 2^t=10\,000\,000\Leftrightarrow 2^t=64\Leftrightarrow t=6$ (phút).
+	}
+\end{ex}
+
+\begin{ex}
+	Các nhà tâm lí học sử dụng mô hình hàm số mũ để mô phỏng quá trình học tập của một học sinh như sau: $f(t)=c\left(1-\mathrm{e}^{-k}\right)$, trong đó $c$ là tổng số đơn vị kiến thức học sinh phải học, $k$ (kiến thức/ngày) là tốc độ tiếp thu của học sinh, $t$ (ngày) là thời gian học và $f(t)$ là số đơn vị kiến thức học sinh đã học được.
+	\begin{flushright}
+		\textit{(Nguồn: R.I. Charles et al., Algebra 2, Pearson).}
+	\end{flushright}
+	Giả sử một em học sinh phải tiếp thu $25$ đơn vị kiến thức mới. Biết rằng tốc độ tiếp thu của em học sinh là $k=0{,}2$. Hỏi em học sinh sẽ học được (khoảng) bao nhiêu đơn vị kiến thức mới sau $2$ ngày? Sau $8$ ngày (Làm tròn kết quả đến hàng đơn vị)?
+	\shortans{20}
+	\loigiai{
+		\textbf{Ghi chú:} Công thức trong đề gốc thiếu biến $t$; theo nguồn (Algebra 2) mô hình đúng là $f(t)=c\left(1-\mathrm{e}^{-kt}\right)$. Lời giải dùng công thức này.\\
+		Với $c=25$, $k=0{,}2$:
+		\begin{itemize}
+			\item Sau $2$ ngày: $f(2)=25\left(1-\mathrm{e}^{-0{,}4}\right)\approx 8{,}24\approx 8$ (đơn vị kiến thức).
+			\item Sau $8$ ngày: $f(8)=25\left(1-\mathrm{e}^{-1{,}6}\right)\approx 19{,}95\approx 20$ (đơn vị kiến thức).
+		\end{itemize}
+		Đáp số: sau $2$ ngày khoảng $8$ đơn vị, sau $8$ ngày khoảng $20$ đơn vị. (Câu trả lời ngắn chỉ ghi được một số; ô đáp án ghi kết quả sau $8$ ngày.)
+	}
+\end{ex}
+
+\begin{ex}
+	Sau khi bệnh nhân uống một liều thuốc, lượng thuốc còn lại trong cơ thể giảm dần và được tính theo công thức $D(t)=D_0\cdot a^t$ (mg), trong đó $D_0$ và $a$ là các hằng số dương, $t$ là thời gian tính bằng giờ kể từ thời điểm uống thuốc. Biết rằng bệnh nhân đã uống $100$ mg thuốc và sau $1$ giờ thì lượng thuốc trong cơ thể còn $80$ mg. Hỏi sau $5$ giờ, lượng thuốc đã giảm đi bao nhiêu phần trăm so với lượng thuốc ban đầu (kết quả làm tròn đến hàng phần chục)?
+	\shortans{67,2}
+	\loigiai{
+		$D_0=100$; $D(1)=100a=80\Rightarrow a=0{,}8$. Sau $5$ giờ: $D(5)=100\cdot 0{,}8^5=32{,}768$ (mg).\\
+		Lượng thuốc đã giảm: $\dfrac{100-32{,}768}{100}\cdot 100\%=67{,}232\%\approx 67{,}2\%$.
+	}
+\end{ex}
+
+%=====================================================================
+\section{Phương trình, bất phương trình mũ và logarit}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Công thức nghiệm của phương trình mũ}
+\begin{itemize}
+	\item Dạng \fbox{$a^x=b$} (1), với $a>0$ và $a\neq 1$.
+	\item Về mặt đồ thị, nghiệm của (1) là hoành độ giao điểm của đồ thị $y=a^x$ với đường thẳng $y=b$ (nằm ngang).
+\end{itemize}
+\immini{
+	Từ hình vẽ, ta có các kết quả sau:
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item $b>0$ (1) có nghiệm duy nhất $x=\log_a b$.
+		\item $b\leq 0$ (1) vô nghiệm.
+	\end{enumerate}
+}{
+	\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round]
+		\draw[->] (-2.2,0)--(2.4,0) node[below]{$x$};
+		\draw[->] (0,-1.4)--(0,3.4) node[left]{$y$};
+		\node[below left] at (0,0){$O$};
+		\draw[red!70!black,thick] (-2,2)--(2.2,2) node[below]{$y=b$};
+		\draw[red!70!black,dashed] (-2,-0.9)--(2.2,-0.9) node[below]{$y=b$};
+		\draw[blue,thick,smooth,samples=50,domain=-2:1.7] plot(\x,{2^(\x)});
+		\node[blue] at (-1.3,1){$y=a^x$};
+		\draw[dashed] (1,2)--(1,0) node[below]{$\log_a b$};
+		\node[above left] at (0,2){$b$}; \node[above left] at (0,1){$1$};
+		\fill (1,2) circle(1.5pt);
+	\end{tikzpicture}
+}
+
+\begin{tc}
+	\textbf{GHI NHỚ}\\
+	Với $a>0$ và $a\neq 1$, $b>0$, ta có các công thức sau đây:\\[4pt]
+	\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+		\circled{1} $a^{f(x)}=b\Leftrightarrow f(x)=\log_a b$ & \circled{2} $a^{f(x)}=a^{g(x)}\Leftrightarrow f(x)=g(x)$
+	\end{tabular}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Giải các phương trình sau: a) $3^x=5$;\quad b) $2^x=-4$;\quad c) $\left(\dfrac{1}{2}\right)^x=0$.
+	\loigiai{
+		\immini{
+			a) $b=5>0$ nên phương trình có nghiệm duy nhất $x=\log_3 5$.\\
+			b) $b=-4\leq 0$ nên phương trình vô nghiệm (vì $2^x>0$ với mọi $x$; đường thẳng $y=-4$ không cắt đồ thị $y=2^x$, xem hình bên).\\
+			c) $b=0\leq 0$ nên phương trình vô nghiệm (vì $\left(\frac{1}{2}\right)^x>0$ với mọi $x$).
+		}{
+			\begin{tikzpicture}[scale=0.55,font=\footnotesize]
+				\draw[->] (-3,0)--(3,0) node[below]{$x$};
+				\draw[->] (0,-4.6)--(0,3.6) node[left]{$y$};
+				\node[below left] at (0,0){$O$};
+				\draw[blue,thick,smooth,domain=-3:1.7] plot(\x,{2^(\x)}) node[right]{$y=2^x$};
+				\draw[red,thick] (-3,-4)--(3,-4) node[above left]{$y=-4$};
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{dang}{Giải các phương trình mũ và logarit đơn giản}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par
+	\begin{itemize}
+		\item Phương trình mũ: đưa về dạng $a^{f(x)}=b$ hoặc $a^{f(x)}=a^{g(x)}$ (cùng cơ số), rồi áp dụng các công thức ở phần Ghi nhớ.
+		\item Phương trình lôgarit: đặt điều kiện xác định, đưa về dạng $\log_a f(x)=b$ hoặc $\log_a f(x)=\log_a g(x)$, giải rồi đối chiếu điều kiện.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Giải các phương trình mũ sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $2^x=3$; & b) $2^{x-1}=32$; & c) $5^{x^2-5x-6}=1$;\\[10pt]
+			d) $4^{2x+5}=2^{2-x}$; & e) $3^{x-4}=\left(\dfrac{1}{9}\right)^{3x-1}$; & f) $(0{,}4)^{8-2x^2}=(6{,}25)^{3x}$;\\[10pt]
+			g) $\left(\dfrac{1}{25}\right)^{x-1}=125^{2x}$; & h) $2^x\cdot 3^{x-1}\cdot 5^{x-2}=12$; & i) $2^x\cdot 15^{x+1}=3^{x+3}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $2^x=3\Leftrightarrow x=\log_2 3$.\\
+		b) $2^{x-1}=2^5\Leftrightarrow x-1=5\Leftrightarrow x=6$.\\
+		c) $5^{x^2-5x-6}=5^0\Leftrightarrow x^2-5x-6=0\Leftrightarrow x=-1$ hoặc $x=6$.\\
+		d) $2^{2(2x+5)}=2^{2-x}\Leftrightarrow 4x+10=2-x\Leftrightarrow x=-\dfrac{8}{5}$.\\
+		e) $3^{x-4}=3^{-2(3x-1)}\Leftrightarrow x-4=-6x+2\Leftrightarrow x=\dfrac{6}{7}$.\\
+		f) Ta có $0{,}4=\dfrac{2}{5}$ và $6{,}25=\left(\dfrac{5}{2}\right)^2=\left(\dfrac{2}{5}\right)^{-2}$. Phương trình trở thành
+		\[\left(\dfrac{2}{5}\right)^{8-2x^2}=\left(\dfrac{2}{5}\right)^{-6x}\Leftrightarrow 8-2x^2=-6x\Leftrightarrow x^2-3x-4=0\Leftrightarrow x=-1\text{ hoặc } x=4.\]
+		g) $5^{-2(x-1)}=5^{3\cdot 2x}\Leftrightarrow-2x+2=6x\Leftrightarrow x=\dfrac{1}{4}$.\\
+		h) $2^x\cdot\dfrac{3^x}{3}\cdot\dfrac{5^x}{25}=12\Leftrightarrow 30^x=900\Leftrightarrow x=2$.\\
+		i) $2^x\cdot 3^{x+1}\cdot 5^{x+1}=3^{x+3}\Leftrightarrow 2^x\cdot 5^{x+1}=3^2\Leftrightarrow 5\cdot 10^x=9\Leftrightarrow x=\log\dfrac{9}{5}$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Công thức nghiệm của phương trình lôgarit}
+\begin{itemize}
+	\item Dạng \fbox{$\log_a x=b$} (2), với $a>0$ và $a\neq 1$.
+	\item Về mặt đồ thị, nghiệm của (2) là hoành độ giao điểm của đồ thị $y=\log_a x$ với đường thẳng $y=b$ (nằm ngang).
+\end{itemize}
+\immini{
+	Từ hình vẽ, ta có các kết quả sau:
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Với mọi $b$, (2) luôn có nghiệm duy nhất.
+		\item $\log_a x=b\Leftrightarrow x=a^b$.
+	\end{enumerate}
+}{
+	\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round]
+		\draw[->] (-0.6,0)--(3.6,0) node[below]{$x$};
+		\draw[->] (0,-2.2)--(0,1.9) node[left]{$y$};
+		\node[below left] at (0,0){$O$};
+		\draw[dashed] (0,1) node[left]{$1$}--(2,1)--(2,0) node[below]{$a$};
+		\node[below] at (1,0){$1$};
+		\draw[red!70!black,thick] (-0.5,-0.8)--(3.5,-0.8) node[below]{$y=b$};
+		\draw[violet,thick,smooth,samples=80,domain=0.2:3.4] plot(\x,{ln(\x)/ln(2)});
+		\fill (0.574,-0.8) circle(1.5pt) (2,1) circle(1.2pt);
+	\end{tikzpicture}
+}
+
+\begin{tc}
+	\textbf{GHI NHỚ}\\
+	Với $a>0$ và $a\neq 1$, $b$ bất kì, ta có các công thức sau đây:
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item $\log_a x=b\Leftrightarrow x=a^b$.
+		\item $\log_a f(x)=\log_a g(x)\Leftrightarrow\begin{cases}f(x)>0\ (\text{ hoặc } g(x)>0)\\ f(x)=g(x)\end{cases}$.
+	\end{enumerate}
+\end{tc}
+
+\begin{vd}
+	Giải các phương trình lôgarit sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\log\left(x-1\right)=2$ & b) $\log_2\left(x^2-19x+2\right)=9$\\[4pt]
+			c) $\log_{0{,}25}(x^2+3x)=-1$ & d) $\log_2\left(x^2-4x+3\right)=\log_2(4x-4)$\\[4pt]
+			e) $2\log_2 x=\log_2(2-x)$ & f) $\ln x+\ln(3x-2)=0$\\[4pt]
+			g) $\ln(x+1)+\ln(x+3)=\ln(x+7)$ & h) $\log_2 x+\log_2(x+2)=3$\\[4pt]
+			i) $\log_3(2x+1)-\log_3(x-1)=1$. & j) $\log_2\left(x^2-3\right)-\log_2(6x-10)+1=0$\\[4pt]
+			k) $2\log_4 x+\log_2\left(x-3\right)=2$ & l) $\log_3(x^2+4x)+\log_{\frac{1}{3}}(2x+3)=0$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\log(x-1)=2\Leftrightarrow x-1=10^2\Leftrightarrow x=101$.\\
+		b) $\log_2\left(x^2-19x+2\right)=9\Leftrightarrow x^2-19x+2=512\Leftrightarrow x^2-19x-510=0\Leftrightarrow x=34$ hoặc $x=-15$.\\
+		c) $\log_{0{,}25}(x^2+3x)=-1\Leftrightarrow x^2+3x=(0{,}25)^{-1}=4\Leftrightarrow x=1$ hoặc $x=-4$.\\
+		d) Điều kiện: $4x-4>0\Leftrightarrow x>1$. Phương trình $\Leftrightarrow x^2-4x+3=4x-4\Leftrightarrow x^2-8x+7=0\Leftrightarrow x=1$ (loại) hoặc $x=7$ (nhận). Vậy $x=7$.\\
+		e) Điều kiện: $0<x<2$. Phương trình $\Leftrightarrow\log_2 x^2=\log_2(2-x)\Leftrightarrow x^2+x-2=0\Leftrightarrow x=1$ (nhận) hoặc $x=-2$ (loại). Vậy $x=1$.\\
+		f) Điều kiện: $x>\dfrac{2}{3}$. Phương trình $\Leftrightarrow\ln\left[x(3x-2)\right]=0\Leftrightarrow 3x^2-2x-1=0\Leftrightarrow x=1$ (nhận) hoặc $x=-\dfrac{1}{3}$ (loại). Vậy $x=1$.\\
+		g) Điều kiện: $x>-1$. Phương trình $\Leftrightarrow(x+1)(x+3)=x+7\Leftrightarrow x^2+3x-4=0\Leftrightarrow x=1$ (nhận) hoặc $x=-4$ (loại). Vậy $x=1$.\\
+		h) Điều kiện: $x>0$. Phương trình $\Leftrightarrow x(x+2)=2^3\Leftrightarrow x^2+2x-8=0\Leftrightarrow x=2$ (nhận) hoặc $x=-4$ (loại). Vậy $x=2$.\\
+		i) Điều kiện: $x>1$. Phương trình $\Leftrightarrow\log_3\dfrac{2x+1}{x-1}=1\Leftrightarrow 2x+1=3(x-1)\Leftrightarrow x=4$ (nhận).\\
+		j) Điều kiện: $\heva{&x^2-3>0\\&6x-10>0}\Leftrightarrow x>\sqrt{3}$. Phương trình $\Leftrightarrow\log_2\dfrac{2\left(x^2-3\right)}{6x-10}=0\Leftrightarrow 2x^2-6=6x-10\Leftrightarrow x^2-3x+2=0\Leftrightarrow x=1$ (loại) hoặc $x=2$ (nhận). Vậy $x=2$.\\
+		k) Điều kiện: $x>3$. Phương trình $\Leftrightarrow\log_2 x+\log_2(x-3)=2\Leftrightarrow x(x-3)=4\Leftrightarrow x=4$ (nhận) hoặc $x=-1$ (loại). Vậy $x=4$.\\
+		l) Phương trình $\Leftrightarrow\log_3(x^2+4x)=\log_3(2x+3)\Leftrightarrow\heva{&2x+3>0\\&x^2+4x=2x+3}\Leftrightarrow\heva{&x>-\frac{3}{2}\\&x=1\text{ hoặc }x=-3}\Leftrightarrow x=1$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Công thức nghiệm của bất phương trình mũ}
+Minh họa dạng \fbox{$a^x>b$}, với $a>0$ và $a\neq 1$.
+\begin{center}
+	\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round]
+		\draw[->] (-2.4,0)--(2.4,0) node[below]{$x$};
+		\draw[->] (0,-0.4)--(0,3.4) node[left]{$y$};
+		\node[below left] at (0,0){$O$};
+		\draw[red!70!black,thick] (-2.3,2)--(2.3,2); \node[red!70!black] at (1.8,1.6){$y=b$};
+		\draw[blue,dashed,smooth,samples=40,domain=-2.3:1] plot(\x,{2^(\x)});
+		\draw[blue,thick,smooth,samples=40,domain=1:1.7] plot(\x,{2^(\x)}) node[right]{$y=a^x$};
+		\draw[dashed] (1,2)--(1,0) node[below]{$\log_a b$};
+		\node[above left] at (0,2){$b$};
+		\fill (1,2) circle(1.5pt);
+	\end{tikzpicture}
+	\hspace{1cm}
+	\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round]
+		\draw[->] (-2.4,0)--(2.4,0) node[below]{$x$};
+		\draw[->] (0,-0.4)--(0,3.4) node[left]{$y$};
+		\node[below right] at (0,0){$O$};
+		\draw[red!70!black,thick] (-2.3,2)--(2.3,2) node[above left]{$y=b$};
+		\draw[blue,thick,smooth,samples=40,domain=-1.7:-1] plot(\x,{2^(-\x)});
+		\draw[blue,dashed,smooth,samples=40,domain=-1:2.3] plot(\x,{2^(-\x)});
+		\node[blue] at (1.8,1){$y=a^x$};
+		\draw[dashed] (-1,2)--(-1,0) node[below]{$\log_a b$};
+		\node[above right] at (0,2){$b$};
+		\fill (-1,2) circle(1.5pt);
+	\end{tikzpicture}
+\end{center}
+\begin{itemize}
+	\item Nếu $b\leq 0$ thì tập nghiệm của bất phương trình là $\mathbb{R}$.
+	\item Nếu $b>0$, ta có hai trường hợp:
+\end{itemize}
+\begin{tc}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Với $a>1$ thì $a^x>b\Leftrightarrow x>\log_a b$ (Hình bên trái).
+		\item Với $0<a<1$ thì $a^x>b\Leftrightarrow x<\log_a b$ (Hình bên phải).
+	\end{enumerate}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Giải các bất phương trình sau:
+	\begin{center}
+		\begin{tabular}{p{0.21\linewidth}p{0.21\linewidth}p{0.21\linewidth}p{0.21\linewidth}}
+			a) $2^x>-3$; & b) $(0{,}5)^x\leq-1$; & c) $3^x>9$; & d) $\left(\dfrac{1}{3}\right)^x>9$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $b=-3\leq 0$ và $2^x>0>-3$ với mọi $x$ nên tập nghiệm là $S=\mathbb{R}$.\\
+		b) Vì $(0{,}5)^x>0>-1$ với mọi $x$ nên bất phương trình vô nghiệm, $S=\varnothing$ (trường hợp $a^x\leq b$ với $b\leq 0$ suy luận tương tự).\\
+		c) $b=9>0$, cơ số $3>1$: $3^x>9\Leftrightarrow x>\log_3 9=2$. Vậy $S=(2;+\infty)$.\\
+		d) $b=9>0$, cơ số $0<\dfrac{1}{3}<1$: $\left(\dfrac{1}{3}\right)^x>9\Leftrightarrow x<\log_{\frac{1}{3}}9=-2$. Vậy $S=(-\infty;-2)$.
+	}
+\end{vd}
+
+\begin{dang}{Giải các bất phương trình mũ và lôgarit đơn giản}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par
+	\begin{itemize}
+		\item Đưa hai vế về cùng cơ số $a$ rồi so sánh số mũ (hoặc biểu thức trong lôgarit): cơ số $a>1$ thì giữ nguyên chiều; cơ số $0<a<1$ thì đổi chiều.
+		\item Với bất phương trình lôgarit, phải đặt điều kiện xác định và kết hợp điều kiện ở bước cuối.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Giải các bất phương trình mũ sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $3^{x-1}>1$; & b) $\left(\dfrac{1}{2}\right)^x\geq 2$;\\[10pt]
+			c) $\left(\dfrac{1}{2}\right)^{x^2-4x}<8$ & d) $(0{,}125)^{x^2}>\left(\dfrac{1}{8}\right)^{5x-6}$\\[10pt]
+			e) $\left(\dfrac{3}{4}\right)^{x-12}\geq\left(\dfrac{4}{3}\right)^x$ & f) $4^x>2^{x+8}$;\\[10pt]
+			g) $3^{2x+1}>\left(\dfrac{1}{3}\right)^{-3x^2}$; & h) $\left(\dfrac{1}{2}\right)^{9x^2-17x+11}\geq\left(\dfrac{1}{2}\right)^{7-5x}$;
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $3^{x-1}>3^0\Leftrightarrow x-1>0\Leftrightarrow x>1$. Vậy $S=(1;+\infty)$.\\
+		b) $\left(\dfrac{1}{2}\right)^x\geq\left(\dfrac{1}{2}\right)^{-1}\Leftrightarrow x\leq-1$ (cơ số nhỏ hơn $1$). Vậy $S=(-\infty;-1]$.\\
+		c) $\left(\dfrac{1}{2}\right)^{x^2-4x}<\left(\dfrac{1}{2}\right)^{-3}\Leftrightarrow x^2-4x>-3\Leftrightarrow x^2-4x+3>0\Leftrightarrow x<1$ hoặc $x>3$. Vậy $S=(-\infty;1)\cup(3;+\infty)$.\\
+		d) Vì $0{,}125=\dfrac{1}{8}<1$ nên bất phương trình $\Leftrightarrow x^2<5x-6\Leftrightarrow x^2-5x+6<0\Leftrightarrow 2<x<3$. Vậy $S=(2;3)$.\\
+		e) $\left(\dfrac{3}{4}\right)^{x-12}\geq\left(\dfrac{3}{4}\right)^{-x}\Leftrightarrow x-12\leq-x\Leftrightarrow x\leq 6$. Vậy $S=(-\infty;6]$.\\
+		f) $2^{2x}>2^{x+8}\Leftrightarrow 2x>x+8\Leftrightarrow x>8$. Vậy $S=(8;+\infty)$.\\
+		g) $3^{2x+1}>3^{3x^2}\Leftrightarrow 3x^2-2x-1<0\Leftrightarrow-\dfrac{1}{3}<x<1$. Vậy $S=\left(-\dfrac{1}{3};1\right)$.\\
+		h) $\Leftrightarrow 9x^2-17x+11\leq 7-5x\Leftrightarrow 9x^2-12x+4\leq 0\Leftrightarrow(3x-2)^2\leq 0\Leftrightarrow x=\dfrac{2}{3}$. Vậy $S=\left\{\dfrac{2}{3}\right\}$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Công thức nghiệm của bất phương trình lôgarit}
+Minh họa dạng \fbox{$\log_a x>b$}, với $a>0$ và $a\neq 1$.
+\begin{center}
+	\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round]
+		\draw[->] (-0.6,0)--(4,0) node[below]{$x$};
+		\draw[->] (0,-2.4)--(0,2.2) node[left]{$y$};
+		\node[below left] at (0,0){$O$};
+		\draw[red!70!black,thick] (-0.4,1)--(3.8,1); \node[red!70!black] at (3.3,0.6){$y=b$};
+		\draw[dashed,smooth,samples=60,domain=0.2:2] plot(\x,{ln(\x)/ln(2)});
+		\draw[thick,smooth,samples=60,domain=2:3.6] plot(\x,{ln(\x)/ln(2)}) node[above]{$y=\log_a x$};
+		\draw[dashed] (0,1)--(2,1)--(2,0) node[below]{$a^b$};
+		\node[above left] at (0,1){$b$};
+		\fill (2,1) circle(1.5pt);
+	\end{tikzpicture}
+	\hspace{1cm}
+	\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round]
+		\draw[->] (-0.6,0)--(4,0) node[below]{$x$};
+		\draw[->] (0,-2.4)--(0,2.2) node[left]{$y$};
+		\node[below left] at (0,0){$O$};
+		\draw[red!70!black,thick] (-0.4,1)--(3.8,1); \node[red!70!black] at (3.3,1.4){$y=b$};
+		\draw[thick,smooth,samples=60,domain=0.2:0.5] plot(\x,{-ln(\x)/ln(2)});
+		\draw[dashed,smooth,samples=60,domain=0.5:3.6] plot(\x,{-ln(\x)/ln(2)}) node[below]{$y=\log_a x$};
+		\draw[dashed] (0.5,1)--(0.5,0) node[below]{$a^b$};
+		\node[above left] at (0,1){$b$};
+		\fill (0.5,1) circle(1.5pt);
+	\end{tikzpicture}
+\end{center}
+\begin{itemize}
+	\item Điều kiện xác định là $x>0$.
+	\item Ta có hai trường hợp:
+\end{itemize}
+\begin{tc}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Với $a>1$ thì $\log_a x>b\Leftrightarrow x>a^b$ (Hình bên trái).
+		\item Với $0<a<1$ thì $\log_a x>b\Leftrightarrow 0<x<a^b$ (Hình bên phải).
+	\end{enumerate}
+\end{tc}
+\begin{luuy}
+	\textit{Các trường hợp $a^x\geq b$, $a^x<b$, $a^x\leq b$, $\log_a x\geq b$, $\log_a x<b$, $\log_a x\leq b$\ldots ta suy luận tương tự.}
+	\begin{itemize}
+		\item \textit{Cơ số $a>1$: Ta so sánh ``cùng chiều'';}
+		\item \textit{Cơ số $0<a<1$: Ta so sánh ``nghịch chiều''.}
+	\end{itemize}
+\end{luuy}
+\begin{chuy}
+	\textit{Khi giải phương trình hoặc bất phương trình logarit, ta cần chú ý đặt điều kiện để các biểu thức logarit có nghĩa trước khi biến đổi (nếu không chắc phép biến đổi đó là phép biến đổi tương đương)}
+\end{chuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Giải các bất phương trình sau: a) $\log_2 x>3$;\quad b) $\log_{\frac{1}{2}}x>3$;\quad c) $\log_{\frac{1}{2}}x\leq-2$.
+	\loigiai{
+		Điều kiện: $x>0$.\\
+		a) Cơ số $2>1$ (so sánh cùng chiều): $\log_2 x>3\Leftrightarrow x>2^3=8$. Vậy $S=(8;+\infty)$.\\
+		b) Cơ số $0<\dfrac{1}{2}<1$ (so sánh nghịch chiều): $\log_{\frac{1}{2}}x>3\Leftrightarrow 0<x<\left(\dfrac{1}{2}\right)^3=\dfrac{1}{8}$. Vậy $S=\left(0;\dfrac{1}{8}\right)$.\\
+		c) $\log_{\frac{1}{2}}x\leq-2\Leftrightarrow x\geq\left(\dfrac{1}{2}\right)^{-2}=4$. Vậy $S=[4;+\infty)$.
+	}
+\end{vd}
+
+\begin{vd}
+	Giải các bất phương trình lôgarit sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\log x\geq 1$ & b) $\log_2(3x-1)>3$\\[4pt]
+			c) $\log_{\frac{1}{2}}(x-3)\geq\log_{\frac{1}{2}}4$ & d) $\log_4(x+7)>\log_2(x+1)$\\[4pt]
+			e) $\log_2(x^2-x-2)\leq 2\log_2(3-x)$ & f) $2\log_2(x-1)>\log_2(5-x)+1$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\log x\geq 1\Leftrightarrow x\geq 10$. Vậy $S=[10;+\infty)$.\\
+		b) $\log_2(3x-1)>3\Leftrightarrow 3x-1>8\Leftrightarrow x>3$. Vậy $S=(3;+\infty)$.\\
+		c) $\log_{\frac{1}{2}}(x-3)\geq\log_{\frac{1}{2}}4\Leftrightarrow 0<x-3\leq 4\Leftrightarrow 3<x\leq 7$. Vậy $S=(3;7]$.\\
+		d) Điều kiện: $x>-1$. Bất phương trình $\Leftrightarrow\log_2\sqrt{x+7}>\log_2(x+1)\Leftrightarrow\sqrt{x+7}>x+1$.\\
+		Vì $x+1>0$ nên bình phương hai vế: $x+7>x^2+2x+1\Leftrightarrow x^2+x-6<0\Leftrightarrow-3<x<2$.\\
+		Kết hợp điều kiện: $S=(-1;2)$.\\
+		e) Điều kiện: $\heva{&x^2-x-2>0\\&3-x>0}\Leftrightarrow x<-1$ hoặc $2<x<3$.\\
+		Bất phương trình $\Leftrightarrow x^2-x-2\leq(3-x)^2\Leftrightarrow x^2-x-2\leq x^2-6x+9\Leftrightarrow x\leq\dfrac{11}{5}$.\\
+		Kết hợp điều kiện: $S=(-\infty;-1)\cup\left(2;\dfrac{11}{5}\right]$.\\
+		f) Điều kiện: $1<x<5$. Bất phương trình $\Leftrightarrow\log_2(x-1)^2>\log_2\left[2(5-x)\right]\Leftrightarrow x^2-2x+1>10-2x\Leftrightarrow x^2>9$.\\
+		Kết hợp điều kiện: $S=(3;5)$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Rèn luyện kĩ năng giải toán}
+
+\begin{dang}{Vận dụng, thực tiễn}
+\end{dang}
+
+\begin{vd}
+	Áp suất khí quyển $p$ lên một vật giảm khi độ cao tăng dần. Giả sử áp suất này (tính bằng milimét thuỷ ngân) được biểu diễn theo độ cao $h$ (tính bằng kilômét) so với mực nước biển bằng công thức $p(h)=760\cdot\mathrm{e}^{-0{,}145h}$.
+	\begin{enumerate}[label=\alph*)]
+		\item Một máy bay đang chịu áp suất khí quyển $320$ mmHg. Tìm độ cao của máy bay đó.
+		\item Một người đứng trên đỉnh của một ngọn núi và chịu áp suất khí quyển $667$ mmHg. Tìm chiều cao của ngọn núi này.
+	\end{enumerate}
+	\loigiai{
+		a) $760\cdot\mathrm{e}^{-0{,}145h}=320\Leftrightarrow h=\dfrac{1}{0{,}145}\ln\dfrac{760}{320}\approx 5{,}97$ (km).\\
+		b) $760\cdot\mathrm{e}^{-0{,}145h}=667\Leftrightarrow h=\dfrac{1}{0{,}145}\ln\dfrac{760}{667}\approx 0{,}90$ (km). Vậy ngọn núi cao khoảng $900$ m.
+	}
+\end{vd}
+
+\begin{vd}
+	Đồng vị phóng xạ Uranium-235 (thường được sử dụng trong điện hạt nhân) có chu kì bán rã là $T=703800000$ năm. Theo đó, nếu ban đầu có $100$ gam Uranium-235 thì sau $t$ năm, do bị phân rã, lượng Uranium-235 còn lại được tính bởi công thức $M=100\left(\dfrac{1}{2}\right)^{\frac{t}{T}}$ (g). Sau thời gian bao lâu thì lượng Uranium-235 còn lại bằng $90\%$ so với ban đầu?
+	\loigiai{
+		$100\left(\dfrac{1}{2}\right)^{\frac{t}{T}}=90\Leftrightarrow\dfrac{t}{T}=\log_{\frac{1}{2}}0{,}9\Leftrightarrow t=703\,800\,000\cdot\log_{\frac{1}{2}}0{,}9\approx 106\,979\,777$ (năm).\\
+		Vậy sau khoảng $107$ triệu năm thì lượng Uranium-235 còn lại bằng $90\%$ so với ban đầu.
+	}
+\end{vd}
+
+\begin{vd}
+	Người ta dùng thuốc để khử khuẩn cho một thùng nước. Biết rằng nếu lúc đầu mỗi mililít nước chứa $P_0$ vi khuẩn thì sau $t$ giờ (kể từ khi cho thuốc vào thùng), số lượng vi khuẩn trong mỗi mililít nước là $P=P_0\cdot 10^{-\alpha t}$, với $\alpha$ là một hằng số dương nào đó. Biết rằng ban đầu mỗi mililít nước có $9000$ vi khuẩn và sau $2$ giờ, số lượng vi khuẩn trong mỗi mililit nước là $6000$. Sau thời gian bao lâu thì số lượng vi khuẩn trong mỗi mililit nước trong thùng ít hơn hoặc bằng $1000$?
+	\loigiai{
+		Ta có $9000\cdot 10^{-2\alpha}=6000\Leftrightarrow 10^{-2\alpha}=\dfrac{2}{3}\Leftrightarrow\alpha=\dfrac{1}{2}\log\dfrac{3}{2}$.\\
+		$9000\cdot 10^{-\alpha t}\leq 1000\Leftrightarrow 10^{-\alpha t}\leq\dfrac{1}{9}\Leftrightarrow\alpha t\geq\log 9\Leftrightarrow t\geq\dfrac{2\log 9}{\log 1{,}5}\approx 10{,}84$ (giờ).\\
+		Vậy sau khoảng $10{,}84$ giờ thì số vi khuẩn trong mỗi mililít nước không quá $1000$.
+	}
+\end{vd}
+
+\begin{vd}
+	Giả sử giá trị còn lại $V$ (triệu đồng) của một chiếc ô tô nào đó sau $t$ năm được cho bằng công thức $V(t)=730\cdot(0{,}82)^t$.
+	\begin{enumerate}[label=\alph*)]
+		\item Theo mô hình này, khi nào chiếc xe có giá trị $500$ triệu đồng?
+		\item Theo mô hình này, khi nào chiếc xe có giá trị $200$ triệu đồng? (Kết quả của câu a và câu b được tính tròn năm).
+	\end{enumerate}
+	\loigiai{
+		a) $730\cdot 0{,}82^t=500\Leftrightarrow t=\log_{0{,}82}\dfrac{500}{730}\approx 1{,}91$. Vậy sau khoảng $2$ năm.\\
+		b) $730\cdot 0{,}82^t=200\Leftrightarrow t=\log_{0{,}82}\dfrac{200}{730}\approx 6{,}52$. Vậy sau khoảng $7$ năm.
+	}
+\end{vd}
+
+\begin{vd}
+	Ông A gửi vào ngân hàng $300$ triệu đồng theo thể thức lãi kép với lãi suất $10\%$/năm. Trong quá trình gửi lãi suất không đổi và ông A không rút tiền ra. Hỏi sau ít nhất mấy năm thì ông A rút được số tiền cả vốn và lãi đủ $500$ triệu đồng?
+	\loigiai{
+		Sau $n$ năm, số tiền cả vốn và lãi là $300\cdot 1{,}1^n$ (triệu đồng).\\
+		$300\cdot 1{,}1^n\geq 500\Leftrightarrow n\geq\log_{1{,}1}\dfrac{5}{3}\approx 5{,}36$. Vì $n$ nguyên nên $n=6$.\\
+		Vậy sau ít nhất $6$ năm.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Bài tập tự luyện}
+
+\begin{bt}
+	Giải các phương trình mũ sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $2^{2x-1}=\dfrac{1}{8}$ & b) $\mathrm{e}^{3x^2+x-2}=1$\\[8pt]
+			c) $9^{x+1}=27^{2x+1}$ & d) $2^{x+1}+5\cdot 2^x-2^{x+2}=21$\\[8pt]
+			e) $2\cdot 5^{x+1}-5^x=2^{x+1}+2^{x+3}$ & f) $27^{\frac{x-2}{x-1}}=\dfrac{\sqrt{3}^{7x}}{243}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $2^{2x-1}=2^{-3}\Leftrightarrow 2x-1=-3\Leftrightarrow x=-1$.\\
+		b) $3x^2+x-2=0\Leftrightarrow x=-1$ hoặc $x=\dfrac{2}{3}$.\\
+		c) $3^{2x+2}=3^{6x+3}\Leftrightarrow 2x+2=6x+3\Leftrightarrow x=-\dfrac{1}{4}$.\\
+		d) $2^x(2+5-4)=21\Leftrightarrow 2^x=7\Leftrightarrow x=\log_2 7$.\\
+		e) $5^x(10-1)=2^x(2+8)\Leftrightarrow\left(\dfrac{5}{2}\right)^x=\dfrac{10}{9}\Leftrightarrow x=\log_{\frac{5}{2}}\dfrac{10}{9}$.\\
+		f) Điều kiện: $x\neq 1$. Phương trình $\Leftrightarrow 3^{\frac{3(x-2)}{x-1}}=3^{\frac{7x}{2}-5}\Leftrightarrow\dfrac{3(x-2)}{x-1}=\dfrac{7x-10}{2}\Leftrightarrow 6x-12=7x^2-17x+10\Leftrightarrow 7x^2-23x+22=0$.\\
+		Phương trình bậc hai này có $\Delta=23^2-4\cdot 7\cdot 22=-87<0$ nên vô nghiệm.\\
+		Vậy phương trình đã cho vô nghiệm.\\
+		\textbf{Ghi chú:} Kết quả vô nghiệm có thể do đề gốc gõ nhầm (đề dạng này thường có nghiệm đẹp).
+	}
+\end{bt}
+
+\begin{bt}
+	Giải các phương trình lôgarit sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\log_3 x=2$ & b) $\log_3(2x-1)=2$\\[4pt]
+			c) $\log_5(3x^2-2x+1)=\log_5(x+1)$ & d) $\log x=\log(x+3)-\log(x-1)$.\\[4pt]
+			e) $\log_2(x+1)=1+\log_2(x-1)$ & f) $\log_{\sqrt{2}}(2x-2)+\log_2\left(x-3\right)^2=2$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $x=3^2=9$.\\
+		b) $2x-1=9\Leftrightarrow x=5$.\\
+		c) Điều kiện $x>-1$. Phương trình $\Leftrightarrow 3x^2-2x+1=x+1\Leftrightarrow 3x^2-3x=0\Leftrightarrow x=0$ hoặc $x=1$ (đều nhận).\\
+		d) Điều kiện $x>1$. Phương trình $\Leftrightarrow\log x+\log(x-1)=\log(x+3)\Leftrightarrow x^2-x=x+3\Leftrightarrow x^2-2x-3=0\Leftrightarrow x=3$ (nhận) hoặc $x=-1$ (loại).\\
+		e) Điều kiện $x>1$. Phương trình $\Leftrightarrow x+1=2(x-1)\Leftrightarrow x=3$ (nhận).\\
+		f) Điều kiện $x>1$, $x\neq 3$. Phương trình $\Leftrightarrow 2\log_2(2x-2)+2\log_2|x-3|=2\Leftrightarrow(2x-2)|x-3|=2\Leftrightarrow(x-1)|x-3|=1$.
+		\begin{itemize}
+			\item Với $x>3$: $(x-1)(x-3)=1\Leftrightarrow x^2-4x+2=0\Leftrightarrow x=2\pm\sqrt{2}$; chỉ nhận $x=2+\sqrt{2}$.
+			\item Với $1<x<3$: $(x-1)(3-x)=1\Leftrightarrow x^2-4x+4=0\Leftrightarrow x=2$ (nhận).
+		\end{itemize}
+		Vậy phương trình có hai nghiệm $x=2$, $x=2+\sqrt{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Giải các bất phương trình mũ sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\left(\dfrac{2}{3}\right)^x<1$ & b) $2^{x^2-2x}>8$\\[10pt]
+			c) $\left(\dfrac{1}{5}\right)^{x^2-2x}\geqslant\dfrac{1}{125}$ & d) $\left(\sqrt{3}-\sqrt{2}\right)^{x^2+1}\geq\left(\sqrt{3}-\sqrt{2}\right)^{3x-1}$.\\[10pt]
+			e) $\left(\dfrac{3}{5}\right)^{x+1}>\left(\dfrac{3}{5}\right)^{2x-1}$ & f) $5^{x-1}\geq 5^{x^2-x-9}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $\left(\dfrac{2}{3}\right)^x<\left(\dfrac{2}{3}\right)^0\Leftrightarrow x>0$. $S=(0;+\infty)$.\\
+		b) $2^{x^2-2x}>2^3\Leftrightarrow x^2-2x-3>0\Leftrightarrow x<-1$ hoặc $x>3$. $S=(-\infty;-1)\cup(3;+\infty)$.\\
+		c) $\left(\dfrac{1}{5}\right)^{x^2-2x}\geq\left(\dfrac{1}{5}\right)^3\Leftrightarrow x^2-2x\leq 3\Leftrightarrow-1\leq x\leq 3$. $S=[-1;3]$.\\
+		d) Vì $0<\sqrt{3}-\sqrt{2}<1$ nên bất phương trình $\Leftrightarrow x^2+1\leq 3x-1\Leftrightarrow x^2-3x+2\leq 0\Leftrightarrow 1\leq x\leq 2$. $S=[1;2]$.\\
+		e) $x+1<2x-1\Leftrightarrow x>2$. $S=(2;+\infty)$.\\
+		f) $x-1\geq x^2-x-9\Leftrightarrow x^2-2x-8\leq 0\Leftrightarrow-2\leq x\leq 4$. $S=[-2;4]$.
+	}
+\end{bt}
+
+\begin{bt}
+	Giải các bất phương trình lôgarit sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\log_5(3x+2)>1$; & b) $\log_{\frac{1}{4}}(4x-2)\geq-1$;\\[4pt]
+			c) $\log_{\frac{2}{3}}(3x)>\log_{\frac{2}{3}}(2x+7)$ & d) $\log_{\frac{1}{2}}(x+1)<\log_{\frac{1}{2}}(2x-1)$;\\[4pt]
+			e) $\log_{2-\sqrt{3}}(2x-5)\geq\log_{2-\sqrt{3}}(x-1)$; & f) $\log_2(4x+8)-\log_2 x\leq 3$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $3x+2>5\Leftrightarrow x>1$. $S=(1;+\infty)$.\\
+		b) $0<4x-2\leq\left(\dfrac{1}{4}\right)^{-1}=4\Leftrightarrow\dfrac{1}{2}<x\leq\dfrac{3}{2}$. $S=\left(\dfrac{1}{2};\dfrac{3}{2}\right]$.\\
+		c) $0<3x<2x+7\Leftrightarrow 0<x<7$. $S=(0;7)$.\\
+		d) $x+1>2x-1>0\Leftrightarrow\dfrac{1}{2}<x<2$. $S=\left(\dfrac{1}{2};2\right)$.\\
+		e) Vì $0<2-\sqrt{3}<1$ nên $0<2x-5\leq x-1\Leftrightarrow\dfrac{5}{2}<x\leq 4$. $S=\left(\dfrac{5}{2};4\right]$.\\
+		f) Điều kiện $x>0$. Bất phương trình $\Leftrightarrow\log_2\dfrac{4x+8}{x}\leq 3\Leftrightarrow 4x+8\leq 8x\Leftrightarrow x\geq 2$. $S=[2;+\infty)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Giải các bất phương trình sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\log_3(x+4)<2$; & b) $\log_{\frac{1}{2}}x\geq 4$;\\[4pt]
+			c) $\log_{0{,}25}(x-1)\leq-1$; & d) $\log_5\left(x^2-24x\right)\geq 2$;\\[4pt]
+			e) $2\log_{\frac{1}{4}}(x+1)\geq\log_{\frac{1}{4}}(3x+7)$; & f) $2\log_3(x+1)\leq 1+\log_3(x+7)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		a) $0<x+4<9\Leftrightarrow-4<x<5$. $S=(-4;5)$.\\
+		b) $0<x\leq\left(\dfrac{1}{2}\right)^4=\dfrac{1}{16}$. $S=\left(0;\dfrac{1}{16}\right]$.\\
+		c) $x-1\geq(0{,}25)^{-1}=4\Leftrightarrow x\geq 5$. $S=[5;+\infty)$.\\
+		d) $x^2-24x\geq 25\Leftrightarrow x\leq-1$ hoặc $x\geq 25$. $S=(-\infty;-1]\cup[25;+\infty)$.\\
+		e) Điều kiện $x>-1$. Bất phương trình $\Leftrightarrow\log_{\frac{1}{4}}(x+1)^2\geq\log_{\frac{1}{4}}(3x+7)\Leftrightarrow(x+1)^2\leq 3x+7\Leftrightarrow-2\leq x\leq 3$. Kết hợp: $S=(-1;3]$.\\
+		f) Điều kiện $x>-1$. Bất phương trình $\Leftrightarrow(x+1)^2\leq 3(x+7)\Leftrightarrow x^2-x-20\leq 0\Leftrightarrow-4\leq x\leq 5$. Kết hợp: $S=(-1;5]$.
+	}
+\end{bt}
+
+\begin{bt}
+	Độ pH của một dung dịch được tính theo công thức $\mathrm{pH}=-\log x$, trong đó $x$ là nồng độ ion $\mathrm{H}^+$ của dung dịch đó tính bằng mol/L. Biết rằng độ pH của dung dịch A lớn hơn độ pH của dung dịch B là $0{,}7$. Dung dịch B có nồng độ ion $\mathrm{H}^+$ gấp bao nhiêu lần nồng độ ion $\mathrm{H}^+$ của dung dịch A?
+	\loigiai{
+		Gọi $x_A$, $x_B$ là nồng độ ion $\mathrm{H}^+$ của dung dịch A, B. Ta có $-\log x_A-\left(-\log x_B\right)=0{,}7\Leftrightarrow\log\dfrac{x_B}{x_A}=0{,}7\Leftrightarrow\dfrac{x_B}{x_A}=10^{0{,}7}\approx 5{,}01$.\\
+		Vậy nồng độ ion $\mathrm{H}^+$ của dung dịch B gấp khoảng $5{,}01$ lần của dung dịch A.
+	}
+\end{bt}
+
+\begin{bt}
+	Người ta nuôi cấy vi khuẩn Bacillus subtilis trong nồi lên men và thu được số liệu sau: Lúc ban đầu, số tế bào/1 ml dịch nuôi là $2\cdot 10^2$. Sau $13$ giờ, số tế bào/1 ml dịch nuôi là $3{,}33\cdot 10^9$. Biết vi khuẩn Bacillus subtilis sinh trưởng trong điều kiện hoàn toàn tối ưu và sinh sản theo hình thức tự nhân đôi. Hỏi sau bao nhiêu phút, vi khuẩn Bacillus subtilis tự nhân đôi một lần (làm tròn kết quả đến hàng đơn vị)?
+	\loigiai{
+		Gọi $n$ là số lần nhân đôi trong $13$ giờ. Ta có $2\cdot 10^2\cdot 2^n=3{,}33\cdot 10^9\Leftrightarrow n=\log_2\left(1{,}665\cdot 10^7\right)\approx 23{,}99$.\\
+		Thời gian một lần nhân đôi: $\dfrac{13\cdot 60}{n}\approx\dfrac{780}{23{,}99}\approx 33$ (phút).
+	}
+\end{bt}
+
+\begin{bt}
+	Sự phân rã của các chất phóng xạ được biểu diễn bằng công thức $m(t)=m_0\left(\dfrac{1}{2}\right)^{\frac{t}{T}}$ trong đó $m_0$ là khối lượng chất phóng xạ ban đầu (tại thời điểm $t=0$), $m(t)$ là khối lượng chất phóng xạ tại thời điểm $t$, $T$ là chu kì bán rã (tức là khoảng thời gian để một nửa số nguyên tử của chất phóng xạ biến thành chất khác). Với $T=1000$ năm, hỏi sau ít nhất bao nhiêu năm khối lượng chất phóng xạ còn lại nhỏ hơn $\dfrac{1}{6}$ khối lượng chất phóng xạ ban đầu?
+	\loigiai{
+		$m_0\left(\dfrac{1}{2}\right)^{\frac{t}{1000}}<\dfrac{m_0}{6}\Leftrightarrow 2^{\frac{t}{1000}}>6\Leftrightarrow t>1000\log_2 6\approx 2584{,}96$.\\
+		Vậy sau ít nhất khoảng $2585$ năm.
+	}
+\end{bt}
+
+\begin{bt}
+	Dân số thành phố Hà Nội năm $2022$ khoảng $8{,}4$ triệu người. Giả sử tỉ lệ tăng dân số hàng năm của Hà Nội không đổi và bằng $r=1{,}04\%$. Biết rằng sau $t$ năm dân số Hà Nội (tính từ mốc năm $2022$) ước tính theo công thức: $S=A\cdot\mathrm{e}^{rt}$, trong đó $A$ là dân số năm lấy làm mốc. Hỏi từ năm nào trở đi, dân số của Hà Nội vượt quá $10$ triệu người?
+	\loigiai{
+		$8{,}4\cdot\mathrm{e}^{0{,}0104t}>10\Leftrightarrow t>\dfrac{1}{0{,}0104}\ln\dfrac{10}{8{,}4}\approx 16{,}76$. Do $t$ nguyên nên $t\geq 17$.\\
+		Vậy từ năm $2022+17=2039$ trở đi, dân số Hà Nội vượt quá $10$ triệu người.
+	}
+\end{bt}
+
+\begin{bt}
+	Cent âm nhạc là một đơn vị trong thang lôgarit của cao độ hoặc khoảng tương đối. Một quãng tám bằng $1\,200$ cent. Công thức xác định chênh lệch khoảng thời gian (tính bằng cent) giữa hai nốt nhạc có tần số $a$ và $b$ là
+	\[n=1200\cdot\log_2\dfrac{a}{b}.\]
+	\begin{flushright}
+		(Theo Algebra 2, NXB MacGraw-Hill, 2008)
+	\end{flushright}
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm khoảng thời gian tính bằng cent khi tần số thay đổi từ $443$ Hz về $415$ Hz.
+		\item Giả sử khoảng thời gian là $55$ cent và tần số đầu là $225$ Hz, hãy tìm tần số cuối cùng.
+	\end{enumerate}
+	\loigiai{
+		(Hiểu $a$ là tần số đầu, $b$ là tần số cuối.)\\
+		a) $n=1200\cdot\log_2\dfrac{443}{415}\approx 113{,}03$ (cent).\\
+		b) $55=1200\cdot\log_2\dfrac{225}{b}\Leftrightarrow b=225\cdot 2^{-\frac{55}{1200}}\approx 217{,}96$ (Hz).
+	}
+\end{bt}
+
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\setcounter{ex}{0}
+
+\cautn\par
+\noindent Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	Phương trình $2^{2x+1}=32$ có nghiệm là
+	\choice
+	{$x=\dfrac{5}{2}$}
+	{\True $x=2$}
+	{$x=\dfrac{3}{2}$}
+	{$x=3$}
+	\loigiai{
+		$2^{2x+1}=2^5\Leftrightarrow 2x+1=5\Leftrightarrow x=2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tích tất cả các nghiệm của phương trình $2^{x^2+x}=4$ bằng
+	\choice
+	{$2$}
+	{$3$}
+	{\True $-2$}
+	{$-1$}
+	\loigiai{
+		$x^2+x=2\Leftrightarrow x^2+x-2=0\Leftrightarrow x=1$ hoặc $x=-2$. Tích các nghiệm bằng $-2$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tọa độ giao điểm của đồ thị hàm số $y=2^{-x}+3$ và đường thẳng $y=11$ là
+	\choice
+	{\True $(-3;11)$}
+	{$(4;11)$}
+	{$(-4;11)$}
+	{$(3;11)$.}
+	\loigiai{
+		$2^{-x}+3=11\Leftrightarrow 2^{-x}=8\Leftrightarrow x=-3$. Giao điểm là $(-3;11)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Biết rằng phương trình $2^{x^2-4x+2}=2^{x-4}$ có hai nghiệm phân biệt là $x_1$, $x_2$. Tính giá trị biểu thức $S=x_1^4+x_2^4$.
+	\choice
+	{$S=17$}
+	{$S=257$}
+	{\True $S=97$}
+	{$S=92$}
+	\loigiai{
+		$x^2-4x+2=x-4\Leftrightarrow x^2-5x+6=0\Leftrightarrow x=2$ hoặc $x=3$. Do đó $S=2^4+3^4=97$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm nghiệm của phương trình $5^{2018x}=\sqrt{5}^{2018}$.
+	\choice
+	{$x=1-\log_5 2$}
+	{$x=-\log_5 2$}
+	{\True $x=\dfrac{1}{2}$}
+	{$x=2$}
+	\loigiai{
+		$5^{2018x}=5^{1009}\Leftrightarrow 2018x=1009\Leftrightarrow x=\dfrac{1}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm nghiệm của phương trình $9^{\sqrt{x-1}}=\mathrm{e}^{\ln 81}$.
+	\choice
+	{\True $x=5$}
+	{$x=4$}
+	{$x=6$}
+	{$x=17$}
+	\loigiai{
+		$\mathrm{e}^{\ln 81}=81=9^2$ nên $\sqrt{x-1}=2\Leftrightarrow x=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tập nghiệm $S$ của phương trình $\left(\dfrac{2}{3}\right)^{4x}=\left(\dfrac{3}{2}\right)^{2x-6}$
+	\choice
+	{$S=\{-1\}$}
+	{\True $S=\{1\}$}
+	{$S=\{-3\}$}
+	{$S=\{3\}$}
+	\loigiai{
+		$\left(\dfrac{2}{3}\right)^{4x}=\left(\dfrac{2}{3}\right)^{6-2x}\Leftrightarrow 4x=6-2x\Leftrightarrow x=1$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tất cả giá trị của tham số $m$ để phương trình $5^x-1-m=0$ có nghiệm.
+	\choice
+	{$m>0$}
+	{\True $m>-1$}
+	{$m<0$}
+	{$m<-1$}
+	\loigiai{
+		$5^x=m+1$ có nghiệm $\Leftrightarrow m+1>0\Leftrightarrow m>-1$.
+	}
+\end{ex}
+
+\begin{ex}
+	Nghiệm của phương trình $\log_2 x=3$ là
+	\choice
+	{$9$}
+	{$6$}
+	{\True $8$}
+	{$5$}
+	\loigiai{
+		$\log_2 x=3\Leftrightarrow x=2^3=8$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm nghiệm của phương trình $\log_{64}(x+1)=\dfrac{1}{2}$.
+	\choice
+	{$-1$}
+	{$4$}
+	{\True $7$}
+	{$-\dfrac{1}{2}$}
+	\loigiai{
+		$x+1=64^{\frac{1}{2}}=8\Leftrightarrow x=7$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tập nghiệm của phương trình $\log_2(x^2-1)=3$ là
+	\choice
+	{\True $\{-3;3\}$}
+	{$\{-3\}$}
+	{$\{3\}$}
+	{$\{-\sqrt{10};\sqrt{10}\}$}
+	\loigiai{
+		$x^2-1=8\Leftrightarrow x^2=9\Leftrightarrow x=\pm 3$.
+	}
+\end{ex}
+
+\begin{ex}
+	Số giao điểm của đồ thị hàm số $y=\log_2(x^2+3x)$ và đường thẳng $y=2$ là
+	\choice
+	{$0$}
+	{\True $2$}
+	{$1$}
+	{$3$}
+	\loigiai{
+		$\log_2(x^2+3x)=2\Leftrightarrow x^2+3x-4=0\Leftrightarrow x=1$ hoặc $x=-4$. Có $2$ giao điểm.
+	}
+\end{ex}
+
+\begin{ex}
+	Số nghiệm của phương trình $\log_3(x^2-6)=\log_3(x-2)+1$ là
+	\choice
+	{\True $1$}
+	{$3$}
+	{$2$}
+	{$0$}
+	\loigiai{
+		Điều kiện: $x>\sqrt{6}$. Phương trình $\Leftrightarrow x^2-6=3(x-2)\Leftrightarrow x^2-3x=0\Leftrightarrow x=0$ (loại) hoặc $x=3$ (nhận). Có $1$ nghiệm.
+	}
+\end{ex}
+
+\begin{ex}
+	Giải phương trình $\log_4(x+1)+\log_4(x-3)=3$.
+	\choice
+	{$x=1\pm 2\sqrt{17}$}
+	{\True $x=1+2\sqrt{17}$}
+	{$x=5$}
+	{$x=33$}
+	\loigiai{
+		Điều kiện: $x>3$. Phương trình $\Leftrightarrow(x+1)(x-3)=64\Leftrightarrow x^2-2x-67=0\Leftrightarrow x=1\pm 2\sqrt{17}$.\\
+		Kết hợp điều kiện: $x=1+2\sqrt{17}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tập nghiệm $S$ của bất phương trình $\left(\dfrac{1}{2}\right)^x>8$.
+	\choice
+	{$S=(-3;+\infty)$}
+	{$S=(-\infty;3)$}
+	{\True $S=(-\infty;-3)$}
+	{$S=(3;+\infty)$}
+	\loigiai{
+		$\left(\dfrac{1}{2}\right)^x>\left(\dfrac{1}{2}\right)^{-3}\Leftrightarrow x<-3$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tập nghiệm của bất phương trình $2^{2x}<2^{x+6}$ là
+	\choice
+	{$(0;6)$}
+	{\True $(-\infty;6)$}
+	{$(0;64)$}
+	{$(6;+\infty)$}
+	\loigiai{
+		$2x<x+6\Leftrightarrow x<6$.
+	}
+\end{ex}
+
+\begin{ex}
+	Bất phương trình $\left(\dfrac{1}{2}\right)^{x^2+4x}>\dfrac{1}{32}$ có tập nghiệm là $S=(a;b)$. Khi đó giá trị $b-a$ là
+	\choice
+	{$4$}
+	{$2$}
+	{\True $6$}
+	{$8$}
+	\loigiai{
+		$\left(\dfrac{1}{2}\right)^{x^2+4x}>\left(\dfrac{1}{2}\right)^5\Leftrightarrow x^2+4x-5<0\Leftrightarrow-5<x<1$. Vậy $b-a=1-(-5)=6$.
+	}
+\end{ex}
+
+\begin{ex}
+	Số nghiệm nguyên của bất phương trình $\left(\sqrt{2}\right)^{x^2-2x}\leqslant\left(\sqrt{2}\right)^3$ là
+	\choice
+	{$3$}
+	{$2$}
+	{\True $5$}
+	{$4$}
+	\loigiai{
+		$x^2-2x\leq 3\Leftrightarrow-1\leq x\leq 3$. Các nghiệm nguyên: $-1;0;1;2;3$. Có $5$ nghiệm nguyên.
+	}
+\end{ex}
+
+\begin{ex}
+	Tập nghiệm của bất phương trình $\log_{0{,}3}(3x-2)\geq 0$ là
+	\choice
+	{$\left(\dfrac{2}{3};+\infty\right)$}
+	{$\left(\dfrac{2}{3};1\right)$}
+	{\True $\left(\dfrac{2}{3};,1\right]$}
+	{$(2;+\infty)$}
+	\loigiai{
+		$\log_{0{,}3}(3x-2)\geq 0\Leftrightarrow 0<3x-2\leq 1\Leftrightarrow\dfrac{2}{3}<x\leq 1$. Tập nghiệm $\left(\dfrac{2}{3};1\right]$.\\
+		(Phương án C trong đề gốc có dấu phẩy thừa: ``$\left(\frac{2}{3};,1\right]$''.)
+	}
+\end{ex}
+
+\begin{ex}
+	Tập nghiệm của bất phương trình $\log_{0{,}5}\left(x-3\right)<\log_{0{,}5}\left(x^2-4x+3\right)$ là
+	\choice
+	{$(3;+\infty)$}
+	{$\mathbb{R}$}
+	{\True $\varnothing$}
+	{$(2;3)$}
+	\loigiai{
+		Điều kiện: $\heva{&x-3>0\\&x^2-4x+3>0}\Leftrightarrow x>3$.\\
+		Vì cơ số $0{,}5<1$: bất phương trình $\Leftrightarrow x-3>x^2-4x+3\Leftrightarrow x^2-5x+6<0\Leftrightarrow 2<x<3$.\\
+		Kết hợp điều kiện $x>3$: tập nghiệm là $\varnothing$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tập nghiệm của bất phương trình $\log(2x-1)\leq\log x$ là
+	\choice
+	{$\left[\dfrac{1}{2};1\right]$}
+	{$(-\infty;1]$}
+	{\True $\left(\dfrac{1}{2};1\right]$}
+	{$(0;1]$}
+	\loigiai{
+		$0<2x-1\leq x\Leftrightarrow\dfrac{1}{2}<x\leq 1$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tập nghiệm $S$ của bất phương trình $\log_{\frac{1}{2}}(x^2-5x+7)>0$ là
+	\choice
+	{$S=(-\infty;2)$}
+	{\True $S=(2;3)$}
+	{$S=(3;+\infty)$}
+	{$S=(-\infty;2)\cup(3;+\infty)$}
+	\loigiai{
+		$0<x^2-5x+7<1$. Vì $x^2-5x+7>0$ với mọi $x$ nên bất phương trình $\Leftrightarrow x^2-5x+6<0\Leftrightarrow 2<x<3$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tìm tất cả giá trị của tham số $m$ để bất phương trình $3^x+1\geq m$ có tập nghiệm là $\mathbb{R}$.
+	\choice
+	{$m<0$}
+	{\True $m\leq 1$}
+	{$m\leq 0$}
+	{$m>1$}
+	\loigiai{
+		Vì $3^x>0$ nên $3^x+1>1$ với mọi $x$ và $3^x+1$ nhận mọi giá trị thuộc $(1;+\infty)$.\\
+		Bất phương trình nghiệm đúng với mọi $x\in\mathbb{R}$ $\Leftrightarrow m\leq 1$.
+	}
+\end{ex}
+
+\begin{ex}
+	Ông An gửi tiền vào ngân hàng với thể thức lãi kép theo công thức $T_n=A(1+r)^n$, trong đó $A$ là số tiền gửi ban đầu, $r$ là lãi suất, $n$ là số kì hạn, $T_n$ là số tiền cả gốc lẫn lãi sau $n$ kì hạn gửi. Nếu ông An gửi $100$ triệu đồng vào ngân hàng với lãi suất $6{,}5\%$/năm và không rút tiền gốc lẫn lãi định kì thì sau bao nhiêu năm ông ấy nhận được số tiền ít nhất là $250$ triệu đồng.
+	\choice
+	{$3$}
+	{$10$}
+	{\True $15$}
+	{$8$}
+	\loigiai{
+		$100\cdot 1{,}065^n\geq 250\Leftrightarrow n\geq\log_{1{,}065}2{,}5\approx 14{,}55$. Vậy sau ít nhất $15$ năm.
+	}
+\end{ex}
+
+\begin{ex}
+	Một người gửi tiết kiệm với lãi suất $0{,}7\%$/tháng và lãi hàng tháng được nhập vào vốn, hỏi sau bao nhiêu tháng người đó thu được gấp đôi số tiền ban đầu?
+	\choice
+	{$96$}
+	{$97$}
+	{$99$}
+	{\True $100$}
+	\loigiai{
+		Gọi $A$ là số tiền gửi ban đầu. $A\cdot 1{,}007^n\geq 2A\Leftrightarrow n\geq\log_{1{,}007}2\approx 99{,}37$. Vậy sau $100$ tháng.
+	}
+\end{ex}
+
+\cauds\par
+\noindent Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Cho hai hàm số $f(x)=2^{x^2-3x+4}$ và $g(x)=\left(\dfrac{1}{2}\right)^{x-10}$. Xét tính đúng -- sai các khẳng định sau
+	\choiceTF
+	{\True Phương trình $f(x)=1$ vô nghiệm}
+	{\True Phương trình $g(x)=1$ có nghiệm là số thực dương}
+	{Phương trình $f(x)=g(x)$ có tập nghiệm là $S=\{-2;3\}$}
+	{Bất phương trình $f(x)\leq g(x)$ có tập nghiệm là $S=\{1-\sqrt{7};1+\sqrt{7}\}$}
+	\loigiai{
+		Ta có $g(x)=2^{10-x}$.
+		\begin{itemchoice}
+			\itemch Đúng. $f(x)=1\Leftrightarrow x^2-3x+4=0$, có $\Delta=-7<0$ nên vô nghiệm.
+			\itemch Đúng. $g(x)=1\Leftrightarrow 10-x=0\Leftrightarrow x=10>0$.
+			\itemch Sai. $f(x)=g(x)\Leftrightarrow x^2-3x+4=10-x\Leftrightarrow x^2-2x-6=0\Leftrightarrow x=1\pm\sqrt{7}$.
+			\itemch Sai. $f(x)\leq g(x)\Leftrightarrow x^2-2x-6\leq 0\Leftrightarrow 1-\sqrt{7}\leq x\leq 1+\sqrt{7}$; tập nghiệm là đoạn $\left[1-\sqrt{7};1+\sqrt{7}\right]$, không phải tập hai phần tử.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho phương trình $\log(x-1)^2=\log(x+1)$. Xét tính đúng -- sai các khẳng định sau
+	\choiceTF
+	{Điều kiện $x>1$}
+	{Phương trình đã cho có chung tập nghiệm với phương trình $x^2-3x+\dfrac{9}{4}=0$}
+	{\True Tổng các nghiệm của phương trình bằng $3$}
+	{\True Biết phương trình có hai nghiệm $x_1,x_2$, $(x_1<x_2)$. Khi đó $3$ số $x_1;x_2;6$ tạo thành một cấp số cộng}
+	\loigiai{
+		Điều kiện: $\heva{&(x-1)^2>0\\&x+1>0}\Leftrightarrow\heva{&x\neq 1\\&x>-1.}$\\
+		Phương trình $\Leftrightarrow(x-1)^2=x+1\Leftrightarrow x^2-3x=0\Leftrightarrow x=0$ hoặc $x=3$ (đều thỏa mãn).
+		\begin{itemchoice}
+			\itemch Sai. Điều kiện là $x>-1$, $x\neq 1$.
+			\itemch Sai. $x^2-3x+\dfrac{9}{4}=0\Leftrightarrow x=\dfrac{3}{2}$, khác tập nghiệm $\{0;3\}$.
+			\itemch Đúng. $0+3=3$.
+			\itemch Đúng. $0;3;6$ là cấp số cộng công sai $3$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hàm số $f(x)=\dfrac{\log_3(x+25)-4}{5^{x^2}-125^x}$. Xét tính đúng -- sai các khẳng định sau
+	\choiceTF
+	{Hàm số $f(x)$ có tập xác định là $\mathscr{D}=[-25;+\infty)\setminus\{0;3\}$}
+	{\True Phương trình $f(x)=0$ có duy nhất một nghiệm}
+	{\True Tập nghiệm của bất phương trình $f(x)\geq 0$ là $(0;3)\cup[56;+\infty)$}
+	{\True Tập nghiệm của bất phương trình $f(x)<0$ có tất cả $52$ số nguyên dương}
+	\loigiai{
+		Điều kiện: $x+25>0$ và $5^{x^2}\neq 5^{3x}\Leftrightarrow x>-25$, $x\neq 0$, $x\neq 3$.\\
+		Tử số $\log_3(x+25)-4$ dương khi $x>56$, âm khi $-25<x<56$, bằng $0$ khi $x=56$.\\
+		Mẫu số $5^{x^2}-5^{3x}$ cùng dấu với $x^2-3x$: dương khi $x<0$ hoặc $x>3$, âm khi $0<x<3$.
+		\begin{center}
+			\begin{tikzpicture}[scale=0.8,font=\small]
+				\tkzTabInit[lgt=3.6,espcl=2]{$x$/0.8,$\log_3(x+25)-4$/0.8,$5^{x^2}-125^x$/0.8,$f(x)$/0.8}{$-25$,$0$,$3$,$56$,$+\infty$}
+				\tkzTabLine{d,-,t,-,t,-,z,+,}
+				\tkzTabLine{d,+,z,-,z,+,t,+,}
+				\tkzTabLine{d,-,d,+,d,-,z,+,}
+			\end{tikzpicture}
+		\end{center}
+		\begin{itemchoice}
+			\itemch Sai. Tập xác định là $(-25;+\infty)\setminus\{0;3\}$ (tại $x=-25$ biểu thức $\log_3(x+25)$ không xác định).
+			\itemch Đúng. $f(x)=0\Leftrightarrow\log_3(x+25)=4\Leftrightarrow x=56$ (thỏa điều kiện).
+			\itemch Đúng. Từ bảng xét dấu, $f(x)\geq 0\Leftrightarrow x\in(0;3)\cup[56;+\infty)$.
+			\itemch Đúng. $f(x)<0\Leftrightarrow x\in(-25;0)\cup(3;56)$; các số nguyên dương là $4;5;\ldots;55$, gồm $52$ số.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln\par
+
+\begin{ex}
+	Cho hai hàm số $f(x)=x(x-1)(x-2)\cdots(x-10)$ và $g(x)=2(x-1)(x-2)\cdots(x-10)$. Tính tổng tất cả các nghiệm của phương trình $2^{f(x)}=2^{g(x)}$.
+	\shortans{55}
+	\loigiai{
+		$2^{f(x)}=2^{g(x)}\Leftrightarrow f(x)=g(x)\Leftrightarrow(x-2)(x-1)(x-2)\cdots(x-10)=0\Leftrightarrow x\in\{1;2;\ldots;10\}$.\\
+		Tổng các nghiệm: $1+2+\cdots+10=55$.
+	}
+\end{ex}
+
+\begin{ex}
+	Sự tăng trưởng của một loài vi khuẩn được tính theo công thức $f(t)=A\cdot e^{n}$, trong đó $A$ là số lượng vi khuẩn ban đầu, $r$ là tỷ lệ tăng trưởng ($r>0$), $t$ (tính theo giờ) là thời gian tăng trưởng. Biết số vi khuẩn ban đầu có $1000$ con và sau $10$ giờ là $5000$ con. Hỏi sau ít nhât bao nhiêu giờ thì số lượng vi khuẩn tăng gấp $10$ lần? (Làm tròn kêt quá đên hàng phần chục).
+	\shortans{14,3}
+	\loigiai{
+		\textbf{Ghi chú:} Công thức trong đề gốc in nhầm ``$A\cdot e^{n}$''; theo lời dẫn (có $r$, $t$) công thức đúng là $f(t)=A\cdot e^{rt}$.\\
+		$1000\cdot e^{10r}=5000\Leftrightarrow r=\dfrac{\ln 5}{10}$.\\
+		$1000\cdot e^{rt}=10\,000\Leftrightarrow t=\dfrac{\ln 10}{r}=\dfrac{10\ln 10}{\ln 5}\approx 14{,}3$ (giờ).
+	}
+\end{ex}
+
+\begin{ex}
+	Một nghiên cứu cho thấy một nhóm học sinh được cho xem cùng danh sách các loài động vật và được kiểm tra lại xem họ nhớ bao nhiêu $\%$ mỗi tháng. Sau t tháng, khả năng nhớ trung bình của nhóm học sinh được cho bới công thức $M(t)=75-20\ln(t+1)$, $t\geq 0$ (đơn vị $\%$). Hỏi sau khoảng bao nhiêu tháng thì nhóm học sinh đó nhớ được danh sách dưới $10\%$?
+	\shortans{25}
+	\loigiai{
+		$75-20\ln(t+1)<10\Leftrightarrow\ln(t+1)>3{,}25\Leftrightarrow t>e^{3{,}25}-1\approx 24{,}79$.\\
+		Vậy sau khoảng $25$ tháng.
+	}
+\end{ex}
+
+\begin{ex}
+	Để quảng bá cho sản phẩm $A$, một công ty dự định tổ chức quảng cáo theo hình thức quảng cáo trên truyền hình. Nghiên cứu của công ty cho thấy: Nếu sau $n$ quảng cáo được phát thì tỉ lệ người xem quảng cáo đó mua sản phẩm $A$ tuân theo công thức: $P(n)=\dfrac{1}{1+49\cdot\mathrm{e}^{-0{,}015n}}$. Hỏi cần ít nhất bao nhiêu lần quảng cáo để tỉ lệ người xem mua sản phẩm đạt trên $30\%$?
+	\shortans{203}
+	\loigiai{
+		$\dfrac{1}{1+49\mathrm{e}^{-0{,}015n}}>0{,}3\Leftrightarrow 1+49\mathrm{e}^{-0{,}015n}<\dfrac{10}{3}\Leftrightarrow\mathrm{e}^{-0{,}015n}<\dfrac{1}{21}\Leftrightarrow n>\dfrac{\ln 21}{0{,}015}\approx 202{,}97$.\\
+		Vậy cần ít nhất $203$ lần quảng cáo.
+	}
+\end{ex}
+
+\begin{ex}
+	Anh Nam muốn mua một ngôi nhà trị giá $500$ triệu đồng sau $3$ năm nữa. Biết rằng lãi suất hàng năm vẫn không đổi là $8\%$ một năm. Vậy ngay từ bây giờ số tiền ít nhất anh Nam phải gửi tiết kiệm vào ngân hàng theo thể thức lãi kép để có đủ tiền mua nhà (kết quả làm tròn đến hàng triệu) là bao nhiêu?
+	\shortans{397}
+	\loigiai{
+		Gọi $A$ (triệu đồng) là số tiền gửi. Sau $3$ năm: $A\cdot 1{,}08^3\geq 500\Leftrightarrow A\geq\dfrac{500}{1{,}08^3}\approx 396{,}92$.\\
+		Vậy anh Nam phải gửi ít nhất khoảng $397$ triệu đồng.
+	}
+\end{ex}
+
+\begin{ex}
+	Một người sử dụng xe máy có giá trị ban đầu là $40$ triệu đồng. Sau mỗi năm, giá trị xe giảm $10\%$ so với năm trước đó. Hỏi sau ít nhất bao nhiêu năm thì giá trị xe nhỏ hơn $12$ triệu đồng?
+	\shortans{12}
+	\loigiai{
+		Sau $n$ năm, giá trị xe là $40\cdot 0{,}9^n$ (triệu đồng).\\
+		$40\cdot 0{,}9^n<12\Leftrightarrow 0{,}9^n<0{,}3\Leftrightarrow n>\log_{0{,}9}0{,}3\approx 11{,}43$. Vậy sau ít nhất $12$ năm.
+	}
+\end{ex}
+
+\begin{ex}
+	(QG.2020 lần 1 -- Mã đề 103). Trong năm $2019$, diện tích rừng trồng mới của tỉnh $A$ là $900$ ha. Giả sử diện tích rừng trồng mới của tỉnh $A$ mỗi năm tiếp theo đều tăng $6\%$ so với diện tích rừng trồng mới của năm liền trước. Kể từ sau năm $2019$, năm nào là năm đầu tiên tỉnh $A$ có diện tích rừng trồng mới trong năm đó đạt trên $1700$ ha?
+	\shortans{2030}
+	\loigiai{
+		Diện tích rừng trồng mới năm $2019+n$ là $900\cdot 1{,}06^n$ (ha).\\
+		$900\cdot 1{,}06^n>1700\Leftrightarrow n>\log_{1{,}06}\dfrac{17}{9}\approx 10{,}91\Rightarrow n=11$.\\
+		Vậy năm đầu tiên là năm $2019+11=2030$.
+	}
+\end{ex}
