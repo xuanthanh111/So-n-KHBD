@@ -1,0 +1,1395 @@
+%=====================================================================
+% CHƯƠNG 8. CÁC QUY TẮC TÍNH XÁC SUẤT
+%=====================================================================
+%\setcounter{chapter}{7}% Bỏ % nếu muốn đánh số Chương 8
+\chapter{Các quy tắc tính xác suất}
+
+%=====================================================================
+\section{Biến cố hợp, biến cố giao, biến cố độc lập, công thức cộng và công thức nhân xác suất}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Phép toán trên các biến cố}
+Cho hai biến cố $A$ và $B$. Khi đó $A,B$ là các tập con của không gian mẫu $\Omega$.
+
+\immini{
+	\begin{dn}
+		\textbf{Biến cố hợp:} Biến cố: ``$A$ hoặc $B$ xảy ra'' được gọi là biến cố hợp của $A$ và $B$.
+		\begin{itemize}
+			\item Kí hiệu là $A\cup B$.
+			\item Biến cố hợp $A\cup B$ là tập con của không gian mẫu $\Omega$.
+		\end{itemize}
+	\end{dn}
+}{
+	\begin{tikzpicture}[scale=0.8]
+		\fill[pattern=north east lines] (0,0) circle(1) (1.4,0.15) circle(1);
+		\draw (0,0) circle(1) (1.4,0.15) circle(1);
+		\node[fill=white,inner sep=1pt] at (-0.2,0){$A$};
+		\node[fill=white,inner sep=1pt] at (1.6,0.3){$B$};
+	\end{tikzpicture}
+}
+
+\immini{
+	\begin{dn}
+		\textbf{Biến cố giao:} Biến cố: ``Cả $A$ và $B$ đều xảy ra'' được gọi là biến cố giao của $A$ và $B$.
+		\begin{itemize}
+			\item Kí hiệu là $A\cap B$ hoặc $AB$;
+			\item Biến cố giao $A\cap B$ là tập con của không gian mẫu $\Omega$.
+		\end{itemize}
+	\end{dn}
+}{
+	\begin{tikzpicture}[scale=0.8]
+		\begin{scope}
+			\clip (0,0) circle(1);
+			\fill[pattern=north east lines] (1.4,0.4) circle(1);
+		\end{scope}
+		\draw (0,0) circle(1) (1.4,0.4) circle(1);
+		\node at (-0.3,0){$A$};
+		\node at (1.7,0.6){$B$};
+	\end{tikzpicture}
+}
+
+\immini{
+	\begin{dn}
+		\textbf{Biến cố xung khắc:} Biến cố $A$ và biến cố $B$ được gọi là xung khắc nếu $A$ và $B$ không đồng thời xảy ra. Hai biến cố $A$ và $B$ xung khắc khi và chỉ khi $A\cap B=\varnothing$.
+	\end{dn}
+	\begin{luuy}
+		\textit{Hai biến cố $A$ và $B$ là xung khắc khi và chỉ khi nếu biến cố này xảy ra thì biến cố kia không xảy ra.}
+	\end{luuy}
+}{
+	\begin{tikzpicture}[scale=0.8]
+		\draw (0,0) ellipse(1 and 0.85) (2.4,0) ellipse(0.9 and 0.85);
+		\node at (0,0){$A$};
+		\node at (2.4,0){$B$};
+	\end{tikzpicture}
+}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Gieo một con xúc xắc cân đối và đồng chất. Xét các biến cố $A$: ``Số chấm xuất hiện là số chẵn''; $B$: ``Số chấm xuất hiện không vượt quá $3$''; $C$: ``Số chấm xuất hiện là $5$''.
+	\begin{enumerate}[label=\alph*)]
+		\item Viết các tập hợp $A\cup B$, $A\cap B$ và phát biểu bằng lời các biến cố đó.
+		\item Trong các cặp biến cố $A$ và $B$; $A$ và $C$, cặp nào xung khắc?
+	\end{enumerate}
+	\loigiai{
+		Không gian mẫu $\Omega=\{1;2;3;4;5;6\}$, $A=\{2;4;6\}$, $B=\{1;2;3\}$, $C=\{5\}$.\\
+		a) $A\cup B=\{1;2;3;4;6\}$: ``Số chấm xuất hiện là số chẵn hoặc không vượt quá $3$''.\\
+		$A\cap B=\{2\}$: ``Số chấm xuất hiện là số chẵn và không vượt quá $3$''.\\
+		b) $A\cap B=\{2\}\neq\varnothing$ nên $A$ và $B$ không xung khắc.\\
+		$A\cap C=\varnothing$ nên $A$ và $C$ xung khắc (nếu xuất hiện mặt $5$ chấm thì số chấm không thể là số chẵn).
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Công thức cộng xác suất}
+\begin{tc}
+	\textbf{Công thức cộng xác suất:} Cho hai biến cố $A$ và $B$. Khi đó
+	\[\boxed{\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)-\mathrm{P}(A\cap B)}\]
+	\textbf{Đặt biệt:} Nếu hai biến cố $A$ và $B$ là xung khắc $\left(A\cap B=\varnothing\right)$ thì
+	\[\boxed{\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)}\]
+\end{tc}
+\begin{luuy}
+	\textit{Cho biến cố $A$ và biến cố đối $\overline{A}$. Ta có $\mathrm{P}(\overline{A})=1-\mathrm{P}(A)$.}
+\end{luuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hai biến cố $A$, $B$ có $\mathrm{P}(A)=0{,}5$; $\mathrm{P}(B)=0{,}4$.
+	\begin{enumerate}[label=\alph*)]
+		\item Biết $\mathrm{P}(A\cap B)=0{,}2$. Tính $\mathrm{P}(A\cup B)$ và $\mathrm{P}\left(\overline{A\cup B}\right)$.
+		\item Giả sử $A$ và $B$ xung khắc. Tính $\mathrm{P}(A\cup B)$.
+	\end{enumerate}
+	\loigiai{
+		a) $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)-\mathrm{P}(A\cap B)=0{,}5+0{,}4-0{,}2=0{,}7$.\\
+		$\overline{A\cup B}$ là biến cố đối của $A\cup B$ nên $\mathrm{P}\left(\overline{A\cup B}\right)=1-0{,}7=0{,}3$.\\
+		b) $A$, $B$ xung khắc nên $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)=0{,}5+0{,}4=0{,}9$.
+	}
+\end{vd}
+
+\begin{dang}{Công thức cộng xác suất của hai biến cố xung khắc}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\begin{itemize}
+		\item Nếu hai biến cố $A$ và $B$ là xung khắc $\left(A\cap B=\varnothing\right)$ thì
+		\[\boxed{\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)}\]
+		\item Cho biến cố $A$ và $\overline{A}$ là biến cố đối của $A$. Khi đó, ta có
+		\[\boxed{\mathrm{P}(\overline{A})=1-\mathrm{P}(A)}\]
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Một hộp chứa $20$ tấm thẻ cùng loại được đánh số lần lượt từ $1$ đến $20$. Lấy ra ngẫu nhiên đồng thời $2$ thẻ từ hộp. Tính xác suất của các biến cố:
+	\begin{enumerate}[label=\alph*)]
+		\item ``Tổng các số ghi trên $2$ thẻ lấy ra nhỏ hơn $4$ hoặc lớn hơn $37$'';
+		\item ``Tích các số ghi trên $2$ thẻ lấy ra chia hết cho $6$''.
+	\end{enumerate}
+	\loigiai{
+		Số phần tử của không gian mẫu: $n(\Omega)=\mathrm{C}_{20}^2=190$.\\
+		a) Gọi $A$: ``Tổng nhỏ hơn $4$'', $B$: ``Tổng lớn hơn $37$''. $A$ và $B$ xung khắc.\\
+		$A=\{\{1;2\}\}$ nên $\mathrm{P}(A)=\dfrac{1}{190}$; $B=\{\{18;20\},\{19;20\}\}$ nên $\mathrm{P}(B)=\dfrac{2}{190}$.\\
+		Vậy $\mathrm{P}(A\cup B)=\dfrac{1}{190}+\dfrac{2}{190}=\dfrac{3}{190}$.\\
+		b) Chia các số từ $1$ đến $20$ thành các nhóm: bội của $6$: $\{6;12;18\}$ ($3$ số); số chẵn không chia hết cho $3$: $\{2;4;8;10;14;16;20\}$ ($7$ số); số lẻ chia hết cho $3$: $\{3;9;15\}$ ($3$ số); còn lại $7$ số.\\
+		Tích hai số chia hết cho $6$ khi xảy ra một trong hai trường hợp (xung khắc):
+		\begin{itemize}
+			\item Có ít nhất một thẻ là bội của $6$: $\mathrm{C}_{20}^2-\mathrm{C}_{17}^2=190-136=54$ cách.
+			\item Không thẻ nào là bội của $6$, một thẻ chẵn không chia hết cho $3$ và một thẻ lẻ chia hết cho $3$: $7\cdot 3=21$ cách.
+		\end{itemize}
+		Vậy xác suất cần tìm là $\dfrac{54+21}{190}=\dfrac{75}{190}=\dfrac{15}{38}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Một hộp chứa $4$ viên bi xanh, $5$ viên bi đỏ và $3$ viên bi vàng có cùng kích thước và khối lượng. Chọn ra ngẫu nhiên $4$ viên bi từ hộp. Tính xác suất của các biến cố:
+	\begin{enumerate}[label=\alph*)]
+		\item ``Cả $4$ viên bi lấy ra đều có cùng màu'';
+		\item ``Có ít nhất $3$ viên bi xanh trong $4$ viên bi lấy ra''.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{12}^4=495$.\\
+		a) $4$ viên cùng màu xanh: $\mathrm{C}_4^4=1$ cách; cùng màu đỏ: $\mathrm{C}_5^4=5$ cách; không thể cùng màu vàng (chỉ có $3$ viên). Hai trường hợp xung khắc nên xác suất cần tìm là $\dfrac{1+5}{495}=\dfrac{2}{165}$.\\
+		b) Đúng $3$ viên xanh: $\mathrm{C}_4^3\cdot\mathrm{C}_8^1=32$ cách; đúng $4$ viên xanh: $1$ cách.\\
+		Xác suất cần tìm là $\dfrac{32+1}{495}=\dfrac{1}{15}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Trong một căn phòng có $36$ người, trong đó có $25$ người họ Nguyễn và $11$ người họ Trần. Chọn ngẫu nhiên hai người trong phòng đó. Tính xác suất để hai người được chọn có cùng họ.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{36}^2=630$. Gọi $A$: ``Hai người cùng họ Nguyễn'', $B$: ``Hai người cùng họ Trần''; $A$, $B$ xung khắc.\\
+		$\mathrm{P}(A\cup B)=\dfrac{\mathrm{C}_{25}^2+\mathrm{C}_{11}^2}{630}=\dfrac{300+55}{630}=\dfrac{71}{126}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Một hộp chứa $10$ quả bóng xanh và $10$ quả bóng đỏ có kích thước và khối lượng như nhau. Lấy ra ngẫu nhiên đồng thời $5$ quả bóng từ hộp. Tính xác suất của biến cố `` có ít nhất $3$ quả bóng xanh trong $5$ quả bóng lấy ra''.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{20}^5=15504$. Các trường hợp xung khắc: đúng $3$, đúng $4$, đúng $5$ quả xanh.\\
+		Số kết quả thuận lợi: $\mathrm{C}_{10}^3\mathrm{C}_{10}^2+\mathrm{C}_{10}^4\mathrm{C}_{10}^1+\mathrm{C}_{10}^5=5400+2100+252=7752$.\\
+		Xác suất cần tìm là $\dfrac{7752}{15504}=\dfrac{1}{2}$.\\
+		\textit{(Nhận xét: do tính đối xứng, ``ít nhất $3$ quả xanh'' và ``ít nhất $3$ quả đỏ'' là hai biến cố đối nhau và có cùng xác suất.)}
+	}
+\end{vd}
+
+\begin{vd}
+	Một lớp có $41$ học sinh trong đó có $15$ bạn nam và $26$ bạn nữ. Cô giáo chủ nhiệm chọn ngẫu nhiên ra bốn bạn đi trực ban.
+	\begin{enumerate}[label=\alph*)]
+		\item Tính xác suất để cả bốn bạn đó đều là nữ.
+		\item Tính xác suất để có ít nhất một bạn nam.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{41}^4=101270$.\\
+		a) Gọi $A$: ``Cả bốn bạn đều là nữ''. $\mathrm{P}(A)=\dfrac{\mathrm{C}_{26}^4}{101270}=\dfrac{14950}{101270}=\dfrac{1495}{10127}$.\\
+		b) Biến cố ``có ít nhất một bạn nam'' là biến cố đối của $A$ nên có xác suất $1-\dfrac{1495}{10127}=\dfrac{8632}{10127}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Có hai hòm đựng thẻ, mỗi hòm đựng $10$ thẻ đánh số từ $1$ đến $10$. Lấy ngẫu nhiên từ mỗi hòm một thẻ. Tính xác suất để trong hai thẻ lấy ra
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) có ít nhất một thẻ đánh số $1$. & b) tổng hai số ghi trên hai thẻ khác $19$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		$n(\Omega)=10\cdot 10=100$.\\
+		a) Biến cố đối: ``Không có thẻ nào đánh số $1$'' có $9\cdot 9=81$ kết quả. Xác suất cần tìm là $1-\dfrac{81}{100}=\dfrac{19}{100}$.\\
+		b) Biến cố đối: ``Tổng hai số bằng $19$'' gồm $(9;10)$, $(10;9)$, có xác suất $\dfrac{2}{100}$.\\
+		Xác suất cần tìm là $1-\dfrac{2}{100}=\dfrac{49}{50}$.
+	}
+\end{vd}
+
+\begin{dang}{Công thức cộng xác suất của hai biến cố bất kì}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\begin{itemize}
+		\item Cho hai biến cố $A$ và $B$. Khi đó
+		\[\boxed{\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)-\mathrm{P}(A\cap B)}\]
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Tung một đồng xu cân đối và đồng chất hai lần liên tiếp.
+	\begin{enumerate}[label=\alph*)]
+		\item Viết các kết quả thuận lợi của không gian mẫu $\Omega$ và hai biến cố
+		\begin{enumerate}[label=(\alph*)]
+			\item $A$: ``Có ít nhất một lần xuất hiện mặt sấp'';
+			\item $B$: ``Có ít nhất một lần xuất hiện mặt ngửa''.
+		\end{enumerate}
+		\item Viết các kết quả thuận lợi của mỗi biến cố $A\cup B$, $A\cap B$.
+		\item Tính $P(A),P(B),P(A\cup B),P(A\cap B)$.
+	\end{enumerate}
+	\loigiai{
+		Kí hiệu S là mặt sấp, N là mặt ngửa.\\
+		a) $\Omega=\{SS;SN;NS;NN\}$; $A=\{SS;SN;NS\}$; $B=\{SN;NS;NN\}$.\\
+		b) $A\cup B=\{SS;SN;NS;NN\}=\Omega$; $A\cap B=\{SN;NS\}$.\\
+		c) $P(A)=\dfrac{3}{4}$; $P(B)=\dfrac{3}{4}$; $P(A\cap B)=\dfrac{2}{4}=\dfrac{1}{2}$; $P(A\cup B)=\dfrac{3}{4}+\dfrac{3}{4}-\dfrac{1}{2}=1$.
+	}
+\end{vd}
+
+\begin{vd}
+	Một hộp đựng $25$ tấm thẻ cùng loại được đánh số từ $1$ đến $25$. Rút ngẫu nhiên một tấm thẻ trong hộp. Xét các biến cố $P$ : ``Số ghi trên tấm thẻ là số chia hết cho $4$''; $Q$: ``Số ghi trên tấm thẻ là số chia hết cho $6$''.
+	\begin{enumerate}[label=\alph*)]
+		\item Mô tả không gian mẫu.
+		\item Xác định các biến cố $P$, $Q$ và $S=P\cap Q$.
+		\item Tính xác suất của biến cố $P\cup Q$.
+	\end{enumerate}
+	\loigiai{
+		a) $\Omega=\{1;2;3;\ldots;25\}$, $n(\Omega)=25$.\\
+		b) $P=\{4;8;12;16;20;24\}$; $Q=\{6;12;18;24\}$; $S=P\cap Q=\{12;24\}$.\\
+		c) $\mathrm{P}(P\cup Q)=\mathrm{P}(P)+\mathrm{P}(Q)-\mathrm{P}(S)=\dfrac{6}{25}+\dfrac{4}{25}-\dfrac{2}{25}=\dfrac{8}{25}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Lớp 11A có $44$ học sinh trong đó có $14$ học sinh đạt điểm tổng kết môn Hóa học loại giỏi và $15$ học sinh đạt điểm tổng kết môn Vật lý loại giỏi. Biết rằng khi chọn một học sinh của lớp đạt điểm tổng kết môn Hóa học hoặc Vật lý loại giỏi có xác suất là $0{,}5$. Số học sinh đạt điểm tổng kết giỏi cả hai môn Hóa học và Vật lý là
+	\loigiai{
+		Gọi $H$: ``Học sinh giỏi Hóa'', $L$: ``Học sinh giỏi Lý''. Ta có $\mathrm{P}(H\cup L)=0{,}5$ nên số học sinh giỏi Hóa hoặc Lý là $0{,}5\cdot 44=22$.\\
+		Số học sinh giỏi cả hai môn là $14+15-22=7$.
+	}
+\end{vd}
+
+\begin{vd}
+	Gieo ngẫu nhiên $3$ con xúc xắc cân đối và đồng chất. Tính xác suất của biến cố $A$: ``Tích số chấm xuất hiện trên mỗi con xúc xắc chia hết cho $15$''.
+	\loigiai{
+		$n(\Omega)=6^3=216$. Tích chia hết cho $15$ khi và chỉ khi có ít nhất một mặt $5$ chấm và ít nhất một mặt có số chấm chia hết cho $3$ (mặt $3$ hoặc $6$).\\
+		Gọi $M$: ``Không có mặt $5$ chấm'', $N$: ``Không có mặt $3$ hay $6$ chấm''. Khi đó $\overline{A}=M\cup N$.\\
+		$n(M)=5^3=125$, $n(N)=4^3=64$, $n(M\cap N)=3^3=27$ (chỉ ra các mặt $1$, $2$, $4$).\\
+		$\mathrm{P}(\overline{A})=\dfrac{125+64-27}{216}=\dfrac{162}{216}=\dfrac{3}{4}$. Vậy $\mathrm{P}(A)=1-\dfrac{3}{4}=\dfrac{1}{4}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Trong một công ty có $40$ nhân viên, trong đó có $19$ người thích chơi bóng bàn, $20$ người thích chơi cầu lông, $8$ người không thích chơi cả cầu lông và bóng bàn. Chọn ngẫu nhiên một nhân viên trong công ty đó. Tính xác suất để người đó
+	\begin{enumerate}[label=\alph*)]
+		\item Thích chơi ít nhất một trong hai môn bóng bàn và cầu lông.
+		\item Thích chơi cầu lông và không thích chơi bóng bàn.
+		\item Thích chơi bóng bàn và không thích chơi cầu lông.
+		\item Thích chơi đúng một trong hai môn.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			Gọi $B$: ``Thích bóng bàn'', $C$: ``Thích cầu lông''.\\
+			Số người thích ít nhất một môn: $40-8=32$; số người thích cả hai môn: $19+20-32=7$.\\
+			a) $\mathrm{P}(B\cup C)=\dfrac{32}{40}=\dfrac{4}{5}$.\\
+			b) Thích cầu lông, không thích bóng bàn: $20-7=13$ người; xác suất $\dfrac{13}{40}$.\\
+			c) Thích bóng bàn, không thích cầu lông: $19-7=12$ người; xác suất $\dfrac{12}{40}=\dfrac{3}{10}$.\\
+			d) Thích đúng một môn: $13+12=25$ người; xác suất $\dfrac{25}{40}=\dfrac{5}{8}$.
+		}{
+			\begin{tikzpicture}[scale=0.8,font=\footnotesize]
+				\draw (-1.6,-1.5) rectangle (3.6,1.6);
+				\draw (0.4,0) circle(1.2) (1.6,0) circle(1.2);
+				\node at (0.4,1.35){$B\,(19)$}; \node at (1.6,-1.35){$C\,(20)$};
+				\node at (-0.1,0){$12$}; \node at (1,0){$7$}; \node at (2.1,0){$13$};
+				\node at (3.2,1.25){$8$};
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Rèn luyện kĩ năng giải toán}
+\subsubsection{Bài tập tự luyện}
+
+\begin{bt}
+	Gieo hai con xúc xắc cân đối và đồng chất. Gọi $A$ là biến cố ``Tổng số chấm xuất hiện trên hai con xúc xắc bằng $5$'', $B$ là biến cố ``Tích số chấm xuất hiện trên hai con xúc xắc bằng $6$''.
+	\begin{enumerate}[label=\alph*)]
+		\item Hãy viết tập hợp mô tả các biến cố trên.
+		\item Hãy liệt kê các kết quả của phép thử làm cho cả hai biến cố $A$ và $B$ cùng xảy ra.
+	\end{enumerate}
+	\loigiai{
+		Kí hiệu $(i;j)$ là kết quả con thứ nhất ra $i$ chấm, con thứ hai ra $j$ chấm.\\
+		a) $A=\{(1;4);(2;3);(3;2);(4;1)\}$; $B=\{(1;6);(2;3);(3;2);(6;1)\}$.\\
+		b) $A\cap B=\{(2;3);(3;2)\}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Tung một đồng xu cân đối và đồng chất ba lần liên tiếp. Xét các biến cố:
+	\begin{enumerate}[label=\alph*)]
+		\item $A$: ``Đồng xu xuất hiện mặt sấp (S) ở lần tung thứ nhất''.
+		\item $B$: ``Đồng xu xuất hiện mặt ngửa (N) ở lần tung thứ nhất''.
+	\end{enumerate}
+	Hai biến cố trên có xung khắc hay không? Vì sao?
+	\loigiai{
+		$A=\{SSS;SSN;SNS;SNN\}$, $B=\{NSS;NSN;NNS;NNN\}$. Ta có $A\cap B=\varnothing$ (ở lần tung thứ nhất không thể vừa ra mặt sấp vừa ra mặt ngửa) nên $A$ và $B$ xung khắc.
+	}
+\end{bt}
+
+\begin{bt}
+	Hai xạ thủ $X$, $Y$ mỗi người bắn một viên đạn vào một mục tiêu. Xét các biến cố $A$: ``Xạ thủ $X$ bắn trúng''; $B$: ``Xạ thủ $Y$ bắn trúng''. Nêu nội dung của các biến cố $AB$, $A\cup B$, $\overline{AB}$, $\overline{A}B$, $A\overline{B}$, $\overline{A}B\cup A\overline{B}$.
+	\loigiai{
+		\begin{itemize}
+			\item $AB$: ``Cả hai xạ thủ đều bắn trúng''.
+			\item $A\cup B$: ``Có ít nhất một xạ thủ bắn trúng''.
+			\item $\overline{AB}$: ``Không phải cả hai xạ thủ đều bắn trúng'' (có ít nhất một xạ thủ bắn trượt).\\
+			\textit{(Nếu kí hiệu trong đề được hiểu là $\overline{A}\,\overline{B}$ thì đó là biến cố ``Cả hai xạ thủ đều bắn trượt''.)}
+			\item $\overline{A}B$: ``Xạ thủ $X$ bắn trượt và xạ thủ $Y$ bắn trúng''.
+			\item $A\overline{B}$: ``Xạ thủ $X$ bắn trúng và xạ thủ $Y$ bắn trượt''.
+			\item $\overline{A}B\cup A\overline{B}$: ``Có đúng một xạ thủ bắn trúng''.
+		\end{itemize}
+	}
+\end{bt}
+
+\begin{bt}
+	Trong một hộp có $8$ viên bi xanh và $6$ viên bi đỏ. Lấy ngẫu nhiên $2$ viên bi trong hộp. Gọi $A$ là biến cố: ``Cả hai viên bi có màu xanh''; $B$ là biến cố: ``có một viên bi màu xanh và một viên bi màu đỏ''.
+	\begin{enumerate}[label=\alph*)]
+		\item Tính $\mathrm{P}(A)$ và $\mathrm{P}(B)$.
+		\item Tính xác suất để trong hai viên bi lấy ra có ít nhất một viên bi màu xanh.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{14}^2=91$.\\
+		a) $\mathrm{P}(A)=\dfrac{\mathrm{C}_8^2}{91}=\dfrac{28}{91}=\dfrac{4}{13}$; $\mathrm{P}(B)=\dfrac{8\cdot 6}{91}=\dfrac{48}{91}$.\\
+		b) Biến cố ``có ít nhất một viên xanh'' là $A\cup B$, với $A$, $B$ xung khắc. Xác suất là $\dfrac{28}{91}+\dfrac{48}{91}=\dfrac{76}{91}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Trong bình đựng có $10$ viên bi, trong đó có $4$ viên bi đỏ. Lấy ngẫu nhiên $3$ viên bi. Tính xác suất để trong $3$ viên bi lấy được $1$ hoặc $2$ viên bi đỏ.
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{10}^3=120$. Đúng $1$ viên đỏ: $\mathrm{C}_4^1\mathrm{C}_6^2=60$; đúng $2$ viên đỏ: $\mathrm{C}_4^2\mathrm{C}_6^1=36$.\\
+		Hai trường hợp xung khắc nên xác suất cần tìm là $\dfrac{60+36}{120}=\dfrac{4}{5}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một hộp chứa $40$ tấm thẻ cùng loại được đánh số lần lượt từ $1$ đến $40$. Lấy ra ngẫu nhiên đồng thời hai thẻ từ hộp. Tính xác suất của các biến cố:
+	\begin{enumerate}[label=\alph*)]
+		\item ``Tổng các số ghi trên $2$ thẻ lấy ra nhỏ hơn $4$ hoặc lớn hơn $76$''.
+		\item ``Tích các số ghi trên $2$ thẻ lấy ra chia hết cho $10$''.
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{40}^2=780$.\\
+		a) Tổng nhỏ hơn $4$: $\{1;2\}$. Tổng lớn hơn $76$: $\{37;40\}$, $\{38;39\}$, $\{38;40\}$, $\{39;40\}$. Xác suất là $\dfrac{1+4}{780}=\dfrac{1}{156}$.\\
+		b) Bội của $10$: $4$ số; số lẻ chia hết cho $5$: $\{5;15;25;35\}$; số chẵn không chia hết cho $5$: $16$ số.
+		\begin{itemize}
+			\item Có ít nhất một thẻ là bội của $10$: $780-\mathrm{C}_{36}^2=780-630=150$ cách.
+			\item Không có bội của $10$, một thẻ lẻ chia hết cho $5$ và một thẻ chẵn không chia hết cho $5$: $4\cdot 16=64$ cách.
+		\end{itemize}
+		Xác suất cần tìm là $\dfrac{150+64}{780}=\dfrac{214}{780}=\dfrac{107}{390}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một lớp có $40$ học sinh, trong đó có $34$ em thích ăn chuối, $22$ em thích ăn cam và $2$ em không thích ăn cả hai loại quả đó. Chọn ngẫu nhiên một học sinh trong lớp. Tính xác suất để em đó:
+	\begin{enumerate}[label=\alph*)]
+		\item Thích ăn ít nhất một trong hai loại quả chuối hoặc cam.
+		\item Thích ăn cả hai loại quả chuối và cam.
+	\end{enumerate}
+	\loigiai{
+		a) Số em thích ít nhất một loại: $40-2=38$; xác suất $\dfrac{38}{40}=\dfrac{19}{20}$.\\
+		b) Số em thích cả hai loại: $34+22-38=18$; xác suất $\dfrac{18}{40}=\dfrac{9}{20}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một nhóm có $50$ người được phỏng vấn họ đã mua cành đào hay cây quất vào dịp Tết vừa qua, trong đó có $31$ người mua cành đào, $12$ người mua cây quất và $5$ người mua cả cành đào và cây quất. Chọn ngẫu nhiên một người. Tính xác suất để người đó:
+	\begin{enumerate}[label=\alph*)]
+		\item Mua cành đào hoặc cây quất.
+		\item Mua cành đào và không mua cây quất.
+		\item Không mua cành đào và không mua cây quất.
+		\item Mua cây quất và không mua cành đào.
+	\end{enumerate}
+	\loigiai{
+		a) $\dfrac{31+12-5}{50}=\dfrac{38}{50}=\dfrac{19}{25}$.\\
+		b) $\dfrac{31-5}{50}=\dfrac{26}{50}=\dfrac{13}{25}$.\\
+		c) $1-\dfrac{19}{25}=\dfrac{6}{25}$.\\
+		d) $\dfrac{12-5}{50}=\dfrac{7}{50}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một nhóm $30$ bệnh nhân có $24$ người điều trị bệnh $X$, có $12$ người điều trị cả bệnh $X$ và bệnh $Y$, có $26$ người điều trị ít nhất một trong hai bệnh $X$ hoặc $Y$. Chọn ngẫu nhiên một bệnh nhân. Tính xác suất để người đó:
+	\begin{enumerate}[label=\alph*)]
+		\item Điều trị bệnh $Y$.
+		\item Điều trị bệnh $Y$ và không điều trị bệnh $X$.
+		\item Không điều trị cả hai bệnh $X$ và $Y$.
+	\end{enumerate}
+	\loigiai{
+		Số người điều trị bệnh $Y$: $26-24+12=14$.\\
+		a) $\dfrac{14}{30}=\dfrac{7}{15}$.\quad b) $\dfrac{14-12}{30}=\dfrac{1}{15}$.\quad c) $\dfrac{30-26}{30}=\dfrac{2}{15}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một nhà xuất bản phát hành hai cuốn sách $A$ và $B$. Thống kê cho thấy có $50\%$ người mua sách $A$; $70\%$ người mua sách $B$; $30\%$ người mua cả sách $A$ và sách $B$. Chọn ngẫu nhiên một người mua. Tính xác suất để:
+	\begin{enumerate}[label=\alph*)]
+		\item Người mua đó mua ít nhất một trong hai sách $A$ hoặc $B$;
+		\item Người mua đó không mua cả sách $A$ và sách $B$.
+	\end{enumerate}
+	\loigiai{
+		Gọi $E$: ``Mua sách $A$'', $F$: ``Mua sách $B$''.\\
+		a) $\mathrm{P}(E\cup F)=0{,}5+0{,}7-0{,}3=0{,}9$.\\
+		b) Hiểu ``không mua cả sách $A$ và sách $B$'' là không mua cuốn nào: $\mathrm{P}\left(\overline{E}\,\overline{F}\right)=1-0{,}9=0{,}1$.\\
+		\textbf{Ghi chú:} Câu chữ của ý b) có thể hiểu theo cách khác là ``không mua đồng thời cả hai cuốn''; khi đó xác suất là $1-0{,}3=0{,}7$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một dãy phố gồm $40$ gia đình, trong đó $23$ gia đình có điện thoại thông minh, $18$ gia đình có laptop và $26$ gia đình có ít nhất một trong hai thiết bị này. Chọn ngẫu nhiên một gia đình trong dãy phố. Tính xác suất để gia đình đó:
+	\begin{enumerate}[label=\alph*)]
+		\item Có điện thoại thông minh và laptop.
+		\item Có điện thoại thông minh nhưng không có laptop.
+		\item Không có cả điện thoại thông minh và laptop.
+	\end{enumerate}
+	\loigiai{
+		Số gia đình có cả hai thiết bị: $23+18-26=15$.\\
+		a) $\dfrac{15}{40}=\dfrac{3}{8}$.\quad b) $\dfrac{23-15}{40}=\dfrac{1}{5}$.\quad c) $\dfrac{40-26}{40}=\dfrac{7}{20}$ (không có thiết bị nào).
+	}
+\end{bt}
+
+\begin{bt}
+	Tại các trường trung học phổ thông của một tỉnh, thống kê cho thấy có $63\%$ giáo viên môn Toán tham khảo bộ sách giáo khoa $A$, $56\%$ giáo viên môn Toán tham khảo bộ sách giáo khoa B và $28{,}5\%$ giáo viên môn Toán tham khảo cả hai bộ sách giáo khoa A và $B$. Tính tỉ lệ giáo viên môn Toán các trường trung học phổ thông của tỉnh đó không tham khảo cả hai bộ sách giáo khoa $A$ và $B$.
+	\loigiai{
+		Tỉ lệ giáo viên tham khảo ít nhất một bộ sách: $63\%+56\%-28{,}5\%=90{,}5\%$.\\
+		Tỉ lệ giáo viên không tham khảo bộ sách nào: $100\%-90{,}5\%=9{,}5\%$.
+	}
+\end{bt}
+
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\setcounter{ex}{0}
+
+\cautn\par
+\noindent Học sinh trả lời từ câu 1 đến câu 16. Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	Nếu $A$ và $B$ là hai biến cố xung khắc thì $\mathrm{P}(A\cup B)$ bằng
+	\choice
+	{$\mathrm{P}(A)\cdot\mathrm{P}(B)$}
+	{$\mathrm{P}(A)-\mathrm{P}(B)$}
+	{$\mathrm{P}(A)+\mathrm{P}(A\cap B)$}
+	{\True $\mathrm{P}(A)+\mathrm{P}(B)$}
+	\loigiai{
+		$A$, $B$ xung khắc nên $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Nếu $A$ và $B$ là hai biến cố của cùng một phép thử thì $\mathrm{P}(A\cup B)$ bằng
+	\choice
+	{\True $\mathrm{P}(A)+\mathrm{P}(B)-\mathrm{P}(A\cap B)$}
+	{$\mathrm{P}(A)-\mathrm{P}(B)-\mathrm{P}(A\cap B)$}
+	{$\mathrm{P}(A)\cdot\mathrm{P}(B)-\mathrm{P}(A\cap B)$}
+	{$\mathrm{P}(A)\cdot\mathrm{P}(B)+\mathrm{P}(A\cap B)$}
+	\loigiai{
+		Công thức cộng xác suất: $\mathrm{P}(A\cup B)=\mathrm{P}(A)+\mathrm{P}(B)-\mathrm{P}(A\cap B)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp có $10$ viên bi màu hồng và $14$ viên bi màu vàng, các viên bi có kích thước và khối lượng như nhau. Lấy ngẫu nhiên hai viên bi. Xét các biến cố:
+	\begin{itemize}
+		\item[] $P$ : "Hai viên bi được lấy ra có màu hồng";
+		\item[] $Q$ : "Hai viên bi được lấy ra có màu vàng".
+	\end{itemize}
+	Khi đó, biến cố hợp của hai biến cố $P$ và $Q$ là:
+	\choice
+	{"Hai viên bi được lấy ra chỉ có màu hồng"}
+	{\True "Hai viên bi được lấy ra có cùng màu"}
+	{"Hai viên bi được lấy ra chỉ có màu vàng"}
+	{"Hai viên bi được lấy ra có màu khác nhau"}
+	\loigiai{
+		$P\cup Q$: ``Hai viên bi đều màu hồng hoặc đều màu vàng'', tức là ``Hai viên bi được lấy ra có cùng màu''.
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo $2$ con xúc xắc cân đối và đồng chất. Gọi $A$ là biến cố ``Tích số chấm xuất hiện là số lẻ''. Biến cố nào sau đây xung khắc với biến cố $A$?
+	\choice
+	{``Xuất hiện hai mặt có cùng số chấm''}
+	{\True ``Tổng số chấm xuất hiện là số lẻ''}
+	{``Xuất hiện ít nhất một mặt có số chấm là số lẻ''}
+	{``Xuất hiện hai mặt có số chấm khác nhau''}
+	\loigiai{
+		$A$ xảy ra khi cả hai mặt đều có số chấm lẻ; khi đó tổng số chấm là số chẵn. Do đó $A$ và biến cố ``Tổng số chấm xuất hiện là số lẻ'' không thể đồng thời xảy ra.\\
+		Các phương án còn lại đều có thể xảy ra cùng $A$, chẳng hạn kết quả $(1;1)$ hoặc $(1;3)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Chọn ngẫu nhiên một số tự nhiên từ $1$ đến $20$ . Xét các biến cố $A$ : "Số được chọn chia hết cho $3$ "; $B$ : "Số được chọn chia hết cho $4$ ". Khi đó biến cố $A\cap B$ là
+	\choice
+	{$\{3;4;12\}$}
+	{$\{3;4;6;8;9;12;15;16;18;20\}$}
+	{\True $\{12\}$}
+	{$\{3;6;9;12;15;18\}$}
+	\loigiai{
+		$A=\{3;6;9;12;15;18\}$, $B=\{4;8;12;16;20\}$ nên $A\cap B=\{12\}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp có $30$ tấm thẻ được đánh số từ $1$ đến $30$ . Lấy ngẫu nhiên một tấm thẻ từ hộp. Xét các biến cố sau:
+	\begin{itemize}
+		\item[] $P$ : "Số ghi trên thẻ được lấy là số chia hết cho $2$"
+		\item[] $Q$ : "Số ghi trên thẻ được lấy là số chia hết cho $4$ "
+	\end{itemize}
+	Biến cố $P\cap Q$ là
+	\choice
+	{"Số ghi trên thẻ được lấy là số chia hết cho $8$ "}
+	{"Số ghi trên thẻ được lấy là số chia hết cho $2$"}
+	{"Số ghi trên thẻ được lấy là số chia hết cho $6$ "}
+	{\True "Số ghi trên thẻ được lấy là số chia hết cho $4$ "}
+	\loigiai{
+		Số chia hết cho $4$ thì chia hết cho $2$, nên $Q\subset P$ và $P\cap Q=Q$: ``Số ghi trên thẻ được lấy là số chia hết cho $4$''.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $\mathrm{P}(A)=\dfrac{1}{4},P(A\cup B)=\dfrac{1}{2}$. Biết $A,B$ là hai biến cố xung khắc, thì $P(B)$ bằng
+	\choice
+	{$\dfrac{1}{8}$}
+	{\True $\dfrac{1}{4}$}
+	{$\dfrac{3}{4}$}
+	{$\dfrac{1}{3}$}
+	\loigiai{
+		$P(B)=P(A\cup B)-P(A)=\dfrac{1}{2}-\dfrac{1}{4}=\dfrac{1}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Lấy ra ngẫu nhiên $2$ quả bóng từ một hộp chứa $5$ quả bóng xanh và $4$ quả bóng đỏ có kích thước và khối lượng như nhau. Xác suất của biến cố ``Hai bóng lấy ra có cùng màu''là
+	\choice
+	{$\dfrac{1}{9}$}
+	{$\dfrac{2}{9}$}
+	{\True $\dfrac{4}{9}$}
+	{$\dfrac{5}{9}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_9^2=36$. Số cách lấy $2$ bóng cùng màu: $\mathrm{C}_5^2+\mathrm{C}_4^2=10+6=16$. Xác suất $\dfrac{16}{36}=\dfrac{4}{9}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một thư viện có $14$ cuốn truyện khoa học viễn tưởng và $13$ cuốn truyện tuyển thuyết, các cuốn truyện là khác nhau. Chọn ngẫu nhiên $5$ cuốn truyện từ thư viện. Tính xác suất của biến cố "Cả $5$ cuốn truyện được chọn đều cùng thể loại truyện".
+	\choice
+	{$\dfrac{77}{3105}$}
+	{$\dfrac{11}{690}$}
+	{\True $\dfrac{11}{270}$}
+	{$\dfrac{11}{32400}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{27}^5=80730$. Số kết quả thuận lợi: $\mathrm{C}_{14}^5+\mathrm{C}_{13}^5=2002+1287=3289$.\\
+		Xác suất $\dfrac{3289}{80730}=\dfrac{11}{270}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trên giá sách có $4$ quyển sách toán, $3$ quyển sách lý, $2$ quyển sách hóa. Lấy ngẫu nhiên $3$ quyển sách. Tính xác suất để $3$ quyển lấy ra có ít nhất $1$ quyển là môn toán.
+	\choice
+	{$\dfrac{2}{7}$}
+	{$\dfrac{1}{21}$}
+	{\True $\dfrac{37}{42}$}
+	{$\dfrac{5}{42}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_9^3=84$. Biến cố đối ``Không có quyển toán nào'': $\mathrm{C}_5^3=10$ cách.\\
+		Xác suất cần tìm $1-\dfrac{10}{84}=\dfrac{37}{42}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một tổ có $7$ nam và $3$ nữ. Chọn ngẫu nhiên $2$ người. Tính xác suất sao cho $2$ người được chọn có ít nhất một nữ.
+	\choice
+	{$\dfrac{2}{15}$}
+	{$\dfrac{7}{15}$}
+	{\True $\dfrac{8}{15}$}
+	{$\dfrac{1}{15}$}
+	\loigiai{
+		$1-\dfrac{\mathrm{C}_7^2}{\mathrm{C}_{10}^2}=1-\dfrac{21}{45}=\dfrac{8}{15}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp chứa sáu quả cầu trắng và bốn quả cầu đen. Lấy ngẫu nhiên đồng thời bốn quả. Tính xác suất sao cho có ít nhất một quả màu trắng?
+	\choice
+	{\True $\dfrac{209}{210}$}
+	{$\dfrac{8}{105}$}
+	{$\dfrac{1}{21}$}
+	{$\dfrac{1}{210}$}
+	\loigiai{
+		Biến cố đối ``Cả bốn quả đều đen'' có $\mathrm{C}_4^4=1$ cách. Xác suất cần tìm $1-\dfrac{1}{\mathrm{C}_{10}^4}=1-\dfrac{1}{210}=\dfrac{209}{210}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong nhóm $60$ học sinh có $30$ học sinh thích học Toán, $25$ học sinh thích học Lý và $10$ học sinh thích cả Toán và Lý. Chọn ngẫu nhiên $1$ học sinh từ nhóm này. Xác suất để được học sinh này thích học ít nhất là một môn Toán hoặc Lý?
+	\choice
+	{$\dfrac{1}{2}$}
+	{$\dfrac{4}{5}$}
+	{\True $\dfrac{3}{4}$}
+	{$\dfrac{2}{3}$}
+	\loigiai{
+		$\dfrac{30+25-10}{60}=\dfrac{45}{60}=\dfrac{3}{4}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một lớp học gồm $50$ bạn, trong đó có $20$ bạn thích chơi bóng đá, $28$ bạn thích chơi bóng rổ và $8$ bạn thích chơi cả hai môn. Gặp ngẫu nhiên $1$ học sinh trong lớp. Xác suất của biến cố "Bạn được gặp thích chơi bóng đá hoặc bóng rổ" là
+	\choice
+	{$0{,}16$}
+	{$0{,}96$}
+	{$0{,}48$}
+	{\True $0{,}8$}
+	\loigiai{
+		$\dfrac{20+28-8}{50}=\dfrac{40}{50}=0{,}8$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp đựng $10$ viên bi đỏ được đánh số từ $1$ đến $10$ và $15$ viên bi xanh được đánh số từ $1$ đến $15$ . Các viên bi có cùng kích thước và khối lượng. Lấy ra ngẫu nhiên $1$ viên bi từ trong hộp. Gọi $A$ là biến cố "Viên bi lấy ra có màu đỏ", $B$ là biến cố "Viên bi lấy ra ghi số chẵn". Xác suất của biến cố $A\cup B$ là
+	\choice
+	{$0{,}4$}
+	{$0{,}88$}
+	{$0{,}48$}
+	{\True $0{,}68$}
+	\loigiai{
+		$n(\Omega)=25$; $n(A)=10$; $n(B)=5+7=12$; $n(A\cap B)=5$ (bi đỏ ghi số chẵn).\\
+		$\mathrm{P}(A\cup B)=\dfrac{10+12-5}{25}=\dfrac{17}{25}=0{,}68$.
+	}
+\end{ex}
+
+\begin{ex}
+	Có $12$ người xếp thành một hàng dọc (vị trí của mỗi người trong hàng là cố định). Chọn ngẫu nhiên $3$ người trong hàng. Tính xác suất để $3$ người được chọn không có $2$ người đứng nào cạnh nhau.
+	\choice
+	{\True $\dfrac{6}{11}$}
+	{$\dfrac{55}{126}$}
+	{$\dfrac{21}{55}$}
+	{$\dfrac{7}{110}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{12}^3=220$. Gọi vị trí ba người được chọn là $a<b<c$ với $b-a\geq 2$, $c-b\geq 2$. Đặt $a'=a$, $b'=b-1$, $c'=c-2$ thì $1\leq a'<b'<c'\leq 10$, nên số cách chọn là $\mathrm{C}_{10}^3=120$.\\
+		Xác suất cần tìm $\dfrac{120}{220}=\dfrac{6}{11}$.
+	}
+\end{ex}
+
+\cauds\par
+\noindent Học sinh trả lời từ câu 17 đến câu 20. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Một hộp đựng $30$ tấm thẻ có đánh số từ $1$ đến $30$ , hai tấm thẻ khác nhau đánh hai số khác nhau. Lấy ngẫu nhiên một tấm thẻ từ hộp, khi đó xác suất để lấy được
+	\choiceTF
+	{\True thẻ đánh số chia hết cho $3$ bằng $\dfrac{1}{3}$}
+	{thẻ đánh số chia hết cho $4$ bằng $\dfrac{11}{30}$}
+	{\True thẻ đánh số chia hết cho $3$ và chia hết cho $4$ bằng $\dfrac{1}{15}$}
+	{\True thẻ đánh số chia hết cho $3$ hoặc $4$ bằng $\dfrac{1}{2}$}
+	\loigiai{
+		Gọi $A$: ``Số chia hết cho $3$'' ($10$ số), $B$: ``Số chia hết cho $4$'' ($7$ số: $4;8;\ldots;28$), $A\cap B$: ``Số chia hết cho $12$'' ($12;24$).
+		\begin{itemchoice}
+			\itemch Đúng. $\mathrm{P}(A)=\dfrac{10}{30}=\dfrac{1}{3}$.
+			\itemch Sai. $\mathrm{P}(B)=\dfrac{7}{30}$.
+			\itemch Đúng. $\mathrm{P}(A\cap B)=\dfrac{2}{30}=\dfrac{1}{15}$.
+			\itemch Đúng. $\mathrm{P}(A\cup B)=\dfrac{10+7-2}{30}=\dfrac{1}{2}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Chọn ngẫu nhiên một vé số có năm chữ số được lập từ các chữ số từ $0$ đến $9$. Gọi $A$ là biến cố: "Lấy được vé không có chữ số $2$ " và $B$: "Lấy được vé số không có chữ số $7$".
+	\choiceTF
+	{\True $P(A)=(0{,}9)^5$}
+	{$P(B)=(0{,}9)^4$}
+	{$P(AB)=(0{,}8)^4$}
+	{\True Xác suất của biến cố $X$: "Lấy được vé không có chữ số $2$ hoặc chữ số $7$" bằng: $0{,}8533$}
+	\loigiai{
+		Mỗi vé số là một dãy $5$ chữ số (từ $00000$ đến $99999$), $n(\Omega)=10^5$.
+		\begin{itemchoice}
+			\itemch Đúng. Mỗi chữ số có $9$ cách chọn (khác $2$): $\mathrm{P}(A)=\dfrac{9^5}{10^5}=(0{,}9)^5$.
+			\itemch Sai. Tương tự $\mathrm{P}(B)=(0{,}9)^5$.
+			\itemch Sai. Mỗi chữ số có $8$ cách chọn (khác $2$ và $7$): $\mathrm{P}(AB)=(0{,}8)^5$.
+			\itemch Đúng. $\mathrm{P}(X)=\mathrm{P}(A\cup B)=2\cdot(0{,}9)^5-(0{,}8)^5=1{,}18098-0{,}32768=0{,}8533$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Một lớp học có $40$ học sinh, trong đó có $18$ học sinh tham gia môn bóng đá và $10$ học sinh tham gia môn bóng chuyền, trong đó có $6$ học sinh tham gia cả hai môn bóng đá và bóng chuyền. Thầy giáo chọn ngẫu nhiên một học sinh từ lớp học để làm nhiệm vụ đặc biệt, gọi $A$ là biến cố: "Chọn được một học sinh tham gia môn bóng đá", $B$ là biến cố: "Chọn được một học sinh tham gia môn bóng chuyền". Khi đó:
+	\choiceTF
+	{\True $P(A)=\dfrac{9}{20}$}
+	{\True $P(B)=\dfrac{1}{4}$}
+	{$P(AB)=\dfrac{7}{20}$}
+	{Xác suất để học sinh được chọn có tham gia ít nhất một trong hai môn thể thao bằng $\dfrac{13}{20}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $P(A)=\dfrac{18}{40}=\dfrac{9}{20}$.
+			\itemch Đúng. $P(B)=\dfrac{10}{40}=\dfrac{1}{4}$.
+			\itemch Sai. $P(AB)=\dfrac{6}{40}=\dfrac{3}{20}$.
+			\itemch Sai. $P(A\cup B)=\dfrac{9}{20}+\dfrac{1}{4}-\dfrac{3}{20}=\dfrac{11}{20}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Lớp 11A của một trường có $30$ học sinh, trong đó có $12$ bạn thích nhạc cổ điển, $11$ bạn thích nhạc trẻ và $3$ bạn thích cả nhạc cổ điển và nhạc trẻ. Chọn ngẫu nhiên một bạn trong lớp. Các khẳng định sau đây, khẳng định nào là đúng, khẳng định nào là sai?
+	\choiceTF
+	{Biến cố bạn đó thích nhạc cổ điển và biến cố bạn đó thích nhạc trẻ là $2$ biến cố xung khắc}
+	{Xác suất để bạn đó thích nhạc trẻ là $\dfrac{2}{5}$, xác suất để bạn đó thích nhạc cổ điển là $\dfrac{11}{30}$}
+	{\True Xác suất để bạn đó thích nhạc cổ điển hoặc nhạc trẻ là $\dfrac{2}{3}$}
+	{\True Xác suất để bạn đó không thích nhạc cổ điển và không thích nhạc trẻ là $\dfrac{1}{3}$}
+	\loigiai{
+		Gọi $C$: ``Thích nhạc cổ điển'', $T$: ``Thích nhạc trẻ''.
+		\begin{itemchoice}
+			\itemch Sai. Có $3$ bạn thích cả hai loại nên $C\cap T\neq\varnothing$.
+			\itemch Sai. $\mathrm{P}(T)=\dfrac{11}{30}$, $\mathrm{P}(C)=\dfrac{12}{30}=\dfrac{2}{5}$ (khẳng định đã đổi chỗ hai giá trị).
+			\itemch Đúng. $\mathrm{P}(C\cup T)=\dfrac{12+11-3}{30}=\dfrac{2}{3}$.
+			\itemch Đúng. $1-\dfrac{2}{3}=\dfrac{1}{3}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln\par
+\noindent Học sinh trả lời từ câu 21 đến câu 25 vào ô kết quả.
+
+\begin{ex}
+	Người ta thăm dò một số lượng người hâm mộ bóng đá tại một thành phố, nơi có hai đội bóng đá $X$ và $Y$ cùng thi đấu giải vô địch quốc gia. Biết rằng số lượng người hâm mộ đội bóng đá $X$ là $22\%$, số lượng người hâm mộ đội bóng đá $Y$ là $39\%$, trong số đó có $7\%$ người nói rằng họ hâm mộ cả hai đội bóng trên. Chọn ngẫu nhiên một người hâm mộ trong số những người được hỏi, tính xác suất để chọn được người không hâm mộ đội nào trong hai đội bóng đá $X$ và $Y$.
+	\shortans{0,46}
+	\loigiai{
+		Xác suất hâm mộ ít nhất một đội: $0{,}22+0{,}39-0{,}07=0{,}54$.\\
+		Xác suất không hâm mộ đội nào: $1-0{,}54=0{,}46$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một khu phố có $50$ hộ gia đình trong đó có $18$ hộ nuôi chó, $16$ hộ nuôi mèo và $7$ hộ nuôi cả chó và mèo. Chọn ngẫu nhiên một hộ trong khu phố trên, tính xác suất để hộ đó nuôi chó hoặc nuôi mèo.
+	\shortans{0,54}
+	\loigiai{
+		$\dfrac{18+16-7}{50}=\dfrac{27}{50}=0{,}54$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp có chứa một số quả cầu gồm bốn màu xanh, vàng, đỏ, trắng (các quả cầu cùng màu thì khác nhau về bán kính). Lấy ngẫu nhiên một quả cầu từ hộp, biết xác suất để lấy được một quả cầu màu xanh bằng $\dfrac{1}{4}$, xác suất để lấy được một quả cầu màu vàng bằng $\dfrac{1}{3}$. Tính xác suất để lấy được một quả cầu xanh hoặc một quả cầu vàng (làm tròn kết quả đến hàng phần trăm).
+	\shortans{0,58}
+	\loigiai{
+		Hai biến cố ``lấy được quả xanh'' và ``lấy được quả vàng'' xung khắc nên xác suất cần tìm là $\dfrac{1}{4}+\dfrac{1}{3}=\dfrac{7}{12}\approx 0{,}58$.
+	}
+\end{ex}
+
+\begin{ex}
+	Hai bạn Chiến và Công cùng chơi cờ với nhau. Trong một ván cờ, xác suất Chiến thắng Công là $0{,}3$ và xác suất để Công thắng Chiến là $0{,}4$ . Hai bạn dừng chơi khi có người thắng, người thua. Tính xác suất để hai bạn dừng chơi sau hai ván cờ.
+	\shortans{0,21}
+	\loigiai{
+		Xác suất một ván hòa là $1-0{,}3-0{,}4=0{,}3$; xác suất một ván có người thắng là $0{,}7$.\\
+		Hai bạn dừng chơi sau hai ván khi ván thứ nhất hòa và ván thứ hai có người thắng. Coi kết quả các ván là độc lập, xác suất cần tìm là $0{,}3\cdot 0{,}7=0{,}21$.
+	}
+\end{ex}
+
+\begin{ex}
+	Tại một trường trung học phổ thông $X$, có $12\%$ học sinh học giỏi môn Tiếng Anh, $35\%$ học sinh học giỏi môn Toán và $8\%$ học sinh học giỏi cả hai môn Toán, Tiếng Anh. Chọn ngẫu nhiên một học sinh từ trường $X$, tính xác suất để chọn được một học sinh không giỏi môn nào trong hai môn Toán, Tiếng Anh.
+	\shortans{0,61}
+	\loigiai{
+		Xác suất học sinh giỏi ít nhất một môn: $0{,}12+0{,}35-0{,}08=0{,}39$.\\
+		Xác suất không giỏi môn nào: $1-0{,}39=0{,}61$.
+	}
+\end{ex}
+
+%=====================================================================
+\section{Công thức nhân xác suất cho hai biến cố độc lập}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Biến cố độc lập}
+\begin{dn}
+	Cho hai biến cố $A$ và $B$. Hai biến cố $A$ và $B$ được gọi là độc lập nếu việc xảy ra hay không xảy ra của biến cố này không làm ảnh hưởng đến xác suất xảy ra của biến cố kia.
+\end{dn}
+\begin{chuy}
+	Nếu $A,B$ là hai biến cố độc lập thì mỗi cặp biến cố sau cũng độc lập: $A$ và $\overline{B}$; $\overline{A}$ và $B$; $\overline{A}$ và $\overline{B}$.
+\end{chuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Hai bạn An và Bình, mỗi bạn gieo một con xúc xắc cân đối của mình. Xét các biến cố $A$: ``An gieo được mặt $6$ chấm''; $B$: ``Bình gieo được mặt có số chấm lẻ''.
+	\begin{enumerate}[label=\alph*)]
+		\item Giải thích vì sao $A$ và $B$ độc lập.
+		\item Nêu các cặp biến cố độc lập khác suy ra từ $A$ và $B$, và phát biểu bằng lời một cặp trong số đó.
+	\end{enumerate}
+	\loigiai{
+		a) Kết quả gieo của An không ảnh hưởng đến kết quả gieo của Bình và ngược lại. Dù $A$ xảy ra hay không, xác suất của $B$ vẫn là $\dfrac{3}{6}=\dfrac{1}{2}$; dù $B$ xảy ra hay không, xác suất của $A$ vẫn là $\dfrac{1}{6}$. Vậy $A$ và $B$ độc lập.\\
+		b) Theo chú ý, các cặp $A$ và $\overline{B}$; $\overline{A}$ và $B$; $\overline{A}$ và $\overline{B}$ cũng độc lập.\\
+		Chẳng hạn $\overline{A}$: ``An không gieo được mặt $6$ chấm'' và $\overline{B}$: ``Bình gieo được mặt có số chấm chẵn'' là hai biến cố độc lập.
+	}
+\end{vd}
+
+\begin{dang}{Biến cố độc lập}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\begin{itemize}
+		\item Cách 1 (lập luận): Chỉ ra việc xảy ra hay không xảy ra của biến cố này không làm thay đổi xác suất của biến cố kia (thường gặp khi hai phép thử tiến hành riêng rẽ, hoặc lấy có hoàn lại).
+		\item Cách 2 (tính toán): Tính $\mathrm{P}(A)$, $\mathrm{P}(B)$, $\mathrm{P}(AB)$. Nếu $\mathrm{P}(AB)=\mathrm{P}(A)\cdot\mathrm{P}(B)$ thì $A$, $B$ độc lập; nếu $\mathrm{P}(AB)\neq\mathrm{P}(A)\cdot\mathrm{P}(B)$ thì $A$, $B$ không độc lập.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Gieo hai đồng xu cân đối. Xét các biến cố $A$: ``Cả hai đồng xu đều ra mặt sấp'', $B$: ``Có ít nhất một đồng xu ra mặt sấp''. Hỏi $A$ và $B$ có độc lập hay không?
+	\loigiai{
+		$\Omega=\{SS;SN;NS;NN\}$, $A=\{SS\}$, $B=\{SS;SN;NS\}$, $AB=\{SS\}$.\\
+		$\mathrm{P}(A)=\dfrac{1}{4}$, $\mathrm{P}(B)=\dfrac{3}{4}$, $\mathrm{P}(AB)=\dfrac{1}{4}\neq\mathrm{P}(A)\cdot\mathrm{P}(B)=\dfrac{3}{16}$.\\
+		Vậy $A$ và $B$ không độc lập (nếu $A$ xảy ra thì chắc chắn $B$ xảy ra).
+	}
+\end{vd}
+
+\begin{vd}
+	Một hộp đựng $4$ viên bi màu đỏ và $5$ viên bi màu xanh, có cùng kích thước và khối lượng.
+	\begin{enumerate}[label=\alph*)]
+		\item Bạn Minh lấy ngẫu nhiên một viên bi, ghi lại màu của viên bi được lấy ra rồi trả lại viên bi vào hộp. Tiếp theo, bạn Hùng lấy ngẫu nhiên một viên bi từ hộp đó. Xét hai biến cố sau:\\
+		$A$: ``Minh lấy được viên bi màu đỏ'';\\
+		$B$: ``Hùng lấy được viên bi màu xanh''.\\
+		Chứng tỏ rằng hai biến cố $A$ và $B$ độc lập.
+		\item Bạn Sơn lấy ngẫu nhiên một viên bi và không trả lại vào hộp. Tiếp theo, bạn Tùng lấy ngẫu nhiên một viên bi từ hộp đó. Xét hai biến cố sau:\\
+		$C$: ``Sơn lấy được viên bi màu đỏ'';\\
+		$D$: ``Tùng lấy được viên bi màu xanh''.\\
+		Chứng tỏ rằng hai biến cố $C$ và $D$ không độc lập.
+	\end{enumerate}
+	\loigiai{
+		a) Do Minh trả lại viên bi nên khi Hùng lấy, trong hộp vẫn có $4$ bi đỏ và $5$ bi xanh. Dù $A$ xảy ra hay không, $\mathrm{P}(B)=\dfrac{5}{9}$; tương tự $\mathrm{P}(A)=\dfrac{4}{9}$ không phụ thuộc vào $B$.\\
+		Kiểm tra: $n(\Omega)=9\cdot 9=81$, $\mathrm{P}(AB)=\dfrac{4\cdot 5}{81}=\dfrac{20}{81}=\mathrm{P}(A)\cdot\mathrm{P}(B)$. Vậy $A$, $B$ độc lập.\\
+		b) $n(\Omega)=9\cdot 8=72$. $\mathrm{P}(C)=\dfrac{4}{9}$; $\mathrm{P}(CD)=\dfrac{4\cdot 5}{72}=\dfrac{5}{18}$.\\
+		$\mathrm{P}(D)=\dfrac{4\cdot 5+5\cdot 4}{72}=\dfrac{5}{9}$ (Sơn lấy bi đỏ rồi Tùng lấy bi xanh, hoặc Sơn lấy bi xanh rồi Tùng lấy bi xanh).\\
+		$\mathrm{P}(C)\cdot\mathrm{P}(D)=\dfrac{20}{81}\neq\dfrac{5}{18}=\mathrm{P}(CD)$. Vậy $C$, $D$ không độc lập.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Công thức nhân xác suất}
+\begin{tc}
+	Nếu hai biến cố $A$ và $B$ là độc lập thì
+	\[\boxed{\mathrm{P}(AB)=\mathrm{P}(A).\mathrm{P}(B)}\]
+\end{tc}
+\begin{luuy}
+	\textit{Nếu $\mathrm{P}(AB)\neq\mathrm{P}(A).\mathrm{P}(B)$ thì $A$ và $B$ không độc lập.}
+\end{luuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Gieo một con xúc xắc cân đối. Xét các biến cố $A$: ``Số chấm xuất hiện là số chẵn''; $B$: ``Số chấm xuất hiện không vượt quá $2$''; $C$: ``Số chấm xuất hiện không vượt quá $3$''. Dùng công thức nhân, hãy cho biết:
+	\begin{enumerate}[label=\alph*)]
+		\item $A$ và $B$ có độc lập không?
+		\item $A$ và $C$ có độc lập không?
+	\end{enumerate}
+	\loigiai{
+		$A=\{2;4;6\}$, $B=\{1;2\}$, $C=\{1;2;3\}$.\\
+		a) $\mathrm{P}(A)=\dfrac{1}{2}$, $\mathrm{P}(B)=\dfrac{1}{3}$, $AB=\{2\}$ nên $\mathrm{P}(AB)=\dfrac{1}{6}=\mathrm{P}(A)\cdot\mathrm{P}(B)$. Vậy $A$, $B$ độc lập (dù cùng một phép thử).\\
+		b) $\mathrm{P}(C)=\dfrac{1}{2}$, $AC=\{2\}$ nên $\mathrm{P}(AC)=\dfrac{1}{6}\neq\dfrac{1}{4}=\mathrm{P}(A)\cdot\mathrm{P}(C)$. Vậy $A$, $C$ không độc lập.
+	}
+\end{vd}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Ba máy hoạt động độc lập với nhau, xác suất trong một ngày mỗi máy bị hỏng lần lượt là $0{,}1$; $0{,}2$; $0{,}3$. Tính xác suất để trong một ngày
+	\begin{enumerate}[label=\alph*)]
+		\item cả ba máy đều không bị hỏng;
+		\item có ít nhất một máy bị hỏng.
+	\end{enumerate}
+	\loigiai{
+		Công thức nhân mở rộng cho nhiều biến cố độc lập: xác suất để các biến cố cùng xảy ra bằng tích các xác suất.\\
+		a) Xác suất mỗi máy không hỏng lần lượt là $0{,}9$; $0{,}8$; $0{,}7$. Xác suất cả ba máy không hỏng là $0{,}9\cdot 0{,}8\cdot 0{,}7=0{,}504$.\\
+		b) Đây là biến cố đối của biến cố ở câu a): $1-0{,}504=0{,}496$.
+	}
+\end{vd}
+
+\begin{dang}{Công thức nhân xác suất của hai biến cố độc lập}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\begin{itemize}
+		\item Diễn đạt biến cố cần tính qua các biến cố độc lập (dùng phép giao, hợp, biến cố đối).
+		\item Áp dụng $\mathrm{P}(AB)=\mathrm{P}(A)\cdot\mathrm{P}(B)$ cho các biến cố độc lập, kết hợp công thức cộng cho các biến cố xung khắc.
+		\item Với biến cố ``có ít nhất một\ldots'', thường tính qua biến cố đối.
+		\item Có thể dùng sơ đồ hình cây để liệt kê các trường hợp.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho hai biến cố độc lập $A$ và $B$ cùng liên quan đến một phép thử thỏa mãn $\mathrm{P}(A)=0{,}2$ và $\mathrm{P}(B)=0{,}3$. Tính xác suất của các biến cố: $\overline{A}$, $\overline{B}$, $AB$, $\overline{A}B$, $A\overline{B}$ và $\overline{A}\overline{B}$.
+	\loigiai{
+		$\mathrm{P}(\overline{A})=1-0{,}2=0{,}8$; $\mathrm{P}(\overline{B})=1-0{,}3=0{,}7$.\\
+		Vì $A$, $B$ độc lập nên các cặp $\overline{A}$ và $B$; $A$ và $\overline{B}$; $\overline{A}$ và $\overline{B}$ cũng độc lập. Do đó
+		\begin{center}
+			$\mathrm{P}(AB)=0{,}2\cdot 0{,}3=0{,}06$;\quad $\mathrm{P}(\overline{A}B)=0{,}8\cdot 0{,}3=0{,}24$;\\
+			$\mathrm{P}(A\overline{B})=0{,}2\cdot 0{,}7=0{,}14$;\quad $\mathrm{P}(\overline{A}\overline{B})=0{,}8\cdot 0{,}7=0{,}56$.
+		\end{center}
+	}
+\end{vd}
+
+\begin{vd}
+	Hai bệnh nhân cùng nhiễm một loại virus. Xác suất biến chứng nặng của bệnh nhân thứ nhất và bệnh nhân thứ hai lần lượt là $0{,}2$ và $0{,}25$; khả năng bị biến chứng nặng của hai bệnh nhân là độc lập. Tính xác suất của các biến cố:
+	\begin{enumerate}[label=\alph*)]
+		\item $M$: ``Bệnh nhân thứ nhất và bệnh nhân thứ hai đều bị biến chứng nặng'';
+		\item $N$: ``Bệnh nhân thứ nhất không bị biến chứng nặng và bệnh nhân thứ hai bị biến chứng nặng'';
+		\item $Q$: ``Bệnh nhân thứ nhất bị biến chứng nặng và bệnh nhân thứ hai không bị biến chứng nặng'';
+		\item $R$: ``Bệnh nhân thứ nhất và bệnh nhân thứ hai đều không bị biến chứng nặng'';
+		\item $S$: ``Có ít nhất một trong hai bệnh nhân bị biến chứng nặng''.
+	\end{enumerate}
+	\loigiai{
+		Gọi $A$, $B$ lần lượt là biến cố bệnh nhân thứ nhất, thứ hai bị biến chứng nặng; $\mathrm{P}(A)=0{,}2$, $\mathrm{P}(B)=0{,}25$.\\
+		a) $\mathrm{P}(M)=0{,}2\cdot 0{,}25=0{,}05$.\\
+		b) $\mathrm{P}(N)=0{,}8\cdot 0{,}25=0{,}2$.\\
+		c) $\mathrm{P}(Q)=0{,}2\cdot 0{,}75=0{,}15$.\\
+		d) $\mathrm{P}(R)=0{,}8\cdot 0{,}75=0{,}6$.\\
+		e) $S$ là biến cố đối của $R$ nên $\mathrm{P}(S)=1-0{,}6=0{,}4$.
+	}
+\end{vd}
+
+\begin{vd}
+	Có hai hộp chứa các quả cầu. Hộp thứ nhất chứa $7$ quả cầu màu đỏ và $5$ quả cầu màu xanh; hộp thứ hai chứa $6$ quả cầu màu đỏ và $4$ quả cầu màu xanh. Lấy ngẫu nhiên từ mỗi hộp $1$ quả cầu. Tính xác suất sao cho hai quả cầu lấy ra cùng màu đỏ.
+	\loigiai{
+		Gọi $A$: ``Quả lấy từ hộp thứ nhất màu đỏ'', $B$: ``Quả lấy từ hộp thứ hai màu đỏ''; $A$, $B$ độc lập.\\
+		$\mathrm{P}(AB)=\dfrac{7}{12}\cdot\dfrac{6}{10}=\dfrac{7}{20}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Một phần mềm chuyển đổi ngôn ngữ có xác suất dịch chính xác một câu Tiếng Anh sang Tiếng Việt là $0{,}8$. Hỏi nếu phần mềm đó dịch một văn bản $100$ câu từ Tiếng Anh sang Tiếng Việt thì xác suất dịch sai hai câu là bao nhiêu?
+	\loigiai{
+		Giả thiết: việc dịch đúng hay sai của các câu là độc lập với nhau. Xác suất dịch sai một câu là $0{,}2$.\\
+		Với mỗi cách chọn ra $2$ câu bị dịch sai (có $\mathrm{C}_{100}^2$ cách), xác suất để đúng $2$ câu đó sai và $98$ câu còn lại đúng là $(0{,}2)^2\cdot(0{,}8)^{98}$. Các trường hợp này xung khắc nên xác suất cần tìm là
+		\[\mathrm{C}_{100}^2\cdot(0{,}2)^2\cdot(0{,}8)^{98}=4950\cdot 0{,}04\cdot 0{,}8^{98}\approx 6{,}3\cdot 10^{-8}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Hai bạn An và Bình cùng tập ném bóng rổ một cách độc lập ở hai nửa sân khác nhau. Xác suất bạn An và bạn Bình ném bóng vào rổ lần lượt là $0{,}6$ và $0{,}9$. Trong cùng một lần ném, tính xác suất có ít nhất một bạn ném bóng vào rổ.
+	\loigiai{
+		Xác suất cả hai bạn đều ném trượt: $0{,}4\cdot 0{,}1=0{,}04$.\\
+		Xác suất có ít nhất một bạn ném vào rổ: $1-0{,}04=0{,}96$.
+	}
+\end{vd}
+
+\begin{vd}
+	Hai bạn An và Bình không quen biết nhau và đều học xa nhà. Xác suất để bạn An về thăm nhà vào ngày Chủ nhật là $0{,}2$ và của bạn Bình là $0{,}25$. Dùng sơ đồ hình cây để tính xác suất vào ngày Chủ nhật mà
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) cả hai bạn đều về thăm nhà. & b) có ít nhất một bạn về thăm nhà.\\[4pt]
+			c) cả hai bạn đều không về thăm nhà. & d) Chỉ có bạn An về thăm nhà.\\[4pt]
+			e) có đúng một bạn về thăm nhà. &
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		Gọi $A$: ``An về thăm nhà'', $B$: ``Bình về thăm nhà''. Hai bạn không quen biết nhau nên $A$, $B$ độc lập.
+		\begin{center}
+			\begin{tikzpicture}[font=\footnotesize]
+				\coordinate (O) at (0,0);
+				\node (A) at (2.6,1.4){$A$};
+				\node (Ab) at (2.6,-1.4){$\overline{A}$};
+				\node (AB) at (5.4,2.1){$B$};
+				\node (ABb) at (5.4,0.7){$\overline{B}$};
+				\node (AbB) at (5.4,-0.7){$B$};
+				\node (AbBb) at (5.4,-2.1){$\overline{B}$};
+				\fill (O) circle(1.5pt);
+				\draw (O)--(A) node[midway,above left]{$0{,}2$};
+				\draw (O)--(Ab) node[midway,below left]{$0{,}8$};
+				\draw (A)--(AB) node[midway,above]{$0{,}25$};
+				\draw (A)--(ABb) node[midway,below]{$0{,}75$};
+				\draw (Ab)--(AbB) node[midway,above]{$0{,}25$};
+				\draw (Ab)--(AbBb) node[midway,below]{$0{,}75$};
+				\node[right] at (6,2.1){$\mathrm{P}(AB)=0{,}2\cdot 0{,}25=0{,}05$};
+				\node[right] at (6,0.7){$\mathrm{P}(A\overline{B})=0{,}2\cdot 0{,}75=0{,}15$};
+				\node[right] at (6,-0.7){$\mathrm{P}(\overline{A}B)=0{,}8\cdot 0{,}25=0{,}2$};
+				\node[right] at (6,-2.1){$\mathrm{P}(\overline{A}\,\overline{B})=0{,}8\cdot 0{,}75=0{,}6$};
+			\end{tikzpicture}
+		\end{center}
+		a) $\mathrm{P}(AB)=0{,}05$.\\
+		b) $1-\mathrm{P}(\overline{A}\,\overline{B})=1-0{,}6=0{,}4$.\\
+		c) $\mathrm{P}(\overline{A}\,\overline{B})=0{,}6$.\\
+		d) $\mathrm{P}(A\overline{B})=0{,}15$.\\
+		e) $\mathrm{P}(A\overline{B})+\mathrm{P}(\overline{A}B)=0{,}15+0{,}2=0{,}35$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Rèn luyện kĩ năng giải toán}
+\subsubsection{Bài tập tự luyện}
+
+\begin{bt}
+	Có hai chuồng nuôi thỏ. Chuồng I có $5$ con thỏ đen và $10$ con thỏ trắng. Chuồng II có $3$ con thỏ trắng và $7$ con thỏ đen. Từ mỗi chuồng bắt ngẫu nhiên ra một con thỏ. Xét hai biến cố sau:\\
+	$A$: ``Bắt được con thỏ trắng từ chuồng I'';\\
+	$B$: ``Bắt được con thỏ đen từ chuồng II''.\\
+	Chứng tỏ rằng hai biến cố $A$ và $B$ độc lập.
+	\loigiai{
+		$n(\Omega)=15\cdot 10=150$. $\mathrm{P}(A)=\dfrac{10}{15}=\dfrac{2}{3}$; $\mathrm{P}(B)=\dfrac{7}{10}$; $\mathrm{P}(AB)=\dfrac{10\cdot 7}{150}=\dfrac{7}{15}$.\\
+		Ta có $\mathrm{P}(A)\cdot\mathrm{P}(B)=\dfrac{2}{3}\cdot\dfrac{7}{10}=\dfrac{7}{15}=\mathrm{P}(AB)$ nên $A$, $B$ độc lập.
+	}
+\end{bt}
+
+\begin{bt}
+	Có hai chuồng nuôi gà. Chuồng I có $9$ con gà mái và $3$ con gà trống. Chuồng II có $3$ con gà mái và $6$ con gà trống. Bắt ngẫu nhiên một con gà của chuồng I để đem bán rồi dồn các con gà còn lại của chuồng I vào chuồng II. Sau đó bắt ngẫu nhiên một con gà của chuồng II. Xét hai biến cố sau:\\
+	$E$: ``Bắt được con gà trống từ chuồng I'';\\
+	$F$: ``Bắt được con gà mái từ chuồng II''.\\
+	Chứng tỏ rằng hai biến cố $E$ và $F$ không độc lập.
+	\loigiai{
+		$\mathrm{P}(E)=\dfrac{3}{12}=\dfrac{1}{4}$. Sau khi dồn, chuồng II có $9+11=20$ con.
+		\begin{itemize}
+			\item Nếu $E$ xảy ra: chuồng II có $3+9=12$ gà mái, xác suất bắt được gà mái là $\dfrac{12}{20}$.
+			\item Nếu $E$ không xảy ra (bán gà mái): chuồng II có $3+8=11$ gà mái, xác suất bắt được gà mái là $\dfrac{11}{20}$.
+		\end{itemize}
+		$\mathrm{P}(EF)=\dfrac{1}{4}\cdot\dfrac{12}{20}=\dfrac{3}{20}$; $\mathrm{P}(F)=\dfrac{1}{4}\cdot\dfrac{12}{20}+\dfrac{3}{4}\cdot\dfrac{11}{20}=\dfrac{45}{80}=\dfrac{9}{16}$.\\
+		$\mathrm{P}(E)\cdot\mathrm{P}(F)=\dfrac{9}{64}\neq\dfrac{3}{20}=\mathrm{P}(EF)$ nên $E$, $F$ không độc lập.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $\mathrm{P}\left(A\right)=0{,}4$; $\mathrm{P}(B)=0{,}5$; $\mathrm{P}\left(A\cup B\right)=0{,}6$. Hỏi $A$ và $B$ có độc lập hay không?
+	\loigiai{
+		$\mathrm{P}(AB)=\mathrm{P}(A)+\mathrm{P}(B)-\mathrm{P}(A\cup B)=0{,}4+0{,}5-0{,}6=0{,}3$.\\
+		$\mathrm{P}(A)\cdot\mathrm{P}(B)=0{,}2\neq 0{,}3$ nên $A$ và $B$ không độc lập.
+	}
+\end{bt}
+
+\begin{bt}
+	Gieo hai con xúc xắc cân đối. Xét các biến cố:\\
+	$A$: ``Có ít nhất một con xúc xắc xuất hiện mặt $5$ chấm'';\\
+	$B$: ``Tổng số chấm xuất hiện trên hai con xúc xắc bằng $7$''.\\
+	Chứng tỏ rằng $A$ và $B$ không độc lập.
+	\loigiai{
+		$n(\Omega)=36$. $n(A)=36-25=11$; $B=\{(1;6);(2;5);(3;4);(4;3);(5;2);(6;1)\}$; $AB=\{(2;5);(5;2)\}$.\\
+		$\mathrm{P}(A)\cdot\mathrm{P}(B)=\dfrac{11}{36}\cdot\dfrac{6}{36}=\dfrac{11}{216}\neq\dfrac{2}{36}=\dfrac{12}{216}=\mathrm{P}(AB)$. Vậy $A$, $B$ không độc lập.
+	}
+\end{bt}
+
+\begin{bt}
+	Có $3$ hộp I, II, III. Mỗi hộp chứa ba tấm thẻ đánh số $1,2,3$. Từ mỗi hộp rút ngẫu nhiên một tấm thẻ. Xét các biến cố sau:\\
+	$A$: ``Tổng các số ghi trên ba tấm thẻ là $6$'';\\
+	$B$: ``Ba tấm thẻ có ghi số bằng nhau''.
+	\begin{enumerate}[label=\alph*)]
+		\item Tính $\mathrm{P}(A),\mathrm{P}(B)$.
+		\item Hỏi $A$, $B$ có độc lập không?
+	\end{enumerate}
+	\loigiai{
+		$n(\Omega)=3^3=27$.\\
+		a) Tổng bằng $6$: ba số là một hoán vị của $(1;2;3)$ ($6$ kết quả) hoặc $(2;2;2)$. Vậy $\mathrm{P}(A)=\dfrac{7}{27}$.\\
+		$B=\{(1;1;1);(2;2;2);(3;3;3)\}$ nên $\mathrm{P}(B)=\dfrac{3}{27}=\dfrac{1}{9}$.\\
+		b) $AB=\{(2;2;2)\}$, $\mathrm{P}(AB)=\dfrac{1}{27}\neq\dfrac{7}{243}=\mathrm{P}(A)\cdot\mathrm{P}(B)$. Vậy $A$, $B$ không độc lập.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $A$ và $B$ là hai biến cố độc lập với nhau.
+	\begin{enumerate}[label=\alph*)]
+		\item Biết $\mathrm{P}(A)=0{,}4$ và $\mathrm{P}(\overline{A}B)=0{,}3$. Tính xác suất của các biến cố $B$ và $A\cup B$.
+		\item Biết $\mathrm{P}(\overline{A}B)=0{,}4$ và $\mathrm{P}(A\cup B)=0{,}9$. Tính xác suất của các biến cố $A,B$ và $AB$.
+	\end{enumerate}
+	\loigiai{
+		a) $\mathrm{P}(\overline{A}B)=\mathrm{P}(\overline{A})\cdot\mathrm{P}(B)=0{,}6\,\mathrm{P}(B)=0{,}3\Rightarrow\mathrm{P}(B)=0{,}5$.\\
+		$\mathrm{P}(A\cup B)=0{,}4+0{,}5-0{,}4\cdot 0{,}5=0{,}7$.\\
+		b) $\mathrm{P}(\overline{A}\,\overline{B})=1-\mathrm{P}(A\cup B)=0{,}1$. Ta có
+		\[\mathrm{P}(\overline{A})=\mathrm{P}(\overline{A}B)+\mathrm{P}(\overline{A}\,\overline{B})=0{,}4+0{,}1=0{,}5\Rightarrow\mathrm{P}(A)=0{,}5.\]
+		$\mathrm{P}(B)=\dfrac{\mathrm{P}(\overline{A}B)}{\mathrm{P}(\overline{A})}=\dfrac{0{,}4}{0{,}5}=0{,}8$; $\mathrm{P}(AB)=0{,}5\cdot 0{,}8=0{,}4$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $A$, $B$ là hai biến cố độc lập và $\mathrm{P}(AB)=0{,}1$; $\mathrm{P}\left(A\overline{B}\right)=0{,}4$. Tìm $\mathrm{P}\left(A\cup\overline{B}\right)$.
+	\loigiai{
+		$\mathrm{P}(A)=\mathrm{P}(AB)+\mathrm{P}(A\overline{B})=0{,}5$; $\mathrm{P}(B)=\dfrac{\mathrm{P}(AB)}{\mathrm{P}(A)}=0{,}2$, suy ra $\mathrm{P}(\overline{B})=0{,}8$.\\
+		$\mathrm{P}(A\cup\overline{B})=\mathrm{P}(A)+\mathrm{P}(\overline{B})-\mathrm{P}(A\overline{B})=0{,}5+0{,}8-0{,}4=0{,}9$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một đề thi trắc nghiệm gồm $50$ câu, mỗi câu có $4$ phương án trả lời trong đó chỉ có $1$ phương án đúng, mỗi câu trả lời đúng được $0{,}2$ điểm. Một thí sinh làm bài bằng cách chọn ngẫu nhiên $1$ trong $4$ phương án của câu. Tính xác suất để thí sinh đó được $6$ điểm.
+	\loigiai{
+		Được $6$ điểm khi trả lời đúng $\dfrac{6}{0{,}2}=30$ câu và sai $20$ câu. Xác suất trả lời đúng mỗi câu là $\dfrac{1}{4}$, sai là $\dfrac{3}{4}$; các câu độc lập với nhau.\\
+		Xác suất cần tìm: $\mathrm{C}_{50}^{30}\left(\dfrac{1}{4}\right)^{30}\left(\dfrac{3}{4}\right)^{20}\approx 1{,}3\cdot 10^{-7}$.
+	}
+\end{bt}
+
+\begin{bt}
+	Hai đội $A$ và $B$ thi đấu trận chung kết bóng chuyền nữ chào mừng ngày $20$ - $11$ (trận chung kết tối đa $5$ hiệp). Đội nào thắng $3$ hiệp trước thì thắng trận. Xác suất để đội $A$ thắng mỗi hiệp là $0{,}4$ (không có hòa). Tính xác suất P để đội $A$ thắng trận.
+	\loigiai{
+		Coi kết quả các hiệp độc lập. Đội $A$ thắng trận khi:
+		\begin{itemize}
+			\item Thắng $3$ hiệp đầu: $0{,}4^3=0{,}064$.
+			\item Thắng ở hiệp thứ tư (thắng $2$ trong $3$ hiệp đầu và thắng hiệp $4$): $\mathrm{C}_3^2\cdot 0{,}4^3\cdot 0{,}6=0{,}1152$.
+			\item Thắng ở hiệp thứ năm (thắng $2$ trong $4$ hiệp đầu và thắng hiệp $5$): $\mathrm{C}_4^2\cdot 0{,}4^3\cdot 0{,}6^2=0{,}13824$.
+		\end{itemize}
+		Vậy $\mathrm{P}=0{,}064+0{,}1152+0{,}13824=0{,}31744$.
+	}
+\end{bt}
+
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\setcounter{ex}{0}
+
+\cautn\par
+\noindent Học sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	Cho $A$ và $B$ là hai biến cố độc lập. Mệnh đề nào dưới đây đúng?
+	\choice
+	{Hai biến cố $A$ và $\bar{B}$ không độc lập}
+	{Hai biến cố $\bar{A}$ và $\bar{B}$ không độc lập}
+	{\True Hai biến cố $\bar{A}$ và $B$ độc lập}
+	{Hai biến cố $A$ và $A\cup B$ độc lập}
+	\loigiai{
+		Nếu $A$, $B$ độc lập thì các cặp $A$ và $\bar{B}$; $\bar{A}$ và $B$; $\bar{A}$ và $\bar{B}$ cũng độc lập. Chọn C.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $A$ và $B$ là hai biến cố độc lập. Biết $P(A)=0{,}4$ và $P(B)=0{,}5$. Xác suất của biến cố $A\cup B$ là
+	\choice
+	{$0{,}9$}
+	{\True $0{,}7$}
+	{$0{,}5$}
+	{$0{,}2$}
+	\loigiai{
+		$P(A\cup B)=0{,}4+0{,}5-0{,}4\cdot 0{,}5=0{,}7$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $A$ và $B$ là hai biến cố độc lập. Biết $\mathrm{P}(A)=0{,}4$ và $\mathrm{P}(AB)=0{,}2$. Xác suất của biến cố $B$ là
+	\choice
+	{\True $0{,}5$}
+	{$0{,}6$}
+	{$0{,}7$}
+	{$0{,}8$}
+	\loigiai{
+		$\mathrm{P}(B)=\dfrac{\mathrm{P}(AB)}{\mathrm{P}(A)}=\dfrac{0{,}2}{0{,}4}=0{,}5$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $A$ và $B$ là hai biến cố độc lập. Biết $\mathrm{P}(A)=0{,}4$ và $\mathrm{P}(AB)=0{,}2$. Xác suất của biến cố $A\cup B$ là
+	\choice
+	{$0{,}6$}
+	{\True $0{,}7$}
+	{$0{,}8$}
+	{$0{,}9$}
+	\loigiai{
+		$\mathrm{P}(B)=0{,}5$; $\mathrm{P}(A\cup B)=0{,}4+0{,}5-0{,}2=0{,}7$.
+	}
+\end{ex}
+
+\begin{ex}
+	Hai người độc lập nhau ném bóng vào rổ. Mỗi người ném vào rổ của mình một quả bóng. Biết rằng xác suất ném bóng trúng vào rổ của từng người tương ứng là $\dfrac{1}{5}$ và $\dfrac{2}{7}$. Gọi $A$ là biến cố: ``Cả hai cùng ném bóng trúng vào rổ''. Khi đó, xác suất của biến cố $A$ là bao nhiêu?
+	\choice
+	{$P(A)=\dfrac{1}{25}$}
+	{$P(A)=\dfrac{4}{49}$}
+	{$P(A)=\dfrac{12}{35}$}
+	{\True $P(A)=\dfrac{2}{35}$}
+	\loigiai{
+		$P(A)=\dfrac{1}{5}\cdot\dfrac{2}{7}=\dfrac{2}{35}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Xác suất thực hiện thành công một thí nghiệm là $0{,}7$ . Thực hiện thí nghiệm đó $2$ lần liên tiếp một cách độc lập với nhau. Xác suất của biến cố "Cả $2$ lần thí nghiệm đều thành công" là
+	\choice
+	{$0{,}7$}
+	{$0{,}21$}
+	{\True $0{,}49$}
+	{$1{,}4$}
+	\loigiai{
+		$0{,}7\cdot 0{,}7=0{,}49$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong phòng làm việc có hai máy tính hoạt động độc lập với nhau, khả năng hoạt động tốt trong ngày của hai máy này tương ứng là $0{,}75$ và $0{,}85$. Xác suất để cả hai máy hoạt động không tốt trong ngày là
+	\choice
+	{$0{,}0675$}
+	{\True $0{,}0375$}
+	{$0{,}0575$}
+	{$0{,}0475$}
+	\loigiai{
+		$(1-0{,}75)(1-0{,}85)=0{,}25\cdot 0{,}15=0{,}0375$.
+	}
+\end{ex}
+
+\begin{ex}
+	Xác suất thực hiện thành công một thí nghiệm là $0{,}7$ . Thực hiện thí nghiệm đó $2$ lần liên tiếp một cách độc lập với nhau. Xác suất của biến cố "Lần thứ nhất thí nghiệm thất bại, lần thứ hai thí nghiệm thành công" là:
+	\choice
+	{\True $0{,}21$}
+	{$0{,}09$}
+	{$1$}
+	{$0{,}42$}
+	\loigiai{
+		$0{,}3\cdot 0{,}7=0{,}21$.
+	}
+\end{ex}
+
+\begin{ex}
+	Ba xạ thủ $A_1$, $A_2$, $A_3$ độc lập với nhau cùng nổ súng bắn vào mục tiêu. Biết rằng xác suất bắn trúng mục tiêu của $A_1$, $A_2$, $A_3$ tương ứng là $0{,}7$; $0{,}6$ và $0{,}5$. Tính xác suất để có ít nhất một xạ thủ bắn trúng.
+	\choice
+	{$0{,}45$}
+	{$0{,}21$}
+	{\True $0{,}94$}
+	{$0{,}75$}
+	\loigiai{
+		Xác suất cả ba bắn trượt: $0{,}3\cdot 0{,}4\cdot 0{,}5=0{,}06$. Xác suất cần tìm $1-0{,}06=0{,}94$.
+	}
+\end{ex}
+
+\begin{ex}
+	Có hai hộp chứa các quả cầu. Hộp thứ nhất chứa $7$ quả cầu màu đỏ và $5$ quả cầu màu xanh; hộp thứ hai chứa $6$ quả cầu màu đỏ và $4$ quả cầu màu xanh. Lấy ngẫu nhiên từ mỗi hộp $1$ quả cầu. Xác suất sao cho hai quả cầu lấy ra cùng màu đỏ bằng
+	\choice
+	{\True $\dfrac{7}{20}$}
+	{$\dfrac{1}{2}$}
+	{$\dfrac{3}{20}$}
+	{$\dfrac{2}{5}$}
+	\loigiai{
+		$\dfrac{7}{12}\cdot\dfrac{6}{10}=\dfrac{7}{20}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trong kì thi THPT Quốc Gia năm $2024$ có môn thi bắt buộc là môn Tiếng Anh. Môn thi này thi dưới hình thức trắc nghiệm với bốn phương án trả lời A, B, C, D. Mỗi câu trả lời đúng được cộng $0{,}2$ điểm; mỗi câu trả lời sai bị trừ $0{,}1$ điểm. Bạn Hoa vì học rất kém môn Tiếng Anh nên chọn ngẫu nhiên cả $50$ câu trả lời. Xác suất để bạn Hoa đạt được $4$ điểm môn Tiếng Anh trong kì thi trên gần nhất với kết quả nào sau đây?
+	\choice
+	{$1{,}7\cdot 10^{-7}$}
+	{\True $1{,}3\cdot 10^{-7}$}
+	{$1{,}8\cdot 10^{-7}$}
+	{$2{,}3\cdot 10^{-7}$}
+	\loigiai{
+		Gọi $x$ là số câu đúng: $0{,}2x-0{,}1(50-x)=4\Leftrightarrow x=30$.\\
+		Xác suất: $\mathrm{C}_{50}^{30}\left(\dfrac{1}{4}\right)^{30}\left(\dfrac{3}{4}\right)^{20}\approx 1{,}296\cdot 10^{-7}\approx 1{,}3\cdot 10^{-7}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một hộp có $10$ quả bóng bàn trong đó có $6$ quả mới. Người ta lấy ra ngẫu nhiên $5$ quả để thi đấu. Tính xác suất của biến cố ``lấy được ít nhất $2$ quả bóng mới''.
+	\choice
+	{\True $\dfrac{41}{42}$}
+	{$\dfrac{11}{42}$}
+	{$\dfrac{10}{42}$}
+	{$\dfrac{1}{42}$}
+	\loigiai{
+		$n(\Omega)=\mathrm{C}_{10}^5=252$. Hộp chỉ có $4$ quả cũ nên luôn có ít nhất $1$ quả mới. Biến cố đối ``đúng $1$ quả mới'': $\mathrm{C}_6^1\mathrm{C}_4^4=6$ cách.\\
+		Xác suất cần tìm $1-\dfrac{6}{252}=\dfrac{41}{42}$.
+	}
+\end{ex}
+
+\cauds\par
+\noindent Học sinh trả lời từ câu 13 đến câu 16. Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Cho $A$ và $B$ là hai biến cố độc lập với nhau. Biết $\mathrm{P}(A)=0{,}4$ và $\mathrm{P}(B)=0{,}6$. Xét tính đúng sai của các mệnh đề sau.
+	\choiceTF
+	{\True $\mathrm{P}(AB)=0{,}24$}
+	{\True $\mathrm{P}\left(A\overline{B}\right)=0{,}16$}
+	{\True $\mathrm{P}\left(\overline{A}\overline{B}\right)=0{,}24$}
+	{$\mathrm{P}\left(\overline{A}B\right)=0{,}24$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $0{,}4\cdot 0{,}6=0{,}24$.
+			\itemch Đúng. $0{,}4\cdot 0{,}4=0{,}16$.
+			\itemch Đúng. $0{,}6\cdot 0{,}4=0{,}24$.
+			\itemch Sai. $\mathrm{P}(\overline{A}B)=0{,}6\cdot 0{,}6=0{,}36$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $A$ và $B$ là hai biến cố độc lập với nhau. Biết $P(A)=0{,}6$ và $P(AB)=0{,}3$. Xét tính đúng sai của các mệnh đề sau.
+	\choiceTF
+	{$\mathrm{P}(B)=0{,}24$}
+	{$\mathrm{P}\left(A\overline{B}\right)=0{,}2$}
+	{\True $\mathrm{P}\left(\overline{A}\overline{B}\right)=0{,}2$}
+	{$\mathrm{P}\left(\overline{A}B\right)=0{,}24$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Sai. $\mathrm{P}(B)=\dfrac{0{,}3}{0{,}6}=0{,}5$.
+			\itemch Sai. $\mathrm{P}(A\overline{B})=0{,}6\cdot 0{,}5=0{,}3$.
+			\itemch Đúng. $\mathrm{P}(\overline{A}\,\overline{B})=0{,}4\cdot 0{,}5=0{,}2$.
+			\itemch Sai. $\mathrm{P}(\overline{A}B)=0{,}4\cdot 0{,}5=0{,}2$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Gieo hai đồng xu $A$ và $B$ một cách độc lập. Đồng xu $A$ được chế tạo cân đối. Đồng xu $B$ được chế tạo không cân đối nên xác suất xuất hiện mặt sấp gấp $3$ lần xác suất xuất hiện mặt ngửa. Xét tính đúng sai của các mệnh đề sau.
+	\choiceTF
+	{\True Xác suất đồng xu $A$ xuất hiện mặt ngửa bằng $\dfrac{1}{2}$}
+	{\True Xác suất đồng xu $B$ xuất hiện mặt ngửa bằng $\dfrac{1}{4}$}
+	{Khi gieo hai đồng xu một lần thì xác suất cả hai đều ngửa bằng $\dfrac{1}{12}$}
+	{Khi gieo hai đồng xu hai lần thì xác suất cả hai đồng xu đều ngửa bằng $\dfrac{1}{32}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. Đồng xu $A$ cân đối.
+			\itemch Đúng. Gọi $p$ là xác suất ra mặt ngửa của đồng xu $B$: $3p+p=1\Rightarrow p=\dfrac{1}{4}$.
+			\itemch Sai. Xác suất cả hai đều ngửa: $\dfrac{1}{2}\cdot\dfrac{1}{4}=\dfrac{1}{8}$.
+			\itemch Sai. Gieo hai lần, cả hai lần đều có hai đồng xu ngửa: $\left(\dfrac{1}{8}\right)^2=\dfrac{1}{64}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Hai bạn An và Hà của lớp 11A tham gia giải bóng bàn đơn nữ do nhà trường tổ chức. Hai bạn đó nằm ở hai bảng đấu loại khác nhau, mỗi bảng đấu loại chỉ chọn một người vào vòng chung kết. Xác suất lọt qua vòng loại để vào vòng chung kết của An và Hà lần lượt là $0{,}6$ và $0{,}7$.
+	\choiceTF
+	{\True Biến cố "Bạn An lọt vào vòng chung kết" và biến cố "Bạn Hà lọt vào vòng chung kết" là hai biến cố độc lập}
+	{\True Xác suất cả hai bạn lọt vào vòng chung kết là $0{,}42$}
+	{Xác suất có ít nhất một bạn lọt vào vòng chung kết là $0{,}8$}
+	{Xác suất chỉ có bạn Hà lọt vào vòng chung kết là $0{,}7$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. Hai bạn thi đấu ở hai bảng khác nhau.
+			\itemch Đúng. $0{,}6\cdot 0{,}7=0{,}42$.
+			\itemch Sai. $1-0{,}4\cdot 0{,}3=0{,}88$.
+			\itemch Sai. $0{,}4\cdot 0{,}7=0{,}28$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln\par
+\noindent Học sinh trả lời từ câu 17 đến câu 22 vào ô kết quả.
+
+\begin{ex}
+	Hộp $A$ đựng $5$ tấm thẻ được đánh số từ $1$ đến $5$, hộp $B$ đựng $6$ tấm thẻ được đánh số từ $1$ đến $6$, hai thẻ khác nhau ở mỗi hộp đánh hai số khác nhau. Chọn ngẫu nhiên từ hộp $A$ một tấm thẻ và từ hộp $B$ hai tấm thẻ. Gọi $X$ là biến cố: ``Chọn được thẻ mang số lẻ từ hộp $A$'', $Y$ là biến cố: ``Chọn được thẻ mang số chẵn từ hộp $A$'', và $Z$ là biến cố: ``Chọn được hai thẻ mang số lẻ từ hộp $B$''. Tính xác suất để tích số được ghi trên ba tấm thẻ thu được là số chẵn.
+	\shortans{0,88}
+	\loigiai{
+		Tích ba số là số lẻ khi và chỉ khi cả ba số đều lẻ, tức là biến cố $XZ$ xảy ra. $X$ và $Z$ độc lập.\\
+		$\mathrm{P}(X)=\dfrac{3}{5}$; $\mathrm{P}(Z)=\dfrac{\mathrm{C}_3^2}{\mathrm{C}_6^2}=\dfrac{3}{15}=\dfrac{1}{5}$; $\mathrm{P}(XZ)=\dfrac{3}{25}$.\\
+		Xác suất tích là số chẵn: $1-\dfrac{3}{25}=\dfrac{22}{25}=0{,}88$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một lô hàng có $20$ sản phẩm giống nhau trong đó có $4$ sản phẩm không đạt chất lượng còn lại là sản phẩm đạt chất lượng tốt. Mỗi lần kiểm tra, người ta chọn ra ngẫu nhiên $2$ sản phẩm. Tính xác suất để lấy ra được ít nhất một sản phẩm tốt \textit{(làm tròn đến hàng phần trăm)}.
+	\shortans{0,97}
+	\loigiai{
+		Biến cố đối ``Cả hai sản phẩm đều không đạt'': $\dfrac{\mathrm{C}_4^2}{\mathrm{C}_{20}^2}=\dfrac{6}{190}$.\\
+		Xác suất cần tìm $1-\dfrac{6}{190}=\dfrac{92}{95}\approx 0{,}97$.
+	}
+\end{ex}
+
+\begin{ex}
+	Nhà trường muốn chọn một đội văn nghệ có đủ cả nam và nữ gồm $12$ em đi biểu diễn từ một nhóm học sinh gồm $10$ nam sinh và $8$ nữ sinh. Tính xác suất để đội văn nghệ được chọn có đúng $6$ bạn nam \textit{(làm tròn đến hàng phần trăm)}.
+	\shortans{0,32}
+	\loigiai{
+		Số cách chọn $12$ em từ $18$ em: $\mathrm{C}_{18}^{12}=18564$. Vì chỉ có $10$ nam và $8$ nữ nên mọi đội $12$ em đều có đủ cả nam và nữ; do đó $n(\Omega)=18564$.\\
+		Số cách chọn đúng $6$ nam, $6$ nữ: $\mathrm{C}_{10}^6\mathrm{C}_8^6=210\cdot 28=5880$.\\
+		Xác suất cần tìm $\dfrac{5880}{18564}=\dfrac{70}{221}\approx 0{,}32$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một xạ thủ bắn lần lượt $2$ viên đạn vào một bia. Xác suất trúng đích của viên thứ nhất và viên thứ hai lần lượt là $0{,}8$ và $0{,}7$. Biết rằng kết quả các lần bắn là độc lập với nhau. Tính xác suất của biến cố: ``Cả hai lần bắn đều trúng đích''.
+	\shortans{0,56}
+	\loigiai{
+		$0{,}8\cdot 0{,}7=0{,}56$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một xạ thủ bắn lần lượt $2$ viên đạn vào một bia. Xác suất trúng đích của viên thứ nhất và viên thứ hai lần lượt là $0{,}8$ và $0{,}7$. Biết rằng kết quả các lần bắn là độc lập với nhau. Tính xác suất của biến cố: ``Ít nhất $1$ lần bắn trúng đích''.
+	\shortans{0,94}
+	\loigiai{
+		$1-0{,}2\cdot 0{,}3=0{,}94$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một bệnh truyền nhiễm có xác suất lây bệnh là $0{,}9$ nếu tiếp xúc với người bệnh mà không đeo khẩu trang; là $0{,}15$ nếu tiếp xúc với người bệnh mà có đeo khẩu trang. Anh Hà tiếp xúc với một người bệnh hai lần, trong đó có một lần đeo khẩu trang và một lần không đeo khẩu trang. Tính xác suất anh Hà bị lây bệnh từ người bệnh mà anh tiếp xúc đó \textit{(làm tròn đến hàng phần trăm)}.
+	\shortans{0,92}
+	\loigiai{
+		Coi việc lây bệnh ở hai lần tiếp xúc là độc lập. Xác suất không bị lây ở cả hai lần: $(1-0{,}9)(1-0{,}15)=0{,}1\cdot 0{,}85=0{,}085$.\\
+		Xác suất bị lây bệnh: $1-0{,}085=0{,}915\approx 0{,}92$.
+	}
+\end{ex}
