@@ -1,0 +1,533 @@
+%=====================================================================
+\section{Tổng và hiệu của hai vectơ}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+%---------------------------------------------------------------------
+\subsection{Tóm tắt lý thuyết và các dạng toán}
+%---------------------------------------------------------------------
+\subsubsection{Vectơ bằng nhau, vectơ đối nhau}
+\begin{dn}
+	\begin{itemize}
+		\item Hai vec tơ bằng nhau nếu chúng có cùng \textbf{độ lớn} và \textbf{cùng hướng}.
+		\item Hai vec tơ đối nhau nếu chúng có cùng \textbf{độ lớn} nhưng \textbf{ngược hướng}.
+	\end{itemize}
+\end{dn}
+\immini{
+	\textbf{Ví dụ:} Cho hình bình hành $ABCD$ tâm $O$, ta có vài kết quả sau
+	\begin{itemize}
+		\item Các vectơ bằng nhau $\vec{AB}=\vec{DC}$; $\vec{AD}=\vec{BC}$; $\vec{AO}=\vec{OC}$; $\vec{DO}=\vec{OB}$,\ldots
+		\item Các vectơ đối nhau: $\vec{AB}$ đối $\vec{CD}$; $\vec{BC}$ đối $\vec{DA}$; $\vec{OA}$ đối $\vec{OC}$; $\vec{OB}$ đối $\vec{OD}$;\ldots
+	\end{itemize}
+}{
+	\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8]
+		\path (0,0) coordinate (A) (2.6,0) coordinate (B) (3.4,1.4) coordinate (C) (0.8,1.4) coordinate (D) (1.7,0.7) coordinate (O);
+		\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+		\node[below] at (A){$A$}; \node[below] at (B){$B$}; \node[above] at (C){$C$}; \node[above] at (D){$D$}; \node[below=2pt] at (O){$O$};
+		\node at (1.7,-0.6){Hình 1};
+	\end{tikzpicture}
+}
+%---------------------------------------------------------------------
+\subsubsection{Phép toán cộng hai vectơ}
+Phép cộng hai vectơ có tính chất giao hoán. Khi thực hiện phép toán cộng hai vec tơ, ta chú ý các quy tắc sau
+\begin{tc}
+	\immini{
+		\textbf{Quy tắc 3 điểm:} Với ba điểm $A$, $B$, $C$ bất kì, ta luôn có \boxed{\vec{AB}+\vec{BC}=\vec{AC}}
+		\begin{itemize}
+			\item Dấu hiệu nhận biết là ``điểm liên tiếp nhau''.
+			\item Các hệ thức tương tự\quad $\vec{BA}+\vec{AC}=\vec{BC}$;\quad $\vec{CB}+\vec{BA}=\vec{CA}$.
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8,>=stealth]
+			\path (0,0) coordinate (A) (1.2,1) coordinate (B) (2.6,0) coordinate (C);
+			\draw[->] (A)--(B); \draw[->] (B)--(C); \draw[->] (A)--(C);
+			\node[below] at (A){$A$}; \node[above] at (B){$B$}; \node[below] at (C){$C$};
+		\end{tikzpicture}
+	}
+\end{tc}
+\begin{tc}
+	\immini{
+		\textbf{Quy tắc hình bình hành:} Xét hình bình hành $ABCD$, ta luôn có \boxed{\vec{AB}+\vec{AD}=\vec{AC}}
+		\begin{itemize}
+			\item Dấu hiệu nhận biết là ``cùng gốc''.
+			\item Các hệ thức tương tự\quad $\vec{BA}+\vec{BC}=\vec{BD}$;\quad $\vec{CB}+\vec{CD}=\vec{CA}$.
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8,>=stealth]
+			\path (0,0) coordinate (A) (2,0) coordinate (D) (0.5,1.2) coordinate (B) (2.5,1.2) coordinate (C);
+			\draw (B)--(C)--(D); \draw[->] (A)--(B); \draw[->] (A)--(D); \draw[->] (A)--(C);
+			\node[below] at (A){$A$}; \node[above] at (B){$B$}; \node[above] at (C){$C$}; \node[below] at (D){$D$};
+		\end{tikzpicture}
+	}
+\end{tc}
+\begin{tc}
+	\textbf{Quy tắc cộng vectơ đối:}
+	\begin{itemize}
+		\item Nếu $\vec{a}$ và $\vec{b}$ đối nhau thì $\vec{a}+\vec{b}=\vec{0}$.
+		\item Trong Hình 1 ở trên, ta có\quad $\vec{AD}+\vec{CB}=\vec{0}$;\quad $\vec{AB}+\vec{CD}=\vec{0}$;\quad $\vec{OA}+\vec{OC}=\vec{0}$.
+	\end{itemize}
+\end{tc}
+\begin{note}
+	\textbf{Tính chất:} Với ba vectơ $\vec{a}$, $\vec{b}$, $\vec{c}$ tùy ý
+	\begin{itemize}
+		\item Tính chất giáo hoán: $\vec{a}+\vec{b}=\vec{b}+\vec{a}$.
+		\item Tính chất kết hợp: $\left(\vec{a}+\vec{b}\right)+\vec{c}=\vec{a}+\left(\vec{b}+\vec{c}\right)$.
+		\item Tính chất của vectơ-không: $\vec{a}+\vec{0}=\vec{a}$.
+	\end{itemize}
+\end{note}
+%---------------------------------------------------------------------
+\subsubsection{Phép toán hiệu hai vectơ}
+\begin{dn}
+	\textbf{Vectơ đối:}
+	\begin{itemize}
+		\item Vectơ đối của $\vec{a}$ kí hiệu là $-\vec{a}$.
+		\item Vectơ đối của $\vec{AB}$ là $\vec{BA}$, nghĩa là \boxed{-\vec{AB}=\vec{BA}} \textit{(dùng để làm mất dấu trừ trước vectơ)}.
+		\item Vectơ $\vec{0}$ được coi là vectơ đối của chính nó.
+	\end{itemize}
+\end{dn}
+\begin{tc}
+	\textbf{Quy tắc trừ:} Với ba điểm $A$, $B$, $C$ bất kì, ta luôn có \boxed{\vec{BC}=\vec{AC}-\vec{AB}}
+\end{tc}
+
+\begin{dang}{Thực hiện phép toán cộng, trừ hai vectơ}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\mbox{}\par\vspace*{3mm}\begin{itemize}
+		\item Nếu hai véc tơ được sắp xếp thỏa mãn một trong các quy tắc (ba điểm, hình bình hành, vec tơ đối), thì ta tiến hành phép cộng theo quy tắc tương ứng.
+		\item Nếu hai véc tơ được sắp xếp chưa thỏa mãn quy tắc (điểm chưa liên tiếp, chưa cùng gốc), thì ta tiến hành dời;
+		\begin{itemize}
+			\item[+] Đề không cho hình vẽ (điểm bất kì), ta dùng quy tắc 3 điểm để chèn điểm vào.
+			\item[+] Đề cho hình vẽ (tam giác, hình bình hành,\ldots), ta dùng vectơ bằng nhau, thay vec tơ này bởi vec tơ khác bằng với nó sao cho có thể ghép được ``quy tắc cộng'' với các véc tơ còn lại.
+		\end{itemize}
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	\immini{
+		Cho tam giác $ABC$. Các điểm $M$, $N$ và $K$ lần lượt là trung điểm của $AB$, $AC$ và $BC$.
+		\begin{enumerate}[a)]
+			\item Tìm các vectơ bằng với $\vec{MK}$.
+			\item Tìm các vectơ đối của $\vec{MN}$.
+			\item Xác định các véc tơ $\vec{AM}+\vec{MN}$; $\vec{AM}+\vec{NK}$; $\vec{AM}+\vec{KN}$; $\vec{AM}-\vec{AN}$; $\vec{MN}-\vec{NC}$; $\vec{BK}-\vec{CK}$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,0) coordinate (A) (1.6,2) coordinate (B) (4,0) coordinate (C);
+			\path ($(A)!0.5!(B)$) coordinate (M) ($(A)!0.5!(C)$) coordinate (N) ($(B)!0.5!(C)$) coordinate (K);
+			\draw (A)--(B)--(C)--cycle;
+			\fill (M) circle(1.2pt) (N) circle(1.2pt) (K) circle(1.2pt);
+			\node[below] at (A){$A$}; \node[above] at (B){$B$}; \node[below] at (C){$C$};
+			\node[above left] at (M){$M$}; \node[above right] at (K){$K$}; \node[below] at (N){$N$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Theo tính chất đường trung bình: $MK\parallel AC$, $MK=\dfrac{1}{2}AC$; $MN\parallel BC$, $MN=\dfrac{1}{2}BC$; $NK\parallel AB$, $NK=\dfrac{1}{2}AB$.
+		\begin{enumerate}[a)]
+			\item $\vec{MK}=\vec{AN}=\vec{NC}$.
+			\item $\vec{MN}=\vec{BK}=\vec{KC}$ nên các vectơ đối của $\vec{MN}$ là $\vec{NM}$, $\vec{KB}$, $\vec{CK}$.
+			\item \begin{itemize}
+				\item $\vec{AM}+\vec{MN}=\vec{AN}$.
+				\item $\vec{NK}=\vec{MB}$ nên $\vec{AM}+\vec{NK}=\vec{AM}+\vec{MB}=\vec{AB}$.
+				\item $\vec{KN}=\vec{MA}$ nên $\vec{AM}+\vec{KN}=\vec{AM}+\vec{MA}=\vec{0}$.
+				\item $\vec{AM}-\vec{AN}=\vec{NM}$.
+				\item $\vec{NC}=\vec{MK}$ nên $\vec{MN}-\vec{NC}=\vec{MN}-\vec{MK}=\vec{KN}$.
+				\item $\vec{BK}-\vec{CK}=\vec{BK}+\vec{KC}=\vec{BC}$.
+			\end{itemize}
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hình bình hành $ABCD$ tâm $O$.
+		\begin{enumerate}[a)]
+			\item Tìm vectơ bằng với $\vec{OC}$.
+			\item Xác định các vectơ $\vec{OA}+\vec{OC}$; $\vec{OB}+\vec{OD}$; $\vec{AB}+\vec{CD}$; $\vec{AD}-\vec{BC}$; $\vec{OA}+\vec{DC}$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,0) coordinate (A) (0.8,2) coordinate (B) (3.6,2) coordinate (C) (2.8,0) coordinate (D) (1.8,1) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\node[below] at (A){$A$}; \node[above] at (B){$B$}; \node[above] at (C){$C$}; \node[below] at (D){$D$}; \node[above=2pt] at (O){$O$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $O$ là trung điểm $AC$ nên $\vec{OC}=\vec{AO}$.
+			\item \begin{itemize}
+				\item $\vec{OA}+\vec{OC}=\vec{0}$; $\vec{OB}+\vec{OD}=\vec{0}$ ($O$ là trung điểm hai đường chéo).
+				\item $\vec{AB}+\vec{CD}=\vec{0}$ (hai vectơ đối nhau).
+				\item $\vec{AD}=\vec{BC}$ nên $\vec{AD}-\vec{BC}=\vec{0}$.
+				\item $\vec{DC}=\vec{AB}$ nên $\vec{OA}+\vec{DC}=\vec{OA}+\vec{AB}=\vec{OB}$.
+			\end{itemize}
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hình bình hành $ABCD$. Hai điểm $M$ và $N$ lần lượt là trung điểm của $BC$ và $AD$. Xác định vectơ
+		\begin{tasks}(2)
+			\task $\vec{DA}+\vec{DC}$,
+			\task $\vec{AM}+\vec{AN}$,
+			\task $\vec{AN}+\vec{CM}$,
+			\task $\vec{MB}+\vec{NC}$.
+		\end{tasks}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,0) coordinate (A) (0.8,2) coordinate (B) (3.6,2) coordinate (C) (2.8,0) coordinate (D) (2.2,2) coordinate (M) (1.4,0) coordinate (N);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(M) (N)--(C);
+			\node[below] at (A){$A$}; \node[above] at (B){$B$}; \node[above] at (C){$C$}; \node[below] at (D){$D$}; \node[above] at (M){$M$}; \node[below] at (N){$N$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Vì $AD\parallel BC$, $AD=BC$ và $M$, $N$ là trung điểm nên $\vec{AN}=\vec{ND}=\vec{BM}=\vec{MC}$; tứ giác $ANCM$ là hình bình hành, suy ra $\vec{NC}=\vec{AM}$.
+		\begin{enumerate}[a)]
+			\item $\vec{DA}+\vec{DC}=\vec{DB}$ (quy tắc hình bình hành).
+			\item $\vec{AM}+\vec{AN}=\vec{AM}+\vec{MC}=\vec{AC}$.
+			\item $\vec{CM}=\vec{NA}$ nên $\vec{AN}+\vec{CM}=\vec{AN}+\vec{NA}=\vec{0}$.
+			\item $\vec{MB}+\vec{NC}=\vec{MB}+\vec{AM}=\vec{AM}+\vec{MB}=\vec{AB}$.
+		\end{enumerate}
+	}
+\end{vd}
+%---------------------------------------------------------------------
+\subsubsection{Công thức trung điểm, trọng tâm}
+\begin{tc}
+	\immini{
+		\textbf{Công thức trung điểm:}
+		\begin{itemize}
+			\item Nếu $M$ là trung điểm của đoạn $AB$ thì $\vec{MA}+\vec{MB}=\vec{0}$.
+			\item Tương tự $\vec{AM}+\vec{BM}=\vec{0}$.
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[font=\footnotesize]
+			\draw (0,0)--(3,0);
+			\fill (0,0) circle(1.2pt) node[above]{$A$} (1.5,0) circle(1.2pt) node[above]{$M$} (3,0) circle(1.2pt) node[above]{$B$};
+		\end{tikzpicture}
+	}
+	\immini{
+		\textbf{Công thức trọng tâm:}
+		\begin{itemize}
+			\item Nếu $G$ là trọng tâm của tam giác $ABC$ thì \[\vec{GA}+\vec{GB}+\vec{GC}=\vec{0}.\]
+			\item Tương tự $\vec{AG}+\vec{BG}+\vec{CG}=\vec{0}$.
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8]
+			\path (1.2,2) coordinate (A) (0,0) coordinate (B) (3,0) coordinate (C);
+			\path ($(B)!0.5!(C)$) coordinate (I) ($(A)!0.5!(C)$) coordinate (M) ($(A)!0.5!(B)$) coordinate (K);
+			\draw (A)--(B)--(C)--cycle (A)--(I) (B)--(M) (C)--(K);
+			\path ($1/3*(A)+1/3*(B)+1/3*(C)$) coordinate (G);
+			\node[above] at (A){$A$}; \node[below] at (B){$B$}; \node[below] at (C){$C$}; \node[below] at (I){$I$}; \node[above right] at (M){$M$}; \node[left] at (K){$K$}; \node[above right] at (G){$G$};
+		\end{tikzpicture}
+	}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+% Bổ sung cho mục 4 (công thức trung điểm, trọng tâm): bản gốc không có ví dụ áp dụng trực tiếp ngay sau mục này.
+\begin{vd}
+	Cho tam giác $ABC$ có trọng tâm $G$, $M$ là trung điểm của $BC$. Chứng minh $\vec{GB}+\vec{GC}=\vec{AG}$ và $\vec{MB}+\vec{MC}+\vec{GA}+\vec{GB}+\vec{GC}=\vec{0}$.
+	\loigiai{
+		Theo công thức trọng tâm: $\vec{GA}+\vec{GB}+\vec{GC}=\vec{0}\Rightarrow\vec{GB}+\vec{GC}=-\vec{GA}=\vec{AG}$.\\
+		Theo công thức trung điểm: $\vec{MB}+\vec{MC}=\vec{0}$. Cộng với $\vec{GA}+\vec{GB}+\vec{GC}=\vec{0}$ ta được điều phải chứng minh.
+	}
+\end{vd}
+
+\begin{dang}{Chứng minh một đẳng thức vectơ}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}Ta thường dùng một trong hai cách sau:
+	\begin{itemize}
+		\item[\ding{172}] Thực hiện các phép toán, biến đổi đẳng thức cần chứng minh đi đến một kêt quả hiển nhiên đúng.
+		\item[\ding{173}] Biến đổi vế phức tạp thành vế đơn giản (biến vế trái thành vế phải hoặc ngược lại)
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho bốn điểm $A$, $B$, $C$, $D$. Chứng minh các đẳng thức sau:
+	\begin{tasks}(2)
+		\task $\vec{AB}+\vec{BC}+\vec{CD}+\vec{DA}=\vec{0}$;
+		\task $\vec{AB}+\vec{CD}=\vec{AD}+\vec{CB}$;
+		\task $\vec{AC}+\vec{BD}=\vec{AD}+\vec{BC}$;
+		\task $\vec{AB}-\vec{CD}=\vec{AC}-\vec{BD}$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AB}+\vec{BC}+\vec{CD}+\vec{DA}=\vec{AC}+\vec{CD}+\vec{DA}=\vec{AD}+\vec{DA}=\vec{AA}=\vec{0}$.
+			\item $\vec{AB}+\vec{CD}=\left(\vec{AD}+\vec{DB}\right)+\left(\vec{CB}+\vec{BD}\right)=\vec{AD}+\vec{CB}+\left(\vec{DB}+\vec{BD}\right)=\vec{AD}+\vec{CB}$.
+			\item $\vec{AC}+\vec{BD}=\left(\vec{AD}+\vec{DC}\right)+\left(\vec{BC}+\vec{CD}\right)=\vec{AD}+\vec{BC}+\left(\vec{DC}+\vec{CD}\right)=\vec{AD}+\vec{BC}$.
+			\item $\vec{AB}-\vec{CD}=\vec{AC}-\vec{BD}\Leftrightarrow\vec{AB}-\vec{AC}=\vec{CD}-\vec{BD}\Leftrightarrow\vec{CB}=\vec{CD}+\vec{DB}\Leftrightarrow\vec{CB}=\vec{CB}$ (đúng).
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho các sáu điểm $A$, $B$, $C$, $D$, $E$, $F$. Chứng minh rằng
+	\begin{tasks}(2)
+		\task $\vec{AB}+\vec{CD}+\vec{EA}=\vec{CB}+\vec{ED}$;
+		\task $\vec{AD}+\vec{BE}+\vec{CF}=\vec{AE}+\vec{BF}+\vec{CD}$;
+		\task $\vec{AC}+\vec{DE}-\vec{DC}-\vec{CE}+\vec{CB}=\vec{AB}$;
+		\task $\vec{AB}-\vec{AF}+\vec{CD}-\vec{CB}+\vec{EF}-\vec{ED}=\vec{0}$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $VT=\vec{EA}+\vec{AB}+\vec{CD}=\vec{EB}+\vec{CD}=\left(\vec{ED}+\vec{DB}\right)+\left(\vec{CB}+\vec{BD}\right)=\vec{ED}+\vec{CB}=VP$.
+			\item $VT-VP=\left(\vec{AD}-\vec{AE}\right)+\left(\vec{BE}-\vec{BF}\right)+\left(\vec{CF}-\vec{CD}\right)=\vec{ED}+\vec{FE}+\vec{DF}=\vec{ED}+\vec{DF}+\vec{FE}=\vec{0}$.
+			\item $VT=\vec{AC}+\left(\vec{DE}-\vec{DC}\right)-\vec{CE}+\vec{CB}=\vec{AC}+\vec{CE}-\vec{CE}+\vec{CB}=\vec{AC}+\vec{CB}=\vec{AB}$.
+			\item $VT=\left(\vec{AB}-\vec{AF}\right)+\left(\vec{CD}-\vec{CB}\right)+\left(\vec{EF}-\vec{ED}\right)=\vec{FB}+\vec{BD}+\vec{DF}=\vec{0}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$. Vẽ về phía ngoài tam giác $ABC$ các hình bình hành $ABEF$, $ACPQ$, $BCIJ$. Chứng minh $\vec{EJ}+\vec{IP}+\vec{QF}=\vec{0}$.
+	\loigiai{
+		Từ các hình bình hành: $ABEF$ cho $\vec{BE}=\vec{AF}$; $BCIJ$ cho $\vec{BJ}=\vec{CI}$; $ACPQ$ cho $\vec{CP}=\vec{AQ}$.\\
+		Ta có
+		\begin{align*}
+			\vec{EJ}+\vec{IP}+\vec{QF}&=\left(\vec{EB}+\vec{BJ}\right)+\left(\vec{IC}+\vec{CP}\right)+\left(\vec{QA}+\vec{AF}\right)\\
+			&=\left(\vec{EB}+\vec{AF}\right)+\left(\vec{BJ}+\vec{IC}\right)+\left(\vec{CP}+\vec{QA}\right)\\
+			&=\left(\vec{FA}+\vec{AF}\right)+\left(\vec{CI}+\vec{IC}\right)+\left(\vec{AQ}+\vec{QA}\right)=\vec{0}.
+		\end{align*}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$ có trung tuyến $AM$.
+	\begin{enumerate}[a)]
+		\item Chứng minh $\vec{MA}-\vec{BA}+\vec{AC}-\vec{AM}=\vec{0}$;
+		\item Trên cạnh $AC$ lấy hai điểm $E$ và $F$ sao cho $AE=EF=FC$; $BE$ cắt $AM$ tại $N$ Chứng minh $\vec{NA}$ và $\vec{NM}$ là hai vec tơ đối nhau.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $VT=\vec{MA}+\vec{MA}+\vec{AB}+\vec{AC}$. Vì $AM$ là trung tuyến nên $\vec{AB}+\vec{AC}=\left(\vec{AM}+\vec{MB}\right)+\left(\vec{AM}+\vec{MC}\right)=2\vec{AM}$ (do $\vec{MB}+\vec{MC}=\vec{0}$).\\
+			Suy ra $VT=2\vec{MA}+2\vec{AM}=\vec{0}$.
+			\item Trong tam giác $CBE$: $F$ là trung điểm $CE$, $M$ là trung điểm $CB$ nên $MF\parallel BE$.\\
+			Trong tam giác $AMF$: $E$ là trung điểm $AF$, $NE\parallel MF$ nên $N$ là trung điểm của $AM$.\\
+			Do đó $NA=NM$ và $\vec{NA}$, $\vec{NM}$ ngược hướng, tức $\vec{NA}+\vec{NM}=\vec{0}$: hai vectơ đối nhau.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $BC$, $CA$ và $AB$; $O$ là một điểm bất kì. Chứng minh rằng
+	\begin{tasks}(2)
+		\task $\vec{BM}+\vec{CN}+\vec{AP}=\vec{0}$;
+		\task $\vec{AP}+\vec{AN}-\vec{AC}+\vec{BM}=\vec{0}$;
+		\task $\vec{OA}+\vec{OB}+\vec{OC}=\vec{OM}+\vec{ON}+\vec{OP}$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{BM}+\vec{CN}+\vec{AP}=\dfrac{1}{2}\vec{BC}+\dfrac{1}{2}\vec{CA}+\dfrac{1}{2}\vec{AB}=\dfrac{1}{2}\left(\vec{AB}+\vec{BC}+\vec{CA}\right)=\vec{0}$.\\
+			(Ở đây, chẳng hạn $\vec{BM}$ cùng hướng $\vec{BC}$ và $BM=\dfrac{1}{2}BC$, ta viết gọn là $\vec{BM}=\dfrac{1}{2}\vec{BC}$.)
+			\item $APMN$ là hình bình hành nên $\vec{AP}+\vec{AN}=\vec{AM}$. Do đó $VT=\vec{AM}-\vec{AC}+\vec{BM}=\vec{CM}+\vec{BM}=\vec{0}$.
+			\item $\vec{OM}+\vec{ON}+\vec{OP}=\left(\vec{OB}+\vec{BM}\right)+\left(\vec{OC}+\vec{CN}\right)+\left(\vec{OA}+\vec{AP}\right)=\vec{OA}+\vec{OB}+\vec{OC}+\left(\vec{BM}+\vec{CN}+\vec{AP}\right)=\vec{OA}+\vec{OB}+\vec{OC}$ (theo câu a).
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình bình hành $ABCD$ tâm $O$; $M$ là một điểm bất kì trong mặt phẳng . Chứng minh
+	\begin{tasks}(2)
+		\task $\vec{BA}+\vec{DA}+\vec{AC}=\vec{0}$;
+		\task $\vec{OA}+\vec{OB}+\vec{OC}+\vec{OD}=\vec{0}$;
+		\task $\vec{OA}+\vec{DC}=\vec{CO}-\vec{CD}$;
+		\task $\vec{MA}+\vec{MC}=\vec{MB}+\vec{MD}$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{DA}=\vec{CB}$ nên $VT=\vec{CB}+\vec{BA}+\vec{AC}=\vec{CA}+\vec{AC}=\vec{0}$.
+			\item $\vec{OA}+\vec{OC}=\vec{0}$ và $\vec{OB}+\vec{OD}=\vec{0}$ nên tổng bằng $\vec{0}$.
+			\item $VP=\vec{CO}+\vec{DC}$, mà $\vec{CO}=\vec{OA}$ nên $VP=\vec{OA}+\vec{DC}=VT$.
+			\item $\vec{MA}+\vec{MC}=\left(\vec{MO}+\vec{OA}\right)+\left(\vec{MO}+\vec{OC}\right)=2\vec{MO}$. Tương tự $\vec{MB}+\vec{MD}=2\vec{MO}$. Suy ra điều phải chứng minh.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình bình hành $ABCD$ tâm $O$. Gọi $M$, $N$ lần lượt là trung điểm $BC$ và $AD$. Chứng minh rằng
+	\begin{tasks}(2)
+		\task $\vec{AM}+\vec{AN}=\vec{AB}+\vec{AD}$;
+		\task $\vec{OA}+\vec{OB}+\vec{OC}+\vec{OD}=\vec{0}$;
+		\task $\vec{OB}+\vec{AD}=\vec{AC}+\vec{OA}$;
+		\task $\vec{ND}-\vec{AB}=\vec{BC}-\vec{AM}$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AN}=\vec{MC}$ nên $\vec{AM}+\vec{AN}=\vec{AM}+\vec{MC}=\vec{AC}=\vec{AB}+\vec{AD}$.
+			\item Như Ví dụ trước: $\vec{OA}+\vec{OC}=\vec{0}$, $\vec{OB}+\vec{OD}=\vec{0}$.
+			\item $\vec{AD}=\vec{BC}$ nên $VT=\vec{OB}+\vec{BC}=\vec{OC}$; $VP=\vec{OA}+\vec{AC}=\vec{OC}$.
+			\item $\vec{ND}=\vec{MC}$. $VT-VP=\vec{MC}-\vec{AB}-\vec{BC}+\vec{AM}=\left(\vec{AM}+\vec{MC}\right)-\left(\vec{AB}+\vec{BC}\right)=\vec{AC}-\vec{AC}=\vec{0}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tìm độ dài vectơ}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\textbf{Định nghĩa:} Độ dài của vectơ $\vec{AB}$, kí hiệu là $\left|\vec{AB}\right|$. Ta có $\left|\vec{AB}\right|=AB\quad(1)$.\\
+	\textbf{Chú ý:}
+	\begin{itemize}
+		\item Nếu đề cho tính độ dài của một vectơ là tổng (hiệu) của nhiều vectơ khác, trước tiên ta sử dụng các quy tắc để tính toán tổng các véc tơ đó về $1$ véc tơ, rồi áp dụng công thức $(1)$.
+		\item Các công thức tính toán cần nhớ:
+		\begin{itemize}
+			\item[*] Đường cao trong tam giác đều bằng \boxed{\text{cạnh}\cdot\dfrac{\sqrt{3}}{2}}.
+			\item[*] Đường chéo của hình vuông bằng \boxed{\text{cạnh}\cdot\sqrt{2}}.
+		\end{itemize}
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	\immini{
+		Cho ba véc tơ $\vec{x}$, $\vec{y}$, $\vec{z}$ được minh họa như hình bên dưới. Tính độ lớn của véc tơ tổng $\vec{x}+\vec{y}+\vec{z}$, giả sử mỗi ô vuông có kích thước $1$ cm x $1$ cm.
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.5,>=stealth]
+			\draw[dashed,gray] (-0.5,-0.5) grid (8.5,3.5);
+			\draw[->,thick] (0,3)--(3,3) node[below left]{$\vec{x}$};
+			\draw[->,thick] (6,3)--(7,1) node[above right]{$\vec{y}$};
+			\draw[->,thick] (4,1)--(2,0) node[below]{$\vec{z}$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Dời các vectơ nối tiếp nhau (đặt điểm cuối vectơ trước là điểm đầu vectơ sau): từ điểm $O$, $\vec{x}$ đi sang phải $3$ ô; $\vec{y}$ đi sang phải $1$ ô và xuống $2$ ô; $\vec{z}$ đi sang trái $2$ ô và xuống $1$ ô.\\
+		Tổng cộng, vectơ $\vec{x}+\vec{y}+\vec{z}$ đi sang phải $3+1-2=2$ ô và xuống $2+1=3$ ô.\\
+		Theo định lí Pitago: $\left|\vec{x}+\vec{y}+\vec{z}\right|=\sqrt{2^2+3^2}=\sqrt{13}$ (cm).
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hình vuông $ABCD$ tâm $O$ cạnh bằng $a$. Tính
+		\begin{enumerate}[a)]
+			\item $\left|\vec{AB}+\vec{BC}\right|$.
+			\item $\left|\vec{AB}-\vec{AC}\right|$.
+			\item $\left|\vec{AB}+\vec{OD}-\vec{BC}\right|$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,0) coordinate (A) (0,2) coordinate (B) (2,2) coordinate (C) (2,0) coordinate (D) (1,1) coordinate (O);
+			\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\node[below] at (A){$A$}; \node[above] at (B){$B$}; \node[above] at (C){$C$}; \node[below] at (D){$D$}; \node[above=2pt] at (O){$O$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\left|\vec{AB}+\vec{BC}\right|=\left|\vec{AC}\right|=a\sqrt{2}$.
+			\item $\left|\vec{AB}-\vec{AC}\right|=\left|\vec{CB}\right|=a$.
+			\item $\vec{OD}=\vec{BO}$, $\vec{BC}=\vec{AD}$ nên $\vec{AB}+\vec{OD}-\vec{BC}=\vec{AB}+\vec{BO}-\vec{AD}=\vec{AO}-\vec{AD}=\vec{DO}$.\\
+			Vậy $\left|\vec{AB}+\vec{OD}-\vec{BC}\right|=DO=\dfrac{a\sqrt{2}}{2}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho tam giác đều $ABC$ cạnh bằng $a$, $G$ là trọng tâm tam giác $ABC$.
+		\begin{enumerate}[a)]
+			\item Tính độ dài véc-tơ $\vec{AB}-\vec{AC}$, $\vec{AB}+\vec{AC}$ theo $a$.
+			\item Tính độ dài véc-tơ $\vec{AB}+\vec{AG}$ theo $a$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (1,1.73) coordinate (A) (0,0) coordinate (B) (2,0) coordinate (C) (1,0) coordinate (M);
+			\draw (A)--(B)--(C)--cycle (A)--(M);
+			\node[above] at (A){$A$}; \node[below] at (B){$B$}; \node[below] at (C){$C$}; \node[below] at (M){$M$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Gọi $M$ là trung điểm $BC$, $AM=\dfrac{a\sqrt{3}}{2}$.
+		\begin{enumerate}[a)]
+			\item $\left|\vec{AB}-\vec{AC}\right|=\left|\vec{CB}\right|=a$.\\
+			Dựng hình bình hành $ABDC$ thì $\vec{AB}+\vec{AC}=\vec{AD}$, $AD=2AM=a\sqrt{3}$. Vậy $\left|\vec{AB}+\vec{AC}\right|=a\sqrt{3}$.
+			\item Gọi $I$ là trung điểm $BG$. Dựng hình bình hành $ABEG$ thì $\vec{AB}+\vec{AG}=\vec{AE}$, $AE=2AI$.\\
+			$AG=BG=\dfrac{2}{3}AM=\dfrac{a\sqrt{3}}{3}$. Theo công thức đường trung tuyến trong tam giác $ABG$:
+			\[AI^2=\dfrac{2AB^2+2AG^2-BG^2}{4}=\dfrac{2a^2+\frac{2a^2}{3}-\frac{a^2}{3}}{4}=\dfrac{7a^2}{12}\Rightarrow AI=\dfrac{a\sqrt{21}}{6}.\]
+			Vậy $\left|\vec{AB}+\vec{AG}\right|=2AI=\dfrac{a\sqrt{21}}{3}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hình chữ nhật $ABCD$ có $AB=4$, $BC=3$. Tính $\left|\vec{AB}+\vec{AD}\right|$, $\left|\vec{AB}-\vec{AC}\right|$.
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.5]
+			\path (0,3) coordinate (A) (0,0) coordinate (B) (4,0) coordinate (C) (4,3) coordinate (D);
+			\draw (A)--(B)--(C)--(D)--cycle;
+			\node[above] at (A){$A$}; \node[below] at (B){$B$}; \node[below] at (C){$C$}; \node[above] at (D){$D$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		$\left|\vec{AB}+\vec{AD}\right|=\left|\vec{AC}\right|=\sqrt{4^2+3^2}=5$.\quad $\left|\vec{AB}-\vec{AC}\right|=\left|\vec{CB}\right|=3$.
+	}
+\end{vd}
+
+\begin{dang}{Ứng dụng của vectơ trong vật lý}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}Phép cộng vectơ tương ứng với các quy tắc tồng hợp Iực, tổng hợp vận tốc:
+	\begin{itemize}
+		\item Nếu hai lực cùng tác động vào chất điểm $A$ và được biểu diễn bởi các vectơ $\vec{u}_1$, $\vec{u}_2$ thì hợp lực tác động vào $A$ được biểu diễn bởi vectơ $\vec{u}_1+\vec{u}_2$.
+		\item Nếu một con thuyền di chuyền trên sông với vận tốc riêng (vận tốc so với dòng nước) được biểu diễn bởi vectơ $\vec{v}_r$ và vận tốc của dòng nước (so với bờ) được biểu diễn bởi vectơ $\vec{v}_n$ thì vận tốc thực tế của thuyền (so với bờ) được biểu diễn bởi vectơ $\vec{v}_r+\vec{v}_n$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	\immini{
+		Cho hai lực đồng quy $\vec{F}_1$ và $\vec{F}_2$ như hình vẽ. Biết độ lớn của $\vec{F}_1$, $\vec{F}_2$ lần lượt là $3$N và $2$N. Tính độ lớn hợp lực của $\vec{F}_1$ và $\vec{F}_2$.
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.5,>=stealth]
+			\draw[dashed,gray] (-1.5,-2.5) grid (4.5,1.5);
+			\draw[->,thick] (0,0)--(3,0) node[above]{$\vec{F}_1$};
+			\draw[->,thick] (0,0)--(0,-2) node[below left]{$\vec{F}_2$};
+			\fill[cyan] (0,0) circle(4pt);
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Hai lực vuông góc. Hợp lực $\vec{F}=\vec{F}_1+\vec{F}_2$ là đường chéo của hình chữ nhật có hai cạnh $3$ và $2$:
+		$\left|\vec{F}\right|=\sqrt{3^2+2^2}=\sqrt{13}\approx3{,}61$ (N).
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hai lực $\vec{F}_1=\vec{MA}$, $\vec{F}_2=\vec{MB}$ cùng tác động vào một vật tại điểm $M$ cường độ hai lực $\vec{F}_1$, $\vec{F}_2$ đều bằng $300$ (N) và $\widehat{AMB}=60^\circ$. Tìm cường độ của lực tổng hợp tác động vào vật.
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8,>=stealth]
+			\path (0,0) coordinate (M) (2,0) coordinate (A) (60:2) coordinate (B);
+			\draw[->,thick] (M)--(A) node[right]{$A$};
+			\draw[->,thick] (M)--(B) node[above right]{$B$};
+			\draw (0.5,0) arc(0:60:0.5); \node at (30:0.8){$60^\circ$};
+			\fill[red] (M) circle(2pt) node[below]{$M$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Dựng hình thoi $MACB$ thì $\vec{F}_1+\vec{F}_2=\vec{MA}+\vec{MB}=\vec{MC}$.\\
+		Tam giác $MAB$ đều cạnh $300$; $MC=2\cdot\dfrac{300\sqrt{3}}{2}=300\sqrt{3}$.\\
+		Vậy cường độ lực tổng hợp là $300\sqrt{3}\approx519{,}6$ (N).
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Tính lực kéo cần thiết để kéo một khẩu pháo có trọng lượng $22\,148$ N (xấp xỉ $2\,260$ kg) lên một con dốc nghiêng $30^\circ$ so với phương nằm ngang (hình bên). Nếu lực kéo của mỗi người bằng $100$ N thì cần tối thiểu bao nhiêu người để kéo pháo (\textit{bỏ qua ma sát trượt giữa bánh xe và mặt phẳng nghiêng})?
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8,>=stealth]
+			\draw[cyan,thick] (0,0)--(4,0) (0,0)--(30:4.2);
+			\draw[cyan] (0.6,0) arc(0:30:0.6); \node[cyan] at (15:0.95){$30^\circ$};
+			\path (30:2.6) coordinate (T) ($(T)+(120:0.3)$) coordinate (O);
+			\draw[blue,thick] (O) circle(0.3);
+			\path ($(O)+(0,-1.6)$) coordinate (A);
+			\path ($(O)+(210:0.8)$) coordinate (C);
+			\path ($(A)+(120:1.39)$) coordinate (B0);
+			\draw[->,thick] (O)--(A) node[right]{$A$};
+			\draw[->,thick] (O)--(C) node[left]{$C$};
+			\draw[->,thick] (O)--($(O)+(30:1.3)$) node[above]{$\vec{F}$};
+			\draw[dashed] (C)--(A);
+			\fill (O) circle(1.2pt) node[right=3pt]{$O$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Trọng lực $\vec{P}=\vec{OA}$ được phân tích thành hai thành phần: $\vec{OC}$ song song với mặt dốc (kéo pháo trượt xuống) và thành phần vuông góc với mặt dốc (bị phản lực của mặt dốc triệt tiêu).\\
+		Góc giữa $\vec{OA}$ và phương vuông góc với mặt dốc bằng $30^\circ$, nên $OC=OA\cdot\sin30^\circ=22\,148\cdot\dfrac{1}{2}=11\,074$ (N).\\
+		Để kéo được pháo lên (bỏ qua ma sát), lực kéo $\vec{F}$ dọc theo dốc cần có độ lớn ít nhất $11\,074$ N.\\
+		Số người tối thiểu: $\dfrac{11\,074}{100}=110{,}74$, tức cần ít nhất $111$ người.
+	}
+\end{vd}

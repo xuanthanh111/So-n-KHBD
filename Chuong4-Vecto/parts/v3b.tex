@@ -1,0 +1,99 @@
+%---------------------------------------------------------------------
+\subsection{Bài tập tự luyện}
+%---------------------------------------------------------------------
+\begin{bt}
+	\immini{
+		Cho hai véc-tơ $\vec{a}$, $\vec{b}$ và một điểm $M$ như hình bên
+		\begin{enumerate}[a)]
+			\item Hãy vẽ các véc-tơ $\vec{MN}=2\vec{a}$, $\vec{MP}=-2\vec{b}$.
+			\item Cho biết mỗi ô vuông có cạnh bằng $1$. Tính $|5\vec{a}|$, $\left|-5\vec{b}\right|$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.6,>=stealth]
+			\draw (0,0) grid (5,3);
+			\draw[->,thick] (1,1)--(2,2) node[below right]{$\vec{b}$};
+			\draw[->,thick] (2,2)--(4,2) node[above left]{$\vec{a}$};
+			\fill (3,1) circle(2pt) node[below right]{$M$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Theo hình, $\vec{a}$ có độ dài $2$ (nằm ngang, hướng sang phải); $\vec{b}$ là đường chéo của một ô vuông, độ dài $\sqrt{2}$.
+		\begin{enumerate}[a)]
+			\item $\vec{MN}=2\vec{a}$: từ $M$ đi sang phải $4$ ô. $\vec{MP}=-2\vec{b}$: từ $M$ đi sang trái $2$ ô và xuống $2$ ô.
+			\begin{center}
+				\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.6,>=stealth]
+					\draw[gray] (-1,-2) grid (8,3);
+					\draw[->,thick] (1,1)--(2,2) node[below right]{$\vec{b}$};
+					\draw[->,thick] (2,2)--(4,2) node[above left]{$\vec{a}$};
+					\draw[->,thick,blue] (3,1)--(7,1) node[above]{$N$};
+					\draw[->,thick,red] (3,1)--(1,-1) node[below left]{$P$};
+					\fill (3,1) circle(2pt) node[above]{$M$};
+				\end{tikzpicture}
+			\end{center}
+			\item $|5\vec{a}|=5|\vec{a}|=10$; $\left|-5\vec{b}\right|=5\left|\vec{b}\right|=5\sqrt{2}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Lấy một điểm $M$ tuỳ ý. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $I$ là trung điểm của đoạn thẳng $AB$ khi và chỉ khi $\vec{MA}+\vec{MB}=2\vec{MI}$.
+		\item $G$ là trọng tâm của tam giác $ABC$ khi và chỉ khi $\vec{MA}+\vec{MB}+\vec{MC}=3\vec{MG}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{MA}+\vec{MB}=\left(\vec{MI}+\vec{IA}\right)+\left(\vec{MI}+\vec{IB}\right)=2\vec{MI}+\left(\vec{IA}+\vec{IB}\right)$.\\
+			Do đó $\vec{MA}+\vec{MB}=2\vec{MI}\Leftrightarrow\vec{IA}+\vec{IB}=\vec{0}\Leftrightarrow I$ là trung điểm $AB$.
+			\item $\vec{MA}+\vec{MB}+\vec{MC}=3\vec{MG}+\left(\vec{GA}+\vec{GB}+\vec{GC}\right)$.\\
+			Do đó $\vec{MA}+\vec{MB}+\vec{MC}=3\vec{MG}\Leftrightarrow\vec{GA}+\vec{GB}+\vec{GC}=\vec{0}\Leftrightarrow G$ là trọng tâm tam giác $ABC$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hai điểm phân biệt $A$ và $B$. Tìm điểm $K$ sao cho $3\vec{KA}+2\vec{KB}=\vec{0}$.
+	\loigiai{
+		$3\vec{KA}+2\left(\vec{KA}+\vec{AB}\right)=\vec{0}\Leftrightarrow5\vec{KA}=-2\vec{AB}\Leftrightarrow\vec{AK}=\dfrac{2}{5}\vec{AB}$.\\
+		Vậy $K$ thuộc đoạn $AB$ và $AK=\dfrac{2}{5}AB$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tam giác $ABC$ có $G$ là trọng tâm tam giác và $I$ là điểm đối xứng của $B$ qua $G$, $M$ là trung điểm của $BC$. Chứng minh rằng:
+	\begin{tasks}(3)
+		\task $2\vec{AC}-\vec{AB}=3\vec{AI}$.
+		\task $2\vec{AB}+3\vec{AC}=6\vec{IC}$.
+		\task $\vec{AC}-5\vec{AB}=6\vec{MI}$.
+	\end{tasks}
+	\loigiai{
+		$G$ là trung điểm $BI$ nên $\vec{AI}=2\vec{AG}-\vec{AB}=\dfrac{2}{3}\left(\vec{AB}+\vec{AC}\right)-\vec{AB}=-\dfrac{1}{3}\vec{AB}+\dfrac{2}{3}\vec{AC}$.
+		\begin{enumerate}[a)]
+			\item $3\vec{AI}=-\vec{AB}+2\vec{AC}=2\vec{AC}-\vec{AB}$.
+			\item $\vec{IC}=\vec{AC}-\vec{AI}=\dfrac{1}{3}\vec{AB}+\dfrac{1}{3}\vec{AC}$, nên $6\vec{IC}=2\vec{AB}+2\vec{AC}$.\\
+			Do đó $2\vec{AB}+3\vec{AC}=6\vec{IC}\Leftrightarrow\vec{AC}=\vec{0}$: vô lí. Đẳng thức của đề không đúng.\\
+			\textit{Ghi chú: Đề gốc có lỗi. Kết quả đúng là $2\vec{AB}+2\vec{AC}=6\vec{IC}$, tức $\vec{AB}+\vec{AC}=3\vec{IC}$.}
+			\item $\vec{AM}=\dfrac{1}{2}\left(\vec{AB}+\vec{AC}\right)$. $\vec{MI}=\vec{AI}-\vec{AM}=-\dfrac{1}{3}\vec{AB}+\dfrac{2}{3}\vec{AC}-\dfrac{1}{2}\vec{AB}-\dfrac{1}{2}\vec{AC}=-\dfrac{5}{6}\vec{AB}+\dfrac{1}{6}\vec{AC}$.\\
+			Vậy $6\vec{MI}=\vec{AC}-5\vec{AB}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình bình hành $ABCD$ tâm $O$. Gọi $M$, $N$ theo thứ tự là trung điểm của $AB$, $CD$ và $P$ là điểm thỏa mãn hệ thức $\vec{OP}=-\dfrac{1}{3}\vec{OA}$.
+	\begin{enumerate}[a)]
+		\item Chứng minh rằng $3\vec{AP}-2\vec{AC}=\vec{0}$
+		\item Chứng minh $3$ điểm $B$, $P$, $N$ thẳng hàng.
+		\item Chứng minh $3$ đường $AC$, $BD$ và $MN$ đồng quy.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AP}=\vec{AO}+\vec{OP}=\vec{AO}+\dfrac{1}{3}\vec{AO}=\dfrac{4}{3}\vec{AO}=\dfrac{4}{3}\cdot\dfrac{1}{2}\vec{AC}=\dfrac{2}{3}\vec{AC}$. Suy ra $3\vec{AP}-2\vec{AC}=\vec{0}$.
+			\item Đặt $\vec{AB}=\vec{u}$, $\vec{AD}=\vec{v}$. Khi đó $\vec{AP}=\dfrac{2}{3}\left(\vec{u}+\vec{v}\right)$, $\vec{AN}=\vec{AD}+\vec{DN}=\vec{v}+\dfrac{1}{2}\vec{u}$.\\
+			$\vec{BP}=\vec{AP}-\vec{AB}=-\dfrac{1}{3}\vec{u}+\dfrac{2}{3}\vec{v}$; $\vec{BN}=\vec{AN}-\vec{AB}=-\dfrac{1}{2}\vec{u}+\vec{v}=\dfrac{3}{2}\vec{BP}$.\\
+			Vậy $B$, $P$, $N$ thẳng hàng.
+			\item $\vec{AM}=\dfrac{1}{2}\vec{u}$, $\vec{AN}=\dfrac{1}{2}\vec{u}+\vec{v}$ nên $\dfrac{1}{2}\left(\vec{AM}+\vec{AN}\right)=\dfrac{1}{2}\left(\vec{u}+\vec{v}\right)=\vec{AO}$, tức $O$ là trung điểm của $MN$.\\
+			Vậy $MN$ đi qua $O$; ba đường $AC$, $BD$, $MN$ đồng quy tại $O$.
+		\end{enumerate}
+	}
+\end{bt}

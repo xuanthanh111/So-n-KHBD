@@ -1,0 +1,324 @@
+%=====================================================================
+\section{Tích vô hướng của hai véctơ}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+%---------------------------------------------------------------------
+\subsection{Tóm tắt lý thuyết và các dạng toán}
+%---------------------------------------------------------------------
+\subsubsection{Góc giữa hai véc tơ}
+\begin{dn}
+	\immini{
+		Cho hai vectơ $\vec{a}$ và $\vec{b}$ đều khác vectơ $\vec{0}$. Từ một điểm $O$ bất kì ta vẽ $\vec{OA}=\vec{a}$ và $\vec{OB}=\vec{b}$. Góc $\widehat{AOB}$ với số đo từ $0^\circ$ đến $180^\circ$ được gọi là góc giữa hai vectơ $\vec{a}$ và $\vec{b}$. Ta kí hiệu góc giữa hai vectơ $\vec{a}$ và $\vec{b}$ là $\left(\vec{a},\vec{b}\right)$.
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8,>=stealth]
+			\path (0,0) coordinate (O) (50:1.8) coordinate (A) (155:1.3) coordinate (B);
+			\draw[->,thick] (O)--(A) node[above]{$A$};
+			\draw[->,thick] (O)--(B) node[above left]{$B$};
+			\draw (50:0.4) arc(50:155:0.4);
+			\node[below] at (O){$O$};
+			\draw[->,thick] (1.8,0.4)--(2.8,1.6) node[midway,left]{$\vec{a}$};
+			\draw[->,thick] (3.2,0.9)--(2.2,1.35) node[midway,below]{$\vec{b}$};
+		\end{tikzpicture}
+	}
+\end{dn}
+\begin{note}
+	\begin{itemize}
+		\item Từ định nghĩa ta có $\left(\vec{a},\vec{b}\right)=\left(\vec{b},\vec{a}\right)$.
+		\item Nếu $\left(\vec{a},\vec{b}\right)=90^\circ$ thì ta nói rằng $\vec{a}$ và $\vec{b}$ vuông góc với nhau, kí hiệu là $\vec{a}\perp\vec{b}$.
+		\item $\vec{a}$ cùng hướng $\vec{b}$ thì $\left(\vec{a},\vec{b}\right)=0^\circ$; $\vec{a}$ ngược hướng $\vec{b}$ thì $\left(\vec{a},\vec{b}\right)=180^\circ$.
+	\end{itemize}
+\end{note}
+Trường hợp có ít nhất $\vec{a}$ hoặc $\vec{b}$ bằng $\vec{0}$ thì ta quy ước số đo góc của chúng là tùy ý (từ $0^\circ$ đến $180^\circ$)
+
+%----- VÍ DỤ BỔ SUNG -----
+% Bổ sung cho mục 1 (góc giữa hai vectơ): bản gốc không có ví dụ xác định góc giữa hai vectơ; bổ sung đủ các trường hợp
+% hai vectơ chung gốc, phải dời về chung gốc, cùng hướng (0 độ), ngược hướng (180 độ), vuông góc (90 độ).
+\begin{vd}
+	Cho tam giác đều $ABC$ có đường cao $AH$. Tính các góc $\left(\vec{AB},\vec{AC}\right)$, $\left(\vec{AB},\vec{BC}\right)$, $\left(\vec{AH},\vec{BC}\right)$, $\left(\vec{HB},\vec{HC}\right)$, $\left(\vec{BH},\vec{BC}\right)$.
+	\loigiai{
+		\begin{itemize}
+			\item Hai vectơ chung gốc $A$: $\left(\vec{AB},\vec{AC}\right)=\widehat{BAC}=60^\circ$.
+			\item Dời về chung gốc: vẽ $\vec{BD}=\vec{AB}$ thì $\left(\vec{AB},\vec{BC}\right)=\left(\vec{BD},\vec{BC}\right)=\widehat{DBC}=180^\circ-\widehat{ABC}=120^\circ$.
+			\item $AH\perp BC$ nên $\left(\vec{AH},\vec{BC}\right)=90^\circ$.
+			\item $\vec{HB}$, $\vec{HC}$ ngược hướng nên $\left(\vec{HB},\vec{HC}\right)=180^\circ$.
+			\item $\vec{BH}$, $\vec{BC}$ cùng hướng nên $\left(\vec{BH},\vec{BC}\right)=0^\circ$.
+		\end{itemize}
+	}
+\end{vd}
+%---------------------------------------------------------------------
+\subsubsection{Tích vô hướng của hai vectơ}
+\begin{dn}
+	Cho hai véc-tơ $\vec{a}$ và $\vec{b}$ đều khác véc-tơ $\vec{0}$ Tích vô hướng của $\vec{a}$ và $\vec{b}$ là một số, kí hiệu là $\vec{a}\cdot\vec{b}$, được xác định bởi công thức sau:
+	\[\boxed{\vec{a}\cdot\vec{b}=|\vec{a}|\cdot\left|\vec{b}\right|\cos\left(\vec{a},\vec{b}\right)}\]
+	Trường hợp ít nhất một trong hai véc-tơ $\vec{a}$ và $\vec{b}$ bằng véc-tơ $\vec{0}$ ta quy ước $\vec{a}\cdot\vec{b}=0$.
+\end{dn}
+\begin{luuy}
+	\begin{itemize}
+		\item Với $\vec{a}$ và $\vec{b}$ khác véc-tơ $\vec{0}$ ta có $\vec{a}\cdot\vec{b}=0\Leftrightarrow\vec{a}\perp\vec{b}$.
+		\item Khi $\vec{a}=\vec{b}$ tích vô hướng $\vec{a}\cdot\vec{a}$ được kí hiệu là $\vec{a}^2$ và số này được gọi là bình phương vô hướng của véc-tơ $\vec{a}$. Ta có: \boxed{\vec{a}^2=|\vec{a}|\cdot|\vec{a}|\cdot\cos0^\circ=|\vec{a}|^2}
+	\end{itemize}
+\end{luuy}
+
+\begin{dang}{Tính tích vô hướng bằng định nghĩa}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\textbf{Chú ý các công thức sau đây:}
+	\begin{itemize}
+		\item[\ding{172}] $\vec{a}\cdot\vec{b}=|\vec{a}|\cdot\left|\vec{b}\right|\cos\left(\vec{a},\vec{b}\right)$
+		\item[\ding{173}] $\vec{AB}\cdot\vec{AC}=AB\cdot AC\cdot\cos A$.
+		\item[\ding{174}] $AB$ vuông góc với $CD$ khi $\vec{AB}\cdot\vec{CD}=0$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho $\triangle ABC$ vuông tại $A$ có $AB=a$, $BC=2a$. Tính các tích vô hướng
+	\begin{tasks}(3)
+		\task $\vec{AB}\cdot\vec{AC}$.
+		\task $\vec{AC}\cdot\vec{CB}$.
+		\task $\vec{AB}\cdot\vec{BC}$.
+	\end{tasks}
+	\loigiai{
+		$AC=\sqrt{4a^2-a^2}=a\sqrt{3}$; $\cos B=\dfrac{AB}{BC}=\dfrac{1}{2}\Rightarrow\widehat{B}=60^\circ$, $\widehat{C}=30^\circ$.
+		\begin{enumerate}[a)]
+			\item $AB\perp AC$ nên $\vec{AB}\cdot\vec{AC}=0$.
+			\item $\vec{AC}\cdot\vec{CB}=-\vec{CA}\cdot\vec{CB}=-CA\cdot CB\cdot\cos30^\circ=-a\sqrt{3}\cdot2a\cdot\dfrac{\sqrt{3}}{2}=-3a^2$.
+			\item $\vec{AB}\cdot\vec{BC}=-\vec{BA}\cdot\vec{BC}=-a\cdot2a\cdot\cos60^\circ=-a^2$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $\triangle ABC$ đều cạnh bằng $a$. Tính các tích vô hướng
+	\begin{tasks}(3)
+		\task $\vec{AB}\cdot\vec{AC}$.
+		\task $\vec{AC}\cdot\vec{CB}$.
+		\task $\vec{AB}\cdot\vec{BC}$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AB}\cdot\vec{AC}=a\cdot a\cdot\cos60^\circ=\dfrac{a^2}{2}$.
+			\item $\vec{AC}\cdot\vec{CB}=-\vec{CA}\cdot\vec{CB}=-\dfrac{a^2}{2}$.
+			\item $\vec{AB}\cdot\vec{BC}=-\vec{BA}\cdot\vec{BC}=-\dfrac{a^2}{2}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình vuông $ABCD$ cạnh $a$. Tính giá trị của biểu thức sau
+	\begin{tasks}(3)
+		\task $\vec{AB}\cdot\vec{AC}$.
+		\task $\vec{AB}\cdot\vec{CD}$.
+		\task $\vec{AC}\left(\vec{AB}+\vec{AD}\right)$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AB}\cdot\vec{AC}=a\cdot a\sqrt{2}\cdot\cos45^\circ=a^2$.
+			\item $\vec{AB}$, $\vec{CD}$ ngược hướng: $\vec{AB}\cdot\vec{CD}=a\cdot a\cdot\cos180^\circ=-a^2$.
+			\item $\vec{AB}+\vec{AD}=\vec{AC}$ nên $\vec{AC}\cdot\vec{AC}=AC^2=2a^2$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $\triangle ABC$ có $AB=5$, $BC=7$, $AC=8$.
+	\begin{enumerate}[a)]
+		\item Tính $\vec{AB}\cdot\vec{AC}$, rồi suy ra giá trị của góc $A$.
+		\item Tính $\vec{CA}\cdot\vec{CB}$.
+		\item Gọi $D$ là điểm trên $CA$ sao cho $CD=3$. Tính $\vec{CD}\cdot\vec{CB}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{BC}^2=\left(\vec{AC}-\vec{AB}\right)^2=AC^2+AB^2-2\vec{AB}\cdot\vec{AC}$, suy ra
+			\[\vec{AB}\cdot\vec{AC}=\dfrac{AB^2+AC^2-BC^2}{2}=\dfrac{25+64-49}{2}=20.\]
+			$\cos A=\dfrac{\vec{AB}\cdot\vec{AC}}{AB\cdot AC}=\dfrac{20}{40}=\dfrac{1}{2}\Rightarrow\widehat{A}=60^\circ$.
+			\item Tương tự: $\vec{CA}\cdot\vec{CB}=\dfrac{CA^2+CB^2-AB^2}{2}=\dfrac{64+49-25}{2}=44$.
+			\item $D$ thuộc đoạn $CA$, $CD=3$ nên $\vec{CD}=\dfrac{3}{8}\vec{CA}$. Do đó $\vec{CD}\cdot\vec{CB}=\dfrac{3}{8}\cdot44=\dfrac{33}{2}$.
+		\end{enumerate}
+	}
+\end{vd}
+%---------------------------------------------------------------------
+\subsubsection{Tính chất của tích vô hướng}
+\begin{tc}
+	Với ba véc-tơ $\vec{a}$, $\vec{b}$, $\vec{c}$ bất kì và mọi số $k$ ta có:
+	\begin{itemize}
+		\item $\vec{a}\cdot\vec{b}=\vec{b}\cdot\vec{a}$ (tính chất giao hoán);
+		\item $\vec{a}\left(\vec{b}+\vec{c}\right)=\vec{a}\cdot\vec{b}+\vec{a}\cdot\vec{c}$ (tính chất phân phối);
+		\item $\left(k\vec{a}\right)\cdot\vec{b}=k\left(\vec{a}\cdot\vec{b}\right)=\vec{a}\cdot\left(k\vec{b}\right)$.
+	\end{itemize}
+\end{tc}
+
+\begin{dang}{Ứng dụng tích vô hướng để tính toán độ dài, tính góc}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\textbf{Tính độ dài:} Chú ý công thức $\vec{AB}^2=AB^2$. Khi muốn tính độ dài $AB$, ta phân tích vectơ $\vec{AB}$ theo hai vec tơ khác (dễ tính độ lớn và góc), sau đó bình phương vô hướng $2$ vế.\\
+	\textbf{Tính góc:}
+	\begin{itemize}
+		\item[\ding{172}] $\cos\left(\vec{a},\vec{b}\right)=\dfrac{\vec{a}\cdot\vec{b}}{|\vec{a}|\cdot\left|\vec{b}\right|}$
+		\item[\ding{173}] $\cos A=\dfrac{\vec{AB}\cdot\vec{AC}}{AB\cdot AC}$.
+		\item[\ding{174}] $AB\perp CD\Leftrightarrow\vec{AB}\cdot\vec{CD}=0$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho hai véc tơ $\vec{i}$ và $\vec{j}$ vuông góc và có độ dài bằng $1$. Tính góc giữa hai véc tơ $\vec{a}$ và $\vec{b}$ trong các trường hợp sau:
+	\begin{tasks}(2)
+		\task $\vec{a}=2\vec{i}+5\vec{j}$, $\vec{b}=3\vec{i}-7\vec{j}$.
+		\task $\vec{a}=4\vec{i}+3\vec{j}$, $\vec{b}=\vec{i}+7\vec{j}$.
+	\end{tasks}
+	\loigiai{
+		Ta có $\vec{i}^2=\vec{j}^2=1$, $\vec{i}\cdot\vec{j}=0$. Khi đó với $\vec{a}=x\vec{i}+y\vec{j}$, $\vec{b}=x'\vec{i}+y'\vec{j}$: $\vec{a}\cdot\vec{b}=xx'+yy'$, $|\vec{a}|=\sqrt{x^2+y^2}$.
+		\begin{enumerate}[a)]
+			\item $\vec{a}\cdot\vec{b}=6-35=-29$; $|\vec{a}|=\sqrt{29}$, $\left|\vec{b}\right|=\sqrt{58}$.\\
+			$\cos\left(\vec{a},\vec{b}\right)=\dfrac{-29}{\sqrt{29}\cdot\sqrt{58}}=-\dfrac{\sqrt{2}}{2}\Rightarrow\left(\vec{a},\vec{b}\right)=135^\circ$.
+			\item $\vec{a}\cdot\vec{b}=4+21=25$; $|\vec{a}|=5$, $\left|\vec{b}\right|=5\sqrt{2}$.\\
+			$\cos\left(\vec{a},\vec{b}\right)=\dfrac{25}{25\sqrt{2}}=\dfrac{\sqrt{2}}{2}\Rightarrow\left(\vec{a},\vec{b}\right)=45^\circ$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $\triangle ABC$ có $AB=3a$, $AC=a$, $\widehat{A}=60^\circ$. Tính $\vec{AB}\cdot\vec{AC}$. Suy ra độ dài cạnh $BC$ và độ dài đường trung tuyến $AM$.
+	\loigiai{
+		$\vec{AB}\cdot\vec{AC}=3a\cdot a\cdot\cos60^\circ=\dfrac{3a^2}{2}$.\\
+		$BC^2=\left(\vec{AC}-\vec{AB}\right)^2=a^2+9a^2-2\cdot\dfrac{3a^2}{2}=7a^2\Rightarrow BC=a\sqrt{7}$.\\
+		$\vec{AM}=\dfrac{1}{2}\left(\vec{AB}+\vec{AC}\right)\Rightarrow AM^2=\dfrac{1}{4}\left(9a^2+a^2+3a^2\right)=\dfrac{13a^2}{4}\Rightarrow AM=\dfrac{a\sqrt{13}}{2}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình vuông $ABCD$ có $M$ là trung điểm của $AB$ và $N$ là trung điểm của $BC$. Chứng minh rằng $DM\perp AN$.
+	\loigiai{
+		Gọi $a$ là cạnh hình vuông. $\vec{DM}=\vec{DA}+\vec{AM}=\vec{DA}+\dfrac{1}{2}\vec{AB}$; $\vec{AN}=\vec{AB}+\vec{BN}=\vec{AB}+\dfrac{1}{2}\vec{AD}$.\\
+		Với $\vec{DA}\cdot\vec{AB}=0$, $\vec{AB}\cdot\vec{AD}=0$, $\vec{DA}\cdot\vec{AD}=-a^2$:
+		\[\vec{DM}\cdot\vec{AN}=\vec{DA}\cdot\vec{AB}+\dfrac{1}{2}\vec{DA}\cdot\vec{AD}+\dfrac{1}{2}\vec{AB}^2+\dfrac{1}{4}\vec{AB}\cdot\vec{AD}=0-\dfrac{a^2}{2}+\dfrac{a^2}{2}+0=0.\]
+		Vậy $DM\perp AN$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình vuông $ABCD$ có $M$ là trung điểm của đoạn thẳng $AB$ và $N$ là điểm thuộc đoạn $AC$ sao cho $AN=3NC$.
+	\begin{enumerate}[a)]
+		\item Phân tích $\vec{DN}$, $\vec{MN}$ theo $2$ vec-tơ $\vec{AB}$ và $\vec{AD}$.
+		\item Chứng minh rằng $DN\perp MN$.
+	\end{enumerate}
+	\loigiai{
+		Gọi $a$ là cạnh hình vuông. $\vec{AN}=\dfrac{3}{4}\vec{AC}=\dfrac{3}{4}\left(\vec{AB}+\vec{AD}\right)$.
+		\begin{enumerate}[a)]
+			\item $\vec{DN}=\vec{AN}-\vec{AD}=\dfrac{3}{4}\vec{AB}-\dfrac{1}{4}\vec{AD}$; $\vec{MN}=\vec{AN}-\vec{AM}=\dfrac{1}{4}\vec{AB}+\dfrac{3}{4}\vec{AD}$.
+			\item $\vec{DN}\cdot\vec{MN}=\dfrac{3}{16}\vec{AB}^2-\dfrac{3}{16}\vec{AD}^2+\left(\dfrac{9}{16}-\dfrac{1}{16}\right)\vec{AB}\cdot\vec{AD}=\dfrac{3a^2}{16}-\dfrac{3a^2}{16}+0=0$. Vậy $DN\perp MN$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai véc-tơ $\vec{a}$ và $\vec{b}$ thỏa mãn $|\vec{a}|=\left|\vec{b}\right|=1$ và hai véc-tơ $\vec{u}=\dfrac{2}{5}\vec{a}-3\vec{b}$ và $\vec{v}=\vec{a}+\vec{b}$ vuông góc với nhau. Xác định góc giữa hai véc-tơ $\vec{a}$ và $\vec{b}$.
+	\loigiai{
+		$\vec{u}\perp\vec{v}\Leftrightarrow\vec{u}\cdot\vec{v}=0\Leftrightarrow\dfrac{2}{5}\vec{a}^2+\left(\dfrac{2}{5}-3\right)\vec{a}\cdot\vec{b}-3\vec{b}^2=0\Leftrightarrow\dfrac{2}{5}-\dfrac{13}{5}\vec{a}\cdot\vec{b}-3=0\Leftrightarrow\vec{a}\cdot\vec{b}=-1$.\\
+		$\cos\left(\vec{a},\vec{b}\right)=\dfrac{-1}{1\cdot1}=-1\Rightarrow\left(\vec{a},\vec{b}\right)=180^\circ$.
+	}
+\end{vd}
+
+\begin{dang}{Chứng minh một đẳng thức liên quan đến tích vô hướng}
+\end{dang}
+% PHƯƠNG PHÁP BỔ SUNG: khung phương pháp của bản gốc để trống.
+\begin{pp}
+	\hspace*{14mm}\mbox{}\par\vspace*{3mm}\begin{itemize}
+		\item Dùng quy tắc ba điểm để chèn điểm, phân tích các vectơ theo các vectơ có điểm chung.
+		\item Áp dụng tính chất giao hoán, phân phối của tích vô hướng, các hằng đẳng thức $\left(\vec{a}\pm\vec{b}\right)^2=\vec{a}^2\pm2\vec{a}\cdot\vec{b}+\vec{b}^2$, $\left(\vec{a}+\vec{b}\right)\left(\vec{a}-\vec{b}\right)=\vec{a}^2-\vec{b}^2$.
+		\item Kết hợp các hệ thức trung điểm, trọng tâm.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho đoạn thẳng $AB$ và $I$ là trung điểm của $AB$. Chứng minh rằng với mỗi điểm $O$ ta có
+	\begin{tasks}(2)
+		\task $\vec{OI}\cdot\vec{IA}+\vec{OI}\cdot\vec{IB}=0$.
+		\task $\vec{OI}\cdot\vec{AB}=\dfrac{1}{2}\left(\vec{OB}^2-\vec{OA}^2\right)$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $VT=\vec{OI}\cdot\left(\vec{IA}+\vec{IB}\right)=\vec{OI}\cdot\vec{0}=0$.
+			\item $\vec{OI}=\dfrac{1}{2}\left(\vec{OA}+\vec{OB}\right)$, $\vec{AB}=\vec{OB}-\vec{OA}$. Do đó $\vec{OI}\cdot\vec{AB}=\dfrac{1}{2}\left(\vec{OB}+\vec{OA}\right)\left(\vec{OB}-\vec{OA}\right)=\dfrac{1}{2}\left(\vec{OB}^2-\vec{OA}^2\right)$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$ có trọng tâm $G$ và $M$ là điểm tùy ý. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $\vec{MA}\cdot\vec{BC}+\vec{MB}\cdot\vec{CA}+\vec{MC}\cdot\vec{AB}=0$.
+		\item $MA^2+MB^2+MC^2=3MG^2+GA^2+GB^2+GC^2$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Thay $\vec{MB}=\vec{MA}+\vec{AB}$, $\vec{MC}=\vec{MA}+\vec{AC}$:
+			\[VT=\vec{MA}\cdot\left(\vec{BC}+\vec{CA}+\vec{AB}\right)+\vec{AB}\cdot\vec{CA}+\vec{AC}\cdot\vec{AB}=0+\vec{AB}\cdot\left(\vec{CA}+\vec{AC}\right)=0.\]
+			\item $MA^2=\left(\vec{MG}+\vec{GA}\right)^2=MG^2+2\vec{MG}\cdot\vec{GA}+GA^2$; tương tự với $MB^2$, $MC^2$. Cộng lại:
+			\[MA^2+MB^2+MC^2=3MG^2+2\vec{MG}\cdot\left(\vec{GA}+\vec{GB}+\vec{GC}\right)+GA^2+GB^2+GC^2=3MG^2+GA^2+GB^2+GC^2.\]
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tìm tập hợp điểm}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}Cho $A$, $B$ là các điểm cố định, $M$ là điểm di động
+	\begin{itemize}
+		\item Nếu $\left|\vec{AM}\right|=k$ với $k$ là số thực dương cho trước thì tập hợp các điểm $M$ là đường tròn tâm $A$, bán kính $R=k$.
+		\item Nếu $\vec{MA}\cdot\vec{MB}=0$ thì tập hợp các điểm $M$ là đường tròn đường kính $AB$.
+		\item Nếu $\vec{MA}\cdot\vec{a}=0$ với $\vec{a}\ne\vec{0}$ cho trước thì tập hợp các điểm $M$ là đường thẳng đi qua $A$ và vuông góc với giá của vectơ $\vec{a}$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho hai điểm $A$, $B$ cố định có độ dài bằng $a$, vectơ $\vec{a}$ khác $\vec{0}$. Tìm tập hợp điểm $M$ sao cho
+	\begin{tasks}(2)
+		\task $\vec{MA}\cdot\vec{MB}=\dfrac{3a^2}{4}$
+		\task $\vec{MA}\cdot\vec{MB}=MA^2$
+	\end{tasks}
+	\loigiai{
+		Gọi $I$ là trung điểm $AB$.
+		\begin{enumerate}[a)]
+			\item $\vec{MA}\cdot\vec{MB}=\left(\vec{MI}+\vec{IA}\right)\left(\vec{MI}-\vec{IA}\right)=MI^2-IA^2=MI^2-\dfrac{a^2}{4}$.\\
+			$\vec{MA}\cdot\vec{MB}=\dfrac{3a^2}{4}\Leftrightarrow MI^2=a^2\Leftrightarrow MI=a$.\\
+			Tập hợp điểm $M$ là đường tròn tâm $I$, bán kính $a$.
+			\item $\vec{MA}\cdot\vec{MB}=\vec{MA}^2\Leftrightarrow\vec{MA}\cdot\left(\vec{MB}-\vec{MA}\right)=0\Leftrightarrow\vec{MA}\cdot\vec{AB}=0$.\\
+			Tập hợp điểm $M$ là đường thẳng đi qua $A$ và vuông góc với $AB$.
+		\end{enumerate}
+		\textit{Ghi chú: Vectơ $\vec{a}$ cho trong đề không được dùng đến ở hai câu hỏi.}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$. Tìm tập hợp điểm $M$ sao cho $\left(\vec{MA}+2\vec{MB}+3\vec{CB}\right)\vec{BC}=0$.
+	\loigiai{
+		Gọi $J$ là điểm thỏa $\vec{JA}+2\vec{JB}=\vec{0}$ ($J$ thuộc đoạn $AB$, $AJ=\dfrac{2}{3}AB$). Khi đó $\vec{MA}+2\vec{MB}=3\vec{MJ}$.\\
+		Gọi $K$ là điểm thỏa $\vec{JK}=\vec{CB}$ (điểm cố định). Ta có
+		\[\left(3\vec{MJ}+3\vec{CB}\right)\cdot\vec{BC}=0\Leftrightarrow\left(\vec{MJ}+\vec{JK}\right)\cdot\vec{BC}=0\Leftrightarrow\vec{MK}\cdot\vec{BC}=0.\]
+		Tập hợp điểm $M$ là đường thẳng đi qua $K$ và vuông góc với $BC$.\\
+		\textit{Ghi chú: Lời giải theo đúng đề gốc ($3\vec{CB}$). Nếu đề muốn viết $3\vec{MC}$ thì gọi $I$ thỏa $\vec{IA}+2\vec{IB}+3\vec{IC}=\vec{0}$; tập hợp là đường thẳng qua $I$ vuông góc với $BC$.}
+	}
+\end{vd}
+
+\begin{dang}{Ứng dụng tích vô hướng trong thực tế}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}\textbf{Tính công sinh ra bởi lực $\vec{F}$:} Tác dụng một lực $\vec{F}$ vào một vật và làm cho vật đó dịch chuyển theo véc-tơ $\vec{d}$ thì sẽ sinh ra một công là $A$ (đơn vị J) được tính theo công thức
+	\[A=\left|\vec{F}\right|\cdot\left|\vec{d}\right|\cdot\cos\alpha.\]
+	Trong đó $\alpha$ là góc giữa hai véc-tơ $\vec{F}$ và $\vec{d}$.
+	\begin{center}
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8,>=stealth]
+			\fill[cyan!80!blue] (0,0) rectangle (2,1.4);
+			\draw (0,0) rectangle (2,1.4);
+			\draw[->,thick,red] (2,0.6)--(6,0) node[below left,black]{$\vec{d}$};
+			\draw[->,thick,red] (2,0.6)--($(2,0.6)+(50:2)$) node[above,black]{$\vec{F}$};
+			\draw (2.5,0.53) arc(-8:50:0.5); \node at (2.75,0.85){$\alpha$};
+		\end{tikzpicture}
+	\end{center}
+\end{pp}
+
+\begin{vd}
+	Tính công sinh bởi một lực $\vec{F}$ có độ lớn $20$ N kéo một vật dịch chuyển theo một véc-tơ $\vec{d}$ có độ dài $50$ m và cho biết $\left(\vec{F},\vec{d}\right)=60^\circ$.
+	\loigiai{
+		$A=\left|\vec{F}\right|\cdot\left|\vec{d}\right|\cdot\cos60^\circ=20\cdot50\cdot\dfrac{1}{2}=500$ (J).
+	}
+\end{vd}

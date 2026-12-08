@@ -1,0 +1,402 @@
+%---------------------------------------------------------------------
+\subsection{Bài tập trắc nghiệm}
+%---------------------------------------------------------------------
+\cautn
+\par\noindent\textit{Mỗi câu hỏi học sinh chỉ chọn một phương án.}
+
+\begin{ex}
+	Véc-tơ có điểm đầu $M$ và điểm cuối $N$ được kí hiệu như thế nào là đúng?
+	\choice
+	{$MN$}
+	{$NM$}
+	{\True $\vec{MN}$}
+	{$\vec{mn}$}
+	\loigiai{
+		Vectơ có điểm đầu $M$, điểm cuối $N$ kí hiệu là $\vec{MN}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hai điểm phân biệt $A$, $B$. Số véc-tơ (khác $\vec{0}$) có điểm đầu và điểm cuối lấy từ các điểm $A$, $B$ là
+	\choice
+	{\True $2$}
+	{$6$}
+	{$13$}
+	{$12$}
+	\loigiai{
+		Có hai vectơ $\vec{AB}$ và $\vec{BA}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Khẳng định nào sau đây đúng?
+	\choice
+	{Hai véc-tơ được gọi là bằng nhau nếu chúng cùng phương và cùng độ dài}
+	{\True Hai véc-tơ được gọi là bằng nhau nếu chúng cùng hướng và cùng độ dài}
+	{Hai véc-tơ được gọi là bằng nhau nếu chúng cùng hướng}
+	{Hai véc-tơ được gọi là bằng nhau nếu chúng cùng độ dài}
+	\loigiai{
+		Theo định nghĩa, hai vectơ bằng nhau khi chúng cùng hướng và cùng độ dài.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho ba điểm $A$, $B$, $C$ thẳng hàng theo thứ tự đó. Cặp véc-tơ nào sau đây cùng hướng?
+	\choice
+	{$\vec{AC}$ và $\vec{CB}$}
+	{$\vec{AB}$ và $\vec{CB}$}
+	{$\vec{BA}$ và $\vec{BC}$}
+	{\True $\vec{AB}$ và $\vec{BC}$}
+	\loigiai{
+		\begin{center}
+			\begin{tikzpicture}[font=\footnotesize]
+				\draw (0,0)--(4,0);
+				\fill (0,0) circle(1.2pt) node[below]{$A$} (1.6,0) circle(1.2pt) node[below]{$B$} (4,0) circle(1.2pt) node[below]{$C$};
+			\end{tikzpicture}
+		\end{center}
+		$\vec{AB}$ và $\vec{BC}$ cùng có hướng từ trái sang phải nên cùng hướng.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho ba điểm phân biệt $A$, $B$, $C$ thẳng hàng theo thứ tự đó. Khẳng định nào sau đây là \textbf{sai}?
+	\choice
+	{$\vec{BC}$ ngược hướng với $\vec{BA}$}
+	{$\vec{AB}$ cùng hướng với $\vec{BC}$}
+	{$\vec{AC}$ cùng hướng với $\vec{BC}$}
+	{\True $\vec{CB}$ ngược hướng với $\vec{BA}$}
+	\loigiai{
+		$\vec{CB}$ và $\vec{BA}$ đều có hướng từ $C$ về phía $A$ nên cùng hướng. Khẳng định D sai.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho hình bình hành $ABCD$ tâm $O$. Trên hình vẽ, số véc-tơ (khác $\vec{0}$, khác $\vec{AC}$) cùng phương với véc-tơ $\vec{AC}$ là
+		\choice
+		{$2$}
+		{$3$}
+		{$4$}
+		{\True $5$}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,0) coordinate (A) (2.8,0) coordinate (B) (3.6,1.6) coordinate (C) (0.8,1.6) coordinate (D) (1.8,0.8) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\node[below] at (A){$A$}; \node[below] at (B){$B$}; \node[above] at (C){$C$}; \node[above] at (D){$D$}; \node[above=2pt] at (O){$O$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Các vectơ có giá $AC$, khác $\vec{0}$ và khác $\vec{AC}$: $\vec{CA}$, $\vec{AO}$, $\vec{OA}$, $\vec{OC}$, $\vec{CO}$. Có $5$ vectơ.
+	}
+\end{ex}
+
+\begin{ex}
+	Gọi $M$ là trung điểm của đoạn thẳng $AB$. Khẳng định nào sau đây là đúng?
+	\choice
+	{\True $\vec{AB}$ và $\vec{AM}$ cùng phương}
+	{$\vec{MA}=\vec{MB}$}
+	{$\left|\vec{AB}\right|=\left|\vec{MB}\right|$}
+	{$\vec{AB}$ và $\vec{MB}$ ngược hướng}
+	\loigiai{
+		$\vec{AB}$ và $\vec{AM}$ có cùng giá $AB$ nên cùng phương.\\
+		B sai vì $\vec{MA}=-\vec{MB}$; C sai vì $AB=2MB$; D sai vì $\vec{AB}$, $\vec{MB}$ cùng hướng.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tam giác đều $ABC$, mệnh đề nào sau đây là mệnh đề \textbf{sai}?
+	\choice
+	{$\vec{AC}$ không cùng phương $\vec{BC}$}
+	{\True $\vec{AB}=\vec{BC}$}
+	{$\vec{AC}\ne\vec{BC}$}
+	{$\left|\vec{AB}\right|=\left|\vec{BC}\right|$}
+	\loigiai{
+		$\vec{AB}$ và $\vec{BC}$ không cùng phương nên không thể bằng nhau. Mệnh đề B sai.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hình chữ nhật $ABCD$ có tâm là $I$. Khẳng định nào sau đây là đúng?
+	\choice
+	{$\vec{IC}=\vec{DI}$}
+	{\True $\vec{AI}=\vec{IC}$}
+	{$\vec{BI}=\vec{DI}$}
+	{$\vec{IA}=\vec{BI}$}
+	\loigiai{
+		$I$ là trung điểm của $AC$ nên $\vec{AI}=\vec{IC}$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tứ giác $ABCD$ có $\vec{AB}=\vec{DC}$ và $\left|\vec{AB}\right|=\left|\vec{AD}\right|$ thì tứ giác $ABCD$ là hình gì?
+	\choice
+	{Hình bình hành}
+	{\True Hình thoi}
+	{Hình chữ nhật}
+	{Hình vuông}
+	\loigiai{
+		$\vec{AB}=\vec{DC}$ nên $ABCD$ là hình bình hành; thêm $AB=AD$ nên $ABCD$ là hình thoi.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho bốn điểm phân biệt $A$, $B$, $C$, $D$ thỏa mãn $\vec{AB}=\vec{DC}$, phát biểu nào sau đây là sai?
+	\choice
+	{$AB=CD$}
+	{\True $\vec{AB}$ và $\vec{CD}$ là hai véc-tơ cùng hướng}
+	{$AC$ và $BD$ nhận cùng một điểm làm trung điểm}
+	{$ABCD$ là hình bình hành}
+	\loigiai{
+		$\vec{AB}=\vec{DC}$ nên $\vec{AB}$ và $\vec{CD}=-\vec{DC}$ ngược hướng. Phát biểu B sai.\\
+		\textit{Ghi chú: Nếu bốn điểm $A$, $B$, $C$, $D$ thẳng hàng thì $ABCD$ không phải hình bình hành, nên phương án D cũng có thể sai. Đáp án theo ý đề là B (xét trường hợp bốn điểm không thẳng hàng).}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tam giác $ABC$, gọi $M$, $N$ lần lượt là trung điểm của hai cạnh $AB$ và $AC$. Mệnh đề nào dưới đây đúng?
+	\choice
+	{$\vec{MN}$ và $\vec{AC}$ cùng phương}
+	{\True $\vec{MN}$ và $\vec{BC}$ cùng phương}
+	{$\vec{MN}$ và $\vec{AB}$ cùng phương}
+	{$\vec{MN}$ và $\vec{BN}$ cùng phương}
+	\loigiai{
+		$MN$ là đường trung bình nên $MN\parallel BC$. Do đó $\vec{MN}$ và $\vec{BC}$ cùng phương.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho hình bình hành $ABCD$ tâm $O$. Khẳng định nào sau đây là đúng?
+		\choice
+		{$\vec{AB}=\vec{CD}$}
+		{$\vec{OA}=\vec{OC}$}
+		{$\vec{OB}=\vec{OD}$}
+		{\True $\vec{AD}=\vec{BC}$}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,0) coordinate (A) (2.8,0) coordinate (B) (3.6,1.6) coordinate (C) (0.8,1.6) coordinate (D) (1.8,0.8) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\node[below] at (A){$A$}; \node[below] at (B){$B$}; \node[above] at (C){$C$}; \node[above] at (D){$D$}; \node[below=2pt] at (O){$O$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		$ABCD$ là hình bình hành nên $\vec{AD}=\vec{BC}$.\\
+		A sai ($\vec{AB}=\vec{DC}$); B sai ($\vec{OA}=\vec{CO}$); C sai ($\vec{OB}=\vec{DO}$).
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hình bình hành $ABCD$. Hai véc-tơ nào ngược hướng?
+	\choice
+	{$\vec{AB}$ và $\vec{DB}$}
+	{$\vec{AB}$ và $\vec{AC}$}
+	{\True $\vec{AB}$ và $\vec{CD}$}
+	{$\vec{AB}$ và $\vec{DC}$}
+	\loigiai{
+		$\vec{AB}=\vec{DC}$ nên $\vec{AB}$ ngược hướng với $\vec{CD}$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho tam giác đều $ABC$ cạnh $a$, có trung tuyến $BM$. Độ dài của $\vec{BM}$ là
+		\choice
+		{$a\sqrt{3}$}
+		{$\dfrac{a\sqrt{2}}{3}$}
+		{\True $\dfrac{a\sqrt{3}}{2}$}
+		{$\dfrac{a\sqrt{3}}{3}$}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (1,1.73) coordinate (A) (0,0) coordinate (B) (2,0) coordinate (C) ($(A)!0.5!(C)$) coordinate (M);
+			\draw (A)--(B)--(C)--cycle (B)--(M);
+			\node[above] at (A){$A$}; \node[below] at (B){$B$}; \node[below] at (C){$C$}; \node[right] at (M){$M$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Trong tam giác đều, trung tuyến cũng là đường cao: $|\vec{BM}|=BM=\dfrac{a\sqrt{3}}{2}$.
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho hình vuông $ABCD$ cạnh bằng $a$. Gọi $M$ là trung điểm của $CD$. Tính độ lớn của vec tơ $\vec{AM}$.
+		\choice
+		{$\dfrac{a\sqrt{3}}{2}$}
+		{\True $\dfrac{a\sqrt{5}}{2}$}
+		{$\dfrac{3a}{2}$}
+		{$\dfrac{5a}{2}$}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,0) coordinate (A) (2,0) coordinate (B) (2,2) coordinate (C) (0,2) coordinate (D) (1,2) coordinate (M);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(M);
+			\node[below] at (A){$A$}; \node[below] at (B){$B$}; \node[above] at (C){$C$}; \node[above] at (D){$D$}; \node[above] at (M){$M$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Tam giác $ADM$ vuông tại $D$, $DM=\dfrac{a}{2}$: $AM=\sqrt{a^2+\dfrac{a^2}{4}}=\dfrac{a\sqrt{5}}{2}$.
+	}
+\end{ex}
+
+\cauds
+\par\noindent\textit{Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.}
+
+\begin{ex}
+	Gọi $K$ là trung điểm của đoạn thẳng $PQ$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\vec{QP}$ và $\vec{QK}$ là cùng phương}
+	{$\vec{KP}=\vec{KQ}$}
+	{$|\vec{QP}|=|\vec{QK}|$}
+	{$\vec{QP}$ và $\vec{QK}$ là ngược hướng}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\vec{QP}$, $\vec{QK}$ có cùng giá $PQ$. Mệnh đề đúng.
+			\itemch $\vec{KP}$ và $\vec{KQ}$ ngược hướng ($\vec{KP}=-\vec{KQ}$). Mệnh đề sai.
+			\itemch $QP=2QK$. Mệnh đề sai.
+			\itemch $\vec{QP}$, $\vec{QK}$ cùng hướng từ $Q$ đến $P$. Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho hình bình hành $ABCD$ tâm $O$. Xét tính đúng sai của các khẳng định sau:
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.6]
+			\path (0,0) coordinate (A) (2.8,0) coordinate (B) (3.6,1.6) coordinate (C) (0.8,1.6) coordinate (D);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\node[below] at (A){$A$}; \node[below] at (B){$B$}; \node[above] at (C){$C$}; \node[above] at (D){$D$};
+		\end{tikzpicture}
+	}
+	\choiceTF
+	{\True $\vec{DA}$ và $\vec{CB}$ là cùng hướng}
+	{$\vec{OA}=\vec{OC}$}
+	{\True $|\vec{OB}|=|\vec{OD}|$}
+	{$|\vec{AC}|=|\vec{BD}|$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\vec{AD}=\vec{BC}$ nên $\vec{DA}=\vec{CB}$, hai vectơ cùng hướng. Mệnh đề đúng.
+			\itemch $\vec{OA}$ và $\vec{OC}$ ngược hướng. Mệnh đề sai.
+			\itemch $O$ là trung điểm $BD$ nên $OB=OD$. Mệnh đề đúng.
+			\itemch Hai đường chéo hình bình hành nói chung không bằng nhau (chỉ bằng nhau khi là hình chữ nhật). Mệnh đề sai.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho tam giác đều $DEF$. Gọi $M$ là trung điểm của đoạn $DE$. Xét tính đúng sai của các khẳng định sau:
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.6]
+			\path (0,0) coordinate (D) (2,0) coordinate (E) (1,1.73) coordinate (F);
+			\draw (D)--(E)--(F)--cycle;
+			\node[below] at (D){$D$}; \node[below] at (E){$E$}; \node[above] at (F){$F$};
+		\end{tikzpicture}
+	}
+	\choiceTF
+	{$\vec{DE}=\vec{DF}$}
+	{$\vec{ME}=\vec{MD}$}
+	{\True $\vec{ME}$ cùng phương với $\vec{ED}$}
+	{\True $|\vec{ED}|=|\vec{EF}|$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\vec{DE}$, $\vec{DF}$ không cùng phương. Mệnh đề sai.
+			\itemch $\vec{ME}=-\vec{MD}$. Mệnh đề sai.
+			\itemch $\vec{ME}$, $\vec{ED}$ có cùng giá $DE$. Mệnh đề đúng.
+			\itemch $ED=EF$ (tam giác đều). Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho hình vuông $ABCD$ cạnh bằng $a$, $I$ là điểm trên cạnh $BC$ thỏa $CI=\dfrac{1}{2}IB$. Xét tính đúng sai của các khẳng định sau:
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.6]
+			\path (0,0) coordinate (A) (2,0) coordinate (B) (2,2) coordinate (C) (0,2) coordinate (D);
+			\draw (A)--(B)--(C)--(D)--cycle;
+			\node[below] at (A){$A$}; \node[below] at (B){$B$}; \node[above] at (C){$C$}; \node[above] at (D){$D$};
+		\end{tikzpicture}
+	}
+	\choiceTF
+	{\True $\vec{DA}$ và $\vec{BC}$ là ngược hướng}
+	{$\vec{AC}=\vec{BD}$}
+	{$\left|\vec{AC}\right|=2a$}
+	{\True $\left|\vec{AI}\right|=\dfrac{\sqrt{13}a}{3}$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch $\vec{DA}=\vec{CB}$ nên $\vec{DA}$ ngược hướng $\vec{BC}$. Mệnh đề đúng.
+			\itemch $\vec{AC}$, $\vec{BD}$ không cùng phương. Mệnh đề sai.
+			\itemch $AC=a\sqrt{2}$. Mệnh đề sai.
+			\itemch $BI=\dfrac{2}{3}BC=\dfrac{2a}{3}$, $AI=\sqrt{a^2+\dfrac{4a^2}{9}}=\dfrac{a\sqrt{13}}{3}$. Mệnh đề đúng.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln
+
+\begin{ex}
+	Cho các véc-tơ như hình vẽ. Có bao nhiêu cặp véc-tơ cùng phương xuất hiện trong hình?
+	\begin{center}
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.5,>=stealth]
+			\draw[dashed,gray] (-0.5,-0.5) grid (15.5,5.5);
+			\draw[->,thick] (0,2)--(2,4) node[midway,above left]{$\vec{a}$};
+			\draw[->,thick] (0,0)--(4,4) node[pos=0.45,above left]{$\vec{b}$};
+			\draw[->,thick] (5,4)--(8,4) node[midway,above]{$\vec{x}$};
+			\draw[->,thick] (14,4)--(9,4) node[midway,above]{$\vec{w}$};
+			\draw[->,thick] (7,3)--(10,3) node[midway,above]{$\vec{y}$};
+			\draw[->,thick] (5,2)--(8,1) node[pos=0.3,below]{$\vec{u}$};
+			\draw[->,thick] (11,1)--(8,2) node[pos=0.2,below]{$\vec{v}$};
+			\draw[->,thick] (11,2)--(15,2) node[pos=0.6,below]{$\vec{z}$};
+		\end{tikzpicture}
+	\end{center}
+	\shortans{8}
+	\loigiai{
+		Các vectơ cùng phương chia thành các nhóm có giá song song hoặc trùng nhau:
+		\begin{itemize}
+			\item $\{\vec{a};\vec{b}\}$: $1$ cặp;
+			\item $\{\vec{x};\vec{w};\vec{y};\vec{z}\}$ (giá nằm ngang): $\mathrm{C}_4^2=6$ cặp;
+			\item $\{\vec{u};\vec{v}\}$: $1$ cặp.
+		\end{itemize}
+		Tổng cộng $8$ cặp.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho hình vuông $ABCD$ có độ dài cạnh bằng $3$ cm. Tính độ dài véc-tơ $\vec{AC}$. (kết quả làm tròn đến hai chữ số thập phân)
+	\shortans{4,24}
+	\loigiai{
+		$|\vec{AC}|=AC=3\sqrt{2}\approx4{,}24$ (cm).
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Cho hình chữ nhật $ABCD$ có cạnh $AB=3$, $BC=4$. Độ dài của vectơ $\vec{DB}$ bằng bao nhiêu?
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.5]
+			\path (0,3) coordinate (A) (0,0) coordinate (B) (4,0) coordinate (C) (4,3) coordinate (D);
+			\draw (A)--(B)--(C)--(D)--cycle;
+			\node[above] at (A){$A$}; \node[below] at (B){$B$}; \node[below] at (C){$C$}; \node[above] at (D){$D$};
+		\end{tikzpicture}
+	}
+	\shortans{5}
+	\loigiai{
+		$|\vec{DB}|=DB=\sqrt{AB^2+AD^2}=\sqrt{9+16}=5$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tam giác $ABC$ đều cạnh bằng $1$, trọng tâm $G$. Độ dài véc-tơ $\vec{AG}$ bằng bao nhiêu? (kết quả làm tròn đến hai chữ số thập phân)
+	\shortans{0,58}
+	\loigiai{
+		$AG=\dfrac{2}{3}\cdot\dfrac{\sqrt{3}}{2}=\dfrac{\sqrt{3}}{3}\approx0{,}58$.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho tam giác $ABC$ đều có cạnh bằng $8$. Gọi $G$ là trọng tâm tam giác $ABC$ và $I$ là trung điểm của $AG$. Độ dài của vectơ $\vec{AI}$ (làm tròn kết quả đến hàng phần trăm) bằng bao nhiêu?
+	\shortans{2,31}
+	\loigiai{
+		$AG=\dfrac{2}{3}\cdot\dfrac{8\sqrt{3}}{2}=\dfrac{8\sqrt{3}}{3}$, $AI=\dfrac{AG}{2}=\dfrac{4\sqrt{3}}{3}\approx2{,}31$.
+	}
+\end{ex}

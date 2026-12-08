@@ -1,0 +1,246 @@
+%=====================================================================
+% CHƯƠNG 4: VECTƠ
+%=====================================================================
+\chapter{Vectơ}
+%=====================================================================
+\section{Khái niệm vectơ}
+\setcounter{ex}{0}\setcounter{vd}{0}\setcounter{bt}{0}\setcounter{dang}{0}
+%---------------------------------------------------------------------
+% A. Gộp "Tóm tắt lý thuyết" (A gốc) và "Rèn luyện kĩ năng giải toán" (B gốc):
+% mỗi mục kiến thức được theo sau bởi dạng toán và ví dụ tương ứng.
+\subsection{Tóm tắt lý thuyết và các dạng toán}
+%---------------------------------------------------------------------
+\subsubsection{Khái niệm vectơ}
+Cho đoạn thẳng $AB$. Nếu chọn điểm $A$ làm điểm đầu, điểm $B$ làm điểm cuối thì đoạn thẳng $AB$ có hướng từ $A$ đến $B$. Khi đó ta nói $AB$ là một \textbf{đoạn thẳng có hướng}.
+\begin{dn}
+	\begin{itemize}
+		\item Vectơ là một đoạn thẳng có hướng, nghĩa là trong hai điểm mút của đoạn thẳng đã chỉ rõ điểm đầu, điểm cuối.
+		\item Độ dài vectơ là khoảng cách giữa điểm đầu và điểm cuối của vectơ đó.
+	\end{itemize}
+\end{dn}
+\begin{chuy}
+	\immini{
+		\begin{itemize}
+			\item Nếu chỉ rõ điểm đầu là $A$ và điểm cuối là $B$, ta có ``vectơ $AB$'', kí hiệu $\vec{AB}$. Nếu không cần chỉ rõ điểm đầu và điểm cuối, ta dùng các chữ cái thường để kí hiệu. Ví dụ $\vec{a}$, $\vec{b}$, $\vec{x}$, \ldots
+			\item Độ dài $\vec{a}$, kí hiệu $|\vec{a}|$; Độ dài $\vec{AB}$, kí hiệu $|\vec{AB}|$ và hiển nhiên $|\vec{AB}|=AB$.
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,>=stealth]
+			\draw[->,thick] (0,0)--(2,0.6);
+			\fill (0,0) circle(1.2pt) node[below]{$A$} (2,0.6) circle(1.2pt) node[above right]{$B$};
+			\draw[->,thick] (0.4,-0.6)--(2.2,-0.6) node[below left]{$\vec{x}$};
+		\end{tikzpicture}
+	}
+\end{chuy}
+
+\begin{dang}{Độ dài véc tơ}
+\end{dang}
+\begin{pp}
+	\hspace*{14mm}Độ dài $\vec{AB}$ là độ dài đoạn thẳng $AB$. Khi tính toán, ta có thể chú ý đến định lý Pitago và các tỉ số lượng giác của góc nhọn trong tam giác vuông.
+\end{pp}
+
+\begin{vd}
+	\immini{
+		Cho hình vuông $ABCD$ tâm $O$, cạnh bằng $2$.
+		\begin{enumerate}[a)]
+			\item Tính độ dài của các vec tơ $\vec{AB}$, $\vec{AC}$, $\vec{AO}$.
+			\item Gọi $I$ là trung điểm của $BC$. Tính độ dài vec tơ $\vec{AI}$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8]
+			\path (0,0) coordinate (A) (2,0) coordinate (B) (2,2) coordinate (C) (0,2) coordinate (D) (1,1) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\node[below] at (A){$A$}; \node[below] at (B){$B$}; \node[above] at (C){$C$}; \node[above] at (D){$D$}; \node[right=2pt] at (O){$O$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $|\vec{AB}|=AB=2$; $|\vec{AC}|=AC=2\sqrt{2}$ (đường chéo hình vuông); $|\vec{AO}|=AO=\dfrac{AC}{2}=\sqrt{2}$.
+			\item $BI=1$. Tam giác $ABI$ vuông tại $B$: $|\vec{AI}|=AI=\sqrt{AB^2+BI^2}=\sqrt{4+1}=\sqrt{5}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tam giác $ABC$ đều, cạnh bằng $3$. Gọi $H$ là trung điểm của $BC$ và $G$ là trọng tâm tam giác $ABC$.
+	\begin{tasks}(2)
+		\task Hãy tính độ lớn của vectơ $\vec{AH}$
+		\task Hãy tính độ lớn của vectơ $\vec{AG}$
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $AH$ là đường cao của tam giác đều cạnh $3$: $|\vec{AH}|=AH=\dfrac{3\sqrt{3}}{2}$.
+			\item $|\vec{AG}|=AG=\dfrac{2}{3}AH=\sqrt{3}$.
+		\end{enumerate}
+	}
+\end{vd}
+%---------------------------------------------------------------------
+\subsubsection{Vectơ cùng phương, cùng hướng}
+Đường thẳng đi qua điểm đầu và điểm cuối của vectơ gọi là \textbf{giá} của vectơ đó.
+\begin{dn}
+	\begin{itemize}
+		\item Hai vectơ cùng phương nếu giá của chúng song song hoặc trùng nhau.
+		\item Khi hai vectơ cùng phương, chúng có thể cùng hướng hoặc ngược hướng.
+	\end{itemize}
+\end{dn}
+
+\begin{dang}{Xác định vectơ, vectơ cùng phương, vectơ cùng hướng, vectơ ngược hướng}
+\end{dang}
+% PHƯƠNG PHÁP BỔ SUNG: khung phương pháp của bản gốc để trống.
+\begin{pp}
+	\hspace*{14mm}\mbox{}\par\vspace*{3mm}\begin{itemize}
+		\item Với hai điểm phân biệt $A$, $B$ ta có hai vectơ khác $\vec{0}$ là $\vec{AB}$ và $\vec{BA}$.
+		\item Để xét hai vectơ cùng phương, ta xét giá của chúng có song song hoặc trùng nhau không.
+		\item Nếu hai vectơ cùng phương, ta so sánh chiều đi từ điểm đầu đến điểm cuối để kết luận cùng hướng hay ngược hướng.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	\immini{
+		Cho tam giác $ABC$. Hãy kể tên các vectơ (khác $\vec{0}$) có điểm đầu và điểm cuối là các đỉnh $A$, $B$, $C$.
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0.6,1.8) coordinate (A) (0,0) coordinate (B) (2.4,0) coordinate (C);
+			\draw (A)--(B)--(C)--cycle;
+			\node[above] at (A){$A$}; \node[left] at (B){$B$}; \node[right] at (C){$C$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Mỗi cặp hai đỉnh cho hai vectơ. Có $6$ vectơ: $\vec{AB}$, $\vec{BA}$, $\vec{AC}$, $\vec{CA}$, $\vec{BC}$, $\vec{CB}$.
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hình bình hành $ABCD$ tâm $O$. Trên hình bên,
+		\begin{enumerate}[a)]
+			\item Kể tên $2$ vectơ cùng phương với véc tơ $\vec{OA}$.
+			\item Kể tên vectơ cùng hướng, ngược hướng với véc tơ $\vec{OB}$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,0) coordinate (A) (0.8,2) coordinate (B) (3.6,2) coordinate (C) (2.8,0) coordinate (D) (1.8,1) coordinate (O);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+			\node[below] at (A){$A$}; \node[above] at (B){$B$}; \node[above] at (C){$C$}; \node[below] at (D){$D$}; \node[above=2pt] at (O){$O$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item Các vectơ có giá là đường thẳng $AC$ đều cùng phương với $\vec{OA}$, chẳng hạn $\vec{OC}$, $\vec{AC}$ (ngoài ra còn $\vec{AO}$, $\vec{CO}$, $\vec{CA}$).
+			\item Các vectơ có giá $BD$: cùng hướng với $\vec{OB}$ là $\vec{DB}$, $\vec{DO}$; ngược hướng với $\vec{OB}$ là $\vec{BO}$, $\vec{BD}$, $\vec{OD}$.
+		\end{enumerate}
+	}
+\end{vd}
+%---------------------------------------------------------------------
+\subsubsection{Vectơ bằng nhau}
+\begin{dn}
+	Hai vec tơ $\vec{a}$ và $\vec{b}$ được gọi là bằng nhau, kí hiệu $\vec{a}=\vec{b}$ nếu chúng có cùng hướng và cùng độ dài.
+\end{dn}
+
+\begin{dang}{Vectơ bằng nhau}
+\end{dang}
+% PHƯƠNG PHÁP BỔ SUNG: khung phương pháp của bản gốc để trống.
+\begin{pp}
+	\hspace*{14mm}\mbox{}\par\vspace*{3mm}\begin{itemize}
+		\item Hai vectơ bằng nhau khi chúng cùng hướng và cùng độ dài.
+		\item Thường dùng: $ABCD$ là hình bình hành $\Leftrightarrow\vec{AB}=\vec{DC}$; $M$ là trung điểm $AB$ $\Leftrightarrow\vec{AM}=\vec{MB}$; tính chất đường trung bình của tam giác.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	\immini{
+		Cho tam giác $ABC$. Các điểm $M$, $N$ và $K$ lần lượt là trung điểm của $AB$, $AC$ và $BC$.
+		\begin{enumerate}[a)]
+			\item Tìm các vectơ bằng với $\vec{AM}$.
+			\item Tìm các vectơ bằng với $\vec{KN}$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,0) coordinate (A) (1.6,2) coordinate (B) (4,0) coordinate (C);
+			\path ($(A)!0.5!(B)$) coordinate (M) ($(A)!0.5!(C)$) coordinate (N) ($(B)!0.5!(C)$) coordinate (K);
+			\draw (A)--(B)--(C)--cycle (M)--(K)--(N)--cycle;
+			\node[below] at (A){$A$}; \node[above] at (B){$B$}; \node[below] at (C){$C$};
+			\node[above left] at (M){$M$}; \node[above right] at (K){$K$}; \node[below] at (N){$N$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $M$ là trung điểm $AB$ nên $\vec{AM}=\vec{MB}$. $NK$ là đường trung bình của tam giác $ABC$ nên $NK\parallel AB$, $NK=\dfrac{1}{2}AB=AM$ và $\vec{NK}$ cùng hướng $\vec{AM}$.\\
+			Vậy $\vec{AM}=\vec{MB}=\vec{NK}$.
+			\item $\vec{KN}$ ngược hướng $\vec{NK}$, nên $\vec{KN}=\vec{MA}=\vec{BM}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho lục giác đều $ABCDEF$ tâm $O$.
+		\begin{enumerate}[a)]
+			\item Tìm các vectơ bằng với $\vec{EF}$.
+			\item Tìm các vectơ bằng với $\vec{OB}$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8]
+			\foreach \g/\t/\p in {120/A/above,180/B/left,240/C/below,300/D/below,0/E/right,60/F/above}{\path (\g:1.2) coordinate (\t); \node[\p] at (\t){$\t$};}
+			\draw (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+			\fill (0,0) circle(1pt) node[below]{$O$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Lục giác đều được chia thành $6$ tam giác đều chung đỉnh $O$, nên các tứ giác như $OEFA$, $OFAB$, $ODCB$,\ldots\ là hình thoi.
+		\begin{enumerate}[a)]
+			\item $\vec{EF}=\vec{DO}=\vec{OA}=\vec{CB}$.
+			\item $\vec{OB}=\vec{FA}=\vec{EO}=\vec{DC}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho tam giác $ABC$ có trọng tâm $G$. Gọi $I$ là trung điểm của $BC$. Dựng điểm $B'$ thỏa $\vec{B'B}=\vec{AG}$.
+		\begin{enumerate}[a)]
+			\item Chứng minh $\vec{BI}=\vec{IC}$
+			\item Gọi $K$ là trung điểm của $BB'$. Chứng minh rằng $\vec{BK}=\vec{IG}$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.75]
+			\path (2.2,2.2) coordinate (A) (0,0) coordinate (B) (4,0) coordinate (C) (2,0) coordinate (I);
+			\path ($1/3*(A)+1/3*(B)+1/3*(C)$) coordinate (G);
+			\path ($(B)-(G)+(A)$) coordinate (B');
+			\draw (A)--(B)--(C)--cycle (A)--(I) (B)--(B');
+			\node[above] at (A){$A$}; \node[below] at (B){$B$}; \node[below] at (C){$C$}; \node[below] at (I){$I$};
+			\node[above left] at (B'){$B'$}; \node[left] at (G){$G$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $I$ là trung điểm $BC$ nên $BI=IC$ và $\vec{BI}$, $\vec{IC}$ cùng hướng. Do đó $\vec{BI}=\vec{IC}$.
+			\item Từ $\vec{B'B}=\vec{AG}$ suy ra $\vec{BB'}=\vec{GA}$, nên $\vec{BB'}$ cùng hướng $\vec{GA}$ và $BB'=GA$.\\
+			$K$ là trung điểm $BB'$: $\vec{BK}$ cùng hướng $\vec{BB'}$, $BK=\dfrac{1}{2}BB'=\dfrac{1}{2}GA$.\\
+			$G$ là trọng tâm nên $G$ thuộc đoạn $AI$, $GI=\dfrac{1}{2}GA$ và $\vec{IG}$ cùng hướng $\vec{GA}$.\\
+			Vậy $\vec{BK}$ và $\vec{IG}$ cùng hướng, cùng độ dài, tức $\vec{BK}=\vec{IG}$.
+		\end{enumerate}
+	}
+\end{vd}
+%---------------------------------------------------------------------
+\subsubsection{Vectơ-không}
+\begin{dn}
+	Là vectơ có điểm đầu và điểm cuối trùng nhau.
+	\begin{itemize}
+		\item Kí hiệu $\vec{0}$, nghĩa là $\vec{0}=\vec{AA}=\vec{BB}\ldots$;
+		\item Độ dài vectơ-không bằng $0$, nghĩa là $\left|\vec{0}\right|=0$.
+	\end{itemize}
+\end{dn}
+\begin{luuy}
+	\textbf{Qui ước:} Vec tơ-không cùng phương và cùng hướng với mọi véc tơ.
+\end{luuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+% Bổ sung cho mục 4 (vectơ-không): bản gốc không có ví dụ cho mục này.
+\begin{vd}
+	Cho hai điểm $A$, $B$ phân biệt. Có bao nhiêu vectơ có điểm đầu và điểm cuối lấy từ hai điểm $A$, $B$ (kể cả vectơ-không)? Vectơ $\vec{AA}$ có cùng phương với $\vec{AB}$ không?
+	\loigiai{
+		Các vectơ thu được là $\vec{AB}$, $\vec{BA}$, $\vec{AA}$, $\vec{BB}$; trong đó $\vec{AA}=\vec{BB}=\vec{0}$. Vậy có $3$ vectơ đôi một khác nhau: $\vec{AB}$, $\vec{BA}$, $\vec{0}$.\\
+		Theo quy ước, $\vec{AA}=\vec{0}$ cùng phương (và cùng hướng) với mọi vectơ, nên $\vec{AA}$ cùng phương với $\vec{AB}$.
+	}
+\end{vd}

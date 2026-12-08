@@ -1,0 +1,126 @@
+%---------------------------------------------------------------------
+\subsection{Bài tập tự luyện}
+%---------------------------------------------------------------------
+\begin{bt}
+	Cho hình bình hành $ABCD$ có tâm $O$ và điểm $M$ tùy ý. Chứng minh rằng
+	\begin{tasks}(2)
+		\task $\vec{DO}+\vec{AO}=\vec{AB}$.
+		\task $\vec{CO}-\vec{BO}=\vec{BA}$.
+		\task $\vec{AB}-\vec{BC}=\vec{DB}$.
+		\task $\vec{DA}-\vec{DB}=\vec{OD}-\vec{OC}$.
+		\task $\vec{MA}+\vec{MC}=\vec{MB}+\vec{MD}=2\vec{MO}$.
+		\task $\vec{OA}+\vec{OB}+\vec{OC}+\vec{OD}=\vec{0}$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{DO}=\vec{OB}$ nên $\vec{DO}+\vec{AO}=\vec{AO}+\vec{OB}=\vec{AB}$.
+			\item $\vec{CO}-\vec{BO}=\vec{CO}+\vec{OB}=\vec{CB}$.\\
+			\textit{Ghi chú: Đẳng thức của đề gốc $\vec{CO}-\vec{BO}=\vec{BA}$ không đúng với hình bình hành bất kì (vì $\vec{CB}$ và $\vec{BA}$ không cùng phương). Kết quả đúng là $\vec{CO}-\vec{BO}=\vec{CB}=\vec{DA}$.}
+			\item $\vec{BC}=\vec{AD}$ nên $\vec{AB}-\vec{BC}=\vec{AB}-\vec{AD}=\vec{DB}$.
+			\item $\vec{DA}-\vec{DB}=\vec{BA}$; $\vec{OD}-\vec{OC}=\vec{CD}$; mà $\vec{BA}=\vec{CD}$ nên đẳng thức đúng.
+			\item $\vec{MA}+\vec{MC}=\left(\vec{MO}+\vec{OA}\right)+\left(\vec{MO}+\vec{OC}\right)=2\vec{MO}+\left(\vec{OA}+\vec{OC}\right)=2\vec{MO}$. Tương tự $\vec{MB}+\vec{MD}=2\vec{MO}$.
+			\item $\vec{OA}+\vec{OC}=\vec{0}$, $\vec{OB}+\vec{OD}=\vec{0}$ nên tổng bằng $\vec{0}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho $7$ điểm $A$, $B$, $C$, $D$, $E$, $F$, $G$. Chứng minh rằng
+	\begin{enumerate}[a)]
+		\item $\vec{AB}+\vec{CD}+\vec{EA}=\vec{CB}+\vec{ED}$.
+		\item $\vec{AB}+\vec{CD}+\vec{EF}+\vec{GA}=\vec{CB}+\vec{ED}+\vec{GF}$.
+		\item $\vec{AB}-\vec{AF}+\vec{CD}-\vec{CB}+\vec{EF}-\vec{ED}=\vec{0}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $VT-VP=\left(\vec{AB}-\vec{CB}\right)+\left(\vec{CD}-\vec{ED}\right)+\vec{EA}=\left(\vec{AB}+\vec{BC}\right)+\left(\vec{CD}+\vec{DE}\right)+\vec{EA}=\vec{AC}+\vec{CE}+\vec{EA}=\vec{0}$.
+			\item $VT-VP=\left(\vec{AB}+\vec{BC}\right)+\left(\vec{CD}+\vec{DE}\right)+\left(\vec{EF}+\vec{FG}\right)+\vec{GA}=\vec{AC}+\vec{CE}+\vec{EG}+\vec{GA}=\vec{0}$.
+			\item $VT=\left(\vec{AB}-\vec{AF}\right)+\left(\vec{CD}-\vec{CB}\right)+\left(\vec{EF}-\vec{ED}\right)=\vec{FB}+\vec{BD}+\vec{DF}=\vec{0}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hai tam giác $ABC$ và $AEF$ có cùng trọng tâm $G$. Chứng minh $\vec{BE}=\vec{FC}$.
+	\loigiai{
+		Ta có $\vec{GA}+\vec{GB}+\vec{GC}=\vec{0}$ và $\vec{GA}+\vec{GE}+\vec{GF}=\vec{0}$. Trừ vế theo vế:
+		\[\left(\vec{GB}-\vec{GE}\right)+\left(\vec{GC}-\vec{GF}\right)=\vec{0}\Leftrightarrow\vec{EB}+\vec{FC}=\vec{0}\Leftrightarrow\vec{FC}=-\vec{EB}=\vec{BE}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình vuông $ABCD$ có cạnh bằng $a$. Tính $\left|\vec{AD}+\vec{AB}\right|$ theo $a$.
+	\loigiai{
+		$\vec{AD}+\vec{AB}=\vec{AC}$ (quy tắc hình bình hành). Vậy $\left|\vec{AD}+\vec{AB}\right|=AC=a\sqrt{2}$.
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{
+		Cho tam giác $ABC$ đều cạnh $a$, dựng hình vuông $BCMN$ như hình vẽ. Gọi $G$ là trọng tâm tam giác $ABC$. Tính theo $a$ độ dài véc-tơ $\vec{u}=\vec{GA}+\vec{GB}+\vec{GM}+\vec{GN}$.
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.7]
+			\path (0,2) coordinate (M) (2,2) coordinate (C) (0,0) coordinate (N) (2,0) coordinate (B) (3.732,1) coordinate (A);
+			\path ($1/3*(A)+1/3*(B)+1/3*(C)$) coordinate (G);
+			\draw (M)--(C)--(B)--(N)--cycle (C)--(A)--(B);
+			\fill (G) circle(1.2pt) node[above]{$G$};
+			\node[above] at (M){$M$}; \node[above] at (C){$C$}; \node[below] at (N){$N$}; \node[below] at (B){$B$}; \node[right] at (A){$A$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Vì $\vec{GA}+\vec{GB}+\vec{GC}=\vec{0}$ nên $\vec{u}=\vec{GM}+\vec{GN}-\vec{GC}=\vec{CM}+\vec{GN}$.\\
+		Gọi $I$, $K$ lần lượt là trung điểm của $BC$, $MN$. Khi đó $A$, $G$, $I$, $K$ thẳng hàng, $IK\perp BC$, $IK=a$ và $\vec{CM}=\vec{IK}$ ($CMKI$ là hình chữ nhật).\\
+		Ta có $\vec{GN}=\vec{GI}+\vec{IK}+\vec{KN}$, nên $\vec{u}=\vec{GI}+2\vec{IK}+\vec{KN}$.\\
+		$\vec{GI}$ và $\vec{IK}$ cùng hướng, $GI=\dfrac{1}{3}\cdot\dfrac{a\sqrt{3}}{2}=\dfrac{a\sqrt{3}}{6}$, nên $\vec{GI}+2\vec{IK}$ là vectơ có giá $AK$, độ dài $2a+\dfrac{a\sqrt{3}}{6}$.\\
+		$\vec{KN}$ vuông góc với $AK$ và $KN=\dfrac{a}{2}$.\\
+		Theo định lí Pitago:
+		\[|\vec{u}|=\sqrt{\left(2a+\dfrac{a\sqrt{3}}{6}\right)^2+\dfrac{a^2}{4}}=a\sqrt{\dfrac{13+2\sqrt{3}}{3}}=\dfrac{a\sqrt{39+6\sqrt{3}}}{3}\approx2{,}20a.\]
+	}
+\end{bt}
+
+\begin{bt}
+	Gọi $G$ là trọng tâm tam giác vuông $ABC$ với cạnh huyền $BC=12$. Tính độ dài của vectơ tổng $\vec{GB}+\vec{GC}$.
+	\loigiai{
+		Gọi $M$ là trung điểm $BC$. $\vec{GB}+\vec{GC}=2\vec{GM}$ (hoặc $=-\vec{GA}$), nên $\left|\vec{GB}+\vec{GC}\right|=GA=\dfrac{2}{3}AM$.\\
+		Tam giác $ABC$ vuông tại $A$ nên $AM=\dfrac{BC}{2}=6$. Vậy $\left|\vec{GB}+\vec{GC}\right|=4$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho ba lực $\vec{F}_1=\vec{MA}$, $\vec{F}_2=\vec{MB}$, $\vec{F}_3=\vec{MC}$ cùng điểm đặt $M$, cùng tác động vào một vật và vật đó đứng yên (như hình vẽ).
+	\begin{center}
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8,>=stealth]
+			\path (0,0) coordinate (M) (30:2) coordinate (A) (-30:2) coordinate (B) (-3,0) coordinate (C);
+			\draw[->] (M)--(A) node[above right]{$A$};
+			\draw[->] (M)--(B) node[below right]{$B$};
+			\draw[->] (M)--(C) node[left]{$C$};
+			\draw (-30:0.5) arc(-30:30:0.5); \node at (0.85,0){$60^\circ$};
+			\fill[red] (M) circle(2pt) node[above]{$M$};
+		\end{tikzpicture}
+	\end{center}
+	Biết cường độ của $\vec{F}_1$, $\vec{F}_2$ đều bằng $30$ N và $\widehat{AMB}=60^\circ$. Tính cường độ của lực $\vec{F}_3$.
+	\loigiai{
+		Vật đứng yên nên $\vec{F}_1+\vec{F}_2+\vec{F}_3=\vec{0}$, suy ra $\left|\vec{F}_3\right|=\left|\vec{F}_1+\vec{F}_2\right|$.\\
+		Dựng hình thoi $MAEB$: $\vec{F}_1+\vec{F}_2=\vec{ME}$, tam giác $MAB$ đều cạnh $30$ nên $ME=2\cdot\dfrac{30\sqrt{3}}{2}=30\sqrt{3}$.\\
+		Vậy $\left|\vec{F}_3\right|=30\sqrt{3}\approx51{,}96$ (N).
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{
+		Trên hình bên biểu diễn ba lực $\vec{F}_1$, $\vec{F}_2$, $\vec{F}_3$ cùng tác động vào vật ở vị trí cân bằng $A$. Cho biết $\left|\vec{F}_1\right|=30N$, $\left|\vec{F}_2\right|=40N$. Tính cường độ của lực $\vec{F}_3$.
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.6,>=stealth]
+			\path (0,0) coordinate (A) (143:1.8) coordinate (B) (53:2.4) coordinate (C) (0,-3) coordinate (D);
+			\draw[->] (A)--(B) node[left]{$B$} node[pos=0.5,above]{$\vec{F}_1$};
+			\draw[->] (A)--(C) node[above right]{$C$} node[pos=0.5,right]{$\vec{F}_2$};
+			\draw[->] (A)--(D) node[below]{$D$} node[pos=0.5,right]{$\vec{F}_3$};
+			\draw ($(A)!0.25cm!(B)$)--($(A)!0.25cm!(B)+(A)!0.25cm!(C)$)--($(A)!0.25cm!(C)$);
+			\node[right] at (A){$A$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Vật cân bằng nên $\vec{F}_1+\vec{F}_2+\vec{F}_3=\vec{0}\Rightarrow\left|\vec{F}_3\right|=\left|\vec{F}_1+\vec{F}_2\right|$.\\
+		$\vec{F}_1\perp\vec{F}_2$ nên $\vec{F}_1+\vec{F}_2$ là đường chéo của hình chữ nhật cạnh $30$ và $40$: $\left|\vec{F}_3\right|=\sqrt{30^2+40^2}=50$ (N).
+	}
+\end{bt}

@@ -1,0 +1,128 @@
+%---------------------------------------------------------------------
+\subsection{Bài tập tự luyện}
+%---------------------------------------------------------------------
+\begin{bt}
+	Cho tam giác $ABC$ có $AB=3$ cm, $AC=2\sqrt{2}$ cm, $\widehat{BAC}=135^\circ$. Tính tích vô hướng $\vec{BA}\cdot\vec{BC}$.
+	\loigiai{
+		$\vec{AB}\cdot\vec{AC}=3\cdot2\sqrt{2}\cdot\cos135^\circ=-6$.\\
+		$\vec{BA}\cdot\vec{BC}=\vec{BA}\cdot\left(\vec{BA}+\vec{AC}\right)=BA^2-\vec{AB}\cdot\vec{AC}=9+6=15$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình vuông $ABCD$ cạnh bằng $2a\sqrt{2}$. Tính tích vô hướng $\vec{AB}.\vec{AC}$.
+	\loigiai{
+		$AC=2a\sqrt{2}\cdot\sqrt{2}=4a$, $\left(\vec{AB},\vec{AC}\right)=45^\circ$. $\vec{AB}\cdot\vec{AC}=2a\sqrt{2}\cdot4a\cdot\dfrac{\sqrt{2}}{2}=8a^2$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tam giác $ABC$ vuông tại $A$ có $\widehat{B}=60^\circ$, $AB=a$. Tính tích vô hướng $\vec{AC}.\vec{CB}$.
+	\loigiai{
+		$BC=\dfrac{AB}{\cos60^\circ}=2a$, $AC=a\sqrt{3}$, $\widehat{C}=30^\circ$.\\
+		$\vec{AC}\cdot\vec{CB}=-\vec{CA}\cdot\vec{CB}=-a\sqrt{3}\cdot2a\cdot\cos30^\circ=-3a^2$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tam giác $ABC$ có $AB=5$, $AC=8$, góc $\widehat{BAC}$ bằng $120^\circ$. Gọi $E$ là điểm thỏa mãn $\vec{AC}=4\vec{AE}$.
+	\begin{enumerate}[a)]
+		\item Tính $\vec{AB}\cdot\vec{AC}$ và $\vec{BC}\cdot\vec{AE}$.
+		\item Tính độ dài trung tuyến $AM$ của tam giác $ABC$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AB}\cdot\vec{AC}=5\cdot8\cdot\cos120^\circ=-20$.\\
+			$\vec{BC}\cdot\vec{AE}=\left(\vec{AC}-\vec{AB}\right)\cdot\dfrac{1}{4}\vec{AC}=\dfrac{1}{4}\left(AC^2-\vec{AB}\cdot\vec{AC}\right)=\dfrac{1}{4}(64+20)=21$.
+			\item $\vec{AM}=\dfrac{1}{2}\left(\vec{AB}+\vec{AC}\right)\Rightarrow AM^2=\dfrac{1}{4}(25+64-40)=\dfrac{49}{4}\Rightarrow AM=\dfrac{7}{2}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình thoi $ABCD$ có độ dài cạnh bằng $a$ và $\widehat{ADC}=60^\circ$. Gọi $M$ là trung điểm của $CD$. Tính
+	\begin{tasks}(2)
+		\task $\vec{DA}\cdot\vec{DC}$.
+		\task $\vec{MA}\cdot\vec{CB}$.
+	\end{tasks}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{DA}\cdot\vec{DC}=a\cdot a\cdot\cos60^\circ=\dfrac{a^2}{2}$.
+			\item $\vec{CB}=\vec{DA}$, $\vec{MA}=\vec{MD}+\vec{DA}=-\dfrac{1}{2}\vec{DC}+\vec{DA}$.\\
+			$\vec{MA}\cdot\vec{CB}=-\dfrac{1}{2}\vec{DC}\cdot\vec{DA}+\vec{DA}^2=-\dfrac{a^2}{4}+a^2=\dfrac{3a^2}{4}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hai véc-tơ $\vec{i}$, $\vec{j}$ vuông góc, cùng có độ dài bằng $1$. Cho $\vec{a}=2\vec{i}+2\vec{j}$, $\vec{b}=3\vec{i}-3\vec{j}$. Tính tích vô hướng $\vec{a}\cdot\vec{b}$ và tính góc $\left(\vec{a},\vec{b}\right)$.
+	\loigiai{
+		$\vec{a}\cdot\vec{b}=6\vec{i}^2-6\vec{i}\cdot\vec{j}+6\vec{j}\cdot\vec{i}-6\vec{j}^2=6-6=0$. Vậy $\vec{a}\perp\vec{b}$, $\left(\vec{a},\vec{b}\right)=90^\circ$.
+	}
+\end{bt}
+
+\begin{bt}
+	Một người dùng một lực $\vec{F}$ có độ lớn là $90$ N làm một vật dịch chuyển một đoạn $100$ m. Biết lực $\vec{F}$ hợp với hướng dịch chuyển một góc $60^\circ$. Tính công sinh bởi lực $\vec{F}$.
+	\loigiai{
+		$A=90\cdot100\cdot\cos60^\circ=4500$ (J).
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tam giác $ABC$ đều cạnh $a$. Trên $3$ cạnh $AB$, $BC$, $AC$ lần lượt lấy ba điểm $M$, $N$, $P$ sao cho $\vec{AM}=\dfrac{1}{2}\vec{AB}$, $\vec{BN}=\dfrac{1}{3}\vec{BC}$, $\vec{AP}=x\cdot\vec{AC}$ với $x>0$.
+	\begin{enumerate}[a)]
+		\item Tính $\vec{AB}\cdot\vec{AC}$.
+		\item Chứng minh rằng: $\vec{AN}=\dfrac{2}{3}\vec{AB}+\dfrac{1}{3}\vec{AC}$.
+		\item Tìm $x$ để $MP$ vuông góc với $AN$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AB}\cdot\vec{AC}=a^2\cos60^\circ=\dfrac{a^2}{2}$.
+			\item $\vec{AN}=\vec{AB}+\vec{BN}=\vec{AB}+\dfrac{1}{3}\left(\vec{AC}-\vec{AB}\right)=\dfrac{2}{3}\vec{AB}+\dfrac{1}{3}\vec{AC}$.
+			\item $\vec{MP}=\vec{AP}-\vec{AM}=x\vec{AC}-\dfrac{1}{2}\vec{AB}$.
+			\[\vec{MP}\cdot\vec{AN}=\dfrac{2x}{3}\cdot\dfrac{a^2}{2}+\dfrac{x}{3}a^2-\dfrac{1}{3}a^2-\dfrac{1}{6}\cdot\dfrac{a^2}{2}=a^2\left(\dfrac{2x}{3}-\dfrac{5}{12}\right).\]
+			$MP\perp AN\Leftrightarrow\dfrac{2x}{3}=\dfrac{5}{12}\Leftrightarrow x=\dfrac{5}{8}$ (thỏa $x>0$).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{
+		Phân tử sulfur dioxide ($SO_2$) có cấu tạo hình chữ $V$, góc liên kết $\widehat{OSO}$ gần bằng $120^\circ$. Người ta biểu diễn sự phân cực giữa nguyên tử $S$ với mỗi nguyên tử $O$ bằng các véc-tơ $\vec{\mu}_1$ và $\vec{\mu}_2$ có cùng phương với liên kết cộng hoá trị, có chiều từ nguyên tử $S$ về mỗi nguyên tử $O$ và cùng có độ dài là $1{,}6$ đơn vị (Hình 6). Cho biết véc-tơ tổng $\vec{\mu}=\vec{\mu}_1+\vec{\mu}_2$ được dùng để biểu diễn sự phân cực của cả phân tử $SO_2$. Tính độ dài của $\vec{\mu}$.
+	}{
+		\begin{tikzpicture}[font=\footnotesize,line join=round,line cap=round,scale=0.8,>=stealth]
+			\path (0,0) coordinate (S) (210:2) coordinate (O1) (-30:2) coordinate (O2) (0,-2) coordinate (T);
+			\draw[gray,line width=3pt] (S)--(O1) (S)--(O2);
+			\draw[->,blue] ($(S)+(0.05,0.12)$)--($(O1)+(0.05,0.12)$) node[pos=0.5,above]{$\vec{\mu}_1$};
+			\draw[->,blue] ($(S)+(-0.05,0.12)$)--($(O2)+(-0.05,0.12)$) node[pos=0.5,above]{$\vec{\mu}_2$};
+			\draw[dashed,cyan] (O1)--(T)--(O2);
+			\draw[->,orange] (S)--(T) node[pos=0.5,right]{$\vec{\mu}$};
+			\shade[ball color=yellow] (S) circle(0.3); \node at (S){$S$};
+			\shade[ball color=red] (O1) circle(0.35); \node at (O1){$O$};
+			\shade[ball color=red] (O2) circle(0.35); \node at (O2){$O$};
+			\node at (0,-2.5){Hình 6};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Dựng hình thoi có hai cạnh là $\vec{\mu}_1$, $\vec{\mu}_2$ (cạnh $1{,}6$, góc $120^\circ$). Đường chéo $\vec{\mu}$ chia hình thoi thành hai tam giác đều, nên $|\vec{\mu}|=1{,}6$.\\
+		Hoặc: $|\vec{\mu}|^2=\vec{\mu}_1^2+\vec{\mu}_2^2+2\vec{\mu}_1\cdot\vec{\mu}_2=1{,}6^2+1{,}6^2+2\cdot1{,}6^2\cos120^\circ=1{,}6^2\Rightarrow|\vec{\mu}|=1{,}6$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình bình hành $ABCD$ có $AB=\sqrt{3}$, $AD=1$ và $\widehat{BAD}=30^\circ$.
+	\begin{enumerate}[a)]
+		\item Tính $\vec{AB}\cdot\vec{AD}$, $\vec{BA}\cdot\vec{BC}$.
+		\item Tính độ dài hai đường chéo $AC$ và $BD$.
+		\item Tính $\cos\left(\vec{AC},\vec{BD}\right)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[a)]
+			\item $\vec{AB}\cdot\vec{AD}=\sqrt{3}\cdot1\cdot\cos30^\circ=\dfrac{3}{2}$. $\vec{BC}=\vec{AD}$ nên $\vec{BA}\cdot\vec{BC}=-\vec{AB}\cdot\vec{AD}=-\dfrac{3}{2}$.
+			\item $AC^2=\left(\vec{AB}+\vec{AD}\right)^2=3+1+3=7\Rightarrow AC=\sqrt{7}$.\\
+			$BD^2=\left(\vec{AD}-\vec{AB}\right)^2=1+3-3=1\Rightarrow BD=1$.
+			\item $\vec{AC}\cdot\vec{BD}=\left(\vec{AD}+\vec{AB}\right)\left(\vec{AD}-\vec{AB}\right)=AD^2-AB^2=-2$.\\
+			$\cos\left(\vec{AC},\vec{BD}\right)=\dfrac{-2}{\sqrt{7}\cdot1}=-\dfrac{2\sqrt{7}}{7}$.
+		\end{enumerate}
+	}
+\end{bt}
