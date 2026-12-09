@@ -1,0 +1,1517 @@
+%\setcounter{chapter}{2}
+\chapter{Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm}
+%=====================================================================
+\section{Mẫu số liệu ghép nhóm}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Số liệu ghép nhóm}
+\begin{dn}
+	Mẫu số liệu ghép nhóm thường được trình bày dưới dạng bảng tần số ghép nhóm có dạng như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Nhóm & $[u_1;u_2)$ & $[u_1;u_2)$ & $\cdots$ & $[u_k;u_{k+1})$\\
+			\hline
+			Tần số & $n_1$ & $n_2$ & $\cdots$ & $n_k$\\
+			\hline
+		\end{tabular}
+	\end{center}
+\end{dn}
+
+\begin{chuy}
+	\begin{itemize}
+		\item Bảng trên gồm $k$ nhóm $\left[u_j;u_{j+1}\right)$ với $1\le j\le k$, mỗi nhóm gồm một số giá trị được ghép theo một tiêu chí xác định. Trong một số trường hợp, nhóm số liệu cuối cùng có thể lấy đầu mút bên phải.
+		\item Cỡ mẫu $n=n_1+n_2+\cdots+n_k$.
+		\item Giá trị chính giữa mỗi nhóm được dùng làm giá trị đại diện cho nhóm ấy. Ví dụ nhóm $[u_1;u_2)$ có giá trị đại diện là $\dfrac{1}{2}\left(u_1+u_2\right)$.
+		\item Hiệu $u_{j+1}-u_j$ được gọi là độ dài của nhóm $\left[u_j;u_{j+1}\right)$. Ta thường phân chia các chóm có độ dài $L$ bằng nhau và $L>\dfrac{R}{k}$, với $R$ là khoảng biến thiên, $k$ là số nhóm.
+	\end{itemize}
+\end{chuy}
+
+\begin{note}
+	\textbf{Một số quy tắc ghép nhóm của mẫu số liệu:} Mỗi mẫu số liệu có thể được ghép nhóm theo nhiều cách khác nhau nhưng thường tuân theo một số quy tắc sau:
+	\begin{itemize}
+		\item Sử dụng từ $k=5$ đến $k=20$ nhóm. Cỡ mẫu càng lớn thì cần càng nhiều nhóm số liệu. Các nhóm có cùng độ dài bằng $L$ thoả mãn $R<k\cdot L$, trong đó $R$ là khoảng biến thiên, $k$ là số nhóm.
+		\item Giá trị nhỏ nhất của mẫu thuộc vào nhóm $[u_1;u_2)$ và càng gần $u_1$ càng tốt. Giá trị lớn nhất của mẫu thuộc nhóm $[u_k;u_{k+1})$ và càng gần $u_{k+1}$ càng tốt.
+	\end{itemize}
+\end{note}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho bảng tần số ghép nhóm
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Nhóm & $[0;10)$ & $[10;20)$ & $[20;30)$ & $[30;40)$\\
+			\hline
+			Tần số & $3$ & $8$ & $7$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Tìm số nhóm, cỡ mẫu, độ dài mỗi nhóm và giá trị đại diện của từng nhóm.
+	\loigiai{
+		\begin{itemize}
+			\item Số nhóm $k=4$; cỡ mẫu $n=3+8+7+2=20$.
+			\item Mỗi nhóm có độ dài $10-0=10$.
+			\item Giá trị đại diện lần lượt là $\dfrac{0+10}{2}=5$; $15$; $25$; $35$.
+		\end{itemize}
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Số trung bình}
+Cho mẫu số liệu ghép nhóm \textbf{(BẢNG 1)}
+\begin{center}
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		Nhóm & $[u_1;u_2)$ & $\ldots$ & $[u_i;u_{i+1})$ & $\ldots$ & $[u_k;u_{k+1})$\\
+		\hline
+		Tần số & $n_1$ & $\ldots$ & $n_i$ & $\ldots$ & $n_k$\\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{tc}
+	\textbf{Công thức tính:} Số trung bình của mẫu số liệu ghép nhóm kí hiệu là $\overline{x}$ và
+	\[\overline{x}=\dfrac{n_1x_1+\ldots+n_kx_k}{n}\]
+	trong đó, $n=n_1+\ldots+n_k$ là cỡ mẫu và $x_i=\dfrac{u_i+u_{i+1}}{2}$ (với $i=1,\ldots,k$) là giá trị đại diện của nhóm $[u_i;u_{i+1})$.
+\end{tc}
+
+\begin{chuy}
+	Đối với số liệu rời rạc, người ta thường cho các nhóm dưới dạng $k_1-k_2$, trong đó $k_1,k_2\in\mathbb{N}$. Nhóm $k_1-k_2$ được hiểu là nhóm gồm các giá trị $k_1,k_1+1,\ldots,k_2$. Khi đó, ta cần hiệu chỉnh mẫu số liệu ghép nhóm để đưa về dạng Bảng 1 trước khi thực hiện tính toán các số đặc trưng bằng cách hiệu chỉnh nhóm $k_1-k_2$ với $k_1,k_2\in\mathbb{N}$ thành nhóm $[k_1-0{,}5;k_2+0{,}5)$. Chẳng hạn, với dữ liệu ghép nhóm điểm thi môn Toán trong bảng
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Điểm thi & $1-4$ & $5-7$ & $8-10$\\
+			\hline
+			Số học sinh & $5$ & $20$ & $10$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	sau khi hiệu chỉnh người ta được bảng:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			Điểm thi & $[0{,}5;4{,}5)$ & $[4{,}5;7{,}5)$ & $[7{,}5;10{,}5)$\\
+			\hline
+			Số học sinh & $5$ & $20$ & $10$\\
+			\hline
+		\end{tabular}
+	\end{center}
+\end{chuy}
+
+\begin{nhanxet}
+	\textbf{Ý nghĩa:} Số trung bình của mẫu số liệu ghép nhóm xấp xỉ cho số trung bình của mẫu số liệu gốc, nó cho biết vị trí trung tâm của mẫu số liệu và có thể dùng đại diện cho mẫu số liệu.
+\end{nhanxet}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính số trung bình của mẫu số liệu điểm thi môn Toán (đã hiệu chỉnh) ở phần chú ý trên.
+	\loigiai{
+		Giá trị đại diện các nhóm: $2{,}5$; $6$; $9$. Cỡ mẫu $n=5+20+10=35$.
+		\[\overline{x}=\dfrac{5\cdot 2{,}5+20\cdot 6+10\cdot 9}{35}=\dfrac{222{,}5}{35}\approx 6{,}36.\]
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Mốt}
+\begin{tc}
+	\textbf{Công thức tính:} Để tìm mốt của mẫu số liệu ghép nhóm \textbf{(BẢNG 1)}, ta thực hiện theo các bước:
+	\begin{itemize}
+		\item \textbf{Bước 1:} Xác định nhóm có tần số lớn nhất (gọi là nhóm chứa mốt), giả sử là nhóm $m:[u_m;u_{m+1})$.
+		\item \textbf{Bước 2:} Mốt được xác định là $M_0=u_m+\dfrac{n_m-n_{m-1}}{\left(n_m-n_{m-1}\right)+\left(n_m-n_{m+1}\right)}\cdot h$
+	\end{itemize}
+	Trong đó, $n_m$ là tần số nhóm $m$ (quy ước $n_0=n_{k+1}=0$) và $h$ là độ dài của nhóm.
+\end{tc}
+
+\begin{chuy}
+	Người ta chỉ định nghĩa mốt cho mẫu ghép nhóm có độ dài các nhóm bằng nhau. Một mẫu có thể không có mốt hoặc có nhiều hơn một mốt.
+\end{chuy}
+
+\begin{nhanxet}
+	\textbf{Ý nghĩa:} Mốt của mẫu số liệu ghép nhóm xấp xỉ cho mốt của mẫu số liệu gốc, nó được dùng để đo xu thế trung tâm của mẫu số liệu.
+\end{nhanxet}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tìm mốt của mẫu số liệu ghép nhóm sau (trường hợp nhóm chứa mốt là nhóm đầu tiên, dùng quy ước $n_0=0$):
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Nhóm & $[0;5)$ & $[5;10)$ & $[10;15)$ & $[15;20)$\\
+			\hline
+			Tần số & $12$ & $8$ & $5$ & $3$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		Nhóm chứa mốt là $[0;5)$ với $n_1=12$, $n_0=0$, $n_2=8$, $h=5$.
+		\[M_0=0+\dfrac{12-0}{(12-0)+(12-8)}\cdot 5=\dfrac{60}{16}=3{,}75.\]
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại và phương pháp giải toán}
+
+\begin{dang}{Ghép nhóm mẫu số liệu}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Tìm giá trị nhỏ nhất, lớn nhất và khoảng biến thiên $R$ của mẫu số liệu.
+		\item Chọn số nhóm $k$ và độ dài nhóm $L$ sao cho $k\cdot L>R$; chọn đầu mút $u_1$ không lớn hơn và gần với giá trị nhỏ nhất.
+		\item Đếm số giá trị thuộc mỗi nhóm để lập bảng tần số ghép nhóm; giá trị đại diện của nhóm $[u_i;u_{i+1})$ là $\dfrac{u_i+u_{i+1}}{2}$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Bảng thống kê sau cho biết thời gian chạy (phút) của $30$ vận động viên (VĐV) trong một giải chạy Marathon.
+	\begin{center}
+		\small
+		\begin{tabular}{|c|*{12}{c|}}
+			\hline
+			Thời gian & $129$ & $130$ & $133$ & $134$ & $135$ & $136$ & $138$ & $141$ & $142$ & $143$ & $144$ & $145$\\
+			\hline
+			Số VĐV & $1$ & $2$ & $1$ & $1$ & $1$ & $2$ & $3$ & $3$ & $4$ & $5$ & $2$ & $5$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Hãy chuyển mẫu số liệu trên sang mẫu số liệu ghép nhóm gồm sáu nhóm có độ dài bằng nhau và bằng $3$. Xác định giá trị đại diện của mỗi nhóm.
+	\loigiai{
+		Giá trị nhỏ nhất là $129$, lớn nhất là $145$. Chọn sáu nhóm độ dài $3$ bắt đầu từ $129$:
+		\begin{center}
+			\small
+			\begin{tabular}{|c|c|c|c|c|c|c|}
+				\hline
+				Thời gian & $[129;132)$ & $[132;135)$ & $[135;138)$ & $[138;141)$ & $[141;144)$ & $[144;147)$\\
+				\hline
+				Số VĐV & $3$ & $2$ & $3$ & $3$ & $12$ & $7$\\
+				\hline
+				Giá trị đại diện & $130{,}5$ & $133{,}5$ & $136{,}5$ & $139{,}5$ & $142{,}5$ & $145{,}5$\\
+				\hline
+			\end{tabular}
+		\end{center}
+	}
+\end{vd}
+
+\begin{vd}
+	Cân nặng (kg) của $35$ người trưởng thành tại một khu dân cư được cho như sau:
+	\begin{center}
+		\begin{tabular}{*{12}{c}}
+			$43$ & $51$ & $47$ & $62$ & $48$ & $40$ & $50$ & $62$ & $53$ & $56$ & $40$ & $48$\\
+			$56$ & $53$ & $50$ & $42$ & $55$ & $52$ & $48$ & $46$ & $45$ & $54$ & $52$ & $50$\\
+			$47$ & $44$ & $54$ & $55$ & $60$ & $63$ & $58$ & $55$ & $60$ & $58$ & $53$.
+		\end{tabular}
+	\end{center}
+	Chuyển mẫu số liệu trên thành dạng ghép nhóm, các nhóm có độ dài bằng nhau, trong đó có nhóm $[40;45)$. Xác định giá trị đại diện của mỗi nhóm.
+	\loigiai{
+		Giá trị nhỏ nhất $40$, lớn nhất $63$. Có nhóm $[40;45)$ nên độ dài nhóm là $5$; ta dùng các nhóm $[40;45)$, $[45;50)$, $[50;55)$, $[55;60)$, $[60;65)$.
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|c|}
+				\hline
+				Cân nặng (kg) & $[40;45)$ & $[45;50)$ & $[50;55)$ & $[55;60)$ & $[60;65)$\\
+				\hline
+				Số người & $5$ & $7$ & $11$ & $7$ & $5$\\
+				\hline
+				Giá trị đại diện & $42{,}5$ & $47{,}5$ & $52{,}5$ & $57{,}5$ & $62{,}5$\\
+				\hline
+			\end{tabular}
+		\end{center}
+	}
+\end{vd}
+
+\begin{dang}{Tính số trung bình của mẫu số liệu ghép nhóm}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Nếu các nhóm có dạng $k_1-k_2$ (số liệu rời rạc) thì hiệu chỉnh thành $[k_1-0{,}5;k_2+0{,}5)$.
+		\item Tính giá trị đại diện $x_i$ của từng nhóm và cỡ mẫu $n$.
+		\item Áp dụng $\overline{x}=\dfrac{n_1x_1+\ldots+n_kx_k}{n}$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Anh Văn ghi lại cự li $30$ lần ném lao của mình ở bảng sau (đơn vị: mét):
+	\begin{center}
+		\begin{tabular}{|*{10}{c|}}
+			\hline
+			$72{,}1$ & $72{,}9$ & $70{,}2$ & $70{,}9$ & $72{,}2$ & $71{,}5$ & $72{,}5$ & $69{,}3$ & $72{,}3$ & $69{,}7$\\
+			\hline
+			$72{,}3$ & $71{,}5$ & $71{,}2$ & $69{,}8$ & $72{,}3$ & $71{,}1$ & $69{,}5$ & $72{,}2$ & $71{,}9$ & $73{,}1$\\
+			\hline
+			$71{,}6$ & $71{,}3$ & $72{,}2$ & $71{,}8$ & $70{,}8$ & $72{,}2$ & $72{,}2$ & $72{,}9$ & $72{,}7$ & $70{,}7$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Tính cự li trung bình của mỗi lần ném.
+		\item Tổng hợp lại kết quả ném của anh Văn vào bảng tần số ghép nhóm theo mẫu sau:
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|c|}
+				\hline
+				Cự li (m) & $[69{,}2;70)$ & $[70;70{,}8)$ & $[70{,}8;71{,}6)$ & $[71{,}6;72{,}4)$ & $[72{,}4;73{,}2)$\\
+				\hline
+				Số lần & ? & ? & ? & ? & ?\\
+				\hline
+			\end{tabular}
+		\end{center}
+		\item Hãy ước lượng cự li trung bình mỗi lần ném từ bảng tần số ghép nhóm trên.
+		\item Khả năng anh Văn ném được khoảng bao nhiêu mét là cao nhất?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Tổng $30$ giá trị là $2146{,}9$ nên cự li trung bình là $\dfrac{2146{,}9}{30}\approx 71{,}56$ (m).
+			\item Đếm số giá trị trong từng nhóm:
+			\begin{center}
+				\begin{tabular}{|c|c|c|c|c|c|}
+					\hline
+					Cự li (m) & $[69{,}2;70)$ & $[70;70{,}8)$ & $[70{,}8;71{,}6)$ & $[71{,}6;72{,}4)$ & $[72{,}4;73{,}2)$\\
+					\hline
+					Số lần & $4$ & $2$ & $7$ & $12$ & $5$\\
+					\hline
+				\end{tabular}
+			\end{center}
+			\item Giá trị đại diện: $69{,}6$; $70{,}4$; $71{,}2$; $72$; $72{,}8$.
+			\[\overline{x}=\dfrac{4\cdot 69{,}6+2\cdot 70{,}4+7\cdot 71{,}2+12\cdot 72+5\cdot 72{,}8}{30}=\dfrac{2145{,}6}{30}=71{,}52\ \text{(m)}.\]
+			\item Nhóm chứa mốt là $[71{,}6;72{,}4)$:
+			\[M_0=71{,}6+\dfrac{12-7}{(12-7)+(12-5)}\cdot 0{,}8\approx 71{,}93\ \text{(m)}.\]
+			Vậy khả năng anh Văn ném được khoảng $71{,}93$ m là cao nhất.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm cân nặng trung bình của học sinh lớp $11D$ cho trong bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Cân nặng & $[40{,}5;45{,}5)$ & $[45{,}5;50{,}5)$ & $[50{,}5;55{,}5)$ & $[55{,}5;60{,}5)$ & $[60{,}5;65{,}5)$ & $[65{,}5;70{,}5)$\\
+			\hline
+			Số học sinh & $10$ & $7$ & $16$ & $4$ & $2$ & $3$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		Cỡ mẫu $n=42$. Giá trị đại diện: $43$; $48$; $53$; $58$; $63$; $68$.
+		\[\overline{x}=\dfrac{10\cdot 43+7\cdot 48+16\cdot 53+4\cdot 58+2\cdot 63+3\cdot 68}{42}=\dfrac{2176}{42}\approx 51{,}81\ \text{(kg)}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Kết quả khảo sát cân nặng của $25$ quả cam ở mỗi lô hàng $A$ và $B$ được cho ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Cân nặng (g) & $[150;155)$ & $[155;160)$ & $[160;165)$ & $[165;170)$ & $[170;175)$\\
+			\hline
+			Số quả cam ở lô hàng $A$ & $2$ & $6$ & $12$ & $4$ & $1$\\
+			\hline
+			Số quả cam ở lô hàng $B$ & $1$ & $3$ & $7$ & $10$ & $4$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Hãy ước lượng cân nặng trung bình của mỗi quả cam ở lô hàng $A$ và lô hàng $B$.
+		\item Nếu so sánh theo số trung bình thì cam ở lô hàng nào nặng hơn?
+	\end{enumerate}
+	\loigiai{
+		Giá trị đại diện: $152{,}5$; $157{,}5$; $162{,}5$; $167{,}5$; $172{,}5$.
+		\begin{enumerate}[label=\alph*)]
+			\item $\overline{x}_A=\dfrac{2\cdot 152{,}5+6\cdot 157{,}5+12\cdot 162{,}5+4\cdot 167{,}5+1\cdot 172{,}5}{25}=161{,}7$ (g).\\
+			$\overline{x}_B=\dfrac{1\cdot 152{,}5+3\cdot 157{,}5+7\cdot 162{,}5+10\cdot 167{,}5+4\cdot 172{,}5}{25}=165{,}1$ (g).
+			\item $\overline{x}_B>\overline{x}_A$ nên cam ở lô hàng $B$ nặng hơn.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tính mốt của mẫu số liệu ghép nhóm}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Hiệu chỉnh nhóm nếu số liệu rời rạc; kiểm tra các nhóm có cùng độ dài $h$.
+		\item Xác định nhóm chứa mốt $[u_m;u_{m+1})$ (tần số lớn nhất), các tần số $n_{m-1}$, $n_m$, $n_{m+1}$.
+		\item Áp dụng $M_0=u_m+\dfrac{n_m-n_{m-1}}{\left(n_m-n_{m-1}\right)+\left(n_m-n_{m+1}\right)}\cdot h$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Bảng số liệu ghép nhóm sau cho biết chiều cao (cm) của $50$ học sinh lớp $11A$.
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Khoảng chiều cao (cm) & $[145;150)$ & $[150;155)$ & $[155;160)$ & $[160;165)$ & $[165;170)$\\
+			\hline
+			Số học sinh & $7$ & $14$ & $10$ & $10$ & $9$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Tính mốt của mẫu số liệu ghép nhóm này. Có thể kết luận gì từ giá trị tính được?
+	\loigiai{
+		Nhóm chứa mốt là $[150;155)$:
+		\[M_0=150+\dfrac{14-7}{(14-7)+(14-10)}\cdot 5=150+\dfrac{35}{11}\approx 153{,}18\ \text{(cm)}.\]
+		Có thể kết luận: trong lớp $11A$, số học sinh có chiều cao khoảng $153{,}18$ cm là nhiều nhất.
+	}
+\end{vd}
+
+\begin{vd}
+	Kết quả kiểm tra môn Toán của lớp $11D$ như sau
+	\begin{center}
+		\begin{tabular}{*{20}{c}}
+			$5$ & $6$ & $7$ & $5$ & $6$ & $9$ & $10$ & $8$ & $5$ & $5$ & $4$ & $5$ & $4$ & $5$ & $7$ & $4$ & $5$ & $8$ & $9$ & $10$\\
+			$5$ & $3$ & $5$ & $6$ & $5$ & $7$ & $5$ & $8$ & $4$ & $9$ & $5$ & $6$ & $5$ & $6$ & $8$ & $8$ & $7$ & $9$ & $7$ & $9$
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Lập bảng tần số ghép nhóm của mẫu số liệu trên có bốn nhóm ứng với bốn nửa khoảng $[3;5)$, $[5;7)$, $[7;9)$, $[9;11)$.
+		\item Mốt của bảng số liệu ghép nhóm trên là bao nhiêu (làm tròn kết quả đến hàng phần mười)?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Đếm: điểm $3$ và $4$ có $5$ bạn; điểm $5$, $6$ có $18$ bạn; điểm $7$, $8$ có $10$ bạn; điểm $9$, $10$ có $7$ bạn.
+			\begin{center}
+				\begin{tabular}{|c|c|c|c|c|}
+					\hline
+					Điểm & $[3;5)$ & $[5;7)$ & $[7;9)$ & $[9;11)$\\
+					\hline
+					Số học sinh & $5$ & $18$ & $10$ & $7$\\
+					\hline
+				\end{tabular}
+			\end{center}
+			\item Nhóm chứa mốt là $[5;7)$:
+			\[M_0=5+\dfrac{18-5}{(18-5)+(18-10)}\cdot 2=5+\dfrac{26}{21}\approx 6{,}2.\]
+		\end{enumerate}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tự luyện}
+
+\begin{bt}
+	Mẫu số liệu sau ghi lại cân nặng của $30$ bạn học sinh (đơn vị: kilôgam):
+	\begin{center}
+		\begin{tabular}{*{10}{c}}
+			$17$ & $40$ & $39$ & $40{,}5$ & $42$ & $51$ & $41{,}5$ & $39$ & $41$ & $30$\\
+			$40$ & $42$ & $40{,}5$ & $39{,}5$ & $41$ & $40{,}5$ & $37$ & $39{,}5$ & $40$ & $41$\\
+			$38{,}5$ & $39{,}5$ & $40$ & $41$ & $39$ & $40{,}5$ & $40$ & $38{,}5$ & $39{,}5$ & $41{,}5$
+		\end{tabular}
+	\end{center}
+	Hãy chuyển mẫu số liệu trên sang dạng ghép nhóm với $8$ nhóm có độ dài bằng nhau.
+	\loigiai{
+		Giá trị nhỏ nhất $17$, lớn nhất $51$, khoảng biến thiên $R=34$. Cần $8L>34\Leftrightarrow L>4{,}25$; chọn $L=5$ và $u_1=15$.\\
+		\textbf{Giả thiết bổ sung:} Đề không cho độ dài và đầu mút nhóm; ở đây chọn $L=5$, $u_1=15$ (có thể chọn cách khác).
+		\begin{center}
+			\small
+			\begin{tabular}{|c|*{8}{c|}}
+				\hline
+				Cân nặng & $[15;20)$ & $[20;25)$ & $[25;30)$ & $[30;35)$ & $[35;40)$ & $[40;45)$ & $[45;50)$ & $[50;55)$\\
+				\hline
+				Số bạn & $1$ & $0$ & $0$ & $1$ & $10$ & $17$ & $0$ & $1$\\
+				\hline
+			\end{tabular}
+		\end{center}
+	}
+\end{bt}
+
+\begin{bt}
+	Người ta đếm số xe ô tô đi qua một trạm thu phí mỗi phút trong khoảng thời gian từ $9$ giờ đến $9$ giờ $30$ phút sáng. Kết quả được ghi lại ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|*{15}{c|}}
+			\hline
+			$15$ & $16$ & $13$ & $21$ & $17$ & $23$ & $15$ & $21$ & $6$ & $11$ & $12$ & $23$ & $19$ & $25$ & $11$\\
+			\hline
+			$25$ & $7$ & $29$ & $10$ & $28$ & $29$ & $24$ & $6$ & $11$ & $23$ & $11$ & $21$ & $9$ & $27$ & $15$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Tính số xe trung bình đi qua trạm thu phí trong mỗi phút.
+		\item Tổng hợp lại số liệu trên vào bảng tần số ghép nhóm theo mẫu sau:
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|c|c|}
+				\hline
+				Số xe & $[6;10]$ & $[11;15]$ & $[16;20]$ & $[21;25]$ & $[26;30]$\\
+				\hline
+				Số lần & ? & ? & ? & ? & ?\\
+				\hline
+			\end{tabular}
+		\end{center}
+		\item Hãy ước lượng trung bình số xe đi qua trạm thu phí trong mỗi phút từ bảng tần số ghép nhóm trên.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Tổng $30$ giá trị là $523$ nên trung bình $\dfrac{523}{30}\approx 17{,}43$ (xe).
+			\item
+			\begin{center}
+				\begin{tabular}{|c|c|c|c|c|c|}
+					\hline
+					Số xe & $[6;10]$ & $[11;15]$ & $[16;20]$ & $[21;25]$ & $[26;30]$\\
+					\hline
+					Số lần & $5$ & $9$ & $3$ & $9$ & $4$\\
+					\hline
+				\end{tabular}
+			\end{center}
+			\item Hiệu chỉnh thành $[5{,}5;10{,}5)$, $[10{,}5;15{,}5)$, \ldots, giá trị đại diện $8$; $13$; $18$; $23$; $28$.
+			\[\overline{x}=\dfrac{5\cdot 8+9\cdot 13+3\cdot 18+9\cdot 23+4\cdot 28}{30}=\dfrac{530}{30}\approx 17{,}67\ \text{(xe)}.\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Một thư viện thống kê số lượng sách được mượn mỗi ngày trong ba tháng ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|c|}
+			\hline
+			Số sách & $[16;20]$ & $[21;25]$ & $[26;30]$ & $[31;35]$ & $[36;40]$ & $[41;45]$ & $[46;50]$\\
+			\hline
+			Số ngày & $3$ & $6$ & $15$ & $27$ & $22$ & $14$ & $5$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Hãy ước lượng số trung bình và mốt của mẫu số liệu ghép nhóm trên.
+	\loigiai{
+		Hiệu chỉnh: $[15{,}5;20{,}5)$, $[20{,}5;25{,}5)$, \ldots, $[45{,}5;50{,}5)$; giá trị đại diện $18$; $23$; $28$; $33$; $38$; $43$; $48$; $n=92$.
+		\[\overline{x}=\dfrac{3\cdot 18+6\cdot 23+15\cdot 28+27\cdot 33+22\cdot 38+14\cdot 43+5\cdot 48}{92}=\dfrac{3181}{92}\approx 34{,}58.\]
+		Nhóm chứa mốt là $[30{,}5;35{,}5)$:
+		\[M_0=30{,}5+\dfrac{27-15}{(27-15)+(27-22)}\cdot 5=30{,}5+\dfrac{60}{17}\approx 34{,}03.\]
+	}
+\end{bt}
+
+\begin{bt}
+	Một công ty xây dựng khảo sát khách hàng xem họ có nhu cầu mua nhà ở mức giá nào. Kết quả khảo sát được ghi lại ở bảng sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			\textbf{Mức giá (triệu đồng/m$^2$)} & $[10;14)$ & $[14;18)$ & $[18;22)$ & $[22;26)$ & $[26;30)$\\
+			\hline
+			\textbf{Số khách hàng} & $54$ & $78$ & $120$ & $45$ & $12$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm mốt của mẫu số liệu ghép nhóm trên.
+		\item Công ty nên xây nhà ở mức giá nào để nhiều người có nhu cầu mua nhất?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Nhóm chứa mốt là $[18;22)$:
+			\[M_0=18+\dfrac{120-78}{(120-78)+(120-45)}\cdot 4=18+\dfrac{168}{117}\approx 19{,}44.\]
+			\item Công ty nên xây nhà ở mức giá khoảng $19{,}44$ triệu đồng/m$^2$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Số cuộc gọi điện thoại một người thực hiện mỗi ngày trong $30$ ngày được lựa chọn ngẫu nhiên được thống kê trong bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Số cuộc gọi & $[3;5]$ & $[6;8]$ & $[9;11]$ & $[12;14]$ & $[15;17]$\\
+			\hline
+			Số ngày & $5$ & $13$ & $7$ & $3$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm mốt của mẫu số liệu ghép nhóm trên.
+		\item Hãy dự đoán xem khả năng người đó thực hiện bao nhiêu cuộc gọi mỗi ngày là cao nhất.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Hiệu chỉnh: $[2{,}5;5{,}5)$, $[5{,}5;8{,}5)$, \ldots Nhóm chứa mốt là $[5{,}5;8{,}5)$:
+			\[M_0=5{,}5+\dfrac{13-5}{(13-5)+(13-7)}\cdot 3=5{,}5+\dfrac{24}{14}\approx 7{,}21.\]
+			\item Khả năng người đó thực hiện khoảng $7$ cuộc gọi mỗi ngày là cao nhất.
+		\end{enumerate}
+	}
+\end{bt}
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+\setcounter{ex}{0}
+
+\cautn\par
+\noindent Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	Khảo sát thời gian tập thể dục của một số học sinh khối $11$ thu được mẫu số liệu ghép nhóm sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian & $[0;20)$ & $[20;40)$ & $[40;60)$ & $[60;80)$ & $[80;100)$\\
+			\hline
+			Số học sinh & $5$ & $9$ & $12$ & $10$ & $6$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Mẫu số liệu ghép nhóm đã cho có tất cả bao nhiêu nhóm?
+	\choice
+	{$3$}
+	{$4$}
+	{\True $5$}
+	{$6$}
+	\loigiai{
+		Bảng có $5$ nhóm.
+	}
+\end{ex}
+
+\begin{ex}
+	Khảo sát thời gian tập thể dục của một số học sinh khối $11$ thu được mẫu số liệu ghép nhóm sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian & $[0;20)$ & $[20;40)$ & $[40;60)$ & $[60;80)$ & $[80;100)$\\
+			\hline
+			Số học sinh & $5$ & $9$ & $12$ & $10$ & $6$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Cỡ mẫu của mẫu số liệu ghép nhóm trên là bao nhiêu?
+	\choice
+	{$5$}
+	{$12$}
+	{$20$}
+	{\True $42$}
+	\loigiai{
+		$n=5+9+12+10+6=42$.
+	}
+\end{ex}
+
+\begin{ex}
+	Khảo sát thời gian tập thể dục của một số học sinh khối $11$ thu được mẫu số liệu ghép nhóm sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian & $[0;20)$ & $[20;40)$ & $[40;60)$ & $[60;80)$ & $[80;100)$\\
+			\hline
+			Số học sinh & $5$ & $9$ & $12$ & $10$ & $6$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Độ dài của mỗi nhóm trong mẫu số liệu ghép nhóm trên là bao nhiêu?
+	\choice
+	{$5$}
+	{$12$}
+	{\True $20$}
+	{$42$}
+	\loigiai{
+		Độ dài mỗi nhóm là $20-0=20$.
+	}
+\end{ex}
+
+\begin{ex}
+	Khảo sát thời gian tập thể dục của một số học sinh khối $11$ thu được mẫu số liệu ghép nhóm sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian & $[0;20)$ & $[20;40)$ & $[40;60)$ & $[60;80)$ & $[80;100)$\\
+			\hline
+			Số học sinh & $5$ & $9$ & $12$ & $10$ & $6$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Giá trị đại diện của nhóm $[40\,;60)$ là
+	\choice
+	{$0$}
+	{$42$}
+	{\True $50$}
+	{$100$}
+	\loigiai{
+		$\dfrac{40+60}{2}=50$.
+	}
+\end{ex}
+
+\begin{ex}
+	Mức thưởng tết (triệu đồng) cho các nhân viên của một công ty được thống kê trong bảng sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Mức thưởng tết & $[5;10)$ & $[10;15)$ & $[15;20)$ & $[20;25)$ & $[25;30)$\\
+			\hline
+			Số nhân viên & $13$ & $35$ & $47$ & $25$ & $10$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Giá trị đại diện của nhóm $[15\,;20)$ là
+	\choice
+	{$5$}
+	{\True $17{,}5$}
+	{$30$}
+	{$130$}
+	\loigiai{
+		$\dfrac{15+20}{2}=17{,}5$.
+	}
+\end{ex}
+
+\begin{ex}
+	Khi thống kê chiều cao của học sinh khối lớp $12$ trong một trường trung học, ta thu được mẫu số liệu ghép nhóm sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Chiều cao (cm) & $[150;156)$ & $[156;162)$ & $[162;168)$ & $[168;174)$ & $[174;180)$ & $[180;186)$\\
+			\hline
+			Số học sinh & $5$ & $18$ & $40$ & $26$ & $8$ & $3$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Độ dài của mỗi nhóm trong mẫu số liệu ghép nhóm trên là bao nhiêu?
+	\choice
+	{$3$}
+	{\True $6$}
+	{$40$}
+	{$100$}
+	\loigiai{
+		Độ dài mỗi nhóm là $156-150=6$.
+	}
+\end{ex}
+
+\begin{ex}
+	Khi thống kê chiều cao của học sinh khối $12$ trong một trường trung học, ta thu được mẫu số liệu ghép nhóm sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Chiều cao (cm) & $[150;156)$ & $[156;162)$ & $[162;168)$ & $[168;174)$ & $[174;180)$ & $[180;186)$\\
+			\hline
+			Số học sinh & $5$ & $18$ & $40$ & $26$ & $8$ & $3$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Có bao học sinh khối $12$ có chiều cao từ $162$ cm đến dưới $168$ cm?
+	\choice
+	{$3$}
+	{$6$}
+	{\True $40$}
+	{$100$}
+	\loigiai{
+		Đó là tần số của nhóm $[162;168)$, bằng $40$.
+	}
+\end{ex}
+
+\begin{ex}
+	Thời gian truy cập Internet mỗi buổi tối của một số học sinh được cho trong bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian (phút) & $[9{,}5;12{,}5)$ & $[12{,}5;15{,}5)$ & $[15{,}5;18{,}5)$ & $[18{,}5;21{,}5)$ & $[21{,}5;24{,}5)$\\
+			\hline
+			Số học sinh & $3$ & $12$ & $15$ & $24$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Có bao nhiêu học sinh truy cập Internet mỗi buổi tối có thời gian từ $18{,}5$ phút đến dưới $21{,}5$ phút?
+	\choice
+	{\True $24$}
+	{$15$}
+	{$2$}
+	{$20$}
+	\loigiai{
+		Tần số nhóm $[18{,}5;21{,}5)$ là $24$.
+	}
+\end{ex}
+
+\begin{ex}
+	Công ty $X$ trúng thầu may đồng phục cho học sinh trường $Y$ và họ đã đưa ra cỡ quần tây dựa vào số đo vòng eo của học sinh nam như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Vòng eo & $[60;64)$ & $[64;68)$ & $[68;72)$ & $[72;76)$ & $[76;80)$\\
+			\hline
+			Cỡ quần & $S$ & $M$ & $L$ & $XL$ & $XXL$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Và nhà trường đã gửi số đo của $40$ học sinh của một lớp để công ty ước lượng tỉ lệ các cỡ quần khi may cho học sinh lớp $11$
+	\begin{center}
+		\begin{tabular}{|*{10}{c|}}
+			\hline
+			$64$ & $67$ & $74$ & $71$ & $60$ & $64$ & $73$ & $79$ & $66$ & $69$\\
+			\hline
+			$63$ & $65$ & $67$ & $75$ & $78$ & $77$ & $71$ & $71$ & $63$ & $60$\\
+			\hline
+			$61$ & $65$ & $71$ & $71$ & $66$ & $73$ & $63$ & $77$ & $65$ & $63$\\
+			\hline
+			$74$ & $71$ & $62$ & $67$ & $67$ & $72$ & $71$ & $71$ & $79$ & $66$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Công ty may $700$ quần áo đồng phục cho học sinh lớp $11$ thì nên may số lượng quần áo cỡ $S$ là bao nhiêu chiếc?
+	\choice
+	{$129$}
+	{$137$}
+	{\True $140$}
+	{$153$}
+	\loigiai{
+		Các số đo thuộc $[60;64)$: $60$; $63$; $63$; $60$; $61$; $63$; $63$; $62$, gồm $8$ học sinh, chiếm tỉ lệ $\dfrac{8}{40}=20\%$.\\
+		Số quần cỡ $S$ nên may: $700\cdot 20\%=140$ chiếc.
+	}
+\end{ex}
+
+\begin{ex}
+	Khảo sát thời gian tập thể dục của một số học sinh khối $11$ thu được mẫu số liệu ghép nhóm sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian & $[0;20)$ & $[20;40)$ & $[40;60)$ & $[60;80)$ & $[80;100)$\\
+			\hline
+			Số học sinh & $5$ & $9$ & $12$ & $10$ & $6$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Nhóm chứa mốt của mẫu số liệu ghép nhóm trên là
+	\choice
+	{$[20\,;40)$}
+	{\True $[40\,;60)$}
+	{$[60\,;80)$}
+	{$[80\,;100)$}
+	\loigiai{
+		Nhóm $[40;60)$ có tần số lớn nhất ($12$).
+	}
+\end{ex}
+
+\begin{ex}
+	Khi thống kê chiều cao của học sinh khối $12$ trong một trường trung học, ta thu được mẫu số liệu ghép nhóm sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Chiều cao (cm) & $[150;156)$ & $[156;162)$ & $[162;168)$ & $[168;174)$ & $[174;180)$ & $[180;186)$\\
+			\hline
+			Số học sinh & $5$ & $18$ & $40$ & $26$ & $8$ & $3$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Nhóm chứa mốt của mẫu số liệu ghép nhóm trên là
+	\choice
+	{$[150\,;156)$}
+	{\True $[162\,;168)$}
+	{$[168\,;174)$}
+	{$[180\,;186)$}
+	\loigiai{
+		Nhóm $[162;168)$ có tần số lớn nhất ($40$).
+	}
+\end{ex}
+
+\begin{ex}
+	Cho mẫu số liệu với cỡ mẫu $n$ được cho dưới bảng tần số ghép nhóm
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Nhóm & $[u_1;u_2)$ & $[u_2;u_3)$ & $\ldots$ & $[u_k;u_{k+1})$\\
+			\hline
+			Giá trị đại diện & $c_1$ & $c_2$ & $\ldots$ & $c_k$\\
+			\hline
+			Tần số & $n_1$ & $n_2$ & $\ldots$ & $n_k$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Số trung bình $\overline{x}$ của mẫu số liệu trên được tính bằng công thức nào sau đây
+	\choice
+	{$\overline{x}=\dfrac{u_1+u_2+\ldots+u_k}{n}$}
+	{$\overline{x}=\dfrac{c_1+c_2+\ldots+c_k}{n}$}
+	{$\overline{x}=\dfrac{n_1u_1+n_2u_2+\ldots+n_ku_k}{n}$}
+	{\True $\overline{x}=\dfrac{n_1c_1+n_2c_2+\ldots+n_kc_k}{n}$}
+	\loigiai{
+		Theo công thức tính số trung bình của mẫu số liệu ghép nhóm.
+	}
+\end{ex}
+
+\begin{ex}
+	Khảo sát về cân nặng của các học sinh lớp $11D3$ người ta được một mẫu dữ liệu ghép nhóm như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Cân nặng & $[30;40)$ & $[40;50)$ & $[50;60)$ & $[60;70)$ & $[70;80)$ & $[80;90)$\\
+			\hline
+			Số học sinh & $2$ & $10$ & $16$ & $8$ & $2$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Số trung bình của mẫu số liệu trên là
+	\choice
+	{\True $56$}
+	{$50$}
+	{$60$}
+	{$55$}
+	\loigiai{
+		$n=40$, $\overline{x}=\dfrac{2\cdot 35+10\cdot 45+16\cdot 55+8\cdot 65+2\cdot 75+2\cdot 85}{40}=\dfrac{2240}{40}=56$.
+	}
+\end{ex}
+
+\begin{ex}
+	Thống kê về thời lượng mỗi trận đấu bi-a trong vòng tứ kết giải đấu European Open người ta được mẫu số liệu ghép nhóm như sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian & $[9{,}5;12{,}5)$ & $[12{,}5;15{,}5)$ & $[15{,}5;18{,}5)$ & $[18{,}5;21{,}5)$ & $[21{,}5;24{,}5)$\\
+			\hline
+			Số trận & $3$ & $12$ & $15$ & $24$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Số trung bình của mẫu số liệu trên gần nhất với giá trị nào sau đây
+	\choice
+	{$17$}
+	{\True $17{,}5$}
+	{$18$}
+	{$18{,}5$}
+	\loigiai{
+		$n=56$, $\overline{x}=\dfrac{3\cdot 11+12\cdot 14+15\cdot 17+24\cdot 20+2\cdot 23}{56}=\dfrac{982}{56}\approx 17{,}54$.
+	}
+\end{ex}
+
+\begin{ex}
+	Doanh thu bán hàng trong $20$ ngày được lựa chọn ngẫu nhiên của một cửa hàng được ghi lại ở bảng sau (đơn vị: triệu đồng)
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Doanh thu & $[5;7)$ & $[7;9)$ & $[9;11)$ & $[11;13)$ & $[13;15)$\\
+			\hline
+			Số ngày & $2$ & $7$ & $7$ & $3$ & $1$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Số trung bình của mẫu số liệu trên thuộc khoảng nào trong các khoảng dưới đây?
+	\choice
+	{$[7;9)$}
+	{\True $[9;11)$}
+	{$[11;13)$}
+	{$[13;15)$}
+	\loigiai{
+		$\overline{x}=\dfrac{2\cdot 6+7\cdot 8+7\cdot 10+3\cdot 12+1\cdot 14}{20}=\dfrac{188}{20}=9{,}4\in[9;11)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Trung tâm ngoại ngữ thống kê bảng điểm môn Tiếng Anh của một khóa học trong bảng bên dưới
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Điểm & $[0;2)$ & $[2;4)$ & $[4;6)$ & $[6;8)$ & $[8;10)$\\
+			\hline
+			Học viên & $10$ & $30$ & $55$ & $42$ & $9$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Số trung bình của mẫu số liệu thuộc khoảng nào trong các khoảng dưới đây?
+	\choice
+	{$[8;10)$}
+	{\True $[4;6)$}
+	{$[2;4)$}
+	{$[6;8)$}
+	\loigiai{
+		$n=146$, $\overline{x}=\dfrac{10\cdot 1+30\cdot 3+55\cdot 5+42\cdot 7+9\cdot 9}{146}=\dfrac{750}{146}\approx 5{,}14\in[4;6)$.
+	}
+\end{ex}
+
+\begin{ex}
+	Khảo sát về số giờ mượn sách thư viện của học sinh khối $11$ trường Y ta được một mẫu số liệu ghép nhóm như sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Số giờ mượn & $[0;4)$ & $[4;8)$ & $[8;12)$ & $[12;16)$ & $[16;20)$\\
+			\hline
+			Số học sinh & $54$ & $78$ & $120$ & $45$ & $12$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Mốt của mẫu số liệu ghép nhóm trên gần nhất với giá trị nào sau đây
+	\choice
+	{$120$}
+	{$12$}
+	{$8$}
+	{\True $9$}
+	\loigiai{
+		Nhóm chứa mốt là $[8;12)$: $M_0=8+\dfrac{120-78}{(120-78)+(120-45)}\cdot 4=8+\dfrac{168}{117}\approx 9{,}44$, gần nhất với $9$.
+	}
+\end{ex}
+
+\begin{ex}
+	Khảo sát thời gian tập thể dục của một số học sinh khối $11$ thu được mẫu số liệu ghép nhóm sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian (phút) & $[0;20)$ & $[20;40)$ & $[40;60)$ & $[60;80)$ & $[80;100)$\\
+			\hline
+			Số học sinh & $5$ & $9$ & $12$ & $10$ & $6$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Mốt của mẫu số liệu trên là
+	\choice
+	{$42$}
+	{\True $52$}
+	{$53$}
+	{$54$}
+	\loigiai{
+		Nhóm chứa mốt $[40;60)$: $M_0=40+\dfrac{12-9}{(12-9)+(12-10)}\cdot 20=40+12=52$.
+	}
+\end{ex}
+
+\cauds\par
+\noindent Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Cho mẫu số liệu ghép nhóm về điểm thi và số người dự thi như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Điểm thi & $[2\,;4)$ & $[4\,;6)$ & $[6\,;8)$ & $[8\,;10)$ & $[10\,;12)$\\
+			\hline
+			Số người dự thi & $4$ & $20$ & $9$ & $16$ & $15$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\choiceTF
+	{\True Độ dài mỗi nhóm của mẫu số liệu ghép nhóm trên là $2$.}
+	{Cỡ mẫu của mẫu số liệu ghép nhóm trên là $62$.}
+	{\True Số trung bình của mẫu số liệu ghép nhóm trên là $7{,}56$.}
+	{\True Mốt của mẫu số liệu ghép nhóm trên là $\dfrac{140}{27}$.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $4-2=2$.
+			\itemch Sai. $n=4+20+9+16+15=64$.
+			\itemch Đúng. $\overline{x}=\dfrac{4\cdot 3+20\cdot 5+9\cdot 7+16\cdot 9+15\cdot 11}{64}=\dfrac{484}{64}=7{,}5625\approx 7{,}56$.\\
+			\textbf{Ghi chú:} Giá trị chính xác là $7{,}5625$; đề ghi $7{,}56$ được hiểu là đã làm tròn đến hàng phần trăm.
+			\itemch Đúng. Nhóm chứa mốt $[4;6)$: $M_0=4+\dfrac{20-4}{(20-4)+(20-9)}\cdot 2=4+\dfrac{32}{27}=\dfrac{140}{27}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Kết quả khảo sát cân nặng của $25$ quả cam ở mỗi lô hàng $A$, $B$ được cho ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Cân nặng (gam) & $[150;155)$ & $[155;160)$ & $[160;165)$ & $[165;170)$ & $[170;175)$\\
+			\hline
+			Số quả cam ở lô hàng $A$ & $2$ & $6$ & $12$ & $4$ & $1$\\
+			\hline
+			Số quả cam ở lô hàng $B$ & $1$ & $3$ & $7$ & $10$ & $4$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\choiceTF
+	{\True Giá trị đại diện nhóm $[150;155)$ bằng $152{,}5$.}
+	{Cân nặng trung bình của mỗi quả cam ở lô $A$ là $163{,}7$ (gam).}
+	{Cân nặng trung bình của mỗi quả cam ở lô $B$ là $162{,}1$ (gam).}
+	{\True Theo số trung bình thì cam ở lô hàng $B$ nặng hơn cam ở lô hàng $A$.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $\dfrac{150+155}{2}=152{,}5$.
+			\itemch Sai. $\overline{x}_A=\dfrac{4042{,}5}{25}=161{,}7$ (gam).
+			\itemch Sai. $\overline{x}_B=\dfrac{4127{,}5}{25}=165{,}1$ (gam).
+			\itemch Đúng. $165{,}1>161{,}7$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Số lượng người đi xem một bộ phim mới theo độ tuổi trong một rạp chiếu phim (sau $1$ giờ đầu công chiếu) được ghi lại theo bảng phân phối ghép nhóm sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Độ tuổi & $[10;20)$ & $[20;30)$ & $[30;40)$ & $[40;50)$ & $[50;60)$\\
+			\hline
+			Số người & $6$ & $12$ & $16$ & $7$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\choiceTF
+	{\True Giá trị đại diện nhóm $[50;60)$ là $55$.}
+	{\True Độ tuổi được dự báo là ít xem phim đó nhất là thuộc nhóm $[50;60)$.}
+	{\True Nhóm chứa mốt là nửa khoảng $[30;40)$.}
+	{Độ tuổi được dự báo là thích xem phim đó nhiều nhất là $31$ tuổi.}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $\dfrac{50+60}{2}=55$.
+			\itemch Đúng. Nhóm $[50;60)$ có tần số nhỏ nhất ($2$).
+			\itemch Đúng. Nhóm $[30;40)$ có tần số lớn nhất ($16$).
+			\itemch Sai. $M_0=30+\dfrac{16-12}{(16-12)+(16-7)}\cdot 10=30+\dfrac{40}{13}\approx 33{,}1$ tuổi.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln\par
+
+\begin{ex}
+	Cho mẫu số liệu ghép nhóm về điểm thi và số người dự thi như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Điểm thi & $[0\,;3{,}5)$ & $[3{,}5\,;7)$ & $[7\,;10{,}5)$ & $[10{,}5\,;14)$ & $[14\,;17{,}5)$ & $[17{,}5\,;21)$\\
+			\hline
+			Số người dự thi & $15$ & $8$ & $16$ & $2$ & $17$ & $18$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Tính điểm thi trung bình từ mẫu số liệu ghép nhóm trên (kết quả làm tròn đến hàng phần chục).
+	\shortans{11,1}
+	\loigiai{
+		$n=76$; giá trị đại diện: $1{,}75$; $5{,}25$; $8{,}75$; $12{,}25$; $15{,}75$; $19{,}25$.
+		\[\overline{x}=\dfrac{15\cdot 1{,}75+8\cdot 5{,}25+16\cdot 8{,}75+2\cdot 12{,}25+17\cdot 15{,}75+18\cdot 19{,}25}{76}=\dfrac{847}{76}\approx 11{,}1.\]
+	}
+\end{ex}
+
+\begin{ex}
+	Cho mẫu số liệu ghép nhóm về điểm thi và số người dự thi như sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Điểm thi & $[0\,;3)$ & $[3\,;6)$ & $[6\,;9)$ & $[9\,;12)$ & $[12\,;15)$ & $[15\,;18)$\\
+			\hline
+			Số người dự thi & $8$ & $12$ & $13$ & $1$ & $19$ & $10$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Tính điểm thi trung bình từ mẫu số liệu ghép nhóm trên.\\
+	\begin{tabular}{p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}}
+		\textbf{A.} $7{,}95$. & \textbf{B.} $9{,}00$. & \textbf{C.} $6{,}00$. & \textbf{D.} $9{,}45$.
+	\end{tabular}
+	\shortans{9,45}
+	\loigiai{
+		$n=63$; giá trị đại diện: $1{,}5$; $4{,}5$; $7{,}5$; $10{,}5$; $13{,}5$; $16{,}5$.
+		\[\overline{x}=\dfrac{8\cdot 1{,}5+12\cdot 4{,}5+13\cdot 7{,}5+1\cdot 10{,}5+19\cdot 13{,}5+10\cdot 16{,}5}{63}=\dfrac{595{,}5}{63}\approx 9{,}45.\]
+		\textbf{Ghi chú:} Đề gốc vừa có ô ghi kết quả (trả lời ngắn) vừa có bốn phương án A, B, C, D; giữ nguyên cả hai. Kết quả $9{,}45$ ứng với phương án D.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho mẫu số liệu ghép nhóm về điểm số và số học sinh như hình dưới đây
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Điểm số & $[2\,;4{,}5)$ & $[4{,}5\,;7)$ & $[7\,;9{,}5)$ & $[9{,}5\,;12)$ & $[12\,;14{,}5)$ & $[14{,}5\,;17)$\\
+			\hline
+			Số học sinh & $1$ & $6$ & $3$ & $10$ & $9$ & $1$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Tìm mốt của mẫu số liệu ghép nhóm trên (kết quả làm tròn đến hàng phần chục).
+	\shortans{11,7}
+	\loigiai{
+		Nhóm chứa mốt là $[9{,}5;12)$: $M_0=9{,}5+\dfrac{10-3}{(10-3)+(10-9)}\cdot 2{,}5=9{,}5+\dfrac{17{,}5}{8}\approx 11{,}7$.
+	}
+\end{ex}
+
+\begin{ex}
+	Một công ty bất động sản khảo sát khách hàng xem họ có nhu cầu mua căn hộ ở mức giá nào. Kết quả khảo sát được ghi lại ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Mức giá (triệu đồng/$m^2$) & $[28;32)$ & $[32;36)$ & $[36;40)$ & $[40;44)$ & $[44;48)$\\
+			\hline
+			Số khách hàng & $40$ & $78$ & $120$ & $51$ & $11$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Công ty nên xây nhà ở mức giá nào để nhiều người có nhu cầu mua nhất?
+	\shortans{37,5}
+	\loigiai{
+		Nhóm chứa mốt là $[36;40)$: $M_0=36+\dfrac{120-78}{(120-78)+(120-51)}\cdot 4=36+\dfrac{168}{111}\approx 37{,}5$.\\
+		Công ty nên xây nhà ở mức giá khoảng $37{,}5$ triệu đồng/m$^2$.\\
+		\textbf{Ghi chú:} Đề không nêu cách làm tròn; ở đây làm tròn đến hàng phần chục.
+	}
+\end{ex}
+%=====================================================================
+\section{Các số đặc trưng đo xu thế trung tâm}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+Cho mẫu số liệu ghép nhóm
+\begin{center}
+	\begin{tabular}{|c|c|c|c|c|c|}
+		\hline
+		Nhóm & $[u_1;u_2)$ & $\ldots$ & $[u_m;u_{m+1})$ & $\ldots$ & $[u_k;u_{k+1})$\\
+		\hline
+		Tần số & $n_1$ & $\ldots$ & $n_m$ & $\ldots$ & $n_k$\\
+		\hline
+	\end{tabular}
+\end{center}
+
+%---------------------------------------------------------------------
+\subsubsection{Trung vị $M_e$ của mẫu số liệu ghép nhóm}
+\begin{tc}
+	\textbf{Công thức tính:}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\setcounter{enumi}{1}
+		\item Giả sử nhóm $[u_m;u_{m+1})$ chứa trung vị;
+		\item $n_m$ là tần số của nhóm chứa trung vị;
+	\end{enumerate}
+	Khi đó
+	\[\boxed{M_e=u_m+\dfrac{\dfrac{n}{2}-\left(n_1+n_2+\cdots+n_{m-1}\right)}{n_m}\cdot\left(u_{m+1}-u_m\right)}\]
+\end{tc}
+
+\begin{nhanxet}
+	\textbf{Ý nghĩa:} Trung vị của mẫu số liệu ghép nhóm xấp xỉ cho trung vị của mẫu số liệu gốc, nó chia mẫu số liệu thành hai phần, mỗi phần chứa $50\%$ giá trị.
+\end{nhanxet}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tìm trung vị của mẫu số liệu ghép nhóm sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|}
+			\hline
+			Nhóm & $[0;10)$ & $[10;20)$ & $[20;30)$ & $[30;40)$\\
+			\hline
+			Tần số & $3$ & $8$ & $7$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		$n=20$, $\dfrac{n}{2}=10$. Tần số tích luỹ: $3$; $11$; $18$; $20$. Vì $3<10\le 11$ nên nhóm chứa trung vị là $[10;20)$.
+		\[M_e=10+\dfrac{10-3}{8}\cdot 10=18{,}75.\]
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Tứ phân vị của mẫu số liệu ghép nhóm}
+\begin{itemize}
+	\item Gọi $Q_r$ là tứ phân vị thứ $r$ của mẫu số liệu ghép nhóm $(r=1,2,3)$;
+	\item Nhóm $[u_m;u_{m+1})$ chứa tứ phân vị thứ $r$ và $n_m$ là tần số của nhóm chứa tứ phân vị thứ $r$;
+\end{itemize}
+Khi đó ta có công thức tính $Q_r$ như sau:
+\[\boxed{Q_r=u_m+\dfrac{r\cdot\dfrac{n}{4}-\left(n_1+n_2+\cdots+n_{m-1}\right)}{n_m}\cdot\left(u_{m+1}-u_m\right)}\]
+
+\begin{luuy}
+	Các tứ phân vị của mẫu số liệu ghép nhóm xấp xỉ cho các tứ phân vị của mẫu số liệu gốc, chúng chia mẫu số liệu gồm $4$ phần, mỗi phần chứa $25\%$ giá trị.
+\end{luuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tìm tứ phân vị thứ nhất và thứ ba của mẫu số liệu ghép nhóm ở ví dụ trên.
+	\loigiai{
+		$n=20$.
+		\begin{itemize}
+			\item $\dfrac{n}{4}=5$; vì $3<5\le 11$ nên $Q_1$ thuộc nhóm $[10;20)$: $Q_1=10+\dfrac{5-3}{8}\cdot 10=12{,}5$.
+			\item $\dfrac{3n}{4}=15$; vì $11<15\le 18$ nên $Q_3$ thuộc nhóm $[20;30)$: $Q_3=20+\dfrac{15-11}{7}\cdot 10\approx 25{,}71$.
+		\end{itemize}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại và phương pháp giải toán}
+
+\begin{dang}{Tính trung vị của mẫu số liệu ghép nhóm}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Hiệu chỉnh nhóm nếu số liệu rời rạc; tính cỡ mẫu $n$ và các tần số tích luỹ.
+		\item Nhóm chứa trung vị là nhóm đầu tiên có tần số tích luỹ lớn hơn hoặc bằng $\dfrac{n}{2}$.
+		\item Áp dụng công thức tính $M_e$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Thời gian (phút) truy cập internet mỗi buổi tối của một số học sinh được cho trong bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian (phút) & $[9{,}5;12{,}5)$ & $[12{,}5;15{,}5)$ & $[15{,}5;18{,}5)$ & $[18{,}5;21{,}5)$ & $[21{,}5;24{,}5)$\\
+			\hline
+			Số học sinh & $3$ & $12$ & $15$ & $24$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Tính trung vị của mẫu số liệu ghép nhóm này.
+	\loigiai{
+		$n=56$, $\dfrac{n}{2}=28$. Tần số tích luỹ: $3$; $15$; $30$; $54$; $56$. Nhóm chứa trung vị là $[15{,}5;18{,}5)$.
+		\[M_e=15{,}5+\dfrac{28-15}{15}\cdot 3=18{,}1\ \text{(phút)}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Kết quả khảo sát cân nặng của $25$ quả bơ ở một lô hàng cho trong bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Cân nặng (g) & $[150;155)$ & $[155;160)$ & $[160;165)$ & $[165;170)$ & $[170;175)$\\
+			\hline
+			Số quả bơ & $1$ & $7$ & $12$ & $3$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Hãy tìm trung vị của mẫu số liệu ghép nhóm trên.
+	\loigiai{
+		$n=25$, $\dfrac{n}{2}=12{,}5$. Tần số tích luỹ: $1$; $8$; $20$; \ldots Nhóm chứa trung vị là $[160;165)$.
+		\[M_e=160+\dfrac{12{,}5-8}{12}\cdot 5=161{,}875\ \text{(g)}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Trong một hội thao, thời gian chạy $200$ m của một nhóm các vận động viên được ghi lại ở bảng sau
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian (giây) & $[21;21{,}5)$ & $[21{,}5;22)$ & $[22;22{,}5)$ & $[22{,}5;23)$ & $[23;23{,}5)$\\
+			\hline
+			Số vận động viên & $5$ & $12$ & $32$ & $45$ & $30$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Dựa vào bảng số liệu trên, ban tổ chức muốn chọn ra khoảng $50\%$ số vận động viên chạy nhanh nhất để tiếp tục thi vòng $2$. Ban tổ chức nên chọn các vận động viên có thời gian chạy không quá bao nhiêu giây (kết quả làm tròn đến hàng phần chục)?
+	\loigiai{
+		Cần tìm trung vị. $n=124$, $\dfrac{n}{2}=62$. Tần số tích luỹ: $5$; $17$; $49$; $94$; $124$. Nhóm chứa trung vị là $[22{,}5;23)$.
+		\[M_e=22{,}5+\dfrac{62-49}{45}\cdot 0{,}5\approx 22{,}6\ \text{(giây)}.\]
+		Ban tổ chức nên chọn các vận động viên có thời gian chạy không quá $22{,}6$ giây.
+	}
+\end{vd}
+
+\begin{dang}{Tìm tứ phân vị của mẫu số liệu ghép nhóm}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Tính cỡ mẫu $n$ và các tần số tích luỹ.
+		\item Nhóm chứa $Q_r$ là nhóm đầu tiên có tần số tích luỹ lớn hơn hoặc bằng $\dfrac{rn}{4}$; $Q_2$ chính là trung vị.
+		\item Áp dụng công thức tính $Q_r$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Thời gian (phút) truy cập internet mỗi buổi tối của một số học sinh được cho trong bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian (phút) & $[9{,}5;12{,}5)$ & $[12{,}5;15{,}5)$ & $[15{,}5;18{,}5)$ & $[18{,}5;21{,}5)$ & $[21{,}5;24{,}5)$\\
+			\hline
+			Số học sinh & $3$ & $12$ & $15$ & $24$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Tìm tứ phân vị thứ nhất $Q_1$ và tứ phân vị thứ ba $Q_3$ của mẫu số liệu ghép nhóm.
+	\loigiai{
+		$n=56$; tần số tích luỹ: $3$; $15$; $30$; $54$; $56$.
+		\begin{itemize}
+			\item $\dfrac{n}{4}=14$, nhóm chứa $Q_1$ là $[12{,}5;15{,}5)$: $Q_1=12{,}5+\dfrac{14-3}{12}\cdot 3=15{,}25$.
+			\item $\dfrac{3n}{4}=42$, nhóm chứa $Q_3$ là $[18{,}5;21{,}5)$: $Q_3=18{,}5+\dfrac{42-30}{24}\cdot 3=20$.
+		\end{itemize}
+	}
+\end{vd}
+
+\begin{vd}
+	Bảng bên cho biết tần số ghép nhóm số liệu thống kê cân nặng của $40$ học sinh lớp $11A$ trong một trường trung học phổ thông (đơn vị: kilôgam). Xác định tứ phân vị của mẫu số liệu ghép nhóm.
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|c|}
+			\hline
+			Nhóm & $[30;40)$ & $[40;50)$ & $[50;60)$ & $[60;70)$ & $[70;80)$ & $[80;90)$\\
+			\hline
+			Tần số & $2$ & $10$ & $16$ & $8$ & $2$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		$n=40$; tần số tích luỹ: $2$; $12$; $28$; $36$; $38$; $40$.
+		\begin{itemize}
+			\item $\dfrac{n}{4}=10$: $Q_1=40+\dfrac{10-2}{10}\cdot 10=48$.
+			\item $\dfrac{n}{2}=20$: $Q_2=50+\dfrac{20-12}{16}\cdot 10=55$.
+			\item $\dfrac{3n}{4}=30$: $Q_3=60+\dfrac{30-28}{8}\cdot 10=62{,}5$.
+		\end{itemize}
+	}
+\end{vd}
+
+\begin{vd}
+	Thời gian luyện tập trong một ngày (tính theo giờ) của một số vận động viên được ghi lại ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			Thời gian luyện tập (giờ) & $[0;2)$ & $[2;4)$ & $[4;6)$ & $[6;8)$ & $[8;10)$\\
+			\hline
+			Số vận động viên & $3$ & $8$ & $12$ & $12$ & $4$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Hãy xác định các tứ phân vị của mẫu số liệu đã cho.
+		\item Huấn luyện viên muốn xác định nhóm gồm $25\%$ các vận động viên có số giờ luyện tập cao nhất. Hỏi huấn luyện viên nên chọn các vận động viên có thời gian luyện tập từ bao nhiêu giờ trở lên vào nhóm này?
+	\end{enumerate}
+	\loigiai{
+		$n=39$; tần số tích luỹ: $3$; $11$; $23$; $35$; $39$.
+		\begin{enumerate}[label=\alph*)]
+			\item
+			\begin{itemize}
+				\item $\dfrac{n}{4}=9{,}75$: $Q_1=2+\dfrac{9{,}75-3}{8}\cdot 2=3{,}6875$.
+				\item $\dfrac{n}{2}=19{,}5$: $Q_2=4+\dfrac{19{,}5-11}{12}\cdot 2\approx 5{,}42$.
+				\item $\dfrac{3n}{4}=29{,}25$: $Q_3=6+\dfrac{29{,}25-23}{12}\cdot 2\approx 7{,}04$.
+			\end{itemize}
+			\item Nhóm $25\%$ vận động viên luyện tập nhiều nhất gồm những người có thời gian từ $Q_3$ trở lên, tức là từ khoảng $7{,}04$ giờ trở lên.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Một phòng khám thống kê số bệnh nhân đến khám bệnh mỗi ngày trong tháng $4$ năm $2022$ ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			\textbf{Số bệnh nhân} & $[1;10]$ & $[11;20]$ & $[21;30]$ & $[31;40]$ & $[41;50]$\\
+			\hline
+			\textbf{Số ngày} & $7$ & $8$ & $7$ & $6$ & $2$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Hãy ước lượng các tứ phân vị của mẫu số liệu ghép nhóm trên.
+		\item Quản lý phòng khám cho rằng có khoảng $25\%$ số ngày khám có nhiều hơn $35$ bệnh nhân đến khám. Nhận định trên có hợp lý không?
+	\end{enumerate}
+	\loigiai{
+		Hiệu chỉnh: $[0{,}5;10{,}5)$, $[10{,}5;20{,}5)$, $[20{,}5;30{,}5)$, $[30{,}5;40{,}5)$, $[40{,}5;50{,}5)$; $n=30$; tần số tích luỹ: $7$; $15$; $22$; $28$; $30$.
+		\begin{enumerate}[label=\alph*)]
+			\item
+			\begin{itemize}
+				\item $\dfrac{n}{4}=7{,}5$: $Q_1=10{,}5+\dfrac{7{,}5-7}{8}\cdot 10=11{,}125$.
+				\item $\dfrac{n}{2}=15$: $Q_2=10{,}5+\dfrac{15-7}{8}\cdot 10=20{,}5$.
+				\item $\dfrac{3n}{4}=22{,}5$: $Q_3=30{,}5+\dfrac{22{,}5-22}{6}\cdot 10\approx 31{,}33$.
+			\end{itemize}
+			\item Có khoảng $25\%$ số ngày có nhiều hơn $Q_3\approx 31$ bệnh nhân. Vì $35>Q_3$ nên số ngày có nhiều hơn $35$ bệnh nhân ít hơn $25\%$ (ước lượng khoảng $\dfrac{6\cdot\frac{5{,}5}{10}+2}{30}\approx 18\%$). Vậy nhận định trên không hợp lý.
+		\end{enumerate}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tự luyện}
+
+\begin{bt}
+	\immini{
+		Bảng bên cho ta bảng tần số ghép nhóm số liệu thống kê chiều cao của $40$ mẫu cây ở một vườn thực vật (đơn vị: centimét). Xác định trung vị, tứ phân vị của mẫu số liệu ghép nhóm trên.
+	}{
+		\begin{tabular}{|c|c|}
+			\hline
+			\textbf{Nhóm} & \textbf{Tần số}\\
+			\hline
+			$[30;40)$ & $4$\\
+			$[40;50)$ & $10$\\
+			$[50;60)$ & $14$\\
+			$[60;70)$ & $6$\\
+			$[70;80)$ & $4$\\
+			$[80;90)$ & $2$\\
+			\hline
+			& $n=40$\\
+			\hline
+		\end{tabular}
+	}
+	\loigiai{
+		Tần số tích luỹ: $4$; $14$; $28$; $34$; $38$; $40$.
+		\begin{itemize}
+			\item $\dfrac{n}{4}=10$: $Q_1=40+\dfrac{10-4}{10}\cdot 10=46$.
+			\item $\dfrac{n}{2}=20$: $M_e=Q_2=50+\dfrac{20-14}{14}\cdot 10\approx 54{,}29$.
+			\item $\dfrac{3n}{4}=30$: $Q_3=60+\dfrac{30-28}{6}\cdot 10\approx 63{,}33$.
+		\end{itemize}
+	}
+\end{bt}
+
+\begin{bt}
+	Mẫu số liệu dưới đây ghi lại tốc độ của $40$ ô tô khi đi qua một trạm đo tốc độ (đơn vị: km/h):
+	\begin{center}
+		\begin{tabular}{*{10}{c}}
+			$48{,}5$ & $43$ & $50$ & $55$ & $45$ & $60$ & $53$ & $55{,}5$ & $44$ & $65$\\
+			$51$ & $62{,}5$ & $41$ & $44{,}5$ & $57$ & $57$ & $68$ & $49$ & $46{,}5$ & $53{,}5$\\
+			$61$ & $49{,}5$ & $54$ & $62$ & $59$ & $56$ & $47$ & $50$ & $60$ & $61$\\
+			$49{,}5$ & $52{,}5$ & $57$ & $47$ & $60$ & $55$ & $45$ & $47{,}5$ & $48$ & $61{,}5$
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Lập bảng tần số ghép nhóm cho mẫu số liệu trên có sáu nhóm ứng với sáu nửa khoảng:
+		\[[40;45),[45;50),[50;55),[55;60),[60;65),[65;70).\]
+		\item Xác định số trung vị, tứ phân vị của mẫu số liệu ghép nhóm trên.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item
+			\begin{center}
+				\begin{tabular}{|c|c|c|c|c|c|c|}
+					\hline
+					Tốc độ (km/h) & $[40;45)$ & $[45;50)$ & $[50;55)$ & $[55;60)$ & $[60;65)$ & $[65;70)$\\
+					\hline
+					Số ô tô & $4$ & $11$ & $7$ & $8$ & $8$ & $2$\\
+					\hline
+				\end{tabular}
+			\end{center}
+			\item $n=40$; tần số tích luỹ: $4$; $15$; $22$; $30$; $38$; $40$.
+			\begin{itemize}
+				\item $\dfrac{n}{4}=10$: $Q_1=45+\dfrac{10-4}{11}\cdot 5\approx 47{,}73$.
+				\item $\dfrac{n}{2}=20$: $M_e=Q_2=50+\dfrac{20-15}{7}\cdot 5\approx 53{,}57$.
+				\item $\dfrac{3n}{4}=30$: $Q_3=55+\dfrac{30-22}{8}\cdot 5=60$.
+			\end{itemize}
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Trong tuần lễ bảo vệ môi trường, các học sinh khối $11$ tiến hành thu nhặt vỏ chai nhựa để tái chế. Nhà trường thống kê kết quả thu nhặt vỏ chai của học sinh khối $11$ ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			\textbf{Số vỏ chai nhựa} & $[11;15]$ & $[16;29]$ & $[21;25]$ & $[26;30]$ & $[31;35]$\\
+			\hline
+			\textbf{Số học sinh} & $53$ & $82$ & $48$ & $39$ & $18$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Hãy tìm trung vị của mẫu số liệu ghép nhóm trên.
+	\loigiai{
+		\textbf{Ghi chú:} Nhóm thứ hai trong đề ghi $[16;29]$, không phù hợp với các nhóm còn lại; ở đây hiểu là $[16;20]$.\\
+		Hiệu chỉnh: $[10{,}5;15{,}5)$, $[15{,}5;20{,}5)$, $[20{,}5;25{,}5)$, $[25{,}5;30{,}5)$, $[30{,}5;35{,}5)$; $n=240$; tần số tích luỹ: $53$; $135$; $183$; $222$; $240$.\\
+		$\dfrac{n}{2}=120$, nhóm chứa trung vị là $[15{,}5;20{,}5)$:
+		\[M_e=15{,}5+\dfrac{120-53}{82}\cdot 5\approx 19{,}59.\]
+	}
+\end{bt}
+
+\begin{bt}
+	Trong một hội thao, thời gian chạy $200$ m của một nhóm các vận động viên được ghi lại ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			\textbf{Thời gian (giây)} & $[21;21{,}5)$ & $[21{,}5;22)$ & $[22;22{,}5)$ & $[22{,}5;23)$ & $[23;23{,}5)$\\
+			\hline
+			\textbf{Số vận động viên} & $5$ & $12$ & $32$ & $45$ & $30$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	Dựa vào bảng số liệu trên, ban tổ chức muốn chọn ra khoảng $50\%$ số vận động viên chạy nhanh nhất để tiếp tục thi vòng $2$. Ban tổ chức nên chọn các vận động viên có thời gian chạy không quá bao nhiêu giây?
+	\loigiai{
+		$n=124$, $\dfrac{n}{2}=62$; nhóm chứa trung vị là $[22{,}5;23)$:
+		\[M_e=22{,}5+\dfrac{62-49}{45}\cdot 0{,}5\approx 22{,}64\ \text{(giây)}.\]
+		Ban tổ chức nên chọn các vận động viên có thời gian chạy không quá khoảng $22{,}64$ giây.
+	}
+\end{bt}
+
+\begin{bt}
+	Một hãng xe ô tô thống kê lại số lần gặp sự cố về động cơ của $100$ chiếc xe cùng loại sau $2$ năm sử dụng đầu tiên ở bảng sau:
+	\begin{center}
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			\textbf{Số lần gặp sự cố} & $[1;2]$ & $[3;4]$ & $[5;6]$ & $[7;8]$ & $[9;10]$\\
+			\hline
+			\textbf{Số xe} & $17$ & $33$ & $25$ & $20$ & $5$\\
+			\hline
+		\end{tabular}
+	\end{center}
+	\begin{enumerate}[label=\alph*)]
+		\item Hãy ước lượng các tứ phân vị của mẫu số liệu ghép nhóm trên.
+		\item Một người cho rằng có trên $25\%$ xe của hãng gặp không ít hơn $4$ sự cố về đồng cơ trong $2$ năm sử dụng đầu tiên. Nhận định trên có hợp lí không?
+	\end{enumerate}
+	\loigiai{
+		Hiệu chỉnh: $[0{,}5;2{,}5)$, $[2{,}5;4{,}5)$, $[4{,}5;6{,}5)$, $[6{,}5;8{,}5)$, $[8{,}5;10{,}5)$; $n=100$; tần số tích luỹ: $17$; $50$; $75$; $95$; $100$.
+		\begin{enumerate}[label=\alph*)]
+			\item
+			\begin{itemize}
+				\item $\dfrac{n}{4}=25$: $Q_1=2{,}5+\dfrac{25-17}{33}\cdot 2\approx 2{,}98$.
+				\item $\dfrac{n}{2}=50$: $Q_2=2{,}5+\dfrac{50-17}{33}\cdot 2=4{,}5$.
+				\item $\dfrac{3n}{4}=75$: $Q_3=4{,}5+\dfrac{75-50}{25}\cdot 2=6{,}5$.
+			\end{itemize}
+			\item Vì $Q_2=4{,}5$ nên có khoảng $50\%$ số xe gặp từ $4{,}5$ sự cố trở lên, tức là có ít nhất khoảng $50\%>25\%$ số xe gặp không ít hơn $4$ sự cố. Vậy nhận định trên là hợp lí.
+		\end{enumerate}
+	}
+\end{bt}

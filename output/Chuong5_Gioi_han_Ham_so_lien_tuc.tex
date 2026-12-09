@@ -1,0 +1,1638 @@
+%\setcounter{chapter}{4}
+\chapter{Giới hạn. Hàm số liên tục}
+%=====================================================================
+\section{Giới hạn của dãy số}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Tóm tắt lý thuyết}
+
+%---------------------------------------------------------------------
+\subsubsection{Giới hạn hữu hạn của dãy số}
+\begin{dn}
+	\textbf{Định nghĩa 1:} Dãy số $(u_n)$ có giới hạn là $0$ khi $n$ dần tới dương vô cực nếu $|u_n|$ có thể nhỏ hơn một số dương bé tuỳ ý, kể từ một số hạng nào đó trở đi. Kí hiệu
+	\[\boxed{\lim\limits_{n\to+\infty}u_n=0}\]
+\end{dn}
+\begin{dn}
+	\textbf{Định nghĩa 2:} Dãy số $(u_n)$ có giới hạn là $a$ nếu $\lim\limits_{n\to+\infty}(u_n-a)=0$. Kí hiệu
+	\[\boxed{\lim\limits_{n\to+\infty}u_n=a}\]
+\end{dn}
+\begin{luuy}
+	\textit{Ta có thể viết $\lim u_n=a$ thay cho cách viết $\lim\limits_{n\to+\infty}u_n=a$ (không cần viết chỉ số $n\to+\infty$)}
+\end{luuy}
+\begin{tc}
+	\textbf{Một vài giới hạn đặc biệt:} (\textit{có thể xem như công thức})
+	\begin{center}
+		\begin{tabular}{p{0.28\linewidth}p{0.28\linewidth}p{0.32\linewidth}}
+			$\bullet$ $\lim\dfrac{1}{n}=0$; & $\bullet$ $\lim\dfrac{1}{\sqrt{n}}=0$; & $\bullet$ $\lim\dfrac{1}{q^n}=0$, với $|q|>1$;\\[10pt]
+			$\bullet$ $\lim\dfrac{1}{n^k}=0$, với $k\in\mathbb{N}^*$; & $\bullet$ $\lim C=C$, $\forall C\in\mathbb{R}$; & $\bullet$ $\lim q^n=0$, nếu $|q|<1$.
+		\end{tabular}
+	\end{center}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính các giới hạn: \quad a) $\lim\left(\dfrac{2}{3}\right)^n$; \quad b) $\lim\left(3+\dfrac{5}{n^2}\right)$.
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\left|\dfrac{2}{3}\right|<1$ nên $\lim\left(\dfrac{2}{3}\right)^n=0$.
+			\item $\lim\left(3+\dfrac{5}{n^2}\right)=\lim 3+5\lim\dfrac{1}{n^2}=3+0=3$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Định lý về giới hạn hữu hạn của dãy số}
+\begin{dl}
+	Nếu $\lim u_n=a$ và $\lim v_n=b$ thì ta có:
+	\begin{center}
+		\begin{tabular}{p{0.28\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			$\bullet$ $\lim(u_n\pm v_n)=a+b$; & $\bullet$ $\lim\left(\dfrac{u_n}{v_n}\right)=\dfrac{a}{b}$, với $b\ne 0$; & $\bullet$ $\lim|u_n|=|a|$;\\[10pt]
+			$\bullet$ $\lim(u_n.v_n)=a.b$; & $\bullet$ $\lim\sqrt{u_n}=\sqrt{a}$, với $a\ge 0$; & $\bullet$ $\lim(k.u_n)=k.a$ $(k\in\mathbb{R})$.
+		\end{tabular}
+	\end{center}
+\end{dl}
+\begin{dl}
+	Định lý "kẹp giữa":
+	\begin{itemize}
+		\item Nếu $0\le|u_n|\le v_n$, $\forall n\in\mathbb{N}^*$ và $\lim v_n=0$ thì $\lim u_n=0$.
+		\item Nếu $w_n\le u_n\le v_n$, $\forall n\in\mathbb{N}^*$ và $\lim w_n=\lim v_n=a$ thì $\lim u_n=a$.
+	\end{itemize}
+\end{dl}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính $\lim\dfrac{(-1)^n\cos n}{n}$.
+	\loigiai{
+		Ta có $0\le\left|\dfrac{(-1)^n\cos n}{n}\right|\le\dfrac{1}{n}$ với mọi $n\in\mathbb{N}^*$ và $\lim\dfrac{1}{n}=0$.\\
+		Theo định lý kẹp giữa, $\lim\dfrac{(-1)^n\cos n}{n}=0$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Tổng của cấp số nhân lùi vô hạn}
+\begin{itemize}
+	\item Cấp số nhân vô hạn $(u_n)$ có công bội $q$ thoả mãn $|q|<1$ được gọi là \textit{cấp số nhân lùi vô hạn}.
+	\item Cho cấp số nhân lùi vô hạn $(u_n)$, ta có tổng của cấp số nhân lùi vô hạn đó là
+	\[S=u_1+u_2+u_3+\ldots+u_n+\ldots=\dfrac{u_1}{1-q},\ (|q|<1)\]
+\end{itemize}
+
+%---------------------------------------------------------------------
+\subsubsection{Giới hạn vô cực của dãy số}
+\begin{dn}
+	\textbf{Định nghĩa 1:} Ta nói dãy số $(u_n)$ có giới hạn $+\infty$ khi $n\to+\infty$, nếu $u_n$ có thể lớn hơn một số dương bất kì, kể từ một số hạng nào đó trở đi. Kí hiệu
+	\[\boxed{\lim u_n=+\infty}\]
+\end{dn}
+\begin{dn}
+	\textbf{Định nghĩa 2:} Ta nói dãy số $(u_n)$ có giới hạn $-\infty$ khi $n\to+\infty$, nếu $\lim(-u_n)=+\infty$. Kí hiệu
+	\[\boxed{\lim u_n=-\infty}\]
+\end{dn}
+\begin{tc}
+	\textbf{Một số giới hạn đặc biệt:}
+	\begin{center}
+		\begin{tabular}{p{0.42\linewidth}p{0.42\linewidth}}
+			\circled{1} $\lim n^k=+\infty$, với $k\in\mathbb{N}^*$. & \circled{2} $\lim q^n=+\infty$, với $q>1$.
+		\end{tabular}
+	\end{center}
+\end{tc}
+\begin{tc}
+	\textbf{Một số quy tắc tính giới hạn vô cực:}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Quy tắc tìm giới hạn của tích $u_n\cdot v_n$
+		\begin{center}
+			\begin{tabular}{|c|c|c|}
+				\hline
+				$\lim u_n=L$ & $\lim v_n=\infty$ & $\lim\left[u_n\cdot v_n\right]$\\
+				\hline
+				$L>0$ & $+\infty$ & $+\infty$\\
+				\hline
+				$L>0$ & $-\infty$ & $-\infty$\\
+				\hline
+				$L<0$ & $+\infty$ & $-\infty$\\
+				\hline
+				$L<0$ & $-\infty$ & $+\infty$\\
+				\hline
+			\end{tabular}
+		\end{center}
+		\item Quy tắc tìm giới hạn của thương $\dfrac{u_n}{v_n}$
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|}
+				\hline
+				$\lim u_n=L$ & $\lim v_n$ & Dấu của $v_n$ & $\lim\dfrac{u_n}{v_n}$\\
+				\hline
+				$L$ & $\pm\infty$ & Tùy ý & $0$\\
+				\hline
+				$L>0$ & $0$ & $+$ & $+\infty$\\
+				\hline
+				$L>0$ & $0$ & $-$ & $-\infty$\\
+				\hline
+				$L<0$ & $0$ & $+$ & $-\infty$\\
+				\hline
+				$L<0$ & $0$ & $-$ & $+\infty$\\
+				\hline
+			\end{tabular}
+		\end{center}
+	\end{enumerate}
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính các giới hạn: \quad a) $\lim\left(\dfrac{3}{2}\right)^n$; \quad b) $\lim\left(-2n^3\right)$; \quad c) $\lim\dfrac{-3}{\frac{1}{n}}$.
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\dfrac{3}{2}>1$ nên $\lim\left(\dfrac{3}{2}\right)^n=+\infty$.
+			\item $\lim n^3=+\infty$ và $-2<0$ nên $\lim\left(-2n^3\right)=-\infty$.
+			\item $\lim(-3)=-3<0$, $\lim\dfrac{1}{n}=0$ và $\dfrac{1}{n}>0$ nên giới hạn bằng $-\infty$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại và phương pháp giải toán}
+
+\begin{dang}{Khử vô định dạng $\dfrac{\infty}{\infty}$}
+	Xét giưới hạn: $\lim\dfrac{u_n}{v_n}$.
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\textbf{Phương pháp giải:}
+	\begin{itemize}
+		\item Đặt nhân tử $n^k$ có tính "quyết định $\infty$" ở tử và mẫu.
+		\item Khử bỏ $n^k$, đưa giới hạn về dạng xác định được.
+		\item Áp dụng định lý về giới hạn hữu hạn để tính kết quả.
+	\end{itemize}
+	\textbf{Chú ý:} Trong trường hợp hàm mũ, ta đặt đại lượng "quyết định $\infty$" có dạng $a^n$.
+\end{pp}
+
+\begin{vd}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\dfrac{2n^2+3n-1}{2-3n^2}$ & b) $\lim\dfrac{3n^3+2n^2+n}{n^3+4}$ & c) $\lim\dfrac{n^2+1}{2n^4+n+1}$\\[12pt]
+			d) $\lim\left(\dfrac{n+1}{n^2+2n}-\dfrac{1}{n-1}\right)$ & e) $\lim\left(\dfrac{2n^2+3n}{n+1}-\dfrac{2n^3-3}{n^2-1}\right)$ & f) $\lim n\left(1-\dfrac{n^2+3}{n^2-1}\right)$\\[12pt]
+			g) $\lim\dfrac{(2n+3)(1-3n)}{2n^2-n+5}$ & h) $\lim\dfrac{n^4-2n^2}{(n+1)(2+n)(n^2+1)}$ & i) $\lim\dfrac{\left(2n^4+1\right)(n+2)^2}{(2n+1)^2(2-n)^4}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Chia tử và mẫu cho $n^2$: $\lim\dfrac{2+\frac{3}{n}-\frac{1}{n^2}}{\frac{2}{n^2}-3}=-\dfrac{2}{3}$.
+			\item Chia cho $n^3$: $\lim\dfrac{3+\frac{2}{n}+\frac{1}{n^2}}{1+\frac{4}{n^3}}=3$.
+			\item Chia cho $n^4$: $\lim\dfrac{\frac{1}{n^2}+\frac{1}{n^4}}{2+\frac{1}{n^3}+\frac{1}{n^4}}=0$.
+			\item $\lim\dfrac{n+1}{n^2+2n}=\lim\dfrac{\frac{1}{n}+\frac{1}{n^2}}{1+\frac{2}{n}}=0$ và $\lim\dfrac{1}{n-1}=0$ nên giới hạn bằng $0$.
+			\item $\dfrac{2n^2+3n}{n+1}-\dfrac{2n^3-3}{n^2-1}=\dfrac{(2n^2+3n)(n-1)-(2n^3-3)}{n^2-1}=\dfrac{n^2-3n+3}{n^2-1}$.\\
+			Vậy giới hạn bằng $\lim\dfrac{1-\frac{3}{n}+\frac{3}{n^2}}{1-\frac{1}{n^2}}=1$.
+			\item $n\left(1-\dfrac{n^2+3}{n^2-1}\right)=\dfrac{-4n}{n^2-1}$, nên giới hạn bằng $\lim\dfrac{-\frac{4}{n}}{1-\frac{1}{n^2}}=0$.
+			\item Chia cho $n^2$: $\lim\dfrac{\left(2+\frac{3}{n}\right)\left(\frac{1}{n}-3\right)}{2-\frac{1}{n}+\frac{5}{n^2}}=\dfrac{2\cdot(-3)}{2}=-3$.
+			\item Chia cho $n^4$: $\lim\dfrac{1-\frac{2}{n^2}}{\left(1+\frac{1}{n}\right)\left(\frac{2}{n}+1\right)\left(1+\frac{1}{n^2}\right)}=1$.
+			\item Chia cho $n^6$: $\lim\dfrac{\left(2+\frac{1}{n^4}\right)\left(1+\frac{2}{n}\right)^2}{\left(2+\frac{1}{n}\right)^2\left(\frac{2}{n}-1\right)^4}=\dfrac{2\cdot 1}{4\cdot 1}=\dfrac{1}{2}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\dfrac{1+3^n}{4+3^n}$ & b) $\lim\dfrac{4.3^n+7^{n+1}}{2.5^n+7^n}$ & c) $\lim\dfrac{4^{n+1}+6^{n+2}}{5^n+8^n}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Chia tử và mẫu cho $3^n$: $\lim\dfrac{\left(\frac{1}{3}\right)^n+1}{4\left(\frac{1}{3}\right)^n+1}=1$.
+			\item Chia cho $7^n$: $\lim\dfrac{4\left(\frac{3}{7}\right)^n+7}{2\left(\frac{5}{7}\right)^n+1}=7$.
+			\item Chia cho $8^n$: $\lim\dfrac{4\left(\frac{4}{8}\right)^n+36\left(\frac{6}{8}\right)^n}{\left(\frac{5}{8}\right)^n+1}=\dfrac{0}{1}=0$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\dfrac{2n-1}{\sqrt{4n^2+1}+3n}$ & b) $\lim\dfrac{\sqrt{4n^2+3n-1}}{\sqrt{3n^2+1}-\sqrt{2n+1}}$ & c) $\lim\dfrac{\sqrt{4n^4+1}}{\sqrt{n^4+4n+1}+n^2}$\\[12pt]
+			d) $\lim\dfrac{\sqrt{n^2-4n}-\sqrt{4n^2+1}}{\sqrt{3n^2+1}+n}$ & e) $\lim\dfrac{\sqrt[3]{8n^3+n^2-1}+n-4}{2n-3}$ & f) $\lim\dfrac{n^2+\sqrt[3]{1-n^6}}{\sqrt{n^4+1}+n^2}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Chia cho $n$: $\lim\dfrac{2-\frac{1}{n}}{\sqrt{4+\frac{1}{n^2}}+3}=\dfrac{2}{5}$.
+			\item Chia cho $n$: $\lim\dfrac{\sqrt{4+\frac{3}{n}-\frac{1}{n^2}}}{\sqrt{3+\frac{1}{n^2}}-\sqrt{\frac{2}{n}+\frac{1}{n^2}}}=\dfrac{2}{\sqrt{3}}=\dfrac{2\sqrt{3}}{3}$.
+			\item Chia cho $n^2$: $\lim\dfrac{\sqrt{4+\frac{1}{n^4}}}{\sqrt{1+\frac{4}{n^3}+\frac{1}{n^4}}+1}=\dfrac{2}{2}=1$.
+			\item Chia cho $n$: $\lim\dfrac{\sqrt{1-\frac{4}{n}}-\sqrt{4+\frac{1}{n^2}}}{\sqrt{3+\frac{1}{n^2}}+1}=\dfrac{1-2}{\sqrt{3}+1}=\dfrac{1-\sqrt{3}}{2}$.
+			\item Chia cho $n$: $\lim\dfrac{\sqrt[3]{8+\frac{1}{n}-\frac{1}{n^3}}+1-\frac{4}{n}}{2-\frac{3}{n}}=\dfrac{2+1}{2}=\dfrac{3}{2}$.
+			\item Chia cho $n^2$: $\lim\dfrac{1+\sqrt[3]{\frac{1}{n^6}-1}}{\sqrt{1+\frac{1}{n^4}}+1}=\dfrac{1+(-1)}{2}=0$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\dfrac{1+2+\ldots+n}{n^2}$ & b) $\lim\left[1+\dfrac{1}{2}+\dfrac{1}{4}+\ldots+\dfrac{1}{2^n}\right]$\\[12pt]
+			c) $\lim\left(\dfrac{2+4+8+\ldots+2^n}{3.2^n-1}\right)$ & d) $\lim\left(\dfrac{1}{1.2}+\dfrac{1}{2.3}\ldots\dfrac{1}{n(n+1)}\right)$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $1+2+\ldots+n=\dfrac{n(n+1)}{2}$ nên giới hạn bằng $\lim\dfrac{n^2+n}{2n^2}=\dfrac{1}{2}$.
+			\item $1+\dfrac{1}{2}+\ldots+\dfrac{1}{2^n}=\dfrac{1-\left(\frac{1}{2}\right)^{n+1}}{1-\frac{1}{2}}=2-\left(\dfrac{1}{2}\right)^n$, nên giới hạn bằng $2$.
+			\item $2+4+\ldots+2^n=2^{n+1}-2$, nên giới hạn bằng $\lim\dfrac{2\cdot 2^n-2}{3\cdot 2^n-1}=\lim\dfrac{2-\frac{2}{2^n}}{3-\frac{1}{2^n}}=\dfrac{2}{3}$.
+			\item \textbf{Ghi chú:} Đề thiếu dấu ``$+$'' trước số hạng cuối; hiểu là tổng $\dfrac{1}{1.2}+\dfrac{1}{2.3}+\ldots+\dfrac{1}{n(n+1)}$.\\
+			Vì $\dfrac{1}{k(k+1)}=\dfrac{1}{k}-\dfrac{1}{k+1}$ nên tổng bằng $1-\dfrac{1}{n+1}$. Vậy giới hạn bằng $1$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho dãy số $(u_n)$ xác định bởi $u_1=10$ và $u_{n+1}=\dfrac{1}{5}u_n+3$, với mọi $n\ge 1$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh dãy $(v_n)$ xác định bởi $v_n=u_n-\dfrac{15}{4}$ là một cấp số nhân.
+		\item Tính $\lim u_n$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $v_{n+1}=u_{n+1}-\dfrac{15}{4}=\dfrac{1}{5}u_n+3-\dfrac{15}{4}=\dfrac{1}{5}\left(u_n-\dfrac{15}{4}\right)=\dfrac{1}{5}v_n$.\\
+			Vậy $(v_n)$ là cấp số nhân với $v_1=10-\dfrac{15}{4}=\dfrac{25}{4}$, công bội $q=\dfrac{1}{5}$.
+			\item $v_n=\dfrac{25}{4}\left(\dfrac{1}{5}\right)^{n-1}\to 0$ nên $\lim u_n=\lim\left(v_n+\dfrac{15}{4}\right)=\dfrac{15}{4}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Khử vô định dạng $\infty-\infty$}
+	Xét các giưới hạn dạng: $\boxed{\lim\left(\sqrt{u_n}-v_n\right)}$ hoặc $\boxed{\lim\left(\sqrt{u_n}-\sqrt{v_n}\right)}$.
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\textbf{Phương pháp giải:}
+	\begin{itemize}
+		\item Nhân thêm lượng liên hợp:
+		\begin{enumerate}[label=\protect\circled{\arabic*}]
+			\item $\lim\left(\sqrt{u_n}-v_n\right)=\lim\dfrac{\left(\sqrt{u_n}-v_n\right)\left(\sqrt{u_n}+v_n\right)}{\sqrt{u_n}+v_n}=\lim\dfrac{u_n-v_n^2}{\sqrt{u_n}+v_n}$
+			\item $\lim\left(\sqrt{u_n}-\sqrt{v_n}\right)=\lim\dfrac{\left(\sqrt{u_n}-\sqrt{v_n}\right)\left(\sqrt{u_n}+\sqrt{v_n}\right)}{\sqrt{u_n}+\sqrt{v_n}}=\lim\dfrac{u_n-v_n}{\sqrt{u_n}+\sqrt{v_n}}$
+		\end{enumerate}
+		\item Biến đổi biểu thức cần tính giới hạn về Dạng 1 (phân thức, đặt $n^k$)
+	\end{itemize}
+	\textbf{Chú ý:} Đôi khi, ta còn sử dụng liên hợp bậc ba để giải các bài toán tính giới hạn của những dãy số mà công thức tổng quát của nó có chứa ẩn trong dấu căn bậc ba.
+	\[\sqrt[3]{A}-B=\dfrac{\left(\sqrt[3]{A}-B\right)\left(\sqrt[3]{A}^2+\sqrt[3]{A}\cdot B+B^2\right)}{\sqrt[3]{A}^2+\sqrt[3]{A}\cdot B+B^2}=\dfrac{A-B^3}{\sqrt[3]{A}^2+\sqrt[3]{A}\cdot B+B^2}\]
+\end{pp}
+
+\begin{vd}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\left(\sqrt{n^2+2n}-n\right)$ & b) $\lim\left(2n-\sqrt{4n^2+n}\right)$ & c) $\lim\left(\sqrt{n^2+n}-\sqrt{n^2+2}\right)$\\[12pt]
+			d) $\lim n\left(\sqrt{n^2+2}-n\right)$ & e) $\lim\left(\sqrt{n^2+2n}-n-1\right)$ & f) $\lim\dfrac{1}{\sqrt{n^2+2n}-\sqrt{n^2+4}}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\dfrac{2n}{\sqrt{n^2+2n}+n}=\lim\dfrac{2}{\sqrt{1+\frac{2}{n}}+1}=1$.
+			\item $\lim\dfrac{4n^2-(4n^2+n)}{2n+\sqrt{4n^2+n}}=\lim\dfrac{-1}{2+\sqrt{4+\frac{1}{n}}}=-\dfrac{1}{4}$.
+			\item $\lim\dfrac{n-2}{\sqrt{n^2+n}+\sqrt{n^2+2}}=\lim\dfrac{1-\frac{2}{n}}{\sqrt{1+\frac{1}{n}}+\sqrt{1+\frac{2}{n^2}}}=\dfrac{1}{2}$.
+			\item $\lim\dfrac{2n}{\sqrt{n^2+2}+n}=\lim\dfrac{2}{\sqrt{1+\frac{2}{n^2}}+1}=1$.
+			\item $\lim\dfrac{n^2+2n-(n+1)^2}{\sqrt{n^2+2n}+n+1}=\lim\dfrac{-1}{\sqrt{n^2+2n}+n+1}=0$.
+			\item $\lim\dfrac{\sqrt{n^2+2n}+\sqrt{n^2+4}}{2n-4}=\lim\dfrac{\sqrt{1+\frac{2}{n}}+\sqrt{1+\frac{4}{n^2}}}{2-\frac{4}{n}}=1$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\left(\sqrt[3]{n^3+2}-n\right)$ & b) $\lim\left(\sqrt[3]{n^3+1}-\sqrt{n^2+1}\right)$ & c) $\lim\left(\sqrt[3]{n^3+2}-\sqrt{n^2+n}\right)$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\dfrac{2}{\sqrt[3]{(n^3+2)^2}+n\sqrt[3]{n^3+2}+n^2}=0$.
+			\item Tách $\sqrt[3]{n^3+1}-\sqrt{n^2+1}=\left(\sqrt[3]{n^3+1}-n\right)+\left(n-\sqrt{n^2+1}\right)$.\\
+			$\lim\left(\sqrt[3]{n^3+1}-n\right)=\lim\dfrac{1}{\sqrt[3]{(n^3+1)^2}+n\sqrt[3]{n^3+1}+n^2}=0$; $\lim\left(n-\sqrt{n^2+1}\right)=\lim\dfrac{-1}{n+\sqrt{n^2+1}}=0$.\\
+			Vậy giới hạn bằng $0$.
+			\item Tách $\left(\sqrt[3]{n^3+2}-n\right)+\left(n-\sqrt{n^2+n}\right)$; số hạng đầu có giới hạn $0$ (câu a), còn $\lim\left(n-\sqrt{n^2+n}\right)=\lim\dfrac{-n}{n+\sqrt{n^2+n}}=-\dfrac{1}{2}$.\\
+			Vậy giới hạn bằng $-\dfrac{1}{2}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Một số quy tắc tính giới hạn vô cực}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Quy tắc tìm giới hạn của tích $u_n\cdot v_n$
+		\begin{center}
+			\begin{tabular}{|c|c|c|}
+				\hline
+				$\lim u_n=L$ & $\lim v_n=\infty$ & $\lim\left[u_n\cdot v_n\right]$\\
+				\hline
+				$L>0$ & $+\infty$ & $+\infty$\\
+				\hline
+				$L>0$ & $-\infty$ & $-\infty$\\
+				\hline
+				$L<0$ & $+\infty$ & $-\infty$\\
+				\hline
+				$L<0$ & $-\infty$ & $+\infty$\\
+				\hline
+			\end{tabular}
+		\end{center}
+		\item Quy tắc tìm giới hạn của thương $\dfrac{u_n}{v_n}$
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|}
+				\hline
+				$\lim u_n=L$ & $\lim v_n$ & Dấu của $v_n$ & $\lim\dfrac{u_n}{v_n}$\\
+				\hline
+				$L$ & $\pm\infty$ & Tùy ý & $0$\\
+				\hline
+				$L>0$ & $0$ & $+$ & $+\infty$\\
+				\hline
+				$L>0$ & $0$ & $-$ & $-\infty$\\
+				\hline
+				$L<0$ & $0$ & $+$ & $-\infty$\\
+				\hline
+				$L<0$ & $0$ & $-$ & $+\infty$\\
+				\hline
+			\end{tabular}
+		\end{center}
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\left(2n^3+2n-1\right)$ & b) $\lim\left(n-2n^3\right)$ & c) $\lim\sqrt{n^2+2n+7}$\\[8pt]
+			d) $\lim\left(\sqrt{n^2-3n}-\sqrt{n+2}\right)$ & e) $\lim\left(1-\sqrt{1+3n^2}\right)$ & f) $\lim\left(3^n-2\cdot 5^n\right)$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $2n^3+2n-1=n^3\left(2+\dfrac{2}{n^2}-\dfrac{1}{n^3}\right)$; $\lim n^3=+\infty$, $\lim\left(2+\ldots\right)=2>0$ nên giới hạn bằng $+\infty$.
+			\item $n-2n^3=n^3\left(\dfrac{1}{n^2}-2\right)$, với $-2<0$ nên giới hạn bằng $-\infty$.
+			\item $\sqrt{n^2+2n+7}=n\sqrt{1+\dfrac{2}{n}+\dfrac{7}{n^2}}$, với $\lim n=+\infty$ và hệ số dần tới $1>0$ nên giới hạn bằng $+\infty$.
+			\item $\sqrt{n^2-3n}-\sqrt{n+2}=n\left(\sqrt{1-\dfrac{3}{n}}-\sqrt{\dfrac{1}{n}+\dfrac{2}{n^2}}\right)$, hệ số dần tới $1>0$ nên giới hạn bằng $+\infty$.
+			\item $1-\sqrt{1+3n^2}=n\left(\dfrac{1}{n}-\sqrt{\dfrac{1}{n^2}+3}\right)$, hệ số dần tới $-\sqrt{3}<0$ nên giới hạn bằng $-\infty$.
+			\item $3^n-2\cdot 5^n=5^n\left(\left(\dfrac{3}{5}\right)^n-2\right)$, hệ số dần tới $-2<0$ nên giới hạn bằng $-\infty$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\dfrac{2^n+5^{n+1}}{1+5^n}$ & b) $\lim\dfrac{1+2.3^n-7^n}{5^n-2.6^n}$ & c) $\lim\dfrac{1-2.3^n+7^n}{2^n\left(3^{n+1}-5\right)}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Chia cho $5^n$: $\lim\dfrac{\left(\frac{2}{5}\right)^n+5}{\left(\frac{1}{5}\right)^n+1}=5$.
+			\item Chia cho $7^n$: tử $\left(\frac{1}{7}\right)^n+2\left(\frac{3}{7}\right)^n-1\to -1<0$, mẫu $\left(\frac{5}{7}\right)^n-2\left(\frac{6}{7}\right)^n\to 0$ và mẫu âm (vì $5^n<2\cdot 6^n$). Vậy giới hạn bằng $+\infty$.
+			\item Mẫu bằng $3\cdot 6^n-5\cdot 2^n$. Chia tử và mẫu cho $6^n$: tử $\left(\frac{1}{6}\right)^n-2\left(\frac{1}{2}\right)^n+\left(\frac{7}{6}\right)^n\to+\infty$, mẫu $3-5\left(\frac{1}{3}\right)^n\to 3>0$. Vậy giới hạn bằng $+\infty$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\dfrac{2n^4+n^2-3}{3n^3-2n^2+1}$ & b) $\lim\dfrac{2n^3+n+4}{5n-n^2}$ & c) $\lim\dfrac{(3n-1)(n-2)}{2n-1}$\\[12pt]
+			d) $\lim\dfrac{2n+5}{\sqrt{n^2+1}-n}$ & e) $\lim\dfrac{2n+5}{\sqrt{n+1}-\sqrt{n}}$ & f) $\lim\dfrac{(3n-1)^4(n-2)}{(1-2n)^2}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Chia cho $n^3$: tử $2n+\dfrac{1}{n}-\dfrac{3}{n^3}\to+\infty$, mẫu $\to 3>0$; giới hạn bằng $+\infty$.
+			\item Chia cho $n^2$: tử $2n+\dfrac{1}{n}+\dfrac{4}{n^2}\to+\infty$, mẫu $\dfrac{5}{n}-1\to -1<0$; giới hạn bằng $-\infty$.
+			\item Chia cho $n$: tử $(3n-1)\left(1-\dfrac{2}{n}\right)\to+\infty$, mẫu $\to 2$; giới hạn bằng $+\infty$.
+			\item $\dfrac{2n+5}{\sqrt{n^2+1}-n}=(2n+5)\left(\sqrt{n^2+1}+n\right)\to+\infty$.
+			\item $\dfrac{2n+5}{\sqrt{n+1}-\sqrt{n}}=(2n+5)\left(\sqrt{n+1}+\sqrt{n}\right)\to+\infty$.
+			\item Chia cho $n^2$: tử $\dfrac{(3n-1)^4(n-2)}{n^2}\to+\infty$ (bậc $5$), mẫu $\left(\dfrac{1}{n}-2\right)^2\to 4$; giới hạn bằng $+\infty$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tổng của cấp số nhân lùi vô hạn}
+	\begin{itemize}
+		\item Cấp số nhân vô hạn $(u_n)$ có công bội $q$ thoả mãn $|q|<1$ được gọi là \textit{cấp số nhân lùi vô hạn}.
+		\item Cho cấp số nhân lùi vô hạn $(u_n)$, Xét $S=u_1+u_2+u_3+\ldots+u_n+\ldots$. Khi đó, ta có công thức tính
+		\[\boxed{S=\dfrac{u_1}{1-q}}\]
+	\end{itemize}
+\end{dang}
+
+\begin{vd}
+	Tính các tổng sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $S=\dfrac{1}{3}+\dfrac{1}{3^2}+\ldots+\dfrac{1}{3^n}+\ldots$ & b) $S=16-8+4-2+\ldots$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Cấp số nhân lùi vô hạn với $u_1=\dfrac{1}{3}$, $q=\dfrac{1}{3}$: $S=\dfrac{\frac{1}{3}}{1-\frac{1}{3}}=\dfrac{1}{2}$.
+			\item $u_1=16$, $q=-\dfrac{1}{2}$: $S=\dfrac{16}{1+\frac{1}{2}}=\dfrac{32}{3}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Hãy biểu diễn các số thập phân vô hạn tuần hoàn sau dưới dạng phân số.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $A=0{,}353535\ldots$ & b) $B=5{,}231231\ldots$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $A=\dfrac{35}{100}+\dfrac{35}{100^2}+\ldots=\dfrac{\frac{35}{100}}{1-\frac{1}{100}}=\dfrac{35}{99}$.
+			\item $B=5+\dfrac{231}{1000}+\dfrac{231}{1000^2}+\ldots=5+\dfrac{231}{999}=5+\dfrac{77}{333}=\dfrac{1742}{333}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Một bệnh nhân hàng ngày phải uống một viên thuốc $150$ mg. Sau ngày đầu, trước mỗi lần uống, hàm lượng thuốc cũ trong cơ thể vẫn còn $5\%$. Tính lượng thuốc có trong cơ thể sau khi uống viên thuốc của ngày thứ $5$. Ước tính lượng thuốc trong cơ thể nếu bệnh nhân sử dụng thuốc trong một thời gian dài.
+	\loigiai{
+		Sau khi uống viên thuốc ngày thứ $n$, lượng thuốc trong cơ thể là
+		\[a_n=150+150\cdot 0{,}05+\ldots+150\cdot 0{,}05^{n-1}=150\cdot\dfrac{1-0{,}05^n}{1-0{,}05}.\]
+		\begin{itemize}
+			\item Ngày thứ $5$: $a_5=150\cdot\dfrac{1-0{,}05^5}{0{,}95}\approx 157{,}8947$ (mg).
+			\item Dùng thuốc lâu dài: $\lim a_n=\dfrac{150}{0{,}95}=\dfrac{3000}{19}\approx 157{,}89$ (mg).
+		\end{itemize}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Tam giác mà ba đỉnh của nó là ba trung điểm ba cạnh của tam giác $ABC$ được gọi là \textit{tam giác trung bình} của tam giác $ABC$. Ta xây dựng dãy các tam giác $A_1B_1C_1$, $A_2B_2C_2$, $A_3B_3C_3$, \ldots sao cho $A_1B_1C_1$ là một tam giác giác đều cạnh bằng $3$ và với mỗi số nguyên dương $n\ge 2$, tam giác $A_nB_nC_n$ là tam giác trung bình của tam giác $A_{n-1}B_{n-1}C_{n-1}$. Với mỗi số nguyên dương $n$, kí hiệu $S_n$ tương ứng là diện tích hình tròn ngoại tiếp tam giác $A_nB_nC_n$. Tính tổng $S=S_1+S_2+\cdots+S_n+\cdots$.
+	}{
+		\begin{tikzpicture}[scale=0.8,font=\footnotesize,line join=round]
+			\coordinate (A) at (90:2.4); \coordinate (B) at (210:2.4); \coordinate (C) at (330:2.4);
+			\coordinate (A1) at ($(A)!0.5!(B)$); \coordinate (B1) at ($(B)!0.5!(C)$); \coordinate (C1) at ($(C)!0.5!(A)$);
+			\coordinate (A2) at ($(A1)!0.5!(B1)$); \coordinate (B2) at ($(B1)!0.5!(C1)$); \coordinate (C2) at ($(C1)!0.5!(A1)$);
+			\coordinate (A3) at ($(A2)!0.5!(B2)$); \coordinate (B3) at ($(B2)!0.5!(C2)$); \coordinate (C3) at ($(C2)!0.5!(A2)$);
+			\draw (A)--(B)--(C)--cycle (A1)--(B1)--(C1)--cycle (A2)--(B2)--(C2)--cycle (A3)--(B3)--(C3)--cycle;
+			\foreach \p/\l/\q in {A/A/above,B/B/left,C/C/right,A1/A_1/left,B1/B_1/below,C1/C_1/right,A2/A_2/left,B2/B_2/right,C2/C_2/above}\fill (\p) circle(1.2pt) node[\q]{$\l$};
+			\foreach \p in {A3,B3,C3}\fill (\p) circle(1pt);
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Tam giác đều cạnh $a$ có bán kính đường tròn ngoại tiếp $R=\dfrac{a}{\sqrt{3}}$, nên diện tích hình tròn ngoại tiếp là $\pi R^2=\dfrac{\pi a^2}{3}$.\\
+		Cạnh tam giác $A_nB_nC_n$ là $3\cdot\left(\dfrac{1}{2}\right)^{n-1}$, nên $S_1=3\pi$ và $S_{n+1}=\dfrac{1}{4}S_n$.\\
+		$(S_n)$ là cấp số nhân lùi vô hạn với $u_1=3\pi$, $q=\dfrac{1}{4}$: $S=\dfrac{3\pi}{1-\frac{1}{4}}=4\pi$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình vuông $ABCD$ cạnh bằng $2$. Hình vuông $A_1B_1C_1D_1$ có các đỉnh là trung điểm của các cạnh của hình vuông $ABCD$, hình vuông $A_2B_2C_2D_2$ có các đỉnh là trung điểm của các cạnh của hình vuông $A_1B_1C_1D_1$, hình vuông $A_3B_3C_3D_3$ có các đỉnh là trung điểm của các cạnh của hình vuông $A_2B_2C_2D_2$,\ldots, hình vuông $A_nB_nC_nD_n$ có các đỉnh là trung điểm của các cạnh của hình vuông $A_{n-1}B_{n-1}C_{n-1}D_{n-1}$,\ldots (\textit{quá trình chia nhỏ này được lặp lại vô hạn})
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9,font=\footnotesize,line join=round]
+			\coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (3.6,3.6); \coordinate (D) at (0,3.6);
+			\draw (A)--(B)--(C)--(D)--cycle;
+			\coordinate (A1) at (1.8,0); \coordinate (B1) at (3.6,1.8); \coordinate (C1) at (1.8,3.6); \coordinate (D1) at (0,1.8);
+			\draw (A1)--(B1)--(C1)--(D1)--cycle;
+			\coordinate (A2) at (0.9,0.9); \coordinate (B2) at (2.7,0.9); \coordinate (C2) at (2.7,2.7); \coordinate (D2) at (0.9,2.7);
+			\draw (A2)--(B2)--(C2)--(D2)--cycle;
+			\draw (1.8,0.9)--(2.7,1.8)--(1.8,2.7)--(0.9,1.8)--cycle;
+			\draw (1.35,1.35)--(2.25,1.35)--(2.25,2.25)--(1.35,2.25)--cycle;
+			\draw (1.8,1.35)--(2.25,1.8)--(1.8,2.25)--(1.35,1.8)--cycle;
+			\foreach \p/\l/\q in {A/A/below left,B/B/below right,C/C/above right,D/D/above left,A1/A_1/below,B1/B_1/right,C1/C_1/above,D1/D_1/left,A2/A_2/below left,B2/B_2/below right,C2/C_2/above right,D2/D_2/above left}\node[\q] at (\p){$\l$};
+		\end{tikzpicture}
+	\end{center}
+	Gọi $S_1$, $S_2$, $S_3$,\ldots,$S_n$,\ldots lần lượt là diện tích hình vuông $A_1B_1C_1D_1$, $A_2B_2C_2D_2$, $A_3B_3C_3D_3$,\ldots, $A_nB_nC_nD_n$,\ldots. Tính tổng $S_1+S_2+S_3+\ldots+S_n+\ldots$.
+	\loigiai{
+		Hình vuông $A_1B_1C_1D_1$ có cạnh $\sqrt{1^2+1^2}=\sqrt{2}$ nên $S_1=2$. Mỗi hình vuông sau có cạnh bằng $\dfrac{1}{\sqrt{2}}$ cạnh hình vuông trước nên $S_{n+1}=\dfrac{1}{2}S_n$.\\
+		Vậy $S_1+S_2+\ldots=\dfrac{2}{1-\frac{1}{2}}=4$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tự luyện}
+
+\begin{bt}
+	Cho hai dãy số $(u_n),(v_n)$ với $u_n=3+\dfrac{1}{n}$; $v_n=5-\dfrac{2}{n^2}$. Tính các giới hạn sau:
+	\begin{enumerate}[label=\alph*)]
+		\item $\lim u_n$, $\lim v_n$.
+		\item $\lim(u_n+v_n)$, $\lim(u_n-v_n)$, $\lim(u_n\cdot v_n)$, $\lim\dfrac{u_n}{v_n}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim u_n=3+0=3$; $\lim v_n=5-0=5$.
+			\item $\lim(u_n+v_n)=8$; $\lim(u_n-v_n)=-2$; $\lim(u_n\cdot v_n)=15$; $\lim\dfrac{u_n}{v_n}=\dfrac{3}{5}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\dfrac{3n+2}{2n+3}$. & b) $\lim\dfrac{4n^2-1}{2n^2+n}$.\\[12pt]
+			c) $\lim\dfrac{\sqrt{n^2+2n}-3}{n+2}$. & d) $\lim\dfrac{\sqrt{n^2+2n}-n-1}{\sqrt{n^2+n}+n}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\dfrac{3+\frac{2}{n}}{2+\frac{3}{n}}=\dfrac{3}{2}$.
+			\item $\lim\dfrac{4-\frac{1}{n^2}}{2+\frac{1}{n}}=2$.
+			\item $\lim\dfrac{\sqrt{1+\frac{2}{n}}-\frac{3}{n}}{1+\frac{2}{n}}=1$.
+			\item Chia cho $n$: $\lim\dfrac{\sqrt{1+\frac{2}{n}}-1-\frac{1}{n}}{\sqrt{1+\frac{1}{n}}+1}=\dfrac{1-1}{2}=0$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\dfrac{7.5^n-2.7^n}{5^n-5.7^n}$. & b) $\lim\dfrac{4^{n+1}+6^{n+2}}{5^n+8^n}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Chia cho $7^n$: $\lim\dfrac{7\left(\frac{5}{7}\right)^n-2}{\left(\frac{5}{7}\right)^n-5}=\dfrac{-2}{-5}=\dfrac{2}{5}$.
+			\item Chia cho $8^n$: $\lim\dfrac{4\left(\frac{1}{2}\right)^n+36\left(\frac{3}{4}\right)^n}{\left(\frac{5}{8}\right)^n+1}=0$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\left(\sqrt{n^2+2n}-n\right)$. & b) $\lim\left(\sqrt{n^3+2n}-n^2\right)$.\\[8pt]
+			c) $\lim(\sqrt{n^2+3n+2}-n+1)$. & d) $\lim(\sqrt{n^2+2n+3}-1+n)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\dfrac{2n}{\sqrt{n^2+2n}+n}=1$.
+			\item $\sqrt{n^3+2n}-n^2=n^2\left(\sqrt{\dfrac{1}{n}+\dfrac{2}{n^3}}-1\right)$, hệ số dần tới $-1<0$ nên giới hạn bằng $-\infty$.
+			\item $\lim\left(\sqrt{n^2+3n+2}-n\right)+1=\lim\dfrac{3n+2}{\sqrt{n^2+3n+2}+n}+1=\dfrac{3}{2}+1=\dfrac{5}{2}$.
+			\item $\lim\sqrt{n^2+2n+3}=+\infty$ và $\lim(n-1)=+\infty$ nên giới hạn bằng $+\infty$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\dfrac{\sin 10n+\cos 10n}{n^2+1}$. & b) $\lim\dfrac{1-\sin n\pi}{n+1}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\left|\sin 10n+\cos 10n\right|\le 2$ nên $0\le\left|\dfrac{\sin 10n+\cos 10n}{n^2+1}\right|\le\dfrac{2}{n^2+1}\to 0$. Theo định lý kẹp, giới hạn bằng $0$.
+			\item $\sin n\pi=0$ với mọi $n\in\mathbb{N}^*$ nên giới hạn bằng $\lim\dfrac{1}{n+1}=0$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tính tổng của các cấp số nhân lùi vô hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $-\dfrac{1}{2}+\dfrac{1}{4}-\dfrac{1}{8}+\cdots+\left(-\dfrac{1}{2}\right)^n+\cdots$. & b) $\dfrac{1}{4}+\dfrac{1}{16}+\dfrac{1}{64}+\cdots+\left(\dfrac{1}{4}\right)^n+\cdots$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_1=-\dfrac{1}{2}$, $q=-\dfrac{1}{2}$: $S=\dfrac{-\frac{1}{2}}{1+\frac{1}{2}}=-\dfrac{1}{3}$.
+			\item $u_1=\dfrac{1}{4}$, $q=\dfrac{1}{4}$: $S=\dfrac{\frac{1}{4}}{1-\frac{1}{4}}=\dfrac{1}{3}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Viết số thập phân vô hạn tuần hoàn $0{,}444\ldots$ dưới dạng một phân số.
+	\loigiai{
+		$0{,}444\ldots=\dfrac{4}{10}+\dfrac{4}{10^2}+\ldots=\dfrac{\frac{4}{10}}{1-\frac{1}{10}}=\dfrac{4}{9}$.
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{
+		Từ tờ giấy, cắt một hình tròn bán kính $R$ (cm) như Hình $a$. Tiếp theo, cắt hai hình tròn bán kính $\dfrac{R}{2}$ rồi chồng lên hình tròn đầu tiên như Hình $b$. Tiếp theo, cắt bốn hình tròn bán kính $\dfrac{R}{4}$ rồi chồng lên các hình trước như Hình $c$. Cứ thế tiếp tục mãi. Tính tổng diện tích của các hình tròn.
+	}{
+		\begin{tikzpicture}[scale=0.55,font=\footnotesize]
+			\fill[blue!80] (0,0) circle(1.6); \node at (0,-2.1){$a)$};
+			\begin{scope}[xshift=3.6cm]
+				\fill[blue!80] (0,0) circle(1.6);
+				\filldraw[fill=blue!20,draw=white] (-0.8,0) circle(0.8) (0.8,0) circle(0.8);
+				\node at (0,-2.1){$b)$};
+			\end{scope}
+			\begin{scope}[xshift=7.2cm]
+				\fill[blue!80] (0,0) circle(1.6);
+				\filldraw[fill=blue!20,draw=white] (-0.8,0) circle(0.8) (0.8,0) circle(0.8);
+				\foreach \t in {-1.2,-0.4,0.4,1.2}\filldraw[fill=white,draw=black] (\t,0) circle(0.4);
+				\node at (0,-2.1){$c)$};
+			\end{scope}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Ở bước thứ $k$ ($k\ge 1$) có $2^{k-1}$ hình tròn bán kính $\dfrac{R}{2^{k-1}}$, tổng diện tích $2^{k-1}\cdot\pi\dfrac{R^2}{4^{k-1}}=\pi R^2\left(\dfrac{1}{2}\right)^{k-1}$.\\
+		Tổng diện tích các hình tròn: $\pi R^2\left(1+\dfrac{1}{2}+\dfrac{1}{4}+\ldots\right)=\dfrac{\pi R^2}{1-\frac{1}{2}}=2\pi R^2$ (cm$^2$).
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{
+		Cho tam giác vuông $ABC$ vuông tại $A$, có $AB=h$ và góc $B$ bằng $\alpha$ (Hình vẽ bên). Từ $A$ kẻ $AA_1\perp BC$, từ $A_1$ kẻ $A_1A_2\perp AC$, sau đó lại kẻ $A_2A_3\perp BC$. Tiếp tục quá trình trên, ta được đường gấp khúc vô hạn $AA_1A_2A_3\ldots$ Tính độ dài đường gấp khúc này theo $h$ và $\alpha$.
+	}{
+		\begin{tikzpicture}[scale=0.9,font=\scriptsize,line join=round]
+			\coordinate (A) at (0,0); \coordinate (B) at (0,2); \coordinate (C) at (5,0);
+			\draw (A)--(B)--(C)--cycle;
+			\coordinate (P0) at (A);
+			\coordinate (A1) at ($(B)!(A)!(C)$); \coordinate (A2) at ($(A)!(A1)!(C)$); \coordinate (A3) at ($(B)!(A2)!(C)$);
+			\coordinate (A4) at ($(A)!(A3)!(C)$); \coordinate (A5) at ($(B)!(A4)!(C)$); \coordinate (A6) at ($(A)!(A5)!(C)$);
+			\coordinate (A7) at ($(B)!(A6)!(C)$); \coordinate (A8) at ($(A)!(A7)!(C)$);
+			\draw[blue,thick] (A)--(A1)--(A2)--(A3)--(A4)--(A5)--(A6)--(A7)--(A8);
+			\node[left] at (A){$A$}; \node[left] at (B){$B$}; \node[right] at (C){$C$};
+			\foreach \p/\l/\q in {A1/A_1/above,A3/A_3/above,A5/A_5/above,A7/A_7/above,A2/A_2/below,A4/A_4/below,A6/A_6/below,A8/A_8/below}\node[\q] at (\p){$\l$};
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Trong tam giác vuông $ABA_1$: $AA_1=AB\sin B=h\sin\alpha$.\\
+		$A_1A_2\parallel AB$ (cùng vuông góc với $AC$) nên $\widehat{AA_1A_2}=\widehat{BAA_1}=90^\circ-\alpha$; trong tam giác vuông $AA_2A_1$: $A_1A_2=AA_1\cos\left(90^\circ-\alpha\right)=AA_1\sin\alpha$.\\
+		Tương tự, mỗi đoạn sau bằng đoạn trước nhân $\sin\alpha$. Các đoạn $AA_1$, $A_1A_2$, \ldots lập thành cấp số nhân lùi vô hạn với $u_1=h\sin\alpha$, $q=\sin\alpha$ ($0<\sin\alpha<1$). Độ dài đường gấp khúc:
+		\[L=\dfrac{h\sin\alpha}{1-\sin\alpha}.\]
+	}
+\end{bt}
+%=====================================================================
+\section{Giới hạn của hàm số}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Tóm tắt lý thuyết}
+
+%---------------------------------------------------------------------
+\subsubsection{Giới hạn hữu hạn của hàm số tại một điểm}
+\begin{dn}
+	Cho khoảng $K$ chứa điểm $x_0$ và hàm số $y=f(x)$ xác định trên $K$ hoặc trên $K\setminus\{x_0\}$. Ta nói hàm số $y=f(x)$ có giới hạn là số $L$ khi $x$ dần tới $x_0$ nếu với dãy số $(x_n)$ bất kì, $x_n\in K\setminus\{x_0\}$ và $x_n\to x_0$, ta có $f\left(x_n\right)\to L$. Kí hiệu:
+	\[\lim\limits_{x\to x_0}f(x)=L\ \text{hay}\ f(x)\to L\ \text{khi}\ x\to x_0\]
+\end{dn}
+\begin{nhanxet}
+	$\lim\limits_{x\to x_0}x=x_0$; $\lim\limits_{x\to x_0}c=c$ với $c$ là hằng số.
+\end{nhanxet}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Dùng định nghĩa, tính $\lim\limits_{x\to 1}\left(x^2+1\right)$.
+	\loigiai{
+		Xét hàm số $f(x)=x^2+1$. Với mọi dãy $(x_n)$, $x_n\ne 1$ và $x_n\to 1$, ta có $f(x_n)=x_n^2+1\to 1^2+1=2$.\\
+		Vậy $\lim\limits_{x\to 1}\left(x^2+1\right)=2$.
+	}
+\end{vd}
+
+\begin{dl}
+	\textbf{Định lí về giới hạn hữu hạn:}
+	\begin{enumerate}[label=\alph*)]
+		\item Giả sử $\lim\limits_{x\to x_0}f(x)=L$ và $\lim\limits_{x\to x_0}g(x)=M$. Khi đó:
+		\begin{center}
+			\begin{tabular}{p{0.4\linewidth}p{0.4\linewidth}}
+				\circled{1} $\lim\limits_{x\to x_0}[f(x)+g(x)]=L+M$; & \circled{2} $\lim\limits_{x\to x_0}[f(x)-g(x)]=L-M$;\\[10pt]
+				\circled{3} $\lim\limits_{x\to x_0}[f(x)\cdot g(x)]=L\cdot M$; & \circled{4} $\lim\limits_{x\to x_0}\dfrac{f(x)}{g(x)}=\dfrac{L}{M}$ (nếu $M\ne 0$).
+			\end{tabular}
+		\end{center}
+		\item Nếu $f(x)\geqslant 0$ và $\lim\limits_{x\to x_0}f(x)=L$, thì $L\geqslant 0$ và $\lim\limits_{x\to x_0}\sqrt{f(x)}=\sqrt{L}$.
+	\end{enumerate}
+\end{dl}
+
+\begin{dn}
+	\textbf{Giới hạn một bên:}
+	\begin{itemize}
+		\item Cho hàm số $y=f(x)$ xác định trên $(x_0;b)$. Số $L$ được gọi là giới hạn bên phải của hàm số $y=f(x)$ khi $x\to x_0$ nếu với dãy số $(x_n)$ bất kì, $x_0<x_n<b$ và $x_n\to x_0$, ta có $f\left(x_n\right)\to L$. Kí hiệu:
+		\[\lim\limits_{x\to x_0^+}f(x)=L.\]
+		\item Cho hàm số $y=f(x)$ xác định trên $(a;x_0)$. Số $L$ được gọi là giới hạn bên trái của hàm số $y=f(x)$ khi $x\to x_0$ nếu với dãy số $(x_n)$ bất kì, $a<x_n<x_0$ và $x_n\to x_0$, ta có $f\left(x_n\right)\to L$. Kí hiệu:
+		\[\lim\limits_{x\to x_0^-}f(x)=L.\]
+	\end{itemize}
+\end{dn}
+\begin{luuy}
+	\textit{Điều kiện để tồn tại giới hạn:}
+	\[\lim\limits_{x\to x_0}f(x)=L\Leftrightarrow\lim\limits_{x\to x_0^+}f(x)=\lim\limits_{x\to x_0^-}f(x)=L\]
+\end{luuy}
+
+%---------------------------------------------------------------------
+\subsubsection{Giới hạn hữu hạn của hàm số tại vô cực}
+\begin{dn}
+	\begin{itemize}
+		\item Cho hàm số $y=f(x)$ xác định trên $(a;+\infty)$. Ta nói hàm số $y=f(x)$ có giới hạn là số $L$ khi $x\to+\infty$ nếu với dãy số $(x_n)$ bất kì, $x_n>a$ và $x_n\to+\infty$, ta có $f\left(x_n\right)\to L$. Kí hiệu:
+		\[\lim\limits_{x\to+\infty}f(x)=L.\]
+		\item Cho hàm số $y=f(x)$ xác định trên $(-\infty;a)$. Ta nói hàm số $y=f(x)$ có giới hạn là số $L$ khi $x\to-\infty$ nếu với dãy số $(x_n)$ bất kì, $x_n<a$ và $x_n\to-\infty$, ta có $f\left(x_n\right)\to L$. Kí hiệu:
+		\[\lim\limits_{x\to-\infty}f(x)=L.\]
+	\end{itemize}
+\end{dn}
+\begin{chuy}
+	\begin{itemize}
+		\item Với $c$, $k$ là hằng số và $k$ nguyên dương, ta luôn có:
+		\begin{center}
+			\begin{tabular}{p{0.38\linewidth}p{0.38\linewidth}}
+				\circled{1} $\lim\limits_{x\to+\infty}c=c$ & \circled{2} $\lim\limits_{x\to-\infty}c=c$\\[8pt]
+				\circled{3} $\lim\limits_{x\to+\infty}\dfrac{c}{x^k}=0$ & \circled{4} $\lim\limits_{x\to-\infty}\dfrac{c}{x^k}=0$.
+			\end{tabular}
+		\end{center}
+		\item Định lí về giới hạn hữu hạn của hàm số khi $x\to x_0$ vẫn còn đúng khi $x\to+\infty$ hoặc $x\to-\infty$.
+	\end{itemize}
+\end{chuy}
+
+%---------------------------------------------------------------------
+\subsubsection{Giới hạn vô cực của hàm số}
+\begin{dn}
+	Cho hàm số $y=f(x)$ xác định trên $(a;+\infty)$. Ta nói hàm số $y=f(x)$ có giới hạn là $-\infty$ khi $x\to+\infty$ nếu với dãy số $(x_n)$ bất kì, $x_n>a$ và $x_n\to+\infty$, ta có $f\left(x_n\right)\to-\infty$. Kí hiệu: $\lim\limits_{x\to+\infty}f(x)=-\infty$.
+\end{dn}
+\begin{nhanxet}
+	$\lim\limits_{x\to+\infty}f(x)=+\infty\Leftrightarrow\lim\limits_{x\to+\infty}(-f(x))=-\infty$.
+\end{nhanxet}
+\begin{tc}
+	\textbf{Một vài giới hạn đặc biệt:}
+	\begin{itemize}
+		\item $\lim\limits_{x\to+\infty}x^k=+\infty$, với $k$ nguyên dương.
+		\item $\lim\limits_{x\to-\infty}x^k=\heva{&+\infty\ \text{nếu}\ k\ \text{chẵn}\\&-\infty\ \text{nếu}\ k\ \text{lẻ}.}$
+	\end{itemize}
+\end{tc}
+\begin{tc}
+	\textbf{Một vài quy tắc về giới hạn vô cực:}
+	\begin{itemize}
+		\item Quy tắc tìm giới hạn của tích $f(x)\cdot g(x)$
+		\begin{center}
+			\begin{tabular}{|c|c|c|}
+				\hline
+				$\lim\limits_{x\to x_0}f(x)=L$ & $\lim\limits_{x\to x_0}g(x)$ & $\lim\limits_{x\to x_0}[f(x)\cdot g(x)]$\\
+				\hline
+				$L>0$ & $+\infty$ & $+\infty$\\
+				\hline
+				$L>0$ & $-\infty$ & $-\infty$\\
+				\hline
+				$L<0$ & $+\infty$ & $-\infty$\\
+				\hline
+				$L<0$ & $-\infty$ & $+\infty$\\
+				\hline
+			\end{tabular}
+		\end{center}
+		\item Quy tắc tìm giới hạn của thương $\dfrac{f(x)}{g(x)}$
+		\begin{center}
+			\begin{tabular}{|c|c|c|c|}
+				\hline
+				$\lim\limits_{x\to x_0}f(x)=L$ & $\lim\limits_{x\to x_0}g(x)$ & Dấu của $g(x)$ & $\lim\limits_{x\to x_0}\dfrac{f(x)}{g(x)}$\\
+				\hline
+				$L$ & $\pm\infty$ & Tùy ý & $0$\\
+				\hline
+				$L>0$ & $0$ & $+$ & $+\infty$\\
+				\hline
+				$L>0$ & $0$ & $-$ & $-\infty$\\
+				\hline
+				$L<0$ & $0$ & $+$ & $-\infty$\\
+				\hline
+				$L<0$ & $0$ & $-$ & $+\infty$\\
+				\hline
+			\end{tabular}
+		\end{center}
+	\end{itemize}
+	Các quy tắc trên vẫn đúng khi thay $x\to x_0$ bởi $x\to x_0^+$, $x\to x_0^-$ hoặc $x\to+\infty$, $x\to-\infty$.
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính: \quad a) $\lim\limits_{x\to-\infty}\left(x^3-2x\right)$; \quad b) $\lim\limits_{x\to 1^-}\dfrac{2}{x-1}$.
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $x^3-2x=x^3\left(1-\dfrac{2}{x^2}\right)$; $\lim\limits_{x\to-\infty}x^3=-\infty$ ($3$ lẻ) và hệ số dần tới $1>0$ nên giới hạn bằng $-\infty$.
+			\item Tử bằng $2>0$, $\lim\limits_{x\to 1^-}(x-1)=0$ và $x-1<0$ khi $x<1$, nên giới hạn bằng $-\infty$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại và phương pháp giải toán}
+
+\begin{dang}{Giới hạn của hàm số khi $x\to x_0$. Khử dạng vô định $\dfrac{0}{0}$}
+	Xét giới hạn $\lim\limits_{x\to x_0}\dfrac{f(x)}{g(x)}$.
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\textbf{Phương pháp giải:} Thay $x_0$ vào $\dfrac{f(x)}{g(x)}$ để kiểm tra, sẽ có một trong các trường hợp:
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Tử số $f(x_0)=a$ và mẫu số $g(x_0)=b\ne 0$, ta suy ra luôn kết quả
+		\[\lim\limits_{x\to x_0}\dfrac{f(x)}{g(x)}=\dfrac{f(x_0)}{g(x_0)}=\dfrac{a}{b}.\]
+		\item Cả tử số và mẫu số đều bằng $0$ hay $f(x_0)=g(x_0)=0$, ta xem đây là dạng vô định $\dfrac{0}{0}$.\\
+		Khử dạng vô định này bằng cách phân tích nhân tử $x-x_0$.\\
+		Phân tích $f(x)=(x-x_0)\cdot f_1(x)$ và $g(x)=(x-x_0)\cdot g_1(x)$. Khi đó
+		\[\lim\limits_{x\to x_0}\dfrac{f(x)}{g(x)}=\lim\limits_{x\to x_0}\dfrac{(x-x_0)f_1(x)}{(x-x_0)g_1(x)}=\lim\limits_{x\to x_0}\dfrac{f_1(x)}{g_1(x)}\quad(1)\]
+		Ta tiếp tục tính giới hạn (1).
+		\item Tử số $f(x_0)\ne 0$ và mẫu số $g(x_0)=0$. Ta áp dụng các định lý liên quan đến giới hạn vô cực để tìm kết quả.
+	\end{enumerate}
+	\textit{Một số cách phân tích nhân tử thường dùng:}
+	\begin{itemize}
+		\item \textit{Nếu $f(x)=ax^2+bx+c$ có hai nghiệm $x_1$, $x_2$ thì $f(x)=a(x-x_1)(x-x_2)$.}
+		\item \textit{Nếu $f(x)$ là một đa thức bậc ba, bậc bốn,\ldots ta có thể dùng phương pháp chia đa thức.}
+		\item \textit{Nếu $f(x)$ là biểu thức chứa căn, ta dùng cách nhân lượng liên hợp.}
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\limits_{x\to 2}\dfrac{x^2+2x}{4}$. & b) $\lim\limits_{x\to 0}\dfrac{\sqrt{x+4}+1}{x^2+2}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to 2}\dfrac{x^2+2x}{4}=\dfrac{4+4}{4}=2$.
+			\item $\lim\limits_{x\to 0}\dfrac{\sqrt{x+4}+1}{x^2+2}=\dfrac{2+1}{2}=\dfrac{3}{2}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\limits_{x\to-4}\dfrac{x^2+2x-8}{x^2+4x}$. & b) $\lim\limits_{x\to\frac{1}{2}}\dfrac{2x^2-5x+2}{1-2x}$. & c) $\lim\limits_{x\to 2}\dfrac{2x^2-5x+2}{x^2+x-6}$.\\[14pt]
+			d) $\lim\limits_{x\to 1}\dfrac{3x^3-5x^2+2}{3x^2-5x+2}$. & e) $\lim\limits_{x\to 2}\dfrac{x^3+3x^2-9x-2}{x^3-x-6}$. & f) $\lim\limits_{x\to-1}\dfrac{4x^2-3x-7}{x^3+1}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to-4}\dfrac{(x+4)(x-2)}{x(x+4)}=\lim\limits_{x\to-4}\dfrac{x-2}{x}=\dfrac{-6}{-4}=\dfrac{3}{2}$.
+			\item $\lim\limits_{x\to\frac{1}{2}}\dfrac{(2x-1)(x-2)}{-(2x-1)}=\lim\limits_{x\to\frac{1}{2}}(2-x)=\dfrac{3}{2}$.
+			\item $\lim\limits_{x\to 2}\dfrac{(x-2)(2x-1)}{(x-2)(x+3)}=\lim\limits_{x\to 2}\dfrac{2x-1}{x+3}=\dfrac{3}{5}$.
+			\item $\lim\limits_{x\to 1}\dfrac{(x-1)(3x^2-2x-2)}{(x-1)(3x-2)}=\lim\limits_{x\to 1}\dfrac{3x^2-2x-2}{3x-2}=\dfrac{-1}{1}=-1$.
+			\item $\lim\limits_{x\to 2}\dfrac{(x-2)(x^2+5x+1)}{(x-2)(x^2+2x+3)}=\lim\limits_{x\to 2}\dfrac{x^2+5x+1}{x^2+2x+3}=\dfrac{15}{11}$.
+			\item $\lim\limits_{x\to-1}\dfrac{(x+1)(4x-7)}{(x+1)(x^2-x+1)}=\lim\limits_{x\to-1}\dfrac{4x-7}{x^2-x+1}=\dfrac{-11}{3}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\limits_{x\to 1}\dfrac{\sqrt{x+3}-2}{2x-2}$. & b) $\lim\limits_{x\to 2}\dfrac{x-2}{\sqrt{x+2}-2}$. & c) $\lim\limits_{x\to-1}\dfrac{2-\sqrt{5-x^2}}{x+1}$.\\[14pt]
+			d) $\lim\limits_{x\to 0}\dfrac{1-\sqrt{4x+1}}{x^2+3x}$. & e) $\lim\limits_{x\to 2}\dfrac{x^2-4}{\sqrt{x^2+3x-1}-3}$. & f) $\lim\limits_{x\to-1}\dfrac{x^3+1}{\sqrt{x+5}-2}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to 1}\dfrac{x-1}{2(x-1)\left(\sqrt{x+3}+2\right)}=\lim\limits_{x\to 1}\dfrac{1}{2\left(\sqrt{x+3}+2\right)}=\dfrac{1}{8}$.
+			\item $\lim\limits_{x\to 2}\dfrac{(x-2)\left(\sqrt{x+2}+2\right)}{x-2}=\lim\limits_{x\to 2}\left(\sqrt{x+2}+2\right)=4$.
+			\item $\lim\limits_{x\to-1}\dfrac{x^2-1}{(x+1)\left(2+\sqrt{5-x^2}\right)}=\lim\limits_{x\to-1}\dfrac{x-1}{2+\sqrt{5-x^2}}=\dfrac{-2}{4}=-\dfrac{1}{2}$.
+			\item $\lim\limits_{x\to 0}\dfrac{-4x}{x(x+3)\left(1+\sqrt{4x+1}\right)}=\lim\limits_{x\to 0}\dfrac{-4}{(x+3)\left(1+\sqrt{4x+1}\right)}=-\dfrac{2}{3}$.
+			\item $x^2+3x-1-9=(x-2)(x+5)$ nên $\lim\limits_{x\to 2}\dfrac{(x-2)(x+2)\left(\sqrt{x^2+3x-1}+3\right)}{(x-2)(x+5)}=\dfrac{4\cdot 6}{7}=\dfrac{24}{7}$.
+			\item $\lim\limits_{x\to-1}\dfrac{(x+1)(x^2-x+1)\left(\sqrt{x+5}+2\right)}{x+1}=3\cdot 4=12$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Giới hạn của hàm số khi $x\to\pm\infty$. Khử dạng vô định $\dfrac{\infty}{\infty};\infty-\infty;0\cdot\infty$}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Dạng $\dfrac{\infty}{\infty}$: chia tử và mẫu cho $x^k$ với $k$ là bậc cao nhất (lưu ý $\sqrt{x^2}=|x|=-x$ khi $x\to-\infty$).
+		\item Dạng $\infty-\infty$: nhân, chia với lượng liên hợp để đưa về dạng $\dfrac{\infty}{\infty}$ hoặc đặt nhân tử bậc cao nhất.
+		\item Dạng $0\cdot\infty$: biến đổi về một trong hai dạng trên.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\limits_{x\to-\infty}\dfrac{5x-2}{3x+1}$. & b) $\lim\limits_{x\to+\infty}\dfrac{2x^3-x+10}{x^3+3x-3}$.\\[14pt]
+			c) $\lim\limits_{x\to+\infty}\dfrac{x^4-x^3+3}{2x^6-7}$. & d) $\lim\limits_{x\to+\infty}\dfrac{1}{x}\left(\dfrac{2x^2}{x+1}-1\right)$.\\[14pt]
+			e) $\lim\limits_{x\to+\infty}\dfrac{x^3-3x}{(x+1)\left(2x^2-3\right)}$. & f) $\lim\limits_{x\to+\infty}\dfrac{(x+1)^2(2x+1)^2}{\left(2x^3+1\right)(x-2)^3}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to-\infty}\dfrac{5-\frac{2}{x}}{3+\frac{1}{x}}=\dfrac{5}{3}$.
+			\item $\lim\limits_{x\to+\infty}\dfrac{2-\frac{1}{x^2}+\frac{10}{x^3}}{1+\frac{3}{x^2}-\frac{3}{x^3}}=2$.
+			\item $\lim\limits_{x\to+\infty}\dfrac{\frac{1}{x^2}-\frac{1}{x^3}+\frac{3}{x^6}}{2-\frac{7}{x^6}}=0$.
+			\item $\dfrac{1}{x}\cdot\dfrac{2x^2-x-1}{x+1}=\dfrac{2x^2-x-1}{x^2+x}$, nên giới hạn bằng $\lim\limits_{x\to+\infty}\dfrac{2-\frac{1}{x}-\frac{1}{x^2}}{1+\frac{1}{x}}=2$.
+			\item $\lim\limits_{x\to+\infty}\dfrac{1-\frac{3}{x^2}}{\left(1+\frac{1}{x}\right)\left(2-\frac{3}{x^2}\right)}=\dfrac{1}{2}$.
+			\item Tử có bậc $4$, mẫu có bậc $6$; chia cho $x^6$: $\lim\limits_{x\to+\infty}\dfrac{\frac{1}{x^2}\left(1+\frac{1}{x}\right)^2\left(2+\frac{1}{x}\right)^2}{\left(2+\frac{1}{x^3}\right)\left(1-\frac{2}{x}\right)^3}=0$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\limits_{x\to+\infty}\dfrac{\sqrt{x^2-x+5}}{5x-1}$. & b) $\lim\limits_{x\to+\infty}\dfrac{\sqrt{x^2+x}+2x}{2x+3}$. & c) $\lim\limits_{x\to-\infty}\dfrac{2x-3}{\sqrt{4x^2+2x}+x}$.\\[14pt]
+			d) $\lim\limits_{x\to-\infty}\dfrac{\sqrt{2x^2-7x+1}}{3|x|-7}$. & e) $\lim\limits_{x\to-\infty}\sqrt[3]{\dfrac{x^2+2x}{8x^2-x+5}}$. & f) $\lim\limits_{x\to-\infty}\dfrac{x+\sqrt{x^2+2}}{\sqrt[3]{8x^3+x^2+1}}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Chia cho $x>0$: $\lim\limits_{x\to+\infty}\dfrac{\sqrt{1-\frac{1}{x}+\frac{5}{x^2}}}{5-\frac{1}{x}}=\dfrac{1}{5}$.
+			\item $\lim\limits_{x\to+\infty}\dfrac{\sqrt{1+\frac{1}{x}}+2}{2+\frac{3}{x}}=\dfrac{3}{2}$.
+			\item Khi $x<0$: $\sqrt{4x^2+2x}=-x\sqrt{4+\frac{2}{x}}$. Chia cho $x$: $\lim\limits_{x\to-\infty}\dfrac{2-\frac{3}{x}}{-\sqrt{4+\frac{2}{x}}+1}=\dfrac{2}{-1}=-2$.
+			\item Khi $x<0$: $|x|=-x$. Chia cho $-x$: $\lim\limits_{x\to-\infty}\dfrac{\sqrt{2-\frac{7}{x}+\frac{1}{x^2}}}{3+\frac{7}{x}}=\dfrac{\sqrt{2}}{3}$.
+			\item $\lim\limits_{x\to-\infty}\dfrac{x^2+2x}{8x^2-x+5}=\dfrac{1}{8}$ nên giới hạn bằng $\sqrt[3]{\dfrac{1}{8}}=\dfrac{1}{2}$.
+			\item $x+\sqrt{x^2+2}=\dfrac{-2}{x-\sqrt{x^2+2}}\to 0$ khi $x\to-\infty$, còn $\sqrt[3]{8x^3+x^2+1}\to-\infty$. Vậy giới hạn bằng $0$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.28\linewidth}p{0.34\linewidth}p{0.3\linewidth}}
+			a) $\lim\limits_{x\to+\infty}\left(\sqrt{x^2+x}-x\right)$. & b) $\lim\limits_{x\to+\infty}\left(\sqrt{x^2+x}-\sqrt{x^2+2x}\right)$. & c) $\lim\limits_{x\to-\infty}x\left(\sqrt{x^2+1}+x\right)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to+\infty}\dfrac{x}{\sqrt{x^2+x}+x}=\lim\limits_{x\to+\infty}\dfrac{1}{\sqrt{1+\frac{1}{x}}+1}=\dfrac{1}{2}$.
+			\item $\lim\limits_{x\to+\infty}\dfrac{-x}{\sqrt{x^2+x}+\sqrt{x^2+2x}}=\lim\limits_{x\to+\infty}\dfrac{-1}{\sqrt{1+\frac{1}{x}}+\sqrt{1+\frac{2}{x}}}=-\dfrac{1}{2}$.
+			\item $\lim\limits_{x\to-\infty}\dfrac{x\cdot 1}{\sqrt{x^2+1}-x}$. Chia tử và mẫu cho $-x>0$: $\lim\limits_{x\to-\infty}\dfrac{-1}{\sqrt{1+\frac{1}{x^2}}+1}=-\dfrac{1}{2}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\limits_{x\to+\infty}\left(\sqrt[3]{x^3+x}-x\right)$. & b) $\lim\limits_{x\to+\infty}\left(\sqrt[3]{x^3+x}-\sqrt{x^2+x}\right)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to+\infty}\dfrac{x}{\sqrt[3]{(x^3+x)^2}+x\sqrt[3]{x^3+x}+x^2}=0$ (tử bậc $1$, mẫu bậc $2$).
+			\item Tách $\left(\sqrt[3]{x^3+x}-x\right)+\left(x-\sqrt{x^2+x}\right)$. Số hạng đầu dần tới $0$ (câu a), còn $\lim\limits_{x\to+\infty}\left(x-\sqrt{x^2+x}\right)=\lim\limits_{x\to+\infty}\dfrac{-x}{x+\sqrt{x^2+x}}=-\dfrac{1}{2}$.\\
+			Vậy giới hạn bằng $-\dfrac{1}{2}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính giới hạn của các hàm số sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\limits_{x\to+\infty}\left(2x^5-x^4+4x^3-3\right)$. & b) $\lim\limits_{x\to-\infty}\left(2x^5-x^4+4x^3-3\right)$.\\[8pt]
+			c) $\lim\limits_{x\to+\infty}\left(-x^3-x^2+4x+2\right)$. & d) $\lim\limits_{x\to-\infty}\left(-x^3-x^2+4x+2\right)$.\\[8pt]
+			e) $\lim\limits_{x\to+\infty}\left(\sqrt{x^2+x}+x\right)$. & f) $\lim\limits_{x\to-\infty}\left(2x-\sqrt{x^2+x}\right)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $x^5\left(2-\dfrac{1}{x}+\dfrac{4}{x^2}-\dfrac{3}{x^5}\right)$: $x^5\to+\infty$, hệ số $\to 2>0$; giới hạn bằng $+\infty$.
+			\item $x^5\to-\infty$, hệ số $\to 2>0$; giới hạn bằng $-\infty$.
+			\item $x^3\left(-1-\dfrac{1}{x}+\dfrac{4}{x^2}+\dfrac{2}{x^3}\right)$: $x^3\to+\infty$, hệ số $\to-1<0$; giới hạn bằng $-\infty$.
+			\item $x^3\to-\infty$, hệ số $\to-1<0$; giới hạn bằng $+\infty$.
+			\item $\sqrt{x^2+x}\to+\infty$ và $x\to+\infty$ nên giới hạn bằng $+\infty$.
+			\item Khi $x<0$: $2x-\sqrt{x^2+x}=x\left(2+\sqrt{1+\dfrac{1}{x}}\right)$; $x\to-\infty$, hệ số $\to 3>0$; giới hạn bằng $-\infty$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $\lim\limits_{x\to+\infty}\dfrac{5x^2-2x+3}{x+1}$. & b) $\lim\limits_{x\to+\infty}\dfrac{2x^3-x+10}{x^2+3x-3}$. & c) $\lim\limits_{x\to-\infty}\dfrac{3x^4+5x^2+7}{x^3-15x}$.\\[14pt]
+			d) $\lim\limits_{x\to+\infty}\dfrac{x^2+\sqrt{x+1}}{2x-7}$. & e) $\lim\limits_{x\to+\infty}\dfrac{x+3}{\sqrt{x^2+x}-x}$. & f) $\lim\limits_{x\to-\infty}\dfrac{x+3}{\sqrt{x^2+x}+x}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Chia cho $x$: tử $5x-2+\dfrac{3}{x}\to+\infty$, mẫu $1+\dfrac{1}{x}\to 1$; giới hạn bằng $+\infty$.
+			\item Chia cho $x^2$: tử $2x-\dfrac{1}{x}+\dfrac{10}{x^2}\to+\infty$, mẫu $\to 1$; giới hạn bằng $+\infty$.
+			\item Chia cho $x^3$: tử $3x+\dfrac{5}{x}+\dfrac{7}{x^3}\to-\infty$, mẫu $1-\dfrac{15}{x^2}\to 1$; giới hạn bằng $-\infty$.
+			\item Chia cho $x$: tử $x+\dfrac{\sqrt{x+1}}{x}\to+\infty$, mẫu $2-\dfrac{7}{x}\to 2$; giới hạn bằng $+\infty$.
+			\item $\sqrt{x^2+x}-x=\dfrac{x}{\sqrt{x^2+x}+x}\to\dfrac{1}{2}$, còn $x+3\to+\infty$; giới hạn bằng $+\infty$.
+			\item $\sqrt{x^2+x}+x=\dfrac{x}{\sqrt{x^2+x}-x}\to-\dfrac{1}{2}$ khi $x\to-\infty$, còn $x+3\to-\infty$; giới hạn bằng $+\infty$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Giới hạn một bên. Sự tồn tại giới hạn}
+	Phương pháp tính $\lim\limits_{x\to x_0^-}f(x)$ và $\lim\limits_{x\to x_0^+}f(x)$ hoàn toàn tương tự như bài toán tính $\lim\limits_{x\to x_0}f(x)$.
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\textit{Lưu ý: $\lim\limits_{x\to x_0}f(x)=L$ khi và chỉ khi $\lim\limits_{x\to x_0^-}f(x)=\lim\limits_{x\to x_0^+}f(x)=L$.}
+\end{pp}
+
+\begin{vd}
+	Cho hàm số $f(x)=\heva{&-x^2\quad\text{khi}\ x<1\\&x\qquad\ \text{khi}\ x\ge 1.}$ Tìm các giới hạn $\lim\limits_{x\to 1^+}f(x)$, $\lim\limits_{x\to 1^-}f(x)$, $\lim\limits_{x\to 1}f(x)$ (nếu có).
+	\loigiai{
+		$\lim\limits_{x\to 1^+}f(x)=\lim\limits_{x\to 1^+}x=1$; $\lim\limits_{x\to 1^-}f(x)=\lim\limits_{x\to 1^-}\left(-x^2\right)=-1$.\\
+		Hai giới hạn một bên khác nhau nên không tồn tại $\lim\limits_{x\to 1}f(x)$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tính giới hạn của các hàm số sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\limits_{x\to+\infty}\dfrac{3}{x^2-2x+6}$; & b) $\lim\limits_{x\to 3^+}\dfrac{-x^2+5}{x-3}$;\\[14pt]
+			c) $\lim\limits_{x\to 3^-}\dfrac{2x^2+\sqrt{3-x}}{x-3}$; & d) $\lim\limits_{x\to-2^+}\dfrac{\left|x^2-4\right|}{x+2}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Tử bằng $3$, mẫu $\to+\infty$; giới hạn bằng $0$.
+			\item Tử $\to-4<0$, mẫu $\to 0$ và $x-3>0$ khi $x>3$; giới hạn bằng $-\infty$.
+			\item Tử $\to 18>0$, mẫu $\to 0$ và $x-3<0$ khi $x<3$; giới hạn bằng $-\infty$.
+			\item Khi $-2<x<2$: $\left|x^2-4\right|=4-x^2=(2-x)(2+x)$, nên giới hạn bằng $\lim\limits_{x\to-2^+}(2-x)=4$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Vận dụng thực tiễn}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Lập (hoặc đọc) hàm số mô tả đại lượng thực tế theo biến thời gian, số lượng,\ldots
+		\item Tính giới hạn khi biến dần tới vô cực (hoặc tới một giá trị đặc biệt).
+		\item Giải thích ý nghĩa của kết quả trong bối cảnh bài toán.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Một công ty sản xuất máy tính đã xác định được rằng, tính trung bình một nhân viên có thể lắp ráp được $N(t)=\dfrac{50t}{t+4}$ $(t\ge 0)$ bộ phận mỗi ngày sau $t$ ngày đào tạo. Tính $\lim\limits_{t\to+\infty}N(t)$ và cho biết ý nghĩa của kết quả.
+	\loigiai{
+		$\lim\limits_{t\to+\infty}\dfrac{50t}{t+4}=\lim\limits_{t\to+\infty}\dfrac{50}{1+\frac{4}{t}}=50$.\\
+		Ý nghĩa: dù được đào tạo lâu đến đâu, mỗi nhân viên cũng chỉ lắp ráp được tối đa khoảng $50$ bộ phận mỗi ngày.
+	}
+\end{vd}
+
+\begin{vd}
+	Một cái hồ đang chứa $200\,\text{m}^3$ nước mặn với nồng độ muối $10\,\text{kg/m}^3$. Người ta ngọt hóa nước trong hồ bằng cách bơm nước ngọt vào hồ với vận tốc $2\,\text{m}^3$/phút.
+	\begin{enumerate}[label=\alph*)]
+		\item Viết biểu thức $C(t)$ biểu thị nồng độ muối trong hồ sau $t$ phút kể từ khi bắt đầu bơm.
+		\item Tìm giới hạn $\lim\limits_{t\to+\infty}C(t)$ và giải thích ý nghĩa.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Lượng muối trong hồ không đổi: $200\cdot 10=2000$ kg. Sau $t$ phút, thể tích nước là $200+2t$ (m$^3$).
+			\[C(t)=\dfrac{2000}{200+2t}=\dfrac{1000}{100+t}\ \text{(kg/m}^3\text{)}.\]
+			\item $\lim\limits_{t\to+\infty}\dfrac{1000}{100+t}=0$. Ý nghĩa: khi bơm đủ lâu, nồng độ muối trong hồ giảm dần về $0$, nước trong hồ gần như trở thành nước ngọt.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Trong Thuyết tương đối của Einstein, khối lượng của vật chuyển động với vận tốc v cho bởi công thức
+	\[m=\dfrac{m_0}{\sqrt{1-\dfrac{v^2}{c^2}}}.\]
+	trong đó $m_0$ là khối lượng của vật khi nó đứng yên, $c$ là vận tốc ánh sáng. Chuyện gì xảy ra với khối lượng của vật khi vận tốc của vật gần với vận tốc ánh sáng?
+	\loigiai{
+		Khi $v\to c^-$: $1-\dfrac{v^2}{c^2}\to 0^+$, nên $\sqrt{1-\dfrac{v^2}{c^2}}\to 0^+$, còn $m_0>0$.\\
+		Do đó $\lim\limits_{v\to c^-}m=+\infty$: khối lượng của vật tăng lên vô hạn khi vận tốc của vật tiến gần tới vận tốc ánh sáng.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tự luyện}
+
+\begin{bt}
+	Cho hàm số $f(x)=\heva{&0\quad\text{khi}\ x<0\\&1\quad\text{khi}\ x>0.}$
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm các giới hạn $\lim\limits_{x\to 0^+}f(x)$ và $\lim\limits_{x\to 0^-}f(x)$.
+		\item Có tồn tại $\lim\limits_{x\to 0}f(x)$?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to 0^+}f(x)=1$; $\lim\limits_{x\to 0^-}f(x)=0$.
+			\item Hai giới hạn một bên khác nhau nên không tồn tại $\lim\limits_{x\to 0}f(x)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hàm số $f(x)=\heva{&1-2x\quad\text{khi}\ x\le-1\\&x^2+2\quad\ \text{khi}\ x>-1.}$\\
+	Tìm các giới hạn $\lim\limits_{x\to-1^+}f(x)$ và $\lim\limits_{x\to-1^-}f(x)$ và $\lim\limits_{x\to-1}f(x)$ (nếu có).
+	\loigiai{
+		$\lim\limits_{x\to-1^+}f(x)=\lim\limits_{x\to-1^+}\left(x^2+2\right)=3$; $\lim\limits_{x\to-1^-}f(x)=\lim\limits_{x\to-1^-}(1-2x)=3$.\\
+		Vậy $\lim\limits_{x\to-1}f(x)=3$.
+	}
+\end{bt}
+
+\begin{bt}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\limits_{x\to-1}\dfrac{4x^2-x-5}{7x^2+5x-2}$. & b) $\lim\limits_{x\to-2}\dfrac{4-x^2}{x+2}$.\\[14pt]
+			c) $\lim\limits_{x\to 3}\dfrac{x^2+2x-15}{x-3}$. & d) $\lim\limits_{x\to 2}\dfrac{2x^2-5x+2}{x^2-4}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to-1}\dfrac{(x+1)(4x-5)}{(x+1)(7x-2)}=\dfrac{-9}{-9}=1$.
+			\item $\lim\limits_{x\to-2}\dfrac{(2-x)(2+x)}{x+2}=\lim\limits_{x\to-2}(2-x)=4$.
+			\item $\lim\limits_{x\to 3}\dfrac{(x-3)(x+5)}{x-3}=8$.
+			\item $\lim\limits_{x\to 2}\dfrac{(x-2)(2x-1)}{(x-2)(x+2)}=\dfrac{3}{4}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tính các giới hạn sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\limits_{x\to 0}\dfrac{\sqrt{1+2x}-1}{2x}$. & b) $\lim\limits_{x\to 2}\dfrac{x-\sqrt{3x-2}}{x^2-4}$.\\[14pt]
+			c) $\lim\limits_{x\to 0}\dfrac{\sqrt{1+x^2}-1}{2x^3-3x^2}$. & d) $\lim\limits_{x\to 1}\dfrac{\sqrt{2x+7}-x-2}{x^3-4x+3}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to 0}\dfrac{2x}{2x\left(\sqrt{1+2x}+1\right)}=\dfrac{1}{2}$.
+			\item $x^2-(3x-2)=(x-1)(x-2)$ nên $\lim\limits_{x\to 2}\dfrac{(x-1)(x-2)}{(x-2)(x+2)\left(x+\sqrt{3x-2}\right)}=\dfrac{1}{4\cdot 4}=\dfrac{1}{16}$.
+			\item $\lim\limits_{x\to 0}\dfrac{x^2}{x^2(2x-3)\left(\sqrt{1+x^2}+1\right)}=\dfrac{1}{-3\cdot 2}=-\dfrac{1}{6}$.
+			\item $2x+7-(x+2)^2=-(x-1)(x+3)$ và $x^3-4x+3=(x-1)(x^2+x-3)$, nên
+			\[\lim\limits_{x\to 1}\dfrac{-(x+3)}{(x^2+x-3)\left(\sqrt{2x+7}+x+2\right)}=\dfrac{-4}{-1\cdot 6}=\dfrac{2}{3}.\]
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Tính các giới hạn một bên:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\limits_{x\to 1^+}\dfrac{x-2}{x-1}$. & b) $\lim\limits_{x\to 4^-}\dfrac{x^2-x+1}{4-x}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Tử $\to-1<0$, mẫu $\to 0$ và $x-1>0$; giới hạn bằng $-\infty$.
+			\item Tử $\to 13>0$, mẫu $\to 0$ và $4-x>0$; giới hạn bằng $+\infty$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hàm số $g(x)=\dfrac{x^2-5x+6}{|x-2|}$. Tìm $\lim\limits_{x\to 2^+}g(x)$ và $\lim\limits_{x\to 2^-}g(x)$.
+	\loigiai{
+		$x^2-5x+6=(x-2)(x-3)$.
+		\begin{itemize}
+			\item Khi $x>2$: $g(x)=x-3$, nên $\lim\limits_{x\to 2^+}g(x)=-1$.
+			\item Khi $x<2$: $g(x)=-(x-3)=3-x$, nên $\lim\limits_{x\to 2^-}g(x)=1$.
+		\end{itemize}
+	}
+\end{bt}
+
+\begin{bt}
+	Tính các giới hạn sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\lim\limits_{x\to+\infty}\dfrac{1-2x}{\sqrt{x^2+1}}$. & b) $\lim\limits_{x\to+\infty}\left(\sqrt{x^2+x+2}-x\right)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to+\infty}\dfrac{\frac{1}{x}-2}{\sqrt{1+\frac{1}{x^2}}}=-2$.
+			\item $\lim\limits_{x\to+\infty}\dfrac{x+2}{\sqrt{x^2+x+2}+x}=\lim\limits_{x\to+\infty}\dfrac{1+\frac{2}{x}}{\sqrt{1+\frac{1}{x}+\frac{2}{x^2}}+1}=\dfrac{1}{2}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Trong hồ có chứa $6000$ lít nước ngọt. Người ta bơm nước biển có nồng độ muối là $30$ gam/lít vào hồ với tốc độ $15$ lít/phút.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng tỏ rằng nồng độ muối của nước trong hồ sau $t$ phút kể từ khi bắt đầu bơm là $C(t)=\dfrac{30t}{400+t}$ (gam/lít).
+		\item Nồng độ muối trong hồ như thế nào nếu $t\to+\infty$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Sau $t$ phút: lượng muối $15t\cdot 30=450t$ (gam), thể tích nước $6000+15t$ (lít).
+			\[C(t)=\dfrac{450t}{6000+15t}=\dfrac{30t}{400+t}\ \text{(gam/lít)}.\]
+			\item $\lim\limits_{t\to+\infty}\dfrac{30t}{400+t}=30$: nồng độ muối trong hồ tiến dần tới $30$ gam/lít (bằng nồng độ nước biển).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hàm số $H(t)=\heva{&0\quad\text{nếu}\ t<0\\&1\quad\text{nếu}\ t\ge 0}$ (hàm Heaviside, thường được dùng để mô tả việc chuyển trạng thái tắt/mở của dòng điện tại thời điểm $t=0$). Tính $\lim\limits_{t\to 0^+}H(t)$ và $\lim\limits_{t\to 0^-}H(t)$.
+	\loigiai{
+		$\lim\limits_{t\to 0^+}H(t)=1$; $\lim\limits_{t\to 0^-}H(t)=0$.
+	}
+\end{bt}
+
+\begin{bt}
+	Chi phí (đơn vị: nghìn đồng) để sản xuất $x$ sản phẩm của một công ty được xác định bởi hàm số $C(x)=50000+105x$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tính chi phí trung bình $\overline{C}(x)$ để sản xuất một sản phẩm.
+		\item Tính $\lim\limits_{x\to+\infty}\overline{C}(x)$ và cho biết ý nghĩa của kết quả.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\overline{C}(x)=\dfrac{C(x)}{x}=\dfrac{50000}{x}+105$ (nghìn đồng).
+			\item $\lim\limits_{x\to+\infty}\overline{C}(x)=105$. Ý nghĩa: khi sản xuất rất nhiều sản phẩm, chi phí trung bình cho mỗi sản phẩm giảm dần và tiến gần tới $105$ nghìn đồng (nhưng luôn lớn hơn $105$ nghìn đồng).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hàm số $f(x)=\heva{&\dfrac{ax^2+3ax-4a}{x-1}&&\text{khi}\ x<1\\&2bx+1&&\text{khi}\ x\ge 1}$. Biết rằng $a,b$ là các số thực thỏa mãn hàm số $f(x)$ có giới hạn tại $x=1$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm mối quan hệ giữa $a$ và $b$.
+		\item Tìm giá trị nhỏ nhất của biểu thức $P=a^2+b^2$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\lim\limits_{x\to 1^-}\dfrac{a(x-1)(x+4)}{x-1}=\lim\limits_{x\to 1^-}a(x+4)=5a$; $\lim\limits_{x\to 1^+}(2bx+1)=2b+1$.\\
+			$f$ có giới hạn tại $x=1$ $\Leftrightarrow 5a=2b+1$.
+			\item $b=\dfrac{5a-1}{2}$, $P=a^2+\dfrac{(5a-1)^2}{4}=\dfrac{29a^2-10a+1}{4}=\dfrac{29}{4}\left(a-\dfrac{5}{29}\right)^2+\dfrac{1}{29}\ge\dfrac{1}{29}$.\\
+			Dấu ``='' xảy ra khi $a=\dfrac{5}{29}$, $b=-\dfrac{2}{29}$. Vậy $\min P=\dfrac{1}{29}$.
+		\end{enumerate}
+	}
+\end{bt}
+%=====================================================================
+\section{Hàm số liên tục}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Tóm tắt lý thuyết}
+
+%---------------------------------------------------------------------
+\subsubsection{Hàm số liên tục tại một điểm}
+\begin{dn}
+	Cho hàm số $y=f(x)$ xác định trên khoảng $K$ và $x_0\in K$. Hàm số $y=f(x)$ được gọi là \textbf{liên tục} tại $x_0$ nếu
+	\[\boxed{\lim\limits_{x\to x_0}f(x)=f(x_0)}\]
+\end{dn}
+\begin{luuy}
+	\textit{Nếu hàm số không liên tục tại $x_0$ thì ta nói hàm số đó \textbf{gián đoạn} tại $x_0$.}
+\end{luuy}
+
+\textbf{Minh họa đồ thị:}
+\begin{center}
+	\begin{tikzpicture}[scale=0.72,font=\scriptsize,line join=round,>=stealth]
+		\draw[->] (-0.6,0)--(4.6,0) node[below]{$x$}; \draw[->] (0,-1.2)--(0,3.4) node[left]{$y$}; \node[above left] at (0,0){$O$};
+		\draw[smooth,samples=60,domain=0.25:3.6] plot(\x,{-0.85*(\x-1.7)*(\x-1.7)+2.6});
+		\draw[dashed] (0.85,0)--(0.85,{-0.85*0.7225+2.6}); \node[below] at (0.85,0){$x_0$};
+		\node at (3.6,-1){$y=f(x)$}; \node at (2,-2){Hàm số liên tục tại $x_0$};
+		\begin{scope}[xshift=6cm]
+			\draw[->] (-0.6,0)--(4.6,0) node[below]{$x$}; \draw[->] (0,-1.2)--(0,3.4) node[left]{$y$}; \node[above left] at (0,0){$O$};
+			\draw[smooth,samples=60,domain=0.25:0.85] plot(\x,{-0.85*(\x-1.7)*(\x-1.7)+2.6});
+			\draw[smooth,samples=60,domain=0.85:3.6] plot(\x,{-0.85*(\x-1.7)*(\x-1.7)+2.6});
+			\fill[white] (0.85,1.986) circle(2.5pt); \draw (0.85,1.986) circle(2.5pt);
+			\fill (0.85,2.6) circle(2.5pt);
+			\draw[dashed] (0,2.6) node[left]{$y_0$}--(0.85,2.6)--(0.85,0); \node[below] at (0.85,0){$x_0$};
+			\node at (3.6,-1){$y=f(x)$}; \node at (2,-2){Hàm số gián đoạn tại $x_0$};
+		\end{scope}
+		\begin{scope}[xshift=12cm]
+			\draw[->] (-0.6,0)--(4.6,0) node[below]{$x$}; \draw[->] (0,-1.2)--(0,3.4) node[left]{$y$}; \node[above left] at (0,0){$O$};
+			\draw[smooth,samples=40,domain=0.25:0.85] plot(\x,{1.7*(\x-0.25)-0.5});
+			\draw[smooth,samples=60,domain=0.85:3.4] plot(\x,{-1.3*(\x-1.9)*(\x-1.9)+3.2});
+			\fill (0.85,{-1.3*1.1025+3.2}) circle(2.5pt);
+			\draw[dashed] (0,1.767) node[left]{$y_0$}--(0.85,1.767)--(0.85,0); \node[below] at (0.85,0){$x_0$};
+			\node at (3.6,-1){$y=f(x)$}; \node at (2,-2){Hàm số gián đoạn tại $x_0$};
+		\end{scope}
+	\end{tikzpicture}
+\end{center}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Xét tính liên tục của hàm số $f(x)=x^2-3x+1$ tại $x_0=2$.
+	\loigiai{
+		$f(2)=4-6+1=-1$; $\lim\limits_{x\to 2}f(x)=\lim\limits_{x\to 2}\left(x^2-3x+1\right)=-1=f(2)$.\\
+		Vậy hàm số liên tục tại $x_0=2$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Hàm số liên tục trên một khoảng}
+\begin{dn}
+	Hàm số $y=f(x)$ được gọi là \textbf{liên tục trên một khoảng} nếu nó liên tục tại mọi điểm của khoảng đó.
+\end{dn}
+\begin{chuy}
+	\begin{itemize}
+		\item Hàm số $y=f(x)$ được gọi là \textbf{liên tục trên đoạn} $[a;b]$ nếu nó liên tục trên khoảng $(a;b)$ và $\lim\limits_{x\to a^+}f(x)=f(a)$, $\lim\limits_{x\to b^-}f(x)=f(b)$.
+		\item Khái niệm hàm số \textbf{liên tục trên nửa khoảng} như $[a;b)$, $[a;+\infty)$,\ldots được định nghĩa một cách tương tự như liên tục trên đoạn.
+	\end{itemize}
+\end{chuy}
+\begin{luuy}
+	\immini{
+		\begin{itemize}
+			\item \textit{Đồ thị của hàm số liên tục trên một khoảng là một ``đường liền'' trên khoảng đó. Hình bên là đồ thị của một hàm số liên tục tên $(a;b)$.}
+			\item \textit{Hàm số đa thức và các hàm số $y=\sin x$, $y=\cos x$ liên tục trên toàn bộ tập số thực $\mathbb{R}$.}
+			\item \textit{Hàm số phân thức hữu tỉ (thương của hai đa thức) và các hàm số $y=\tan x$, $y=\cot x$, $y=\sqrt{x}$ liên tục trên từng khoảng xác định của chúng.}
+		\end{itemize}
+	}{
+		\begin{tikzpicture}[scale=0.8,font=\scriptsize,>=stealth]
+			\draw[->] (-1.4,0)--(2.2,0) node[below]{$x$}; \draw[->] (0,-1.5)--(0,2.4) node[left]{$y$};
+			\node[above left] at (0,0){$O$};
+			\draw[smooth,samples=80,domain=-0.75:1.6] plot(\x,{1.2*\x*\x*(\x-1)});
+			\draw[dashed] (-0.75,-1.4)--(-0.75,0.5) node[above]{$a$}; \draw[dashed] (1.6,0)--(1.6,2.1);
+			\node[below right] at (1.6,0){$b$};
+		\end{tikzpicture}
+	}
+\end{luuy}
+
+%---------------------------------------------------------------------
+\subsubsection{Một số định lý cơ bản}
+\begin{dl}
+	\textbf{Định lý 1.} Giả sử $y=f(x)$ và $y=g(x)$ là hai hàm số liên tục tại điểm $x_0$. Khi đó
+	\begin{itemize}
+		\item Các hàm số $y=f(x)+g(x)$, $y=f(x)-g(x)$ và $y=f(x)\cdot g(x)$ liên tục tại $x_0$.
+		\item Hàm số $y=\dfrac{f(x)}{g(x)}$ liên tục tại $x_0$ nếu $g(x_0)\ne 0$.
+	\end{itemize}
+\end{dl}
+\begin{dl}
+	\textbf{Định lý 2.} Sự tồn tại nghiệm của phương trình trên một khoảng
+	\begin{itemize}
+		\item Nếu hàm số $y=f(x)$ liên tục trên đoạn $[a;b]$ và $f(a)\cdot f(b)<0$, thì tồn tại ít nhất một điểm $c\in(a;b)$ sao cho $f(c)=0$.
+		\item Nếu hàm số $y=f(x)$ liên tục trên đoạn $[a;b]$ và $f(a)\cdot f(b)<0$ thì phương trình $f(x)=0$ có ít nhất một nghiệm nằm trong khoảng $(a;b)$.
+	\end{itemize}
+\end{dl}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Hàm số $y=\dfrac{\sin x}{x-1}$ liên tục trên những khoảng nào?
+	\loigiai{
+		$y=\sin x$ và $y=x-1$ liên tục trên $\mathbb{R}$; theo Định lý 1, hàm thương liên tục tại mọi $x$ mà $x-1\ne 0$.\\
+		Vậy hàm số liên tục trên các khoảng $(-\infty;1)$ và $(1;+\infty)$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại và phương pháp giải toán}
+
+\begin{dang}{Xét tính liên tục của hàm số tại một điểm}
+	Cho hàm số $y=f(x)$ xác định trên tập $D$. Để xét tính liên tục của hàm số $y=f(x)$ tại điểm $x_0\in D$, ta thực hiện các bước sau:
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\begin{itemize}
+		\item Bước 1. Tính $f(x_0)$.
+		\item Bước 2. Tìm $\lim\limits_{x\to x_0}f(x)$.
+		\item Bước 3. So sánh và rút ra kết luận.
+		\begin{itemize}
+			\item Nếu $\lim\limits_{x\to x_0}f(x)=f(x_0)$ thì hàm số $f(x)$ liên tục tại điểm $x_0$.
+			\item Nếu $\lim\limits_{x\to x_0}f(x)\ne f(x_0)$ thì hàm số $f(x)$ không liên tục (gián đoạn) tại điểm $x_0$.
+		\end{itemize}
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Xét tính liên tục của hàm số $f(x)=\heva{&\dfrac{x^2-3x+2}{x-2}&&\text{khi}\ x\ne 2\\&4x-7&&\text{khi}\ x=2}$ tại điểm $x_0=2$.
+	\loigiai{
+		$f(2)=8-7=1$; $\lim\limits_{x\to 2}\dfrac{(x-1)(x-2)}{x-2}=\lim\limits_{x\to 2}(x-1)=1=f(2)$.\\
+		Vậy hàm số liên tục tại $x_0=2$.
+	}
+\end{vd}
+
+\begin{vd}
+	Xét tính liên tục của hàm số $f(x)=\heva{&\dfrac{x^2-6x+5}{x^2-1}&&\text{nếu}\ x\ne 1\\&-2&&\text{nếu}\ x=1}$ tại điểm $x_0=1$.
+	\loigiai{
+		$f(1)=-2$; $\lim\limits_{x\to 1}\dfrac{(x-1)(x-5)}{(x-1)(x+1)}=\lim\limits_{x\to 1}\dfrac{x-5}{x+1}=\dfrac{-4}{2}=-2=f(1)$.\\
+		Vậy hàm số liên tục tại $x_0=1$.
+	}
+\end{vd}
+
+\begin{vd}
+	Xét tính liên tục của hàm số $f(x)=\heva{&\dfrac{1-\sqrt{2x-3}}{2-x}&&\text{nếu}\ x\ne 2\\&-1&&\text{nếu}\ x=2}$ tại điểm $x_0=2$.
+	\loigiai{
+		$f(2)=-1$; $\lim\limits_{x\to 2}\dfrac{1-(2x-3)}{(2-x)\left(1+\sqrt{2x-3}\right)}=\lim\limits_{x\to 2}\dfrac{2}{1+\sqrt{2x-3}}=1\ne f(2)$.\\
+		Vậy hàm số gián đoạn tại $x_0=2$.
+	}
+\end{vd}
+
+\begin{vd}
+	Xét tính liên tục của hàm số $f(x)=\heva{&x^2+1&&\text{nếu}\ x>0\\&x&&\text{nếu}\ x\le 0}$ tại điểm $x_0=0$.
+	\loigiai{
+		$f(0)=0$; $\lim\limits_{x\to 0^+}f(x)=\lim\limits_{x\to 0^+}\left(x^2+1\right)=1$; $\lim\limits_{x\to 0^-}f(x)=\lim\limits_{x\to 0^-}x=0$.\\
+		Hai giới hạn một bên khác nhau nên không tồn tại $\lim\limits_{x\to 0}f(x)$. Vậy hàm số gián đoạn tại $x_0=0$.
+	}
+\end{vd}
+
+\begin{vd}
+	Xét tính liên tục của hàm số $f(x)=\heva{&\dfrac{x-5}{\sqrt{2x-1}-3}&&\text{nếu}\ x>5\\&(x-5)^2+3&&\text{nếu}\ x\le 5}$ tại điểm $x_0=5$.
+	\loigiai{
+		$f(5)=3$; $\lim\limits_{x\to 5^-}f(x)=\lim\limits_{x\to 5^-}\left[(x-5)^2+3\right]=3$.\\
+		$\lim\limits_{x\to 5^+}f(x)=\lim\limits_{x\to 5^+}\dfrac{(x-5)\left(\sqrt{2x-1}+3\right)}{2(x-5)}=\lim\limits_{x\to 5^+}\dfrac{\sqrt{2x-1}+3}{2}=3$.\\
+		Vậy $\lim\limits_{x\to 5}f(x)=3=f(5)$, hàm số liên tục tại $x_0=5$.
+	}
+\end{vd}
+
+\begin{dang}{Xét tính liên tục của hàm số trên miền xác định}
+	\begin{itemize}
+		\item Hàm đa thức liên tục trên $\mathbb{R}$.
+		\item Hàm phân thức hữu tỉ, hàm lượng giác liên tục trên từng khoảng xác định của chúng.
+	\end{itemize}
+\end{dang}
+
+\begin{vd}
+	Xét tính liên tục của hàm số sau trên tập xác định của chúng.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $f(x)=\heva{&\dfrac{x^2-x-2}{x+1}&&\text{khi}\ x\ne-1\\&-3&&\text{khi}\ x=-1}$. & b) $f(x)=\heva{&\dfrac{2x+1}{(x-1)^2}&&\text{khi}\ x\ne 1\\&3&&\text{khi}\ x=1}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Tập xác định $D=\mathbb{R}$. Với $x\ne-1$, $f(x)=\dfrac{(x+1)(x-2)}{x+1}=x-2$ liên tục.\\
+			Tại $x=-1$: $\lim\limits_{x\to-1}(x-2)=-3=f(-1)$ nên $f$ liên tục tại $x=-1$.\\
+			Vậy hàm số liên tục trên $\mathbb{R}$.
+			\item Tập xác định $D=\mathbb{R}$. Với $x\ne 1$, $f(x)$ là hàm phân thức nên liên tục trên $(-\infty;1)$ và $(1;+\infty)$.\\
+			Tại $x=1$: tử $\to 3>0$, mẫu $(x-1)^2\to 0^+$ nên $\lim\limits_{x\to 1}f(x)=+\infty$; hàm số gián đoạn tại $x=1$.\\
+			Vậy hàm số liên tục trên các khoảng $(-\infty;1)$, $(1;+\infty)$ và gián đoạn tại $x=1$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Xét tính liên tục của hàm số sau trên tập xác định của chúng.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $f(x)=\heva{&x^2+3x&&\text{khi}\ x\ge 2\\&6x+1&&\text{khi}\ x<2.}$ & b) $f(x)=\heva{&x^2-3x+5&&\text{khi}\ x>1\\&3&&\text{khi}\ x=1\\&2x+1&&\text{khi}\ x<1.}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $D=\mathbb{R}$; $f$ liên tục trên $(-\infty;2)$ và $(2;+\infty)$ (hàm đa thức).\\
+			Tại $x=2$: $f(2)=10$; $\lim\limits_{x\to 2^+}f(x)=10$; $\lim\limits_{x\to 2^-}f(x)=13$. Không tồn tại giới hạn nên $f$ gián đoạn tại $x=2$.\\
+			Vậy hàm số liên tục trên $(-\infty;2)$ và $(2;+\infty)$, gián đoạn tại $x=2$.
+			\item $D=\mathbb{R}$; $f$ liên tục trên $(-\infty;1)$ và $(1;+\infty)$.\\
+			Tại $x=1$: $\lim\limits_{x\to 1^+}f(x)=1-3+5=3$; $\lim\limits_{x\to 1^-}f(x)=3$; $f(1)=3$. Nên $f$ liên tục tại $x=1$.\\
+			Vậy hàm số liên tục trên $\mathbb{R}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm các giá trị của $a$ để hàm số $f(x)=\heva{&x+1&&\text{nếu}\ x\le a\\&x^2&&\text{nếu}\ x>a}$ liên tục trên $\mathbb{R}$.
+	\loigiai{
+		Trên $(-\infty;a)$ và $(a;+\infty)$, $f$ là hàm đa thức nên liên tục. Hàm số liên tục trên $\mathbb{R}$ khi và chỉ khi liên tục tại $x=a$:
+		\[\lim\limits_{x\to a^-}f(x)=\lim\limits_{x\to a^+}f(x)=f(a)\Leftrightarrow a+1=a^2\Leftrightarrow a^2-a-1=0\Leftrightarrow a=\dfrac{1\pm\sqrt{5}}{2}.\]
+	}
+\end{vd}
+
+\begin{dang}{Tìm giá trị của tham số để hàm số liên tục - gián đoạn tại điểm cho trước.}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Tính $f(x_0)$ và $\lim\limits_{x\to x_0}f(x)$ (hoặc hai giới hạn một bên) theo tham số.
+		\item Hàm số liên tục tại $x_0$ $\Leftrightarrow\lim\limits_{x\to x_0}f(x)=f(x_0)$; giải phương trình theo tham số.
+		\item Hàm số gián đoạn tại $x_0$ khi điều kiện trên không xảy ra.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Tìm tham số $m$ để hàm số $f(x)=\heva{&x^2+2x-m&&\text{khi}\ x\ne 2\\&x+m&&\text{khi}\ x=2}$ liên tục tại $x_0=2$.
+	\loigiai{
+		$f(2)=2+m$; $\lim\limits_{x\to 2}\left(x^2+2x-m\right)=8-m$.\\
+		Hàm số liên tục tại $x_0=2\Leftrightarrow 8-m=2+m\Leftrightarrow m=3$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm tham số $m$ để hàm số $f(x)=\heva{&\dfrac{x^2-2x-3}{x+1}&&\text{khi}\ x\ne-1\\&m^2+5m&&\text{khi}\ x=-1}$ liên tục tại $x_0=-1$.
+	\loigiai{
+		$\lim\limits_{x\to-1}\dfrac{(x+1)(x-3)}{x+1}=\lim\limits_{x\to-1}(x-3)=-4$; $f(-1)=m^2+5m$.\\
+		Hàm số liên tục tại $x_0=-1\Leftrightarrow m^2+5m=-4\Leftrightarrow m^2+5m+4=0\Leftrightarrow m=-1$ hoặc $m=-4$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm tham số $m$ để hàm số $f(x)=\heva{&\dfrac{\sqrt{4x+5}-3}{x^2-1}&&\text{khi}\ x>1\\&2m+3&&\text{khi}\ x\le 1}$ gián đoạn tại $x_0=1$.
+	\loigiai{
+		$f(1)=2m+3$; $\lim\limits_{x\to 1^-}f(x)=2m+3$.\\
+		$\lim\limits_{x\to 1^+}\dfrac{4(x-1)}{(x-1)(x+1)\left(\sqrt{4x+5}+3\right)}=\lim\limits_{x\to 1^+}\dfrac{4}{(x+1)\left(\sqrt{4x+5}+3\right)}=\dfrac{4}{2\cdot 6}=\dfrac{1}{3}$.\\
+		Hàm số liên tục tại $x_0=1\Leftrightarrow 2m+3=\dfrac{1}{3}\Leftrightarrow m=-\dfrac{4}{3}$.\\
+		Vậy hàm số gián đoạn tại $x_0=1$ khi và chỉ khi $m\ne-\dfrac{4}{3}$.
+	}
+\end{vd}
+
+\begin{dang}{Chứng minh phương trình có nghiệm}
+	\begin{itemize}
+		\item Để chứng minh phương trình $f(x)=0$ có ít nhất một nghiệm trên $D$, ta chứng minh hàm số $y=f(x)$ liên tục trên $D$ và có hai số $a,b\in D$ sao cho $f(a).f(b)<0$.
+		\item Để chứng minh phương trình $f(x)=0$ có $k$ nghiệm trên $D$, ta chứng minh hàm số $y=f(x)$ liên tục trên $D$ và tồn tại $k$ khoảng rời nhau $(a_i;a_{i+1})$ $(i=1,2,\ldots,k)$ nằm trong $D$ sao cho $f(a_i).f(a_{i+1})<0$.
+	\end{itemize}
+\end{dang}
+
+\begin{vd}
+	Chứng minh rằng phương trình $2x^4-2x^3-3=0$ có ít nhất một nghiệm thuộc khoảng $(-1;0)$.
+	\loigiai{
+		Hàm số $f(x)=2x^4-2x^3-3$ là đa thức nên liên tục trên $[-1;0]$.\\
+		$f(-1)=2+2-3=1$, $f(0)=-3$, nên $f(-1)\cdot f(0)=-3<0$.\\
+		Vậy phương trình có ít nhất một nghiệm thuộc khoảng $(-1;0)$.
+	}
+\end{vd}
+
+\begin{vd}
+	Chứng minh rằng phương trình $6x^3+3x^2-31x+10=0$ có đúng $3$ nghiệm phân biệt.
+	\loigiai{
+		Hàm số $f(x)=6x^3+3x^2-31x+10$ liên tục trên $\mathbb{R}$. Ta có
+		\[f(-3)=-32,\quad f(0)=10,\quad f(1)=-12,\quad f(3)=106.\]
+		Do $f(-3)f(0)<0$, $f(0)f(1)<0$, $f(1)f(3)<0$ nên phương trình có nghiệm trong mỗi khoảng $(-3;0)$, $(0;1)$, $(1;3)$, tức là có ít nhất $3$ nghiệm phân biệt.\\
+		Phương trình bậc ba có không quá $3$ nghiệm, nên phương trình có đúng $3$ nghiệm phân biệt.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tự luyện}
+
+\begin{bt}
+	Xét tính liên tục của hàm số:
+	\begin{enumerate}[label=\alph*)]
+		\item $f(x)=\heva{&x^2+1&&\text{khi}\ x\ge 0\\&1-x&&\text{khi}\ x<0}$ tại điểm $x=0$.
+		\item $f(x)=\heva{&x^2+2&&\text{khi}\ x\ge 1\\&x&&\text{khi}\ x<1}$ tại điểm $x=1$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $f(0)=1$; $\lim\limits_{x\to 0^+}f(x)=1$; $\lim\limits_{x\to 0^-}f(x)=\lim\limits_{x\to 0^-}(1-x)=1$. Vậy $\lim\limits_{x\to 0}f(x)=1=f(0)$, hàm số liên tục tại $x=0$.
+			\item $f(1)=3$; $\lim\limits_{x\to 1^+}f(x)=3$; $\lim\limits_{x\to 1^-}f(x)=1$. Không tồn tại giới hạn, hàm số gián đoạn tại $x=1$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hàm số $f(x)=\heva{&\dfrac{x^2-4}{x+2}&&\text{khi}\ x\ne-2\\&a&&\text{khi}\ x=-2.}$ Tìm $a$ để hàm số $y=f(x)$ liên tục trên $\mathbb{R}$.
+	\loigiai{
+		Với $x\ne-2$: $f(x)=x-2$ liên tục. Hàm số liên tục trên $\mathbb{R}$ $\Leftrightarrow$ liên tục tại $x=-2$:
+		\[\lim\limits_{x\to-2}(x-2)=-4=f(-2)=a.\]
+		Vậy $a=-4$.
+	}
+\end{bt}
+
+\begin{bt}
+	Xét tính liên tục của hàm số sau trên tập xác định của chúng.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $f(x)=\heva{&\dfrac{x-2}{x^2-4}&&\text{khi}\ x\ne 2\\&1&&\text{khi}\ x=2}$. & b) $f(x)=\heva{&\dfrac{x^3-1}{x-1}&&\text{khi}\ x\ne 1\\&3&&\text{khi}\ x=1}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Biểu thức $\dfrac{x-2}{x^2-4}$ không xác định tại $x=-2$, nên tập xác định là $D=\mathbb{R}\setminus\{-2\}$.\\
+			Trên $(-\infty;-2)$, $(-2;2)$, $(2;+\infty)$ hàm số là phân thức nên liên tục.\\
+			Tại $x=2$: $\lim\limits_{x\to 2}\dfrac{1}{x+2}=\dfrac{1}{4}\ne f(2)=1$ nên gián đoạn tại $x=2$.\\
+			Vậy hàm số liên tục trên các khoảng $(-\infty;-2)$, $(-2;2)$, $(2;+\infty)$.
+			\item $D=\mathbb{R}$. Với $x\ne 1$: $f(x)=x^2+x+1$ liên tục. Tại $x=1$: $\lim\limits_{x\to 1}\left(x^2+x+1\right)=3=f(1)$.\\
+			Vậy hàm số liên tục trên $\mathbb{R}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Một bãi đậu xe ô-tô đưa ra giá $C(x)$ (đồng) khi thời gian đậu xe là $x$ (giờ) như sau:
+	\[C(x)=\heva{&60.000&&\text{khi}\ 0<x\le 2\\&100.000&&\text{khi}\ 2<x\le 4\\&200.000&&\text{khi}\ 4<x\le 24.}\]
+	Xét tính liên tục của hàm số $C(x)$.
+	\loigiai{
+		Trên các khoảng $(0;2)$, $(2;4)$, $(4;24)$ hàm số là hằng số nên liên tục.
+		\begin{itemize}
+			\item Tại $x=2$: $\lim\limits_{x\to 2^-}C(x)=60.000\ne\lim\limits_{x\to 2^+}C(x)=100.000$ nên gián đoạn tại $x=2$.
+			\item Tại $x=4$: $\lim\limits_{x\to 4^-}C(x)=100.000\ne\lim\limits_{x\to 4^+}C(x)=200.000$ nên gián đoạn tại $x=4$.
+			\item Tại $x=24$: $\lim\limits_{x\to 24^-}C(x)=200.000=C(24)$.
+		\end{itemize}
+		Vậy hàm số $C(x)$ liên tục trên các nửa khoảng $(0;2]$, $(2;4]$, $(4;24]$ và gián đoạn tại $x=2$, $x=4$.
+	}
+\end{bt}
+
+\begin{bt}
+	Lực hấp dẫn do Trái Đất tác dụng lên một đơn vị khối lượng ở khoảng cách $r$ tính từ tâm của nó là $F(r)=\heva{&\dfrac{GMr}{R^3}&&\text{khi}\ 0<r\le R\\&\dfrac{GM}{r^2}&&\text{khi}\ r\ge R}$, trong đó $M$ là khối lượng, $R$ là bán kính của Trái Đất, $G$ là hằng số hấp dẫn. Hàm số $F(r)$ có liên tục trên $(0;+\infty)$ không?
+	\loigiai{
+		Trên $(0;R)$ và $(R;+\infty)$, $F(r)$ là hàm đa thức, phân thức (với $r\ne 0$) nên liên tục.\\
+		Tại $r=R$: $\lim\limits_{r\to R^-}F(r)=\dfrac{GMR}{R^3}=\dfrac{GM}{R^2}$; $\lim\limits_{r\to R^+}F(r)=\dfrac{GM}{R^2}=F(R)$.\\
+		Vậy $F(r)$ liên tục tại $r=R$, do đó liên tục trên $(0;+\infty)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Chứng minh rằng phương trình $x^4-x^3-2x^2-15x-25=0$ có ít nhất một nghiệm âm và ít nhất một nghiệm dương.
+	\loigiai{
+		$f(x)=x^4-x^3-2x^2-15x-25$ liên tục trên $\mathbb{R}$.
+		\begin{itemize}
+			\item $f(-2)=16+8-8+30-25=21$, $f(0)=-25$: $f(-2)f(0)<0$ nên có nghiệm trong $(-2;0)$ (nghiệm âm).
+			\item $f(0)=-25$, $f(4)=256-64-32-60-25=75$: $f(0)f(4)<0$ nên có nghiệm trong $(0;4)$ (nghiệm dương).
+		\end{itemize}
+	}
+\end{bt}
+
+\begin{bt}
+	Chứng minh rằng phương trình $x^3+4x^2-2=0$ có ba nghiệm trong khoảng $(-4;1)$.
+	\loigiai{
+		$f(x)=x^3+4x^2-2$ liên tục trên $\mathbb{R}$; $f(-4)=-2$, $f(-3)=7$, $f(0)=-2$, $f(1)=3$.\\
+		Phương trình có nghiệm trong mỗi khoảng $(-4;-3)$, $(-3;0)$, $(0;1)$, tức là có ba nghiệm trong $(-4;1)$ (và là đủ ba nghiệm vì phương trình bậc ba).
+	}
+\end{bt}
+
+\begin{bt}
+	Chứng minh rằng phương trình $x^5-5x^3+4x-1=0$ có đúng năm nghiệm.
+	\loigiai{
+		$f(x)=x^5-5x^3+4x-1$ liên tục trên $\mathbb{R}$. Ta có
+		\[f(-2)=-1,\ f\left(-\tfrac{3}{2}\right)=\tfrac{73}{32},\ f(-1)=-1,\ f\left(\tfrac{1}{2}\right)=\tfrac{13}{32},\ f(1)=-1,\ f(2)=-1,\ f(3)=119.\]
+		Phương trình có nghiệm trong mỗi khoảng $\left(-2;-\tfrac{3}{2}\right)$, $\left(-\tfrac{3}{2};-1\right)$, $\left(-1;\tfrac{1}{2}\right)$, $\left(\tfrac{1}{2};1\right)$, $(2;3)$, tức là có ít nhất $5$ nghiệm. Phương trình bậc năm có không quá $5$ nghiệm nên có đúng năm nghiệm.
+	}
+\end{bt}
+
+\begin{bt}
+	Chứng minh rằng phương trình $x+1+\cos x=0$ có nghiệm.
+	\loigiai{
+		$f(x)=x+1+\cos x$ liên tục trên $\mathbb{R}$; $f(0)=2>0$, $f(-\pi)=-\pi+1-1=-\pi<0$.\\
+		Vậy phương trình có ít nhất một nghiệm thuộc $(-\pi;0)$.
+	}
+\end{bt}
