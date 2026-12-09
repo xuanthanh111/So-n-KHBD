@@ -1,0 +1,2659 @@
+%\setcounter{chapter}{3}
+\chapter{Quan hệ song song trong không gian}
+%=====================================================================
+\section{Đường thẳng và mặt phẳng trong không gian}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Kiến thức cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Các khái niệm mở đầu}
+\textbf{Mặt phẳng:} Để biểu diễn mặt phẳng, người ta dùng hình bình hành hay một miền góc
+\begin{center}
+	\begin{tabular}{cc}
+		\begin{tikzpicture}[scale=0.8]
+			\fill[cyan!15] (0,0)--(3,0)--(4,1.3)--(1,1.3)--cycle;
+			\draw (0,0)--(3,0)--(4,1.3)--(1,1.3)--cycle;
+			\draw (0.4,0) arc (0:52:0.4); \node[font=\scriptsize] at (0.35,0.2){$P$};
+		\end{tikzpicture}
+		&\hspace{2cm}
+		\begin{tikzpicture}[scale=0.8]
+			\draw (0,0)--(3,0); \draw[cyan] (0,0)--(1,1.4);
+			\draw (0.4,0) arc (0:54:0.4); \node[font=\scriptsize] at (0.4,0.2){$\alpha$};
+		\end{tikzpicture}\\
+		Kí hiệu $(P)$ hoặc mp$(P)$ & \hspace{2cm}Kí hiệu $(\alpha)$ hoặc mp$(\alpha)$
+	\end{tabular}
+\end{center}
+
+\textbf{Điểm thuộc mặt phẳng:} Cho điểm $A$, $B$ và mặt phẳng $(\alpha)$.
+\begin{note}
+	\immini{
+		\begin{enumerate}[label=\protect\circled{\arabic*}]
+			\item Khi $A$ thuộc mặt phẳng $(\alpha)$, ta kí hiệu $A\in(\alpha)$.
+			\item Khi $B$ không thuộc mặt phẳng $(\alpha)$, ta kí hiệu $B\notin(\alpha)$.
+		\end{enumerate}
+		\textit{Dấu hiệu nhận biết $A\in(\alpha)$ là điểm $A$ thuộc một đường thẳng nằm trong $(\alpha)$}
+	}{
+		\begin{tikzpicture}[scale=0.7]
+			\draw (0,0)--(3.5,0)--(4.2,1.3)--(0.7,1.3)--cycle;
+			\draw (0.4,0) arc (0:62:0.4); \node[font=\scriptsize] at (0.3,0.2){$P$};
+			\draw (1.7,2.6)--(2.45,0.9); \draw[dashed] (2.45,0.9)--(2.75,0.2); \draw (2.75,0.2)--(3,-0.4);
+			\fill (2.05,1.8) circle (1pt) node[right]{$B$}; \fill (2.45,0.9) circle (1pt) node[right]{$A$};
+		\end{tikzpicture}
+	}
+\end{note}
+
+\textbf{Biểu diễn hình không gian lên một mặt phẳng:}
+\begin{note}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Dùng nét vẽ liền để biểu diễn cho những đường trông thấy và dùng nét đứt đoạn (- - - -) để biểu diễn cho những đường bị che khuất.
+		\item[\circled{1}] Quan hệ thuộc, song song được giữ nguyên, nghĩa là
+		\begin{itemize}
+			\item Nếu hình thực tế điểm $A$ thuộc đường thẳng $\Delta$ thì hình biểu diễn phải giữ nguyên quan hệ đó.
+			\item Nếu hình thực tế hai đường thẳng song song thì hình biểu diễn phải giữ nguyên quan hệ đó.
+		\end{itemize}
+	\end{enumerate}
+\end{note}
+\textbf{Hình biểu diễn của các mô hình không gian thường gặp:}
+\begin{center}
+	\begin{tabular}{ccc}
+		\begin{tikzpicture}[scale=0.8]
+			\coordinate (A) at (0.6,2.6); \coordinate (B) at (-0.6,0.2); \coordinate (C) at (0.8,-0.6); \coordinate (D) at (2.4,0.2);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C); \draw[dashed] (B)--(D);
+			\foreach \p/\q in {A/above,B/left,C/below,D/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.8]
+			\coordinate (S) at (0.8,2.6); \coordinate (A) at (0.3,0.4); \coordinate (B) at (-0.6,-0.4); \coordinate (C) at (1.8,-0.4); \coordinate (D) at (2.7,0.4);
+			\draw (S)--(B)--(C)--(D)--cycle (S)--(C); \draw[dashed] (S)--(A) (B)--(A)--(D);
+			\foreach \p/\q in {S/above,A/below,B/below,C/below,D/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.8]
+			\coordinate (A) at (0.6,0.5); \coordinate (B) at (0,0); \coordinate (C) at (1.6,0); \coordinate (D) at (2.2,0.5);
+			\coordinate (A') at (0.6,2.1); \coordinate (B') at (0,1.6); \coordinate (C') at (1.6,1.6); \coordinate (D') at (2.2,2.1);
+			\draw (B)--(C)--(D)--(D')--(A')--(B')--cycle (B')--(C')--(C) (C')--(D');
+			\draw[dashed] (B)--(A)--(D) (A)--(A');
+			\foreach \p/\q in {A/below right,B/below,C/below,D/right,A'/above,B'/left,C'/right,D'/above}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}\\
+		Hình tứ diện & Hình chóp tứ giác đáy hình bình hành & Hình lập phương, hộp chữ nhật
+	\end{tabular}
+\end{center}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho mặt phẳng $(P)$, điểm $A\in(P)$ và điểm $B\notin(P)$. Đường thẳng $AB$ có nằm trong $(P)$ không? Vẽ hình biểu diễn minh họa.
+	\loigiai{
+		\immini{
+			Đường thẳng $AB$ không nằm trong $(P)$, vì nếu $AB\subset(P)$ thì $B\in(P)$, trái giả thiết. Đường thẳng $AB$ và $(P)$ chỉ có một điểm chung là $A$. Khi vẽ, phần đường thẳng bị mặt phẳng che khuất được vẽ nét đứt.
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\draw (0,0)--(3.5,0)--(4.2,1.3)--(0.7,1.3)--cycle; \node[font=\scriptsize] at (0.35,0.2){$P$};
+				\draw (2.2,2.6)--(2.2,1.3); \draw[dashed] (2.2,1.3)--(2.2,0.7);
+				\fill (2.2,0.7) circle (1pt) node[right]{$A$}; \fill (2.2,2.2) circle (1pt) node[right]{$B$};
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Các tính chất thừa nhận}
+Xét trong không gian, ta thừa nhận các tính chất sau:
+\begin{itemize}
+	\item \textbf{Tính chất 1:} Có một và chỉ một đường thẳng đi qua hai điểm phân biệt.
+	\item \textbf{Tính chất 2:} Có một và chỉ một mặt phẳng đi qua ba điểm không thẳng hàng.
+	\item \textbf{Tính chất 3:} Tồn tại $4$ điểm không cùng thuộc một mặt phẳng.
+\end{itemize}
+\begin{note}
+	Một mặt phẳng hoàn toàn xác định nếu biết ba điểm không thẳng hàng thuộc mặt phẳng đó. Ta kí hiệu mặt phẳng đi qua ba điểm không thẳng hàng $A,B,C$ là $(ABC)$. Nếu có nhiều điểm cùng thuộc một mặt phẳng thì ta nói những điểm đó đồng phẳng. Nếu \textit{không} có mặt phẳng nào chứa các điểm đó thì ta nói những điểm đó \textit{không đồng phẳng}.
+\end{note}
+\begin{itemize}
+	\item \textbf{Tính chất 4:} Nếu một đường thẳng có hai điểm thuộc một mặt phẳng thì tất cả các điểm của đường thẳng đều thuộc mặt phẳng đó.
+\end{itemize}
+\begin{note}
+	Cho đường thẳng $d$ và mặt phẳng $(\alpha)$.
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Khi $d$ nằm trong $(\alpha)$, ta kí hiệu $d\subset(\alpha)$ hoặc $(P)\supset d$ . \quad (không được viết $d\in(\alpha)$ nhé!!!)
+		\item Khi $d$ không nằm trong $(\alpha)$, ta kí hiệu $d\not\subset(\alpha)$.
+	\end{enumerate}
+	\textit{Dấu hiệu nhận biết $d\subset(\alpha)$ là trên $d$ có hai điểm phân biệt thuộc $(\alpha)$}
+\end{note}
+\begin{itemize}
+	\item \textbf{Tính chất 5:}
+\end{itemize}
+\immini{
+	Nếu hai mặt phẳng phân biệt có điểm chung thì các điểm chung của hai mặt phẳng là một đường thẳng đi qua điểm chung đó.
+	\begin{note}
+		Đường thẳng chung $d$ (nếu có) của hai mặt phẳng phân biệt $(P)$ và $(Q)$ được gọi là giao tuyến của hai mặt phẳng đó và kí hiệu là $d=(P)\cap(Q)$.
+	\end{note}
+}{
+	\begin{tikzpicture}[scale=0.6]
+		\draw (0,0)--(1.4,-0.9)--(1.4,2.6)--(0,3.5)--cycle;
+		\draw (1.4,-0.9)--(3.2,0)--(3.2,3.5)--(1.4,2.6);
+		\node at (0.35,2.7){$\alpha$}; \node at (2.85,2.8){$\beta$};
+		\fill (1.4,1.9) circle (1.2pt) node[right]{$M$}; \node[right] at (1.4,0.8){$d$};
+	\end{tikzpicture}
+}
+\begin{itemize}
+	\item \textbf{Tính chất 6:} Trên mỗi mặt phẳng các kết quả đã biết trong hình học phẳng đều đúng.
+\end{itemize}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho bốn điểm $A$, $B$, $C$, $D$ không đồng phẳng. Chứng minh rằng ba điểm bất kì trong bốn điểm đó không thẳng hàng.
+	\loigiai{
+		Giả sử ba điểm $A$, $B$, $C$ thẳng hàng, nằm trên đường thẳng $d$. Khi đó mặt phẳng xác định bởi $d$ và $D$ chứa cả bốn điểm, tức là bốn điểm đồng phẳng, trái giả thiết. Tương tự cho các bộ ba điểm khác.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Cách xác định một mặt phẳng}
+Ba cách xác định một mặt phẳng
+\begin{note}
+	\begin{itemize}
+		\item Một mặt phẳng được xác định nếu biết nó đi qua ba điểm $A,B,C$ không thẳng hàng của mặt phẳng, kí hiệu $(ABC)$.
+		\item Một mặt phẳng được xác định nếu biết nó đi qua một đường thẳng $d$ và một điểm $A$ không thuộc $d$, kí hiệu $(A,d)$.
+		\item Một mặt phẳng được xác định nếu biết nó đi qua hai đường thẳng $a,b$ cắt nhau, kí hiệu $(a,b)$.
+	\end{itemize}
+\end{note}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho bốn điểm $A$, $B$, $C$, $D$ không đồng phẳng. Có bao nhiêu mặt phẳng đi qua ba trong bốn điểm đó?
+	\loigiai{
+		Ba điểm bất kì trong bốn điểm không thẳng hàng nên mỗi bộ ba điểm xác định đúng một mặt phẳng. Các mặt phẳng $(ABC)$, $(ABD)$, $(ACD)$, $(BCD)$ đôi một phân biệt (nếu hai mặt trùng nhau thì bốn điểm đồng phẳng). Vậy có $4$ mặt phẳng.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Hình chóp và hình tứ diện}
+\textbf{Hình chóp:}
+\begin{dn}
+	Cho đa giác $A_1A_2\ldots A_n$ và cho điểm $S$ nằm ngoài mặt phẳng chứa đa giác đó. Nối $S$ với các đỉnh $A_1,A_2,\ldots,A_n$ ta được $n$ miền đa giác $SA_1A_2,SA_2A_3,\ldots,SA_{n-1}A_n$. Hình gồm $n$ tam giác đó và đa giác $A_1A_2A_3\ldots A_n$ được gọi là hình chóp $S.A_1A_2A_3\ldots A_n$.
+\end{dn}
+\immini{
+	\textbf{Các tên gọi:}
+	\begin{itemize}
+		\item Điểm $S$ gọi là đỉnh của hình chóp.
+		\item Đa giác $A_1A_2\ldots A_n$ gọi là mặt đáy của hình chóp.
+		\item Các đoạn thẳng $A_1A_2,A_2A_3,\ldots,A_{n-1}A_n$ gọi là các cạnh đáy của hình chóp.
+		\item Các đoạn thẳng $SA_1,SA_2,\ldots,SA_n$ gọi là các cạnh bên của hình chóp.
+		\item Các miền tam giác $SA_1A_2,SA_2A_3,\ldots,SA_{n-1}A_n$ gọi là các mặt bên của hình chóp.
+	\end{itemize}
+}{
+	\begin{tikzpicture}[scale=0.75]
+		\draw (-1,-1.3)--(4.2,-1.3); \draw (-1,-1.3)--(0.3,1.6); \draw (-0.6,-1.3) arc (0:65:0.4); \node[font=\scriptsize] at (-0.65,-1.1){$P$};
+		\coordinate (S) at (1.8,3.2); \coordinate (A1) at (0.3,0.6); \coordinate (A2) at (0.7,-0.5); \coordinate (A3) at (1.7,-1); \coordinate (A4) at (2.6,-0.9); \coordinate (A5) at (3.3,-0.4); \coordinate (A6) at (3.5,0.8);
+		\draw (S)--(A1)--(A2)--(A3)--(A4)--(A5)--(A6)--(S) (S)--(A2) (S)--(A3) (S)--(A4) (S)--(A5);
+		\draw[dashed] (A1)--(A6);
+		\foreach \p/\q/\l in {S/above/S,A1/left/A_1,A2/left/A_2,A3/below/A_3,A4/below/A_4,A5/right/A_5,A6/right/A_6}{\fill (\p) circle (1pt) node[\q]{$\l$};}
+	\end{tikzpicture}
+}
+\textbf{Hình tứ diện:}
+\begin{dn}
+	Cho bốn điểm $A,B,C,D$ không đồng phẳng. Hình gồm bốn tam giác $ABC$, $ACD$, $ABD$, $BCD$ được gọi là hình tứ diện và được kí hiệu là $ABCD$.
+\end{dn}
+\immini{
+	\textbf{Chú ý:}
+	\begin{itemize}
+		\item Hai cạnh không có đỉnh chung gọi là hai cạnh đối diện, đỉnh không nằm trên một mặt được gọi là đỉnh đối diện với mặt đó.
+		\item Hình chóp tam giác còn được gọi là hình tứ diện.
+		\item Hình tứ diện có bốn mặt là những tam giác đều hay có tất cả các cạnh bằng nhau được gọi là hình tứ diện đều.
+	\end{itemize}
+}{
+	\begin{tikzpicture}[scale=0.7]
+		\coordinate (A) at (1,2.8); \coordinate (B) at (-0.4,0.6); \coordinate (C) at (0.9,-0.4); \coordinate (D) at (2.8,0.6);
+		\draw (A)--(B)--(C)--(D)--cycle (A)--(C); \draw[dashed] (B)--(D);
+		\foreach \p/\q in {A/above,B/left,C/below,D/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\node at (1,-1.1){Hình tứ diện};
+	\end{tikzpicture}
+}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Hình chóp $S.ABCDE$ có bao nhiêu cạnh bên, bao nhiêu cạnh đáy và bao nhiêu mặt bên? Hình tứ diện có bao nhiêu cặp cạnh đối diện?
+	\loigiai{
+		Hình chóp $S.ABCDE$ có $5$ cạnh bên $SA,SB,SC,SD,SE$; $5$ cạnh đáy $AB,BC,CD,DE,EA$ và $5$ mặt bên $SAB,SBC,SCD,SDE,SEA$.\\
+		Hình tứ diện $ABCD$ có $3$ cặp cạnh đối diện: $AB$ và $CD$; $AC$ và $BD$; $AD$ và $BC$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại, phương pháp giải toán}
+
+\begin{dang}{Các quan hệ cơ bản}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item \textbf{Chứng minh điểm $A$ thuộc $(\alpha)$:} Ta chứng tỏ điểm $A$ thuộc đường thẳng $\Delta$ nằm trong $\alpha$, nghĩa là $\heva{&A\in\Delta\\&\Delta\subset(\alpha)}\Rightarrow A\in(\alpha)$.
+		\item \textbf{Chứng minh đường thẳng $d$ nằm trong $(\alpha)$:} Ta chứng tỏ $d$ có hai điểm phân biệt cùng thuộc $(\alpha)$, nghĩa là $\heva{&A\in(\alpha)\\&B\in(\alpha)\\&A,B\in d}\Rightarrow d\subset(\alpha)$.
+		\item \textbf{Chứng minh $A$ là điểm chung của hai mặt phẳng $(\alpha)$ và $(\beta)$:}Ta thường sử dụng một trong hai cách sau $\heva{&A\in(\alpha)\\&A\in(\beta)}\Rightarrow A\in(\alpha)\cap(\beta)$ hoặc $\heva{&d\subset(\alpha)\\&\Delta\subset(\beta)\\&d\cap\Delta=A}\Rightarrow A\in(\alpha)\cap(\beta)$.
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	Cho tam giác $ABC$ và điểm $S$ không thuộc mặt phẳng $(ABC)$. Lấy $D$, $E$ là các điểm lần lượt thuộc các cạnh $SA$, $SB$ ($D$, $E$ khác $S$).
+	\begin{enumerate}[label=\alph*)]
+		\item Đường thẳng $DE$ có nằm trong mặt phẳng $(SAB)$ không?
+		\item Giả sử $DE$ cắt $AB$ tại $F$. Chứng minh rằng $F$ là điểm chung của hai mặt phẳng $(SAB)$ và $(CDE)$.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $D\in SA\subset(SAB)$, $E\in SB\subset(SAB)$ nên hai điểm phân biệt $D$, $E$ của đường thẳng $DE$ thuộc $(SAB)$. Vậy $DE\subset(SAB)$.
+				\item $F\in DE\subset(CDE)$ và $F\in AB\subset(SAB)$. Vậy $F$ là điểm chung của $(SAB)$ và $(CDE)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.7]
+				\coordinate (S) at (1.2,3); \coordinate (A) at (0,0); \coordinate (B) at (2.2,-0.6); \coordinate (C) at (3.4,0.5);
+				\coordinate (D) at ($(S)!0.45!(A)$); \coordinate (E) at ($(S)!0.6!(B)$); \coordinate (F) at (intersection of D--E and A--B);
+				\draw (S)--(A)--(B)--(C)--(S)--(B) (D)--(F)--(B); \draw[dashed] (A)--(C) (D)--(C)--(E);
+				\foreach \p/\q in {S/above,A/left,B/below,C/right,D/left,E/right,F/below}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$, gọi $O$ là giao điểm của $AC$ và $BD$. Lấy $M$, $N$ lần lượt thuộc các cạnh $SA$, $SC$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh rằng đường thẳng $MN$ nằm trong mặt phẳng $(SAC)$.
+		\item Chứng minh rằng $O$ là điểm chung của hai mặt phẳng $(SAC)$ và $(SBD)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $M\in SA\subset(SAC)$, $N\in SC\subset(SAC)$ nên $MN\subset(SAC)$.
+			\item $O\in AC\subset(SAC)$ và $O\in BD\subset(SBD)$ nên $O$ là điểm chung của $(SAC)$ và $(SBD)$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình tứ diện $ABCD$. Gọi $I$ là trung điểm cạnh $CD$. Gọi $M$, $N$ lần lượt là trọng tâm của các tam giác $BCD,CDA$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh rằng các điểm $M$, $N$ thuộc mặt phẳng $(ABI)$.
+		\item Gọi $G$ là giao điểm của $AM$ và $BN$. Chứng minh rằng $\dfrac{GM}{GA}=\dfrac{GN}{GB}=\dfrac{1}{3}$.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $M$ là trọng tâm tam giác $BCD$ nên $M$ thuộc trung tuyến $BI\subset(ABI)$. $N$ là trọng tâm tam giác $ACD$ nên $N$ thuộc trung tuyến $AI\subset(ABI)$. Vậy $M,N\in(ABI)$.
+				\item Trong tam giác $ABI$: $\dfrac{IM}{IB}=\dfrac{IN}{IA}=\dfrac{1}{3}$ nên $MN\parallel AB$ và $MN=\dfrac{1}{3}AB$.\\
+				Hai tam giác $GMN$ và $GAB$ đồng dạng (vì $MN\parallel AB$) nên $\dfrac{GM}{GA}=\dfrac{GN}{GB}=\dfrac{MN}{AB}=\dfrac{1}{3}$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.75]
+				\coordinate (A) at (1.2,3.2); \coordinate (B) at (-0.4,0.4); \coordinate (C) at (1.2,-0.6); \coordinate (D) at (3.4,0.4);
+				\coordinate (I) at ($(C)!0.5!(D)$); \coordinate (M) at ($(B)!2/3!(I)$); \coordinate (N) at ($(A)!2/3!(I)$);
+				\coordinate (G) at (intersection of A--M and B--N);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (A)--(I); \draw[dashed] (B)--(D) (B)--(I) (A)--(M) (B)--(N) (M)--(N);
+				\foreach \p/\q in {A/above,B/left,C/below,D/right,I/below right,M/below,N/right,G/left}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{dang}{Xác định giao tuyến của hai mặt phẳng}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	Cho hai mặt phẳng $(\alpha)$ và $(\beta)$ cắt nhau. Để xác định giao tuyến của chúng, ta đi tìm hai điểm chung phân biệt. Cụ thể, ta thường gặp một trong ba trường hợp sau:
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Hai mặt phẳng $(\alpha)$ và $(\beta)$ có sẵn hai điểm chung phân biệt: Khi đó giao tuyến là đường thẳng qua hai điểm chung đó.
+		\item Hai mặt phẳng $(\alpha)$ và $(\beta)$ thấy trước một điểm chung $A$:
+		\begin{itemize}
+			\item $A$ là điểm chung thứ nhất hay $A\in(\alpha)\cap(\beta)$.
+			\item Ta tìm điểm chung thứ $2$: Trong $(\alpha)$ tìm một đường thẳng $d_1$, trong $(\beta)$ tìm một đường thẳng $d_2$ sao cho chúng có thể cắt nhau (đồng phẳng). Gọi $B=d_1\cap d_2$, suy ra $B\in(\alpha)\cap(\beta)$. Vậy $AB=(\alpha)\cap(\beta)$.
+		\end{itemize}
+		\item Hai mặt phẳng $(\alpha)$ và $(\beta)$ chưa thấy điểm chung: Ta mở rộng mặt phẳng để tìm điểm chung tương tự như cách tìm điểm chung ở mục số \circled{2}.
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	\immini{
+		Cho tứ giác $ABCD$ sao cho các cạnh đối không song song với nhau. Lấy một điểm $S$ không thuộc mặt phẳng $(ABCD)$. Xác định giao tuyến của
+		\begin{enumerate}[label=\alph*)]
+			\item Mặt phẳng $(SAC)$ và mặt phẳng $(SBD)$.
+			\item Mặt phẳng $(SAB)$ và mặt phẳng $(SCD)$.
+			\item Mặt phẳng $(SAD)$ và mặt phẳng $(SBC)$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[scale=0.7]
+			\coordinate (S) at (1.6,3); \coordinate (A) at (0,0.8); \coordinate (B) at (3.6,0.8); \coordinate (C) at (2.4,-0.4); \coordinate (D) at (0.6,0);
+			\draw (S)--(A)--(D)--(C)--(B)--(S)--(D) (S)--(C); \draw[dashed] (A)--(B);
+			\foreach \p/\q in {S/above,A/left,B/right,C/below,D/below}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\immini{
+			$S$ là điểm chung của các cặp mặt phẳng đã cho.
+			\begin{enumerate}[label=\alph*)]
+				\item Gọi $O=AC\cap BD$. $O\in AC\subset(SAC)$, $O\in BD\subset(SBD)$. Vậy $(SAC)\cap(SBD)=SO$.
+				\item Gọi $E=AB\cap CD$. $E\in AB\subset(SAB)$, $E\in CD\subset(SCD)$. Vậy $(SAB)\cap(SCD)=SE$.
+				\item Gọi $F=AD\cap BC$. $F\in AD\subset(SAD)$, $F\in BC\subset(SBC)$. Vậy $(SAD)\cap(SBC)=SF$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,3.4); \coordinate (A) at (0,0.8); \coordinate (B) at (3.6,0.8); \coordinate (C) at (2.4,-0.4); \coordinate (D) at (0.6,0);
+				\coordinate (O) at (intersection of A--C and B--D); \coordinate (E) at (intersection of A--B and C--D); \coordinate (F) at (intersection of A--D and B--C);
+				\draw (S)--(A)--(D)--(C)--(B)--(S)--(D) (S)--(C) (D)--(F)--(C) (S)--(F); \draw[dashed] (A)--(B) (A)--(C) (B)--(D) (S)--(O) (B)--(E)--(C) (S)--(E);
+				\foreach \p/\q in {S/above,A/left,B/right,C/below,D/left,O/below,E/left,F/below}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho tứ diện $ABCD$. Lấy các điểm $M$ thuộc cạnh $AB$, $N$ thuộc cạnh $AC$ sao cho $MN$ cắt $BC$. Gọi $I$ là điểm bên trong tam giác $BCD$. Tìm giao tuyến của mặt phẳng $(MNI)$ với các mặt phẳng $(ABC)$, $(BCD)$, $(ABD)$, $(ACD)$.
+	}{
+		\begin{tikzpicture}[scale=0.7]
+			\coordinate (A) at (0.9,3.4); \coordinate (B) at (0,0.6); \coordinate (C) at (3.6,0.6); \coordinate (D) at (1,-0.8);
+			\coordinate (M) at ($(A)!0.55!(B)$); \coordinate (N) at ($(A)!0.35!(C)$); \coordinate (I) at (1.7,0.2);
+			\draw (A)--(B)--(D)--(C)--cycle (A)--(D) (M)--(N); \draw[dashed] (B)--(C) (M)--(I)--(N);
+			\foreach \p/\q in {A/above,B/left,C/right,D/below,M/left,N/right,I/below}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\immini{
+			\begin{itemize}
+				\item $M,N\in(ABC)$ nên $(MNI)\cap(ABC)=MN$.
+				\item Gọi $K=MN\cap BC$. Khi đó $K\in(MNI)$, $K\in BC\subset(BCD)$; lại có $I\in(BCD)$. Vậy $(MNI)\cap(BCD)=KI$.
+				\item Trong $(BCD)$, gọi $P=KI\cap BD$, $Q=KI\cap CD$.
+				\item $M,P$ là hai điểm chung của $(MNI)$ và $(ABD)$ nên $(MNI)\cap(ABD)=MP$.
+				\item $N,Q$ là hai điểm chung của $(MNI)$ và $(ACD)$ nên $(MNI)\cap(ACD)=NQ$.
+			\end{itemize}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (A) at (0.9,3.4); \coordinate (B) at (0,0.6); \coordinate (C) at (3.6,0.6); \coordinate (D) at (1,-0.8);
+				\coordinate (M) at ($(A)!0.55!(B)$); \coordinate (N) at ($(A)!0.35!(C)$); \coordinate (I) at (1.7,0.2);
+				\coordinate (K) at (intersection of M--N and B--C); \coordinate (P) at (intersection of K--I and B--D); \coordinate (Q) at (intersection of K--I and C--D);
+				\draw (A)--(B)--(D)--(C)--cycle (A)--(D) (M)--(N) (M)--(P); \draw[dashed] (B)--(C) (N)--(Q) (C)--(K) (N)--(K) (P)--(Q);
+				\draw (Q)--(K);
+				\foreach \p/\q in {A/above,B/left,C/right,D/below,M/left,N/right,I/above,K/right,P/left,Q/below}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hình chóp $S.ABCD$ đáy là hình bình hành tâm $O$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của cạnh $BC$, $CD$, $SA$. Tìm giao tuyến của
+		\begin{enumerate}[label=\alph*)]
+			\item $(MNP)$ và $(SAB)$.
+			\item $(MNP)$ và $(SBC)$.
+			\item $(MNP)$ và $(SAD)$.
+			\item $(MNP)$ và $(SCD)$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[scale=0.7]
+			\coordinate (S) at (0.9,3.2); \coordinate (A) at (0.6,0.6); \coordinate (B) at (-0.6,-0.6); \coordinate (C) at (2.4,-0.6); \coordinate (D) at (3.6,0.6);
+			\coordinate (M) at ($(B)!0.5!(C)$); \coordinate (N) at ($(C)!0.5!(D)$); \coordinate (P) at ($(S)!0.5!(A)$);
+			\draw (S)--(B)--(C)--(D)--cycle (S)--(C); \draw[dashed] (S)--(A) (B)--(A)--(D) (P)--(M)--(N)--(P);
+			\foreach \p/\q in {S/above,A/left,B/below,C/below,D/right,M/below,N/right,P/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\immini{
+			Trong $(ABCD)$, gọi $E=MN\cap AB$, $F=MN\cap AD$.
+			\begin{enumerate}[label=\alph*)]
+				\item $P\in SA\subset(SAB)$, $E\in AB\subset(SAB)$, và $P,E\in(MNP)$. Vậy $(MNP)\cap(SAB)=PE$.
+				\item Trong $(SAB)$, gọi $G=PE\cap SB$. Khi đó $G$, $M$ là hai điểm chung của $(MNP)$ và $(SBC)$. Vậy $(MNP)\cap(SBC)=GM$.
+				\item $P\in SA$, $F\in AD$ nên $(MNP)\cap(SAD)=PF$.
+				\item Trong $(SAD)$, gọi $H=PF\cap SD$. Khi đó $(MNP)\cap(SCD)=NH$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+				\coordinate (M) at ($(B)!0.5!(C)$); \coordinate (N) at ($(C)!0.5!(D)$); \coordinate (P) at ($(S)!0.5!(A)$);
+				\coordinate (E) at (intersection of M--N and A--B); \coordinate (F) at (intersection of M--N and A--D);
+				\coordinate (G) at (intersection of P--E and S--B); \coordinate (H) at (intersection of P--F and S--D);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C) (E)--(M)--(N) (B)--(E) (G)--(E) (N)--(H) (G)--(M);
+				\draw[dashed] (S)--(A) (B)--(A)--(D) (P)--(G) (P)--(H) (D)--(F) (N)--(F) (H)--(F);
+				\foreach \p/\q in {S/above,A/above left,B/left,C/below,D/right,M/below,N/right,P/left,E/left,F/right,G/left,H/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M,P$ lần lượt là trung điểm của $SA,BC$. $N$ là điểm trên cạnh $SB$ sao cho $BN=\dfrac{1}{4}BS$. Xác định giao tuyến của mặt phẳng $(MNP)$ với các mặt phẳng
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $(ABCD)$. & b) $(SAD)$. & c) $(SCD)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Trong $(SAB)$: $\dfrac{SM}{SA}=\dfrac{1}{2}\ne\dfrac{SN}{SB}=\dfrac{3}{4}$ nên $MN$ cắt $AB$ tại $E$. Khi đó $E$, $P$ là hai điểm chung của $(MNP)$ và $(ABCD)$. Vậy $(MNP)\cap(ABCD)=EP$.
+			\item Trong $(ABCD)$, gọi $F=EP\cap AD$. Khi đó $M$, $F$ là hai điểm chung của $(MNP)$ và $(SAD)$. Vậy $(MNP)\cap(SAD)=MF$.
+			\item Trong $(ABCD)$, gọi $G=EP\cap CD$; trong $(SAD)$, gọi $H=MF\cap SD$. Khi đó $G$, $H$ là hai điểm chung của $(MNP)$ và $(SCD)$. Vậy $(MNP)\cap(SCD)=GH$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tìm giao điểm của đường thẳng và mặt phẳng}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	Muốn tìm giao điểm của đường thẳng $d$ và mặt phẳng $(P)$ (phân biệt, không song song), ta tìm giao điểm của $d$ với một đường thẳng $a$ nằm trong $(P)$. Xét hai khả năng:
+	\immini{
+		\begin{enumerate}[label=\protect\circled{\arabic*}]
+			\item Nếu đường thẳng $a$ dễ tìm, nghĩa là có sẵn $a\subset(P)$ và $a$ cắt được $d$. Khi đó
+			\begin{itemize}
+				\item Gọi $M=d\cap a$ thì $\heva{&M\in d\\&M\in a\subset(P)}$.
+				\item Vậy $M=d\cap(P)$.
+			\end{itemize}
+			\item Nếu đường thẳng $a$ khó tìm, ta thực hiện các bước sau:
+			\begin{itemize}
+				\item Tìm một mặt phẳng $(Q)$ chứa đường thẳng $d$ và dễ tìm giao tuyến với $(P)$;
+				\item Tìm $(Q)\cap(P)=a$.
+				\item Tìm $M=d\cap a$, suy ra $M=d\cap(P)$.
+			\end{itemize}
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[scale=0.65]
+			\draw (0,0)--(4,0)--(4.8,1.6)--(0.8,1.6)--cycle; \node[font=\scriptsize] at (0.4,0.2){$P$};
+			\draw (1.6,0.6)--(2.6,3.4)--(3.6,3.4)--(3.6,1.6); \draw[dashed] (3.6,1.6)--(3.6,1.2); \draw (1.6,0.6)--(3.6,1.2);
+			\node at (3.3,3.1){$Q$}; \node[below] at (2.4,0.85){$a$};
+			\draw (3.2,3.8)--(2.8,1.6); \draw[dashed] (2.8,1.6)--(2.72,1.0); \node[right] at (3.2,3.7){$d$};
+			\fill (2.72,1.0) circle (1.2pt) node[below]{$M$};
+		\end{tikzpicture}
+	}
+\end{pp}
+
+\begin{vd}
+	Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AC$ và $BC$. $K$ là điểm nằm trên $BD$ sao cho $KD<KB$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao điểm của $CD$ với mặt phẳng $(MNK)$.
+		\item Tìm giao điểm của $AD$ với mặt phẳng $(MNK)$.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item Trong $(BCD)$, vì $K$ không là trung điểm $BD$ nên $NK$ không song song $CD$. Gọi $I=NK\cap CD$. Ta có $I\in NK\subset(MNK)$ nên $I=CD\cap(MNK)$.
+				\item Trong $(ACD)$, gọi $J=MI\cap AD$. Ta có $J\in MI\subset(MNK)$ nên $J=AD\cap(MNK)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.65]
+				\coordinate (A) at (1,3.2); \coordinate (B) at (-0.2,0.4); \coordinate (C) at (1.2,-0.6); \coordinate (D) at (3,0.6);
+				\coordinate (M) at ($(A)!0.5!(C)$); \coordinate (N) at ($(B)!0.5!(C)$); \coordinate (K) at ($(B)!0.72!(D)$);
+				\coordinate (I) at (intersection of N--K and C--D); \coordinate (J) at (intersection of M--I and A--D);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (M)--(N) (D)--(I) (M)--(J); \draw (J)--(I);
+				\draw[dashed] (B)--(D) (N)--(K)--(J); \draw (K)--(I);
+				\foreach \p/\q in {A/above,B/left,C/below,D/above,M/left,N/below,K/above,I/right,J/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tứ diện $ABCD$. trên cạnh $AC$ và $AD$ lấy hai điểm $M$, $N$ sao cho $AC=3AM$ và $AN=\dfrac{2}{3}AD$. Gọi $O$ là điểm bên trong tam giác $(BCD)$.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Tìm giao điểm của $BC$ với $(OMN)$. & b) Tìm giao điểm của $BD$ với $(OMN)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		Trong $(ACD)$: $\dfrac{AM}{AC}=\dfrac{1}{3}\ne\dfrac{AN}{AD}=\dfrac{2}{3}$ nên $MN$ cắt $CD$ tại $E$. Khi đó $E$, $O$ là hai điểm chung của $(OMN)$ và $(BCD)$, nên $(OMN)\cap(BCD)=OE$.
+		\begin{enumerate}[label=\alph*)]
+			\item Trong $(BCD)$, gọi $F=OE\cap BC$. Ta có $F\in OE\subset(OMN)$ nên $F=BC\cap(OMN)$.
+			\item Trong $(BCD)$, gọi $G=OE\cap BD$. Ta có $G\in OE\subset(OMN)$ nên $G=BD\cap(OMN)$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $M$ là trung điểm của $SC$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao điểm $I$ của đường thẳng $AM$ và mặt phẳng $(SBD)$. Chứng minh $IA=2IM$.
+		\item Tìm giao điểm $E$ của đường thẳng $SD$ và mặt phẳng $(ABM)$.
+		\item Gọi $N$ là một điểm tuỳ ý trên cạnh $AB$. Tìm giao điểm của đường thẳng $MN$ và mặt phẳng $(SBD)$.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			Gọi $O=AC\cap BD$.
+			\begin{enumerate}[label=\alph*)]
+				\item Trong $(SAC)$, gọi $I=AM\cap SO$. Vì $SO\subset(SBD)$ nên $I=AM\cap(SBD)$.\\
+				Trong tam giác $SAC$, $AM$ và $SO$ là hai trung tuyến nên $I$ là trọng tâm. Suy ra $IA=2IM$.
+				\item Trong $(SBD)$, gọi $E=BI\cap SD$. Ta có $E\in BI\subset(ABM)$ nên $E=SD\cap(ABM)$.\\
+				(Vì $AB\parallel CD$ nên giao tuyến $ME$ của $(ABM)$ và $(SCD)$ song song $CD$, do đó $E$ là trung điểm $SD$.)
+				\item Trong $(ABCD)$, gọi $K=NC\cap BD$. Mặt phẳng $(SNC)$ chứa $MN$ và $(SNC)\cap(SBD)=SK$. Trong $(SNC)$, gọi $P=MN\cap SK$. Vậy $P=MN\cap(SBD)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (0.9,3.6); \coordinate (A) at (0.6,0.6); \coordinate (B) at (-0.6,-0.6); \coordinate (C) at (2.4,-0.6); \coordinate (D) at (3.6,0.6);
+				\coordinate (O) at ($(A)!0.5!(C)$); \coordinate (M) at ($(S)!0.5!(C)$); \coordinate (I) at ($(S)!2/3!(O)$); \coordinate (E) at ($(S)!0.5!(D)$);
+				\coordinate (N) at ($(A)!0.5!(B)$); \coordinate (K) at (intersection of N--C and B--D); \coordinate (P) at (intersection of M--N and S--K);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C) (M)--(E) (B)--(M);
+				\draw[dashed] (S)--(A) (B)--(A)--(D) (A)--(C) (B)--(D) (S)--(O) (A)--(M) (B)--(E) (A)--(E) (N)--(C) (N)--(M) (S)--(K);
+				\foreach \p/\q in {S/above,A/above left,B/left,C/below,D/right,O/below,M/right,I/left,E/right,N/left,K/below,P/above}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tứ giác $ABCD$ và một điểm $S$ không thuộc mặt phẳng $(ABCD)$. Trên đoạn $AB$ lấy một điểm $M$, trên đoạn $SC$ lấy một điểm $N$ ($M$, $N$ không trùng với các đầu mút).
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao điểm của đường thẳng $AN$ với mặt phẳng $(SBD)$.
+		\item Tìm giao điểm của đường thẳng $MN$ với mặt phẳng $(SBD)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Gọi $O=AC\cap BD$. Mặt phẳng $(SAC)$ chứa $AN$ và $(SAC)\cap(SBD)=SO$. Trong $(SAC)$, gọi $I=AN\cap SO$. Vậy $I=AN\cap(SBD)$.
+			\item Gọi $K=MC\cap BD$. Mặt phẳng $(SMC)$ chứa $MN$ và $(SMC)\cap(SBD)=SK$. Trong $(SMC)$, gọi $J=MN\cap SK$. Vậy $J=MN\cap(SBD)$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Chứng minh ba điểm thẳng hàng}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	Muốn chứng minh ba điểm $A$, $B$, $C$ thẳng hàng, ta chứng minh ba điểm đó lần lượt thuộc hai mặt phẳng phân biệt $(\alpha)$ và $(\beta)$, nghĩa là chúng cùng nằm trên một đường giao tuyến.
+	\immini{
+		\begin{itemize}
+			\item Ta có $A=a\cap b$, mà $a\subset(\alpha)$, $b\subset(\beta)$ nên
+			\[A\in(\alpha)\cap(\beta)\quad(1)\]
+			\item Tương tự ta cũng tìm xem $B$ và $C$ tương ứng là giao của cặp đường thẳng nào nằm trong $(\alpha)$ và $(\beta)$. Từ đó, suy ra
+			\[B\in(\alpha)\cap(\beta)\quad(2)\]
+			và
+			\[C\in(\alpha)\cap(\beta)\quad(3)\]
+		\end{itemize}
+		Từ (1), (2), (3) suy ra $A$, $B$, $C$ cùng thuộc đường giao tuyến nên chúng thẳng hàng.
+	}{
+		\begin{tikzpicture}[scale=0.6]
+			\draw (0,2)--(3.2,2.8)--(4.2,1.4)--(1,0.6)--cycle; \node at (3.5,2.4){$\alpha$};
+			\draw (1,0.6)--(0,-1.2)--(3.2,-0.4)--(4.2,1.4); \node at (2.8,-0.6){$\beta$};
+			\draw (0.6,1.9)--(1.6,0.75); \node[above] at (0.6,1.9){$a$};
+			\draw (1.6,0.75)--(2.4,-0.4); \node[right] at (2.3,-0.3){$b$};
+			\fill (1.6,0.75) circle (1.2pt) node[below left]{$A$}; \fill (2.6,1) circle (1.2pt) node[below]{$B$}; \fill (3.4,1.2) circle (1.2pt) node[below]{$C$};
+		\end{tikzpicture}
+	}
+\end{pp}
+
+\begin{vd}
+	Cho tứ diện $ABCD$ có $G$ là trọng tâm tam giác $BCD$, Gọi $M$, $N$, $P$ lần lượt là trung điểm của $AB$, $BC$, $CD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao tuyến của $(AND)$ và $(ABP)$.
+		\item Gọi $I=AG\cap MP$, $J=CM\cap AN$. Chứng minh $D$, $I$, $J$ thẳng hàng.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $A$ là điểm chung thứ nhất. $G=DN\cap BP$ với $DN\subset(AND)$, $BP\subset(ABP)$ nên $G$ là điểm chung thứ hai. Vậy $(AND)\cap(ABP)=AG$.
+				\item Xét hai mặt phẳng $(AND)$ và $(CDM)$:
+				\begin{itemize}
+					\item $D\in(AND)\cap(CDM)$.
+					\item $I\in AG\subset(AND)$ và $I\in MP\subset(CDM)$ (vì $P\in CD$).
+					\item $J\in AN\subset(AND)$ và $J\in CM\subset(CDM)$.
+				\end{itemize}
+				Vậy $D$, $I$, $J$ cùng thuộc giao tuyến của $(AND)$ và $(CDM)$ nên thẳng hàng.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.7]
+				\coordinate (A) at (1.2,3.4); \coordinate (B) at (-0.4,0.4); \coordinate (C) at (1.2,-0.6); \coordinate (D) at (3.4,0.4);
+				\coordinate (M) at ($(A)!0.5!(B)$); \coordinate (N) at ($(B)!0.5!(C)$); \coordinate (P) at ($(C)!0.5!(D)$);
+				\coordinate (G) at (intersection of D--N and B--P); \coordinate (I) at (intersection of A--G and M--P); \coordinate (J) at (intersection of C--M and A--N);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (A)--(N) (A)--(P) (C)--(M);
+				\draw[dashed] (B)--(D) (D)--(N) (B)--(P) (A)--(G) (M)--(P) (D)--(J);
+				\foreach \p/\q in {A/above,B/left,C/below,D/right,M/left,N/below,P/below right,G/below,I/right,J/left}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Gọi $O$ là giao điểm của $AC$ và $BD$ ; $M$, $N$ lần lượt là trung điểm của $SB$, $SD$; $P$ thuộc đoạn $SC$ và không là trung điểm của $SC$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao điểm $E$ của đường thẳng $SO$ và mặt phẳng $(MNP)$.
+		\item Tìm giao điểm $Q$ của đường thẳng $SA$ và mặt phẳng $(MNP)$.
+		\item Gọi $I$, $J$, $K$ lần lượt là giao điểm của $QM$ và $AB$, $QP$ và $AC$, $QN$ và $AD$. Chứng minh rằng $I$, $J$, $K$ thẳng hàng.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Trong $(SBD)$, gọi $E=MN\cap SO$ ($E$ là trung điểm $SO$ vì $MN$ là đường trung bình của tam giác $SBD$). Ta có $E\in MN\subset(MNP)$ nên $E=SO\cap(MNP)$.
+			\item Trong $(SAC)$, gọi $Q=PE\cap SA$. Ta có $Q\in PE\subset(MNP)$ nên $Q=SA\cap(MNP)$.
+			\item $I\in QM\subset(MNP)$, $I\in AB\subset(ABCD)$; tương tự $J$, $K$ cũng thuộc cả $(MNP)$ và $(ABCD)$. Vậy $I$, $J$, $K$ cùng thuộc giao tuyến của hai mặt phẳng phân biệt $(MNP)$ và $(ABCD)$ nên thẳng hàng.
+		\end{enumerate}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tự luyện}
+
+\begin{bt}
+	Cho tứ diện $ABCD$. Trên $AB$, $AC$ lấy $2$ điểm $M$, $N$ sao cho $MN$ không song song $BC$. Gọi $O$ là một điểm trong tam giác $BCD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao tuyến của $(OMN)$ và $(BCD)$.
+		\item Tìm giao điểm của $DC$, $BD$ với $(OMN)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Trong $(ABC)$, gọi $E=MN\cap BC$. Khi đó $E$, $O$ là hai điểm chung của $(OMN)$ và $(BCD)$. Vậy $(OMN)\cap(BCD)=OE$.
+			\item Trong $(BCD)$, gọi $F=OE\cap DC$, $G=OE\cap BD$. Vì $OE\subset(OMN)$ nên $F=DC\cap(OMN)$, $G=BD\cap(OMN)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với $AB$ song song với $CD$. $O$ là giao điểm của hai đường chéo, $M$ thuộc $SB$.
+	\begin{enumerate}[label=\alph*)]
+		\item Xác định giao tuyến của các cặp mặt phẳng: $(SAC)$ và $(SBD)$; $(SAD)$ và $(SBC)$.
+		\item Tìm giao điểm $SO\cap(MCD)$; $SA\cap(MCD)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $(SAC)\cap(SBD)=SO$. Gọi $E=AD\cap BC$ (hai cạnh bên của hình thang cắt nhau), suy ra $(SAD)\cap(SBC)=SE$.
+			\item Trong $(SBD)$, gọi $I=DM\cap SO$. Vì $DM\subset(MCD)$ nên $I=SO\cap(MCD)$.\\
+			Trong $(SAC)$, gọi $N=CI\cap SA$. Vì $CI\subset(MCD)$ nên $N=SA\cap(MCD)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $SC$.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Tìm $I=AN\cap(SBD)$. & b) Tìm $K=MN\cap(SBD)$.\\[6pt]
+			c) Tính tỉ số $\dfrac{KM}{KN}$. & d) Chứng minh $B$, $I$, $K$ thẳng hàng. Tính $\dfrac{IB}{IK}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Trong $(SAC)$, gọi $I=AN\cap SO$. Vì $SO\subset(SBD)$ nên $I=AN\cap(SBD)$ ($I$ là trọng tâm tam giác $SAC$).
+			\item Trong $(ABCD)$, gọi $H=MC\cap BD$. Mặt phẳng $(SMC)$ chứa $MN$ và $(SMC)\cap(SBD)=SH$. Gọi $K=MN\cap SH$, suy ra $K=MN\cap(SBD)$.
+			\item $H$ là giao của hai trung tuyến $CM$, $BO$ của tam giác $ABC$ nên $H$ là trọng tâm tam giác $ABC$, $MH=\dfrac{1}{3}MC$.\\
+			Áp dụng định lí Menelaus cho tam giác $MNC$ với cát tuyến $SKH$ ($S$ trên đường thẳng $NC$): $\dfrac{KM}{KN}\cdot\dfrac{SN}{SC}\cdot\dfrac{HC}{HM}=1\Leftrightarrow\dfrac{KM}{KN}\cdot\dfrac{1}{2}\cdot 2=1$. Vậy $\dfrac{KM}{KN}=1$.
+			\item $B$, $I$, $K$ cùng thuộc $(SBD)$ và cùng thuộc $(ABN)$ (vì $I\in AN$, $K\in MN$ với $M\in AB$). Hai mặt phẳng này phân biệt nên $B$, $I$, $K$ thẳng hàng.\\
+			Tính tỉ số bằng vectơ: $\overrightarrow{OI}=\dfrac{1}{3}\left(\overrightarrow{OS}+\overrightarrow{OA}+\overrightarrow{OC}\right)$, $K$ là trung điểm $MN$ nên $\overrightarrow{OK}=\dfrac{1}{4}\left(\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OS}+\overrightarrow{OC}\right)$ (với $O$ là điểm bất kì). Suy ra $\overrightarrow{IK}=\dfrac{1}{4}\overrightarrow{IB}$. Vậy $\dfrac{IB}{IK}=4$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ với đáy $ABCD$ là hình bình hành. Gọi $M$ là điểm bất kỳ thuộc $SB$, $N$ thuộc miền trong tam giác $S\Delta SCD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao điểm của $MN$ và mặt phẳng $(ABCD)$
+		\item Tìm $SC\cap(AMN)$ và $SD\cap(AMN)$
+		\item Tìm $SA\cap(CMN)$
+	\end{enumerate}
+	\loigiai{
+		\textbf{Ghi chú:} Đề gốc ghi ``tam giác $S\Delta SCD$'', hiểu là tam giác $SCD$.
+		\begin{enumerate}[label=\alph*)]
+			\item Trong $(SCD)$, gọi $E=SN\cap CD$. Mặt phẳng $(SBE)$ chứa $MN$, $(SBE)\cap(ABCD)=BE$. Trong $(SBE)$, gọi $F=MN\cap BE$. Vậy $F=MN\cap(ABCD)$.
+			\item $(AMN)\cap(ABCD)=AF$. Trong $(ABCD)$, gọi $G=AF\cap CD$. Khi đó $(AMN)\cap(SCD)=GN$. Trong $(SCD)$, gọi $P=GN\cap SC$, $Q=GN\cap SD$. Vậy $SC\cap(AMN)=P$, $SD\cap(AMN)=Q$.
+			\item $(CMN)\cap(ABCD)=CF$. Trong $(ABCD)$, gọi $H=CF\cap AB$. Khi đó $(CMN)\cap(SAB)=MH$. Trong $(SAB)$, gọi $R=MH\cap SA$. Vậy $SA\cap(CMN)=R$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tứ diện $ABCD$ . Gọi $M$ là trung điểm $AB$, $K$ là trọng tâm của tam giác $ACD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Xác định giao tuyến của $(AKM)$ và $(BCD)$.
+		\item Tìm giao điểm $H$ của $MK$ và mp$(BCD)$. Chứng minh $K$ là trọng tâm của tam giác $ABH$.
+		\item Trên $BC$ lấy điểm $N$. Tìm giao điểm $P$, $Q$ của $CD$, $AD$ với mp$(MNK)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Gọi $E$ là trung điểm $CD$, khi đó $E\in AK$. Mặt phẳng $(AKM)$ chứa $B$ (vì $M\in AB$) và $E$. Vậy $(AKM)\cap(BCD)=BE$.
+			\item Trong $(ABE)$, gọi $H=MK\cap BE$, suy ra $H=MK\cap(BCD)$.\\
+			Menelaus cho tam giác $ABE$ với cát tuyến $MKH$: $\dfrac{MA}{MB}\cdot\dfrac{HB}{HE}\cdot\dfrac{KE}{KA}=1\Leftrightarrow 1\cdot\dfrac{HB}{HE}\cdot\dfrac{1}{2}=1\Rightarrow HB=2HE$, $H$ nằm ngoài đoạn $BE$. Do đó $E$ là trung điểm $BH$.\\
+			Trong tam giác $ABH$, $AE$ là trung tuyến và $AK=\dfrac{2}{3}AE$ nên $K$ là trọng tâm tam giác $ABH$.
+			\item Trong $(BCD)$, gọi $P=NH\cap CD$; vì $NH\subset(MNK)$ nên $P=CD\cap(MNK)$. Trong $(ACD)$, gọi $Q=PK\cap AD$; vì $PK\subset(MNK)$ nên $Q=AD\cap(MNK)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp tứ giác $S.ABCD$ có đáy không là hình thang. Gọi $M$ là trung điểm của $SA$.
+	\begin{enumerate}[label=\alph*)]
+		\item Xác định giao điểm $K$ của đường thẳng $CD$ với mặt phẳng $(SAB)$.
+		\item Xác định giao điểm $E$ của đường thẳng $SB$ với mặt phẳng $(MCD)$.
+		\item Xác định giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$.
+		\item Xác định giao tuyến của hai mặt phẳng $(MCD)$ và $(SBC)$.
+		\item Gọi $O$ là giao điểm của $AC$ và $BD$, $I$ là giao điểm của $MC$ và $DE$. Chứng minh rằng ba điểm $S$, $I$, $O$ thẳng hàng.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Đáy không là hình thang nên $AB$ cắt $CD$. Gọi $K=AB\cap CD$, ta có $K\in AB\subset(SAB)$ nên $K=CD\cap(SAB)$.
+			\item $(MCD)\cap(SAB)=MK$. Trong $(SAB)$, gọi $E=MK\cap SB$. Vậy $E=SB\cap(MCD)$.
+			\item $S$ và $K$ là hai điểm chung nên $(SAB)\cap(SCD)=SK$.
+			\item $C$ và $E$ là hai điểm chung nên $(MCD)\cap(SBC)=CE$.
+			\item $S,O,I$ cùng thuộc $(SAC)$ (vì $I\in MC\subset(SAC)$) và cùng thuộc $(SBD)$ (vì $I\in DE\subset(SBD)$). Vậy $S$, $I$, $O$ thuộc giao tuyến của $(SAC)$ và $(SBD)$ nên thẳng hàng.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABC$. Gọi $D$, $E$, $F$ lần lượt là ba điểm trên ba cạnh $SA$, $SB$, $SC$ sao cho $DE$ cắt $AB$ tại $I$, $EF$ cắt $BC$ tại $J$, $FD$ cắt $CA$ tại $K$. Chứng minh ba điểm $I$, $J$, $K$ thẳng hàng.
+	\loigiai{
+		$I\in DE\subset(DEF)$ và $I\in AB\subset(ABC)$; tương tự $J\in EF$, $J\in BC$ và $K\in FD$, $K\in CA$. Vậy $I$, $J$, $K$ cùng thuộc giao tuyến của hai mặt phẳng phân biệt $(DEF)$ và $(ABC)$ nên thẳng hàng.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ và hình bình hành. Gọi $G$ là trọng tâm của tam giác $SAD$, $M$ là trung điểm của $SB$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao điểm $N$ của $MG$ và mặt phẳng $(ABCD)$.
+		\item Chứng minh ba điểm $C$, $D$, $N$ thẳng hàng và $D$ là trung điểm của $CN$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Gọi $E$ là trung điểm $AD$, khi đó $G\in SE$, $SG=\dfrac{2}{3}SE$. Mặt phẳng $(SBE)$ chứa $MG$ và $(SBE)\cap(ABCD)=BE$. Trong $(SBE)$, gọi $N=MG\cap BE$. Vậy $N=MG\cap(ABCD)$.
+			\item Menelaus cho tam giác $SBE$ với cát tuyến $MGN$: $\dfrac{MS}{MB}\cdot\dfrac{NB}{NE}\cdot\dfrac{GE}{GS}=1\Leftrightarrow\dfrac{NB}{NE}\cdot\dfrac{1}{2}=1\Rightarrow NB=2NE$, $N$ nằm ngoài đoạn $BE$, tức $E$ là trung điểm $BN$.\\
+			Tứ giác $ABDN$ có hai đường chéo $AD$, $BN$ cắt nhau tại trung điểm $E$ mỗi đường nên là hình bình hành. Suy ra $\overrightarrow{DN}=\overrightarrow{BA}=\overrightarrow{CD}$. Do đó $C$, $D$, $N$ thẳng hàng và $D$ là trung điểm $CN$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$ là trung điểm của $SC$.
+	\begin{enumerate}[label=\alph*)]
+		\item Xác định giao tuyến của $(ABM)$ và $(SCD)$.
+		\item Gọi $N$ là trung điểm của $BO$. Xác định giao điểm $I$ của $(AMN)$ với $SD$. Chứng minh $\dfrac{SI}{ID}=\dfrac{2}{3}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $M$ là điểm chung; $AB\subset(ABM)$, $CD\subset(SCD)$, $AB\parallel CD$ nên giao tuyến là đường thẳng $Mx\parallel CD$; $Mx$ cắt $SD$ tại trung điểm $E$ của $SD$. Vậy $(ABM)\cap(SCD)=ME$.
+			\item Trong $(ABCD)$, gọi $F=AN\cap CD$. Khi đó $(AMN)\cap(SCD)=MF$. Trong $(SCD)$, gọi $I=MF\cap SD$, suy ra $I=SD\cap(AMN)$.\\
+			Tính $DF$: $\dfrac{NB}{ND}=\dfrac{1}{3}$; vì $AB\parallel DF$ nên $\dfrac{DF}{AB}=\dfrac{ND}{NB}=3\Rightarrow DF=3DC$, $F$ nằm trên tia $DC$, $\dfrac{FD}{FC}=\dfrac{3}{2}$.\\
+			Menelaus cho tam giác $SDC$ với cát tuyến $IMF$: $\dfrac{IS}{ID}\cdot\dfrac{FD}{FC}\cdot\dfrac{MC}{MS}=1\Leftrightarrow\dfrac{IS}{ID}\cdot\dfrac{3}{2}\cdot 1=1$. Vậy $\dfrac{SI}{ID}=\dfrac{2}{3}$.
+		\end{enumerate}
+	}
+\end{bt}
+%=====================================================================
+\section{Hai đường thẳng song song}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Kiến thức cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Vị trí tương đối của hai đường thẳng}
+Trong không gian, cho hai đường thẳng $a$ và $b$.\\
+\textbf{Các trường hợp có thể xảy ra:}
+\begin{itemize}
+	\item Nếu $a$ và $b$ đồng phẳng (cùng thuộc một mặt phẳng) thì chúng có các khả năng: cắt nhau; song song nhau hoặc trùng nhau.
+	\item Nếu $a$ và $b$ không đồng phẳng (không tồn tại mặt phẳng chưa được cả $a$ và $b$) thì ta nói $a$ và $b$ chéo nhau.
+\end{itemize}
+\begin{center}
+	\begin{tabular}{cccc}
+		\begin{tikzpicture}[scale=0.8]
+			\draw (0,0)--(3.6,0)--(4.4,1.6)--(0.8,1.6)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\alpha$};
+			\draw (0.9,1.3)--(3.8,0.5); \draw (1.2,0.5)--(3.6,1.3); \fill (2.1,0.95) circle (1.5pt) node[above]{$M$};
+			\node[font=\scriptsize] at (3.6,1.5){$b$}; \node[font=\scriptsize] at (3.8,0.3){$a$};
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.8]
+			\draw (0,0)--(3.6,0)--(4.4,1.6)--(0.8,1.6)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\alpha$};
+			\draw (0.8,0.6)--(3.8,1.0); \draw (0.9,1.0)--(3.9,1.4);
+			\node[font=\scriptsize] at (3.4,1.6){$a$}; \node[font=\scriptsize] at (3.4,0.75){$b$};
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.8]
+			\draw (0,0)--(3.6,0)--(4.4,1.6)--(0.8,1.6)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\alpha$};
+			\draw (0.8,0.5)--(3.8,1.2); \node[font=\scriptsize] at (1.6,0.95){$a$}; \node[font=\scriptsize] at (1.8,0.45){$b$};
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.8]
+			\draw (0,0)--(2.4,0)--(3.2,2)--(0.8,2)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\alpha$};
+			\draw (0.7,0.8)--(2.8,1.3); \node[font=\scriptsize] at (2.4,1.5){$b$};
+			\draw (1.6,2.8)--(1.6,2); \draw[dashed] (1.6,2)--(1.6,1.05); \draw (1.6,0.9)--(1.6,-0.6); \fill (1.6,1.0) circle (1.2pt) node[left]{$I$};
+			\node[font=\scriptsize] at (1.85,2.7){$a$};
+		\end{tikzpicture}\\
+		\begin{minipage}{0.2\linewidth}\footnotesize * $a$ cắt $b$\\ * Kí hiệu $a\cap b=M$\end{minipage} &
+		\begin{minipage}{0.2\linewidth}\footnotesize * $a$ song song $b$\\ * Kí hiệu $a\parallel b$\end{minipage} &
+		\begin{minipage}{0.2\linewidth}\footnotesize * $a$ trùng $b$\\ * Kí hiệu $a\equiv b$\end{minipage} &
+		\begin{minipage}{0.22\linewidth}\footnotesize * $a$ chéo $b$\\ * $a$, $b$ không điểm chung\end{minipage}
+	\end{tabular}
+\end{center}
+\begin{luuy}
+	Cho hai đường thẳng $a$ và $b$ phân biệt.
+	\begin{itemize}
+		\item Khi kiểm tra hai đường thẳng $a$ và $b$ \textbf{song song} hay \textbf{cắt nhau} thì trước tiên chúng phải đồng phẳng (cùng thuộc một mặt phẳng nào đó);
+		\item Khi $a$ và $b$ không có điểm chung thì chúng có thể song song hoặc chéo nhau. Vấn đề này các bạn hay bị nhầm lẫn, cần chú ý.
+	\end{itemize}
+\end{luuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Xét vị trí tương đối của các cặp đường thẳng: a) $AB$ và $C'D'$; \quad b) $AA'$ và $BC$; \quad c) $AC$ và $BD$.
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $AB\parallel CD$ và $CD\parallel C'D'$ nên $AB\parallel C'D'$.
+			\item $AA'$ và $BC$ không cùng nằm trong mặt phẳng nào (nếu đồng phẳng thì $A'\in(ABCD)$, vô lí) nên chéo nhau.
+			\item $AC$ và $BD$ là hai đường chéo của hình chữ nhật $ABCD$ nên cắt nhau.
+		\end{enumerate}
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Các định lý và hệ quả cần nhớ}
+\begin{itemize}
+	\item \textbf{Định lý 1:} Trong không gian, qua một điểm không nằm trên đường thẳng cho trước, có một và chỉ một đường thẳng song song với đường thẳng đã cho.
+	\item \textbf{Định lý 2:} Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.
+\end{itemize}
+\immini{
+	\begin{itemize}
+		\item \textbf{Định lý 3:} Nếu ba mặt phẳng phân biệt đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến đó hoặc đồng quy hoặc đôi một song song với nhau.
+	\end{itemize}
+	\begin{luuy}
+		\textit{Hệ quả: Nếu hai mặt phẳng phân biệt lần lượt chứa hai đường thẳng song song thì giao tuyến của chúng (nếu có) cũng song song với hai đường thẳng đó hoặc trùng với một trong hai đường thẳng đó.}
+	\end{luuy}
+}{
+	\begin{tikzpicture}[scale=0.55]
+		\draw (0,3)--(0,0.4)--(1.8,-0.3)--(1.8,2.6); \draw (1.8,-0.3)--(3.8,0.5)--(3.8,3.1);
+		\draw (0,0.4)--(1.6,4) (3.8,0.5)--(1.6,4) (1.8,2.6)--(1.6,4); \draw (1.6,4)--(1.8,-0.3);
+		\node at (0.3,2.6){$\alpha$}; \node at (3.4,2.7){$\beta$}; \node at (1.5,0.4){$\gamma$};
+		\node[font=\scriptsize] at (0.75,1.7){$a$}; \node[font=\scriptsize] at (2.5,1.9){$b$}; \node[font=\scriptsize] at (1.85,3.6){$c$};
+		\begin{scope}[xshift=5cm]
+			\draw (0,3)--(0,0.4)--(1.8,-0.3)--(1.8,3.2); \draw (1.8,-0.3)--(3.8,0.5)--(3.8,3.1);
+			\draw (0.9,0.05)--(0.9,3.4) (2.8,0.1)--(2.8,3.4) (1.8,3.2)--(0.9,3.4) (1.8,3.2)--(2.8,3.4);
+			\node at (0.3,2.6){$\alpha$}; \node at (3.4,2.7){$\beta$};
+			\node[font=\scriptsize] at (1.15,1.7){$a$}; \node[font=\scriptsize] at (3.05,1.9){$b$}; \node[font=\scriptsize] at (2.05,2.4){$c$};
+		\end{scope}
+	\end{tikzpicture}
+}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành. Tìm giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$.
+	\loigiai{
+		\immini{
+			$S$ là điểm chung của hai mặt phẳng. Hai mặt phẳng lần lượt chứa $AB$ và $CD$ với $AB\parallel CD$, nên theo hệ quả, giao tuyến là đường thẳng $Sx$ đi qua $S$ và song song với $AB$, $CD$.
+		}{
+			\begin{tikzpicture}[scale=0.5]
+				\coordinate (S) at (1.4,3.4); \coordinate (A) at (1,1); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4,1);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C) (S)--++(3,0) node[right]{$x$}; \draw[dashed] (S)--(A) (B)--(A)--(D);
+				\foreach \p/\q in {S/above,A/left,B/left,C/right,D/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại, phương pháp giải toán}
+
+\begin{dang}{Xét vị trí tương đối của hai đường thẳng}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	Cho hai đường thẳng $a$ và $b$ phân biệt. Xét vị trí tương đối của $a$ với $b$, ta thực hiện các bước sau:
+	\begin{itemize}
+		\item \textbf{Bước 1:} Kiểm tra xem hai đường thẳng $a$ và $b$ có đồng phẳng không?
+		\begin{itemize}
+			\item Nếu $a$ và $b$ không đồng phẳng thì $a$ và $b$ chéo nhau.
+			\item Nếu $a$ và $b$ đồng phẳng chuyển sang bước 2.
+		\end{itemize}
+		\item \textbf{Bước 2:} Kiểm tra xem $a$ và $b$ có điểm chung hay không?
+		\begin{itemize}
+			\item Nếu $a$ và $b$ không có điểm chung thì $a\parallel b$.
+			\item Nếu $a$ và $b$ có một điểm chung thì $a$ và $b$ cắt nhau.
+		\end{itemize}
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Xét vị trí tương đối của các cặp đường thẳng sau
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $AB$ và $CD$. & b) $SA$ và $SC$. & c) $SA$ và $BC$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $AB$ và $CD$ là hai cạnh đối của hình bình hành nên $AB\parallel CD$.
+			\item $SA$ và $SC$ có điểm chung duy nhất $S$ nên cắt nhau tại $S$.
+			\item Giả sử $SA$ và $BC$ đồng phẳng, khi đó mặt phẳng chứa chúng chứa $A$, $B$, $C$ nên là $(ABCD)$, suy ra $S\in(ABCD)$, vô lí. Vậy $SA$ và $BC$ chéo nhau.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tứ diện $ABCD$ có $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Xét vị trí tương đối của các cặp đường thẳng sau
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $MN$ và $BC$. & b) $AN$ và $CD$. & c) $MN$ và $CD$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $MN$ là đường trung bình của tam giác $ABC$ nên $MN\parallel BC$.
+			\item Đường thẳng $AN$ trùng với đường thẳng $AC$, mà $AC$ cắt $CD$ tại $C$. Vậy $AN$ và $CD$ cắt nhau tại $C$.
+			\item Giả sử $MN$ và $CD$ cùng nằm trong một mặt phẳng $(P)$. Khi đó $(P)$ chứa $N$, $C$ nên chứa $A$; chứa $A$, $M$ nên chứa $B$; tức là $A,B,C,D\in(P)$, vô lí. Vậy $MN$ và $CD$ chéo nhau.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Chứng minh hai đường thẳng song song}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\immini{
+		Phương pháp thường dùng:
+		\begin{enumerate}[label=\protect\circled{\arabic*}]
+			\item Sử dụng các kết quả của hình học phẳng như:
+			\begin{itemize}
+				\item Cặp cạnh đối hình bình hành thì song song nhau;...
+				\item Đường trung bình của tam giác thì song song và bằng nửa cạnh đáy.
+			\end{itemize}
+			\item Sử dụng tỉ lệ (Định lý Talet) (hình vẽ bên)
+			\begin{itemize}
+				\item Nếu $\dfrac{AE}{AB}=\dfrac{AF}{AC}$ thì $EF\parallel BC$.
+				\item Chú ý tỉ lệ trọng tâm: $AG=\dfrac{2}{3}AM$.
+			\end{itemize}
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[scale=0.7]
+			\coordinate (A) at (1.6,3); \coordinate (B) at (0,0); \coordinate (C) at (3.4,0); \coordinate (M) at ($(B)!0.5!(C)$);
+			\coordinate (E) at ($(A)!0.4!(B)$); \coordinate (F) at ($(A)!0.4!(C)$); \coordinate (G) at ($(A)!2/3!(M)$);
+			\draw (A)--(B)--(C)--cycle (E)--(F) (A)--(M);
+			\foreach \p/\q in {A/above,B/left,C/right,M/below,E/left,F/right,G/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+	}
+\end{pp}
+
+\begin{vd}
+	Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là các điểm thuộc các cạnh $AB$, $AC$ sao cho $\dfrac{AM}{AB}=\dfrac{AN}{AC}$; $I$, $J$ lần lượt là trung điểm của $BD$, $CD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh rằng $MN\parallel BC$.
+		\item Tứ giác $MNJI$ là hình gì? Tìm điều kiện để tứ giác $MNJI$ là hình bình hành.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item Trong tam giác $ABC$: $\dfrac{AM}{AB}=\dfrac{AN}{AC}$ nên $MN\parallel BC$ (định lí Thales đảo).
+				\item $IJ$ là đường trung bình của tam giác $BCD$ nên $IJ\parallel BC$, $IJ=\dfrac{1}{2}BC$. Suy ra $MN\parallel IJ$, do đó $MNJI$ là hình thang.\\
+				$MNJI$ là hình bình hành $\Leftrightarrow MN=IJ=\dfrac{1}{2}BC\Leftrightarrow\dfrac{AM}{AB}=\dfrac{1}{2}$, tức là $M$, $N$ lần lượt là trung điểm của $AB$, $AC$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.7]
+				\coordinate (A) at (1.2,3.2); \coordinate (B) at (-0.4,0.4); \coordinate (C) at (1.2,-0.6); \coordinate (D) at (3.4,0.4);
+				\coordinate (M) at ($(A)!0.4!(B)$); \coordinate (N) at ($(A)!0.4!(C)$); \coordinate (I) at ($(B)!0.5!(D)$); \coordinate (J) at ($(C)!0.5!(D)$);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (M)--(N)--(J); \draw[dashed] (B)--(D) (M)--(I)--(J);
+				\foreach \p/\q in {A/above,B/left,C/below,D/right,M/left,N/right,I/above,J/below right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tứ diện $ABCD$ có $I$, $J$ lần lượt là trọng tâm của tam giác $ABC$ và $ABD$. Chứng minh rằng $IJ\parallel CD$.
+	\loigiai{
+		\immini{
+			Gọi $E$ là trung điểm của $AB$. Vì $I$, $J$ lần lượt là trọng tâm các tam giác $ABC$, $ABD$ nên $I\in CE$, $J\in DE$ và $\dfrac{EI}{EC}=\dfrac{EJ}{ED}=\dfrac{1}{3}$.\\
+			Trong tam giác $ECD$, theo định lí Thales đảo ta có $IJ\parallel CD$.
+		}{
+			\begin{tikzpicture}[scale=0.7]
+				\coordinate (A) at (1.2,3.2); \coordinate (B) at (-0.4,0.4); \coordinate (C) at (1.2,-0.6); \coordinate (D) at (3.4,0.4);
+				\coordinate (E) at ($(A)!0.5!(B)$); \coordinate (I) at ($(E)!1/3!(C)$); \coordinate (J) at ($(E)!1/3!(D)$);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (E)--(C); \draw[dashed] (B)--(D) (E)--(D) (I)--(J);
+				\foreach \p/\q in {A/above,B/left,C/below,D/right,E/left,I/below,J/above}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang, đáy lớn $AD$. Gọi $I$ và $J$ lần lượt là trọng tâm của các tam giác $SAD$ và $SBC$. Mặt phẳng $(ADJ)$ cắt $SB$, $SC$ lần lượt tại $M$, $N$. Mặt phẳng $(BCI)$ cắt $SA$, $SD$ tại $P$, $Q$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh $MN$ song song với $PQ$.
+		\item Gọi $E$ là giao điểm của $AM$ và $BP$; $F$ là giao điểm của $CQ$ và $DN$. Chứng minh $EF$ song song với $MN$ và $PQ$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Hai mặt phẳng $(ADJ)$ và $(SBC)$ có điểm chung $J$ và lần lượt chứa $AD$, $BC$ với $AD\parallel BC$, nên giao tuyến $MN$ đi qua $J$ và $MN\parallel BC$.\\
+			Tương tự, $(BCI)\cap(SAD)=PQ$ đi qua $I$ và $PQ\parallel AD$. Vậy $MN\parallel PQ$ (cùng song song $AD$).
+			\item $E\in AM\subset(ADNM)$, $E\in BP\subset(BCQP)$; $F\in DN\subset(ADNM)$, $F\in CQ\subset(BCQP)$. Do đó $EF=(ADNM)\cap(BCQP)$.\\
+			Hai mặt phẳng này lần lượt chứa $AD$ và $BC$ song song nên $EF\parallel AD\parallel BC$. Kết hợp câu a) suy ra $EF\parallel MN$ và $EF\parallel PQ$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Xác định giao tuyến $d$ của hai mặt phẳng cắt nhau}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	Ta thực hiện một trong hai cách sau đây:
+	\begin{itemize}
+		\item \textbf{Cách 1:} Tìm hai điểm chung phân biệt (đã xét ở bài học trước)
+		\item \textbf{Cách 2:} Tìm $1$ điểm chung. Sau đó nếu hai mặt phẳng có cặp đường thẳng song song nhau thì giao tuyến $d$ sẽ đi qua điểm chung và song song (hoặc trùng) với một trong hai đường thẳng đó.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho tứ diện $ABCD$. Trên $AB$, $AC$ lần lượt lấy $M$, $N$ sao cho $\dfrac{AM}{AB}=\dfrac{AN}{AC}$. Tìm giao tuyến của hai mặt phẳng $(DBC)$ và $(DMN)$.
+	\loigiai{
+		\immini{
+			Ta có $\dfrac{AM}{AB}=\dfrac{AN}{AC}$ nên $MN\parallel BC$. Hai mặt phẳng $(DBC)$ và $(DMN)$ có điểm chung $D$ và lần lượt chứa hai đường thẳng song song $BC$, $MN$. Vậy giao tuyến của chúng là đường thẳng $Dx$ đi qua $D$ và song song với $BC$.
+		}{
+			\begin{tikzpicture}[scale=0.65]
+				\coordinate (A) at (1.2,3.2); \coordinate (B) at (-0.4,0.4); \coordinate (C) at (1.2,-0.6); \coordinate (D) at (3.4,0.4);
+				\coordinate (M) at ($(A)!0.45!(B)$); \coordinate (N) at ($(A)!0.45!(C)$);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (M)--(N) (N)--(D) (D)--++(1.6,-1) node[right]{$x$}; \draw[dashed] (B)--(D) (M)--(D);
+				\foreach \p/\q in {A/above,B/left,C/below,D/above,M/left,N/left}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tứ diện $ABCD$. Gọi $M$, $N$ lần lượt là trung điểm của $AD$ và $BD$; $G$ là trọng tâm tam giác $ABC$. Tìm giao tuyến của hai mặt phẳng $(ABC)$ và $(MNG)$.
+	\loigiai{
+		$MN$ là đường trung bình của tam giác $ABD$ nên $MN\parallel AB$. Hai mặt phẳng $(ABC)$ và $(MNG)$ có điểm chung $G$ và lần lượt chứa $AB$, $MN$ song song. Vậy giao tuyến là đường thẳng qua $G$, song song với $AB$; đường thẳng này cắt $AC$, $BC$ lần lượt tại $P$, $Q$. Vậy $(ABC)\cap(MNG)=PQ$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Điểm $M$ thuộc cạnh $SA$. Điểm $E$, $F$ lần lượt là trung điểm của $AB$ và $BC$. Tìm
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $(SAB)\cap(SCD)$. & b) $(MBC)\cap(SAD)$. & c) $(MEF)\cap(SAC)$.\\[6pt]
+			d) $AD\cap(MEF)$. & e) $SD\cap(MEF)$. &
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $S$ là điểm chung, $AB\parallel CD$ nên $(SAB)\cap(SCD)=Sx$ với $Sx\parallel AB$.
+				\item $M$ là điểm chung, $BC\parallel AD$ nên giao tuyến là đường thẳng qua $M$, song song $AD$, cắt $SD$ tại $N$. Vậy $(MBC)\cap(SAD)=MN$.
+				\item $EF$ là đường trung bình của tam giác $ABC$ nên $EF\parallel AC$. $M$ là điểm chung nên giao tuyến là đường thẳng qua $M$, song song $AC$, cắt $SC$ tại $P$. Vậy $(MEF)\cap(SAC)=MP$.
+				\item Trong $(ABCD)$, gọi $I=EF\cap AD$. Vì $EF\subset(MEF)$ nên $I=AD\cap(MEF)$.
+				\item Trong $(SAD)$, gọi $J=MI\cap SD$. Vì $MI\subset(MEF)$ nên $J=SD\cap(MEF)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+				\coordinate (M) at ($(S)!0.45!(A)$); \coordinate (E) at ($(A)!0.5!(B)$); \coordinate (F) at ($(B)!0.5!(C)$);
+				\coordinate (P) at ($(S)!0.45!(C)$); \coordinate (I) at (intersection of E--F and A--D); \coordinate (J) at (intersection of M--I and S--D);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C) (E)--(F) (F)--(P); \draw[dashed] (S)--(A) (B)--(A)--(D) (M)--(E) (M)--(P) (A)--(C) (E)--(I) (D)--(I) (M)--(J) (P)--(J); \draw (J)--(I);
+				\foreach \p/\q in {S/above,A/left,B/left,C/below,D/below,M/left,E/left,F/below,P/right,I/below,J/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tự luyện}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$, $SD$. Chứng minh
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $MN\parallel AD$ và $MN\parallel BC$; & b) $MO\parallel SC$ và $NO\parallel SB$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $MN$ là đường trung bình của tam giác $SAD$ nên $MN\parallel AD$; mà $AD\parallel BC$ nên $MN\parallel BC$.
+			\item $MO$ là đường trung bình của tam giác $SAC$ nên $MO\parallel SC$; $NO$ là đường trung bình của tam giác $SBD$ nên $NO\parallel SB$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$, $N$ lần lượt là trung điểm của $AB$, $AD$. Gọi $I$, $J$, $G$ lần lượt là trọng tâm của các tam giác $SAB$, $SAD$ và $AOD$. Chứng minh
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $IJ\parallel MN$; & b) $IJ\parallel BD$ và $GJ\parallel SO$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $I\in SM$, $J\in SN$ và $\dfrac{SI}{SM}=\dfrac{SJ}{SN}=\dfrac{2}{3}$ nên $IJ\parallel MN$.
+			\item $MN$ là đường trung bình của tam giác $ABD$ nên $MN\parallel BD$, suy ra $IJ\parallel BD$.\\
+			$N$ là trung điểm $AD$ nên $G\in ON$, $J\in SN$ và $\dfrac{NG}{NO}=\dfrac{NJ}{NS}=\dfrac{1}{3}$. Trong tam giác $NSO$ suy ra $GJ\parallel SO$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $SABCD$ có đáy $ABCD$ là hình thang đáy lớn $AB$. Gọi $E$, $F$ lần lượt là trung điểm của $SA$ và $SB$.
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) Chứng minh $EF\parallel CD$. & b) Tìm $I=AF\cap(SCD)$. & c) Chứng minh $SI\parallel AB\parallel CD$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $EF$ là đường trung bình của tam giác $SAB$ nên $EF\parallel AB$; mà $AB\parallel CD$ nên $EF\parallel CD$.
+			\item $(SAB)$ và $(SCD)$ có điểm chung $S$ và lần lượt chứa $AB\parallel CD$ nên $(SAB)\cap(SCD)=Sx\parallel AB$. Trong $(SAB)$, $AF$ không song song với $AB$ nên cắt $Sx$ tại $I$. Vì $Sx\subset(SCD)$ nên $I=AF\cap(SCD)$.
+			\item Theo cách dựng, $SI$ nằm trên $Sx$ nên $SI\parallel AB\parallel CD$. (Thêm: tứ giác $SIBA$ có $F$ là trung điểm $SB$ và $SI\parallel AB$ nên $SIBA$ là hình bình hành, $SI=AB$.)
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm của $SA$, $SB$. Gọi $P$ là một điểm trên cạnh $BC$. Tìm giao tuyến của
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $(SBC)$ và $(SAD)$; & b) $(SAB)$ và $(SCD)$; & c) $(MNP)$ và $(ABCD)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $S$ là điểm chung, $BC\parallel AD$ nên $(SBC)\cap(SAD)=Sx\parallel AD$.
+			\item $S$ là điểm chung, $AB\parallel CD$ nên $(SAB)\cap(SCD)=Sy\parallel AB$.
+			\item $MN\parallel AB$ (đường trung bình tam giác $SAB$). $P$ là điểm chung, nên giao tuyến là đường thẳng qua $P$, song song $AB$, cắt $AD$ tại $Q$. Vậy $(MNP)\cap(ABCD)=PQ$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tứ diện $SABC$. Gọi $E$ và $F$ lần lượt là trung điểm của các cạnh $SB$ và $AB$, $G$ là một điểm trên cạnh $AC$. Tìm giao tuyến của các cặp mặt phẳng sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $(SAC)$ và $(EFC)$; & b) $(SAC)$ và $(EFG)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		$EF$ là đường trung bình của tam giác $SAB$ nên $EF\parallel SA$.
+		\begin{enumerate}[label=\alph*)]
+			\item $C$ là điểm chung, $SA\subset(SAC)$, $EF\subset(EFC)$, $EF\parallel SA$ nên $(SAC)\cap(EFC)=Cx\parallel SA$.
+			\item $G$ là điểm chung, nên giao tuyến là đường thẳng qua $G$, song song $SA$, cắt $SC$ tại $H$. Vậy $(SAC)\cap(EFG)=GH$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $G$ là trọng tâm tam giác $ABD$, $N$ là trung điểm $SG$. Tìm giao tuyến của hai mặt phẳng $(ABN)$ và $(SCD)$.
+	\loigiai{
+		Gọi $O$ là tâm hình bình hành; $G$ là trọng tâm tam giác $ABD$ nên $G\in AO\subset AC$. Trong $(SAC)$, gọi $P=AN\cap SC$. Khi đó $P$ là điểm chung của $(ABN)$ và $(SCD)$.\\
+		Hai mặt phẳng lần lượt chứa $AB\parallel CD$ nên giao tuyến là đường thẳng qua $P$, song song $CD$, cắt $SD$ tại $Q$. Vậy $(ABN)\cap(SCD)=PQ$.\\
+		(Có thể tính được $\dfrac{SP}{SC}=\dfrac{1}{4}$.)
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tứ diện $ABCD$. Gọi $M$, $N$ theo thứ tự là trung điểm của $AB$, $BC$ và $Q$ là một điểm nằm trên cạnh $AD$ ($QA\ne QD$) và $P$ là giao điểm của $CD$ với mặt phẳng $(MNQ)$. Chứng minh rằng $PQ\parallel MN$ và $PQ\parallel AC$.
+	\loigiai{
+		$MN$ là đường trung bình của tam giác $ABC$ nên $MN\parallel AC$.\\
+		Hai mặt phẳng $(MNQ)$ và $(ACD)$ có hai điểm chung $P$, $Q$ nên $(MNQ)\cap(ACD)=PQ$. Hai mặt phẳng này lần lượt chứa $MN$ và $AC$ song song nên $PQ\parallel MN$ và $PQ\parallel AC$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình thang với $AD$ là đáy lớn và $AD=2BC$. Gọi $M$, $N$, $P$ lần lượt thuộc các đoạn $SA$, $AD$, $BC$ sao cho $MA=2MS$, $NA=2ND$, $PC=2PB$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao tuyến của các cặp mặt phẳng sau: $(SAD)$ và $(SBC)$, $(SAC)$ và $(SBD)$.
+		\item Xác định giao điểm $Q$ của $SB$ với $(MNP)$.
+		\item Gọi $K$ là trung điểm của $SD$. Chứng minh $CK=(MQK)\cap(SCD)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $S$ là điểm chung, $AD\parallel BC$ nên $(SAD)\cap(SBC)=Sx\parallel AD$. Gọi $O=AC\cap BD$, suy ra $(SAC)\cap(SBD)=SO$.
+			\item $\dfrac{AM}{AS}=\dfrac{AN}{AD}=\dfrac{2}{3}$ nên $MN\parallel SD$. Trong $(ABCD)$, gọi $E=NP\cap BD$. Hai mặt phẳng $(MNP)$ và $(SBD)$ có điểm chung $E$ và lần lượt chứa $MN\parallel SD$, nên giao tuyến là đường thẳng qua $E$, song song $SD$, cắt $SB$ tại $Q$. Vậy $Q=SB\cap(MNP)$.\\
+			Vì $BP\parallel ND$ nên $\dfrac{EB}{ED}=\dfrac{BP}{ND}=\dfrac{\frac{1}{3}BC}{\frac{1}{3}AD}=\dfrac{1}{2}$, suy ra $\dfrac{BQ}{BS}=\dfrac{BE}{BD}=\dfrac{1}{3}$, tức $SQ=2QB$.
+			\item Đặt $\vec{a}=\overrightarrow{SA}$, $\vec{b}=\overrightarrow{SB}$, $\vec{c}=\overrightarrow{SC}$, $\vec{d}=\overrightarrow{SD}$. Vì $\overrightarrow{AD}=2\overrightarrow{BC}$ nên $\vec{c}=\vec{b}+\dfrac{1}{2}(\vec{d}-\vec{a})$.\\
+			Ta có $\overrightarrow{SM}=\dfrac{1}{3}\vec{a}$, $\overrightarrow{SQ}=\dfrac{2}{3}\vec{b}$, $\overrightarrow{SK}=\dfrac{1}{2}\vec{d}$ nên
+			\[\overrightarrow{SC}=-\dfrac{3}{2}\overrightarrow{SM}+\dfrac{3}{2}\overrightarrow{SQ}+\overrightarrow{SK},\quad\text{với }-\dfrac{3}{2}+\dfrac{3}{2}+1=1.\]
+			Do đó $C$ thuộc mặt phẳng $(MQK)$. Vậy $C$, $K$ là hai điểm chung của $(MQK)$ và $(SCD)$, suy ra $CK=(MQK)\cap(SCD)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có $O$ là tâm của hình bình hành $ABCD$, điểm $M$ thuộc cạnh $SA$ sao cho $SM=2MA$, $N$ là trung điểm của $AD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao tuyến của mặt phẳng $(SAD)$ và $(MBC)$.
+		\item Tìm giao điểm $I$ của $SB$ và $(CMN)$, giao điểm $J$ của $SA$ và $(ICD)$.
+		\item Chứng minh ba đường thẳng $ID$, $JC$, $SO$ cắt nhau tại $E$. Tính tỉ số $\dfrac{SE}{SO}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $M$ là điểm chung, $BC\parallel AD$ nên giao tuyến là đường thẳng qua $M$, song song $AD$, cắt $SD$ tại $P$. Vậy $(SAD)\cap(MBC)=MP$.
+			\item Trong $(ABCD)$, gọi $H=CN\cap AB$. Vì $N$ là trung điểm $AD$ nên $\triangle NAH=\triangle NDC$, suy ra $AH=CD=AB$, tức $A$ là trung điểm $HB$. Trong $(SAB)$, gọi $I=MH\cap SB$, suy ra $I=SB\cap(CMN)$.\\
+			Menelaus cho tam giác $SAB$, cát tuyến $MIH$: $\dfrac{MS}{MA}\cdot\dfrac{HA}{HB}\cdot\dfrac{IB}{IS}=1\Leftrightarrow 2\cdot\dfrac{1}{2}\cdot\dfrac{IB}{IS}=1$, nên $I$ là trung điểm $SB$.\\
+			$(ICD)$ và $(SAB)$ có điểm chung $I$, chứa $CD\parallel AB$ nên giao tuyến là đường thẳng qua $I$, song song $AB$, cắt $SA$ tại trung điểm $J$ của $SA$. Vậy $J=SA\cap(ICD)$.
+			\item $IJ\parallel CD$ và $IJ=\dfrac{1}{2}AB=\dfrac{1}{2}CD$ nên $IJDC$ là hình thang; hai đường chéo $ID$, $JC$ cắt nhau tại $E$. Ta có $E\in ID\subset(SBD)$, $E\in JC\subset(SAC)$ nên $E\in(SAC)\cap(SBD)=SO$. Vậy $ID$, $JC$, $SO$ đồng quy tại $E$.\\
+			Vì $IJ\parallel CD$, $\dfrac{EI}{ED}=\dfrac{IJ}{CD}=\dfrac{1}{2}$ nên $\overrightarrow{SE}=\dfrac{2\overrightarrow{SI}+\overrightarrow{SD}}{3}=\dfrac{\overrightarrow{SB}+\overrightarrow{SD}}{3}=\dfrac{2}{3}\overrightarrow{SO}$. Vậy $\dfrac{SE}{SO}=\dfrac{2}{3}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$, $P$, $Q$ lần lượt là trung điểm của các cạnh $AB$, $BC,CD$, $DA$; gọi $I$, $J$, $K$, $L$ lần lượt là trung điểm của các đoạn thẳng $SM$, $SN$, $SP$, $SQ$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh rằng bốn điểm $I$, $J$, $K$, $L$ đồng phẳng và tứ giác $IJKL$ là hình bình hành.
+		\item Chứng minh rằng $IK\parallel BC$.
+		\item Xác định giao tuyến của hai mặt phẳng $(IJKL)$ và $(SBC)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $MNPQ$ là hình bình hành (các cạnh là đường trung bình của các tam giác $ABC$, $ACD$,\ldots). $IJ$, $KL$ lần lượt là đường trung bình của các tam giác $SMN$, $SPQ$ nên $IJ\parallel MN$, $IJ=\dfrac{1}{2}MN$; $KL\parallel PQ$, $KL=\dfrac{1}{2}PQ$. Mà $MN\parallel PQ$, $MN=PQ$ nên $IJ\parallel KL$ và $IJ=KL$. Vậy $IJKL$ là hình bình hành, do đó $I$, $J$, $K$, $L$ đồng phẳng.
+			\item $IK$ là đường trung bình của tam giác $SMP$ nên $IK\parallel MP$; $M$, $P$ là trung điểm hai cạnh đối $AB$, $CD$ của hình bình hành nên $MP\parallel BC$. Vậy $IK\parallel BC$.
+			\item $J\in SN\subset(SBC)$ nên $J$ là điểm chung. Hai mặt phẳng lần lượt chứa $IK\parallel BC$ nên giao tuyến là đường thẳng qua $J$, song song $BC$, cắt $SB$, $SC$ lần lượt tại $E$, $F$ (trung điểm $SB$, $SC$). Vậy $(IJKL)\cap(SBC)=EF$.
+		\end{enumerate}
+	}
+\end{bt}
+%=====================================================================
+\section{Đường thẳng và mặt phẳng song song}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Kiến thức cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Vị trí tương đối của đường thẳng và mặt phẳng}
+Cho đường thẳng $a$ và mặt phẳng $(P)$. Căn cứ vào số điểm chung của đường thẳng và mặt phẳng, ta có ba trường hợp sau:
+\begin{center}
+	\begin{tabular}{ccc}
+		\begin{tikzpicture}[scale=0.8]
+			\draw (0,0)--(3.4,0)--(4.2,1.4)--(0.8,1.4)--cycle; \node[font=\scriptsize] at (0.45,0.2){$P$};
+			\draw (0.8,2.2)--(3.8,2.6); \node[font=\scriptsize] at (0.8,2.45){$a$};
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.8]
+			\draw (0,0)--(3.4,0)--(4.2,1.4)--(0.8,1.4)--cycle; \node[font=\scriptsize] at (0.45,0.2){$P$};
+			\draw (2.6,2.6)--(2.2,1.4); \draw[dashed] (2.2,1.4)--(2,0.8); \draw (2,0.8)--(1.75,0.05); \draw (1.75,0.05)--(1.65,-0.3);
+			\fill (2,0.8) circle (1.3pt) node[right]{$A$}; \node[font=\scriptsize] at (2.85,2.5){$a$};
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.8]
+			\draw (0,0)--(3.4,0)--(4.2,1.4)--(0.8,1.4)--cycle; \node[font=\scriptsize] at (0.45,0.2){$P$};
+			\draw (1,0.5)--(3.6,1); \fill (1.6,0.62) circle (1.3pt) node[above]{$A$}; \fill (2.9,0.87) circle (1.3pt) node[above]{$B$}; \node[font=\scriptsize] at (3.7,0.8){$a$};
+		\end{tikzpicture}\\
+		\begin{minipage}{0.3\linewidth}\footnotesize * $a$ và $(P)$ không có điểm chung.\\ * $a$ song song $(P)$. Kí hiệu $a\parallel(P)$.\end{minipage} &
+		\begin{minipage}{0.3\linewidth}\footnotesize * $a$ và $(P)$ có đúng $1$ điểm chung.\\ * $a$ cắt $(P)$. Kí hiệu $a\cap(P)=A$.\end{minipage} &
+		\begin{minipage}{0.3\linewidth}\footnotesize * $a$ và $(P)$ có vô số điểm chung.\\ * $a$ nằm trong $(P)$. Kí hiệu $a\subset(P)$.\end{minipage}
+	\end{tabular}
+\end{center}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Xét vị trí tương đối của mặt phẳng $(ABCD)$ với các đường thẳng: a) $A'B'$; \quad b) $AC'$; \quad c) $BD$.
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $A'B'$ không có điểm chung với $(ABCD)$ (nằm trên mặt đối diện) nên $A'B'\parallel(ABCD)$.
+			\item $AC'$ có điểm chung $A$ với $(ABCD)$ và $C'\notin(ABCD)$ nên $AC'$ cắt $(ABCD)$ tại $A$.
+			\item $B$, $D\in(ABCD)$ nên $BD\subset(ABCD)$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Các định lý và hệ quả cần nhớ}
+\immini{
+	\begin{itemize}
+		\item \textbf{Định lý 1:} Nếu đường thẳng $a$ không nằm trong mặt phẳng $(P)$ và song song với một đường thẳng nào đó trong $(P)$ thì $a$ song song với $(P)$, hay
+		\[a\not\subset(P)\text{ và }\heva{&a\parallel d\\&d\subset(P)}\Rightarrow a\parallel(P)\]
+	\end{itemize}
+}{
+	\begin{tikzpicture}[scale=0.7]
+		\draw (0,0)--(3.4,0)--(4.2,1.4)--(0.8,1.4)--cycle; \node[font=\scriptsize] at (0.45,0.2){$P$};
+		\draw (0.9,2.2)--(3.7,2.6); \node[font=\scriptsize] at (3.9,2.65){$a$};
+		\draw (1,0.6)--(3.6,0.95); \node[font=\scriptsize] at (3.8,1){$d$};
+	\end{tikzpicture}
+}
+\immini{
+	\begin{itemize}
+		\item \textbf{Định lý 2:} Cho hai đường thẳng chéo nhau. Có duy nhất một mặt phẳng chứa đường thẳng này và song song với đường thẳng kia.
+	\end{itemize}
+}{
+	\begin{tikzpicture}[scale=0.7]
+		\draw (0,0)--(3.6,0)--(4.4,1.5)--(0.8,1.5)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\alpha$};
+		\draw (0.8,0.4)--(3.8,1.1); \node[font=\scriptsize] at (3.95,1){$a$};
+		\draw (2.4,0.78)--(4,0.3); \node[font=\scriptsize] at (4.1,0.45){$b'$}; \fill (2.4,0.78) circle (1.2pt) node[above left]{$M$};
+		\draw (2,2.6)--(3.6,2.1); \node[font=\scriptsize] at (3.8,2.1){$b$};
+	\end{tikzpicture}
+}
+\immini{
+	\begin{itemize}
+		\item \textbf{Định lý 3:} Nếu đường thẳng $a$ song song với mặt phẳng $(\alpha)$. Nếu mặt phẳng $(\beta)$ chứa $a$ và cắt $(\alpha)$ theo giao tuyến $b$ thì $b$ song song với $a$.
+	\end{itemize}
+}{
+	\begin{tikzpicture}[scale=0.7]
+		\draw (0,0)--(3.6,0)--(4.4,1.5)--(0.8,1.5)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\alpha$};
+		\draw (0.9,0.75)--(3.9,0.75) (0.9,0.75)--(0.9,3) (3.9,0.75)--(3.9,3) (0.9,3)--(3.9,3); \node[font=\scriptsize] at (1.2,2.75){$\beta$};
+		\draw (1.2,2)--(3.6,2); \node[font=\scriptsize] at (3.75,2.15){$a$}; \node[font=\scriptsize] at (3.6,0.55){$b$};
+	\end{tikzpicture}
+}
+\begin{luuy}
+	\immini{
+		Nếu hai mặt phẳng phân biệt cùng song song với một đường thẳng thì giao tuyến của chúng (nếu có) cũng song song với đường thẳng đó.
+	}{
+		\begin{tikzpicture}[scale=0.6]
+			\draw (0,0)--(2.2,0.9)--(2.2,3.3)--(0,2.4)--cycle; \draw (2.2,0.9)--(4.4,0)--(4.4,2.4)--(2.2,3.3);
+			\node[font=\scriptsize] at (0.4,0.6){$\alpha$}; \node[font=\scriptsize] at (4,0.6){$\beta$};
+			\node[font=\scriptsize] at (2.45,2){$d'$};
+			\draw (5,0.8)--(5,3.4); \node[font=\scriptsize] at (5.25,3.2){$d$};
+		\end{tikzpicture}
+	}
+\end{luuy}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Chứng minh $CD\parallel(SAB)$ và tìm giao tuyến của $(SAB)$ với mặt phẳng $(P)$ chứa $CD$ và đi qua trung điểm $M$ của $SA$.
+	\loigiai{
+		$CD\parallel AB\subset(SAB)$ và $CD\not\subset(SAB)$ nên $CD\parallel(SAB)$ (Định lý 1).\\
+		$(P)$ chứa $CD\parallel(SAB)$ và có điểm chung $M$ với $(SAB)$ nên theo Định lý 3, giao tuyến là đường thẳng qua $M$ song song với $CD$ (tức song song $AB$), cắt $SB$ tại trung điểm $N$ của $SB$. Vậy $(P)\cap(SAB)=MN$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại, phương pháp giải toán}
+
+\begin{dang}{Chứng minh đường thẳng song song với mặt phẳng}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\immini{
+		Để chứng minh đường thẳng $a$ song song với mặt phẳng $(P)$, ta cần chứng tỏ các ý sau đây
+		\begin{itemize}
+			\item $a$ không nằm trên $(P)$;
+			\item $a$ song song với một đường thẳng $b$ nằm trong $(P)$. Suy ra $a\parallel(P)$.
+		\end{itemize}
+		Tóm lại $\heva{&a\not\subset(P)\\&a\parallel b\\&b\subset(P)}\Rightarrow a\parallel(P)$.
+	}{
+		\begin{tikzpicture}[scale=0.7]
+			\draw (0,0)--(3.4,0)--(4.2,1.4)--(0.8,1.4)--cycle; \node[font=\scriptsize] at (0.45,0.2){$P$};
+			\draw (0.9,2.2)--(3.7,2.6); \node[font=\scriptsize] at (3.9,2.65){$a$};
+			\draw (1,0.6)--(3.6,0.95); \node[font=\scriptsize] at (3.8,1){$d$};
+		\end{tikzpicture}
+	}
+	\begin{chuy}
+		\immini{
+			Việc chứng minh $a\parallel b$, ta thường đi đến việc xét các yếu tố song song đã biết trong hình học phẳng như
+			\begin{enumerate}[label=\protect\circled{\arabic*}]
+				\item Cặp cạnh đối của hình bình hành;
+				\item Đường trung bình trong tam giác;
+				\item Tỉ lệ $\dfrac{AM}{AB}=\dfrac{AN}{AC}\Rightarrow MN\parallel BC$ (hình bên). Đặc biệt cần chú ý tỉ lệ trọng tâm của tam giác.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (A) at (1.6,3); \coordinate (B) at (0,0); \coordinate (C) at (3.4,0);
+				\coordinate (M) at ($(A)!0.4!(B)$); \coordinate (N) at ($(A)!0.4!(C)$);
+				\draw (A)--(B)--(C)--cycle (M)--(N);
+				\foreach \p/\q in {A/above,B/left,C/right,M/left,N/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	\end{chuy}
+\end{pp}
+
+\begin{vd}
+	Cho tứ diện $ABCD$. Gọi $M$ và $N$ lần lượt là trọng tâm của các tam giác $ACD$ và $BCD$. Chứng minh rằng $MN$ song song với các mặt phẳng $(ABC)$ và $(ABD)$.
+	\loigiai{
+		\immini{
+			Gọi $I$ là trung điểm của $CD$. Vì $M$, $N$ lần lượt là trọng tâm các tam giác $ACD$, $BCD$ nên $M\in AI$, $N\in BI$ và $\dfrac{IM}{IA}=\dfrac{IN}{IB}=\dfrac{1}{3}$.\\
+			Trong tam giác $IAB$ suy ra $MN\parallel AB$.\\
+			Mà $AB\subset(ABC)$, $AB\subset(ABD)$ và $MN$ không nằm trong hai mặt phẳng đó (vì $M$, $N$ nằm trong tứ diện, không thuộc hai mặt này). Vậy $MN\parallel(ABC)$ và $MN\parallel(ABD)$.
+		}{
+			\begin{tikzpicture}[scale=0.7]
+				\coordinate (A) at (1.2,3.2); \coordinate (B) at (-0.4,0.4); \coordinate (C) at (1.2,-0.6); \coordinate (D) at (3.4,0.4);
+				\coordinate (I) at ($(C)!0.5!(D)$); \coordinate (M) at ($(I)!1/3!(A)$); \coordinate (N) at ($(I)!1/3!(B)$);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (A)--(I); \draw[dashed] (B)--(D) (B)--(I) (M)--(N);
+				\foreach \p/\q in {A/above,B/left,C/below,D/right,I/below right,M/right,N/below}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho tứ diện $ABCD$. Gọi $G$ là trọng tâm tam giác $ABD$, điểm $I$ nằm trên cạnh $BC$ sao cho $BI=2IC$. Chứng minh rằng $IG$ song song $(ACD)$.
+	\loigiai{
+		\immini{
+			Gọi $E$ là trung điểm của $AD$. Vì $G$ là trọng tâm tam giác $ABD$ nên $G\in BE$ và $\dfrac{BG}{BE}=\dfrac{2}{3}$.\\
+			Mặt khác $BI=2IC$ nên $\dfrac{BI}{BC}=\dfrac{2}{3}$.\\
+			Trong tam giác $BEC$: $\dfrac{BG}{BE}=\dfrac{BI}{BC}$ nên $IG\parallel EC$.\\
+			Mà $EC\subset(ACD)$, $IG\not\subset(ACD)$. Vậy $IG\parallel(ACD)$.
+		}{
+			\begin{tikzpicture}[scale=0.7]
+				\coordinate (A) at (1.2,3.2); \coordinate (B) at (-0.4,0.4); \coordinate (C) at (1.2,-0.6); \coordinate (D) at (3.4,0.4);
+				\coordinate (E) at ($(A)!0.5!(D)$); \coordinate (G) at ($(B)!2/3!(E)$); \coordinate (I) at ($(B)!2/3!(C)$);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (C)--(E); \draw[dashed] (B)--(D) (B)--(E) (I)--(G);
+				\foreach \p/\q in {A/above,B/left,C/below,D/right,E/right,G/above,I/below left}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Lấy $M$ nằm trên cạnh $AD$ sao cho $AD=3AM$. Gọi $G$, $N$ lần lượt là trọng tâm của tam giác $SAB$ và $ABC$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao tuyến của $(SAB)$ và $(SCD)$.
+		\item Chứng minh $MN$ song song $(SCD)$ và $NG$ song song $(SAC)$.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $S$ là điểm chung, $AB\parallel CD$ nên $(SAB)\cap(SCD)=Sx$ với $Sx\parallel AB\parallel CD$.
+				\item Gọi $O=AC\cap BD$, $E$ là trung điểm $AB$. $N$ là trọng tâm tam giác $ABC$ nên $N\in BO$ và $BN=\dfrac{2}{3}BO=\dfrac{1}{3}BD$, suy ra $\dfrac{DN}{DB}=\dfrac{2}{3}$. Lại có $\dfrac{DM}{DA}=\dfrac{2}{3}$. Trong tam giác $DAB$ suy ra $MN\parallel AB$, mà $AB\parallel CD$ nên $MN\parallel CD\subset(SCD)$. Vậy $MN\parallel(SCD)$.\\
+				$G\in SE$, $N\in CE$ và $\dfrac{EG}{ES}=\dfrac{EN}{EC}=\dfrac{1}{3}$ nên $NG\parallel SC\subset(SAC)$. Vậy $NG\parallel(SAC)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4.2); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+				\coordinate (E) at ($(A)!0.5!(B)$); \coordinate (M) at ($(A)!1/3!(D)$); \coordinate (G) at ($(E)!1/3!(S)$); \coordinate (N) at ($(E)!1/3!(C)$);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C); \draw[dashed] (S)--(A) (B)--(A)--(D) (S)--(E) (E)--(C) (A)--(C) (M)--(N) (N)--(G);
+				\foreach \p/\q in {S/above,A/above left,B/left,C/right,D/right,E/left,M/above,G/left,N/below}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm của các cạnh $AB$ và $CD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh $MN$ song song với các mặt phẳng $(SBC)$ và $(SAD)$.
+		\item Gọi $E$ là trung điểm của $SA$. Chứng minh $SB$ và $SC$ đều song song với mặt phẳng $(MNE)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $MBCN$ và $MADN$ là các hình bình hành ($MB\parallel NC$, $MB=NC$) nên $MN\parallel BC\parallel AD$. Mà $BC\subset(SBC)$, $AD\subset(SAD)$ và $MN$ không nằm trong hai mặt phẳng đó. Vậy $MN\parallel(SBC)$, $MN\parallel(SAD)$.
+			\item $ME$ là đường trung bình của tam giác $SAB$ nên $ME\parallel SB$, suy ra $SB\parallel(MNE)$.\\
+			$(MNE)$ và $(SAD)$ có điểm chung $E$ và lần lượt chứa $MN\parallel AD$ nên giao tuyến là đường thẳng qua $E$ song song $AD$, cắt $SD$ tại trung điểm $F$ của $SD$. Khi đó $NF$ là đường trung bình của tam giác $SCD$ nên $NF\parallel SC$. Mà $NF\subset(MNE)$, $SC\not\subset(MNE)$. Vậy $SC\parallel(MNE)$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật. Gọi $G$ là trọng tâm tam giác $SAD$ và $E$ là điểm trên cạnh $DC$ sao cho $DC=3DE$, $I$ là trung điểm $AD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh $OI$ song song với các mặt phẳng $(SAB)$ và $(SCD)$.
+		\item Tìm giao điểm $P$ của $IE$ và $(SBC)$. Chứng minh $GE\parallel(SBC)$.
+	\end{enumerate}
+	\loigiai{
+		\textbf{Giả thiết bổ sung:} Đề gốc không định nghĩa điểm $O$; ta hiểu $O$ là giao điểm của $AC$ và $BD$ (tâm hình chữ nhật).
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $OI$ là đường trung bình của tam giác $DAB$ nên $OI\parallel AB$; mà $AB\parallel CD$ nên $OI\parallel CD$. Lại có $AB\subset(SAB)$, $CD\subset(SCD)$ và $OI$ không nằm trong hai mặt phẳng đó. Vậy $OI\parallel(SAB)$, $OI\parallel(SCD)$.
+				\item Trong $(ABCD)$, gọi $P=IE\cap BC$. Vì $BC\subset(SBC)$ nên $P=IE\cap(SBC)$.\\
+				Vì $AD\parallel BC$ nên $ID\parallel CP$, suy ra $\dfrac{EI}{EP}=\dfrac{ED}{EC}=\dfrac{1}{2}$, suy ra $\dfrac{IE}{IP}=\dfrac{1}{3}$.\\
+				$G$ là trọng tâm tam giác $SAD$ nên $G\in SI$ và $\dfrac{IG}{IS}=\dfrac{1}{3}$.\\
+				Trong tam giác $ISP$: $\dfrac{IG}{IS}=\dfrac{IE}{IP}$ nên $GE\parallel SP$. Mà $SP\subset(SBC)$, $GE\not\subset(SBC)$. Vậy $GE\parallel(SBC)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4.2); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+				\coordinate (I) at ($(A)!0.5!(D)$); \coordinate (E) at ($(D)!1/3!(C)$); \coordinate (P) at ($(I)!3!(E)$); \coordinate (G) at ($(I)!1/3!(S)$);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C) (C)--(P) (S)--(P); \draw (E)--(P); \draw[dashed] (S)--(A) (B)--(A)--(D) (S)--(I) (I)--(E) (G)--(E);
+				\foreach \p/\q in {S/above,A/above left,B/left,C/below,D/right,I/above,E/right,P/below,G/left}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{dang}{Tìm giao tuyến của hai mặt phẳng cắt nhau}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	Các phương pháp đã học ở hai bài trước:
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Tìm hai điểm chung phân biệt. Khi đó giao tuyến là đường thẳng đi qua hai điểm chung đó.
+		\item Nếu hai mặt phẳng lần lượt chứa hai đường thẳng song song thì giao tuyến của chúng (nếu có) cũng song song hoặc trùng với một trong hai đường thẳng đó.
+	\end{enumerate}
+	Ta xét thêm một trong hai cách sau:
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Nếu đường thẳng $a$ song song với mặt phẳng $(\alpha)$ và mặt phẳng $(\beta)$ chứa $a$ và cắt $(\alpha)$ theo giao tuyến $b$ thì $b$ song song với $a$.
+		\[\text{hay}\quad\heva{&a\parallel(\alpha)\\&a\subset(\beta)\\&M\in(\alpha)\cap(\beta)}\Rightarrow(P)\cap(\beta)=Mx\parallel a\]
+		\item Nếu hai mặt phẳng phân biệt cùng song song với một đường thẳng thì giao tuyến của chúng (nếu có) cũng song song với đường thẳng đó.
+		\[\text{hay}\quad\heva{&a\parallel(\alpha)\\&a\parallel(\beta)\\&M\in(\alpha)\cap(\beta)}\Rightarrow(\alpha)\cap(\beta)=Mx\parallel a.\]
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	\immini{
+		Cho tứ diện $ABCD$ có $G$ là trọng tâm $\triangle ABC$, $M\in CD$ với $MC=2MD$.
+		\begin{enumerate}[label=\alph*)]
+			\item Chứng minh $MG$ song song với $(ABD)$.
+			\item Tìm giao tuyến của $(ABD)$ với $(BGM)$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[scale=0.6]
+			\coordinate (A) at (1.2,3.4); \coordinate (B) at (-0.4,0.6); \coordinate (C) at (1.4,-0.6); \coordinate (D) at (3.8,0.6);
+			\coordinate (E) at ($(A)!0.5!(B)$); \coordinate (G) at ($(C)!2/3!(E)$); \coordinate (M) at ($(C)!2/3!(D)$);
+			\draw (A)--(B)--(C)--(D)--cycle (A)--(C); \draw[dashed] (B)--(D);
+			\foreach \p/\q in {A/above,B/left,C/below,D/right,G/left,M/below right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item Gọi $E$ là trung điểm $AB$. Vì $G$ là trọng tâm tam giác $ABC$ nên $G\in CE$ và $\dfrac{CG}{CE}=\dfrac{2}{3}$. Mặt khác $\dfrac{CM}{CD}=\dfrac{2}{3}$. Trong tam giác $CED$ suy ra $MG\parallel ED$.\\
+				Mà $ED\subset(ABD)$, $MG\not\subset(ABD)$ nên $MG\parallel(ABD)$.
+				\item $B$ là điểm chung của $(ABD)$ và $(BGM)$. Mặt phẳng $(BGM)$ chứa $MG\parallel(ABD)$ nên giao tuyến là đường thẳng $Bx$ đi qua $B$ và song song với $MG$ (cũng song song với $DE$).
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (A) at (1.2,3.4); \coordinate (B) at (-0.4,0.6); \coordinate (C) at (1.4,-0.6); \coordinate (D) at (3.8,0.6);
+				\coordinate (E) at ($(A)!0.5!(B)$); \coordinate (G) at ($(C)!2/3!(E)$); \coordinate (M) at ($(C)!2/3!(D)$);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (C)--(E); \draw[dashed] (B)--(D) (E)--(D) (G)--(M) (B)--(G) (B)--(M); \draw (B)--($(B)!1.5!($(B)+(M)-(G)$)$) node[above]{$x$};
+				\foreach \p/\q in {A/above,B/left,C/below,D/right,E/left,G/left,M/below right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $I$, $K$ lần lượt là trung điểm của $BC$ và $CD$.
+		\begin{enumerate}[label=\alph*)]
+			\item Tìm giao tuyến của $(SIK)$ và $(SAC)$, $(SIK)$ và $(SBD)$.
+			\item Gọi $M$ là trung điểm của $SB$. Chứng minh $SD\parallel(ACM)$.
+			\item Tìm giao điểm $F$ của $DM$ và $(SIK)$. Tính tỉ số $\dfrac{MF}{MD}$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[scale=0.55]
+			\coordinate (S) at (1.6,4.2); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+			\draw (S)--(B)--(C)--(D)--cycle (S)--(C); \draw[dashed] (S)--(A) (B)--(A)--(D);
+			\foreach \p/\q in {S/above,A/left,B/left,C/right,D/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item Trong $(ABCD)$, gọi $J=IK\cap AC$. Khi đó $S$, $J$ là hai điểm chung của $(SIK)$ và $(SAC)$, nên $(SIK)\cap(SAC)=SJ$.\\
+				$IK$ là đường trung bình của tam giác $BCD$ nên $IK\parallel BD$. $S$ là điểm chung của $(SIK)$ và $(SBD)$ nên $(SIK)\cap(SBD)=Sx$ với $Sx\parallel BD$.
+				\item Gọi $O=AC\cap BD$. $OM$ là đường trung bình của tam giác $SBD$ nên $OM\parallel SD$. Mà $OM\subset(ACM)$, $SD\not\subset(ACM)$. Vậy $SD\parallel(ACM)$.
+				\item $DM\subset(SBD)$. Trong $(SBD)$, gọi $F=DM\cap Sx$. Vì $Sx\subset(SIK)$ nên $F=DM\cap(SIK)$.\\
+				Do $SF\parallel BD$ và $M$ là trung điểm $SB$ nên $\triangle MSF=\triangle MBD$ (g.c.g), suy ra $MF=MD$. Vậy $\dfrac{MF}{MD}=1$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4.2); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+				\coordinate (I) at ($(B)!0.5!(C)$); \coordinate (K) at ($(C)!0.5!(D)$); \coordinate (O) at ($(A)!0.5!(C)$); \coordinate (M) at ($(S)!0.5!(B)$);
+				\coordinate (J) at (intersection of I--K and A--C); \coordinate (F) at ($(D)!2!(M)$);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C) (S)--(I) (S)--(K) (I)--(K) (M)--(C) (S)--(F) (M)--(F); \draw[dashed] (S)--(A) (B)--(A)--(D) (A)--(C) (B)--(D) (S)--(J) (D)--(M) (O)--(M) (A)--(M);
+				\foreach \p/\q in {S/above,A/above left,B/left,C/below,D/right,I/below,K/right,O/below,M/left,J/below right,F/left}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy là hình thang, đáy lớn $AD$. Gọi $I$ là trung điểm của $SB$. Gọi $(P)$ là mặt phẳng qua $I$, song song với $SD$ và $AC$. Tìm giao tuyến của $(P)$ với các mặt $(SBD)$ và $(ABCD)$.
+	\loigiai{
+		\begin{itemize}
+			\item $(P)\parallel SD$, $SD\subset(SBD)$ và $I$ là điểm chung của $(P)$ và $(SBD)$, nên $(P)\cap(SBD)$ là đường thẳng qua $I$ song song $SD$; đường thẳng này cắt $BD$ tại $H$ (là trung điểm của $BD$ vì $I$ là trung điểm $SB$). Vậy $(P)\cap(SBD)=IH$.
+			\item $(P)\parallel AC$, $AC\subset(ABCD)$ và $H$ là điểm chung của $(P)$ và $(ABCD)$, nên $(P)\cap(ABCD)$ là đường thẳng $d$ qua $H$, song song với $AC$. Đường thẳng $d$ cắt các cạnh của đáy tại $E$, $F$; khi đó $(P)\cap(ABCD)=EF$.
+		\end{itemize}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho tứ diện $ABCD$. Gọi $M$, $I$ lần lượt là trung điểm của $BC$, $AC$. Mặt phẳng $(P)$ đi qua điểm $M$, song song với $BI$ và $SC$. Xác định trên hình vẽ các giao điểm $H$, $K$, $N$ của $(P)$ với các cạnh $AC$, $SA$, $SB$. Tứ giác $MNKH$ là hình gì?
+	}{
+		\begin{tikzpicture}[scale=0.6]
+			\coordinate (S) at (1.6,3.8); \coordinate (A) at (0,0.6); \coordinate (B) at (1.6,-0.6); \coordinate (C) at (4,0.6);
+			\coordinate (M) at ($(B)!0.5!(C)$); \coordinate (I) at ($(A)!0.5!(C)$);
+			\draw (S)--(A)--(B)--(C)--cycle (S)--(B); \draw[dashed] (A)--(C) (B)--(I);
+			\foreach \p/\q in {S/above,A/left,B/below,C/right,M/below right,I/above}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\textbf{Ghi chú:} Đề gốc ghi ``tứ diện $ABCD$'' nhưng các dữ kiện và hình vẽ dùng các điểm $S$, $A$, $B$, $C$; ta hiểu là tứ diện $S.ABC$.
+		\immini{
+			\begin{itemize}
+				\item Trong $(ABC)$, qua $M$ kẻ đường thẳng song song với $BI$, cắt $AC$ tại $H$. Vì $M$ là trung điểm $BC$ nên $H$ là trung điểm $IC$, tức $CH=\dfrac{1}{4}CA$.
+				\item Trong $(SBC)$, qua $M$ kẻ đường thẳng song song với $SC$, cắt $SB$ tại $N$ ($N$ là trung điểm $SB$).
+				\item Trong $(SAC)$, qua $H$ kẻ đường thẳng song song với $SC$, cắt $SA$ tại $K$, với $\dfrac{AK}{AS}=\dfrac{AH}{AC}=\dfrac{3}{4}$.
+			\end{itemize}
+			Khi đó $H$, $K$, $N$ là các giao điểm cần tìm.\\
+			Ta có $MN\parallel SC$, $HK\parallel SC$ nên $MN\parallel HK$; lại có $MN=\dfrac{1}{2}SC$, $HK=\dfrac{3}{4}SC$ nên $MN\ne HK$.\\
+			Vậy $MNKH$ là hình thang (đáy $MN$, $HK$).
+		}{
+			\begin{tikzpicture}[scale=0.65]
+				\coordinate (S) at (1.6,3.8); \coordinate (A) at (0,0.6); \coordinate (B) at (1.6,-0.6); \coordinate (C) at (4,0.6);
+				\coordinate (M) at ($(B)!0.5!(C)$); \coordinate (I) at ($(A)!0.5!(C)$); \coordinate (H) at ($(I)!0.5!(C)$);
+				\coordinate (N) at ($(S)!0.5!(B)$); \coordinate (K) at ($(A)!0.75!(S)$);
+				\draw (S)--(A)--(B)--(C)--cycle (S)--(B) (M)--(N)--(K); \draw[dashed] (A)--(C) (B)--(I) (M)--(H)--(K);
+				\foreach \p/\q in {S/above,A/left,B/below,C/right,M/below right,I/above,H/above,N/left,K/left}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hình chóp $S.ABCD$. Gọi $M$, $N$ thuộc cạnh $AB$, $CD$. Gọi $(\alpha)$ là mặt phẳng qua $MN$ và song song với $SA$. Tìm giao tuyến của $(\alpha)$ với các mặt của hình chóp.
+	}{
+		\begin{tikzpicture}[scale=0.55]
+			\coordinate (S) at (1.6,4.2); \coordinate (A) at (0.8,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3.4,0); \coordinate (D) at (4.4,1.4);
+			\coordinate (M) at ($(A)!0.5!(B)$); \coordinate (N) at ($(C)!0.45!(D)$);
+			\draw (S)--(B)--(C)--(D)--cycle (S)--(C); \draw[dashed] (S)--(A) (B)--(A)--(D);
+			\foreach \p/\q in {S/above,A/left,B/left,C/right,D/right,M/left,N/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\immini{
+			\begin{itemize}
+				\item $(\alpha)\cap(ABCD)=MN$.
+				\item $(\alpha)\parallel SA$, $SA\subset(SAB)$, $M$ là điểm chung nên $(\alpha)\cap(SAB)$ là đường thẳng qua $M$ song song $SA$, cắt $SB$ tại $P$. Vậy $(\alpha)\cap(SAB)=MP$.
+				\item Trong $(ABCD)$, gọi $K=MN\cap AC$. $(\alpha)\cap(SAC)$ là đường thẳng qua $K$ song song $SA$, cắt $SC$ tại $Q$. Khi đó $(\alpha)\cap(SBC)=PQ$ và $(\alpha)\cap(SCD)=QN$.
+				\item Mặt phẳng $(\alpha)$ không cắt mặt $(SAD)$ (các điểm $S$, $A$, $D$ nằm cùng phía đối với $(\alpha)$). Nếu $MN$ cắt đường thẳng $AD$ tại $E$ thì $(\alpha)\cap(SAD)$ là đường thẳng qua $E$ song song với $SA$ (nằm ngoài mặt bên); nếu $MN\parallel AD$ thì $(\alpha)\cap(SAD)$ là đường thẳng song song $SA$ (cách dựng tương tự với $(\alpha)\parallel AD$).
+			\end{itemize}
+			Thiết diện của hình chóp cắt bởi $(\alpha)$ là tứ giác $MPQN$.
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4.2); \coordinate (A) at (0.8,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3.4,0); \coordinate (D) at (4.4,1.4);
+				\coordinate (M) at ($(A)!0.5!(B)$); \coordinate (N) at ($(C)!0.45!(D)$);
+				\coordinate (K) at (intersection of M--N and A--C);
+				\coordinate (P) at (intersection of M--{$(M)+(S)-(A)$} and S--B); \coordinate (Q) at (intersection of K--{$(K)+(S)-(A)$} and S--C);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C) (M)--(P)--(Q)--(N); \draw[dashed] (S)--(A) (B)--(A)--(D) (M)--(N) (A)--(C) (K)--(Q);
+				\foreach \p/\q in {S/above,A/left,B/left,C/right,D/right,M/left,N/right,K/below,P/left,Q/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	\immini{
+		Cho hình chóp $S.ABCD$ có đáy là hình bình hành, $O$ là giao điểm của $AC$ và $BD$, $M$ là trung điểm của $SA$.
+		\begin{enumerate}[label=\alph*)]
+			\item Chứng minh $OM\parallel(SCD)$.
+			\item Gọi $(\alpha)$ là mặt phẳng đi qua $M$, đồng thời song song với $SC$ và $AD$. Tìm giao tuyến của mặt phẳng $(\alpha)$ với các mặt của hình chóp $S.ABCD$. Hình tạo bởi các giao tuyến là hình gì?
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[scale=0.55]
+			\coordinate (S) at (1.6,4.2); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+			\coordinate (O) at ($(A)!0.5!(C)$); \coordinate (M) at ($(S)!0.5!(A)$);
+			\draw (S)--(B)--(C)--(D)--cycle (S)--(C); \draw[dashed] (S)--(A) (B)--(A)--(D) (A)--(C) (B)--(D);
+			\foreach \p/\q in {S/above,A/left,B/left,C/right,D/right,O/below,M/left}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $OM$ là đường trung bình của tam giác $SAC$ nên $OM\parallel SC\subset(SCD)$, $OM\not\subset(SCD)$. Vậy $OM\parallel(SCD)$.
+				\item
+				\begin{itemize}
+					\item $(\alpha)\cap(SAD)$: qua $M$ kẻ đường song song $AD$, cắt $SD$ tại trung điểm $N$ của $SD$; giao tuyến $MN$.
+					\item $(\alpha)\cap(SAC)$: qua $M$ kẻ đường song song $SC$, cắt $AC$ tại $O$; giao tuyến $MO$.
+					\item $(\alpha)\cap(ABCD)$: qua $O$ kẻ đường song song $AD$, cắt $AB$, $CD$ lần lượt tại trung điểm $P$, $Q$; giao tuyến $PQ$.
+					\item $(\alpha)\cap(SAB)=MP$, $(\alpha)\cap(SCD)=NQ$ (với $NQ\parallel SC$), $(\alpha)$ không cắt mặt $(SBC)$ vì $(\alpha)\parallel BC$ và $(\alpha)\parallel SC$.
+				\end{itemize}
+				Hình tạo bởi các giao tuyến là tứ giác $MNQP$ có $MN\parallel AD\parallel PQ$, $MN=\dfrac{1}{2}AD\ne PQ=AD$. Vậy $MNQP$ là hình thang.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4.2); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+				\coordinate (O) at ($(A)!0.5!(C)$); \coordinate (M) at ($(S)!0.5!(A)$); \coordinate (N) at ($(S)!0.5!(D)$); \coordinate (P) at ($(A)!0.5!(B)$); \coordinate (Q) at ($(C)!0.5!(D)$);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C) (N)--(Q); \draw[dashed] (S)--(A) (B)--(A)--(D) (A)--(C) (B)--(D) (M)--(N) (M)--(P)--(Q) (M)--(O);
+				\foreach \p/\q in {S/above,A/above left,B/left,C/right,D/right,O/below,M/left,N/right,P/left,Q/right}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tự luyện}
+
+\begin{bt}
+	Cho tứ diện $ABCD$ có $G$ là trọng tâm tam giác $ABD$. Trên đoạn $BC$ lấy điểm $M$ sao cho $MB=2MC$. Chứng minh rằng đường thẳng $MG$ song song với mặt phẳng $(ACD)$.
+	\loigiai{
+		Gọi $E$ là trung điểm $AD$. Ta có $G\in BE$, $\dfrac{BG}{BE}=\dfrac{2}{3}=\dfrac{BM}{BC}$ nên $MG\parallel CE$. Mà $CE\subset(ACD)$, $MG\not\subset(ACD)$. Vậy $MG\parallel(ACD)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của các cạnh $SD$, $CD$, $BC$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh đường thẳng $OM$ song song với các mặt phẳng $(SAB)$, $(SBC)$.
+		\item Chứng minh đường thẳng $SP$ song song với mặt phẳng $(OMN)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $OM$ là đường trung bình của tam giác $SBD$ nên $OM\parallel SB$. Mà $SB\subset(SAB)$, $SB\subset(SBC)$ và $OM$ không nằm trong hai mặt phẳng này. Vậy $OM\parallel(SAB)$, $OM\parallel(SBC)$.
+			\item Ta có $\overrightarrow{MO}=\dfrac{1}{2}\overrightarrow{SB}$ (đường trung bình tam giác $SBD$), $\overrightarrow{MN}=\dfrac{1}{2}\overrightarrow{SC}$ (đường trung bình tam giác $SDC$).\\
+			Dựng hình bình hành $MORN$ (trong mặt phẳng $(OMN)$). Khi đó $\overrightarrow{MR}=\overrightarrow{MO}+\overrightarrow{MN}=\dfrac{1}{2}\left(\overrightarrow{SB}+\overrightarrow{SC}\right)=\overrightarrow{SP}$.\\
+			Suy ra $SP\parallel MR\subset(OMN)$. Mặt khác $S\notin(OMN)$ (nếu không thì $D\in SM\subset(OMN)$, kéo theo $(OMN)\equiv(ABCD)$, vô lí). Vậy $SP\parallel(OMN)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy là hình thang đáy lớn $AB$, với $AB=2CD$. Gọi $O$ là giao điểm của $AC$ và $BD$, $I$ là trung điểm của $SA$, $G$ là trọng tâm của tam giác $SBC$ và $E$ là một điểm trên cạnh $SD$ sao cho $3SE=2SD$. Chứng minh:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $DI\parallel(SBC)$. & b) $GO\parallel(SCD)$. & c) $SB\parallel(ACE)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		Vì $AB\parallel CD$, $AB=2CD$ nên $\dfrac{OB}{OD}=\dfrac{OA}{OC}=2$, suy ra $\dfrac{BO}{BD}=\dfrac{2}{3}$, $\dfrac{DO}{DB}=\dfrac{1}{3}$.
+		\begin{enumerate}[label=\alph*)]
+			\item Gọi $J$ là trung điểm $SB$. $IJ$ là đường trung bình tam giác $SAB$ nên $IJ\parallel AB$, $IJ=\dfrac{1}{2}AB=CD$. Do đó $IJ\parallel CD$, $IJ=CD$ nên $IJCD$ là hình bình hành, suy ra $DI\parallel CJ\subset(SBC)$. Vậy $DI\parallel(SBC)$.
+			\item Gọi $K$ là trung điểm $SC$. $G\in BK$ và $\dfrac{BG}{BK}=\dfrac{2}{3}=\dfrac{BO}{BD}$ nên $GO\parallel KD\subset(SCD)$. Vậy $GO\parallel(SCD)$.
+			\item $3SE=2SD$ nên $\dfrac{DE}{DS}=\dfrac{1}{3}=\dfrac{DO}{DB}$, suy ra $OE\parallel SB$. Mà $OE\subset(ACE)$, $SB\not\subset(ACE)$. Vậy $SB\parallel(ACE)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tứ diện $ABCD$. Gọi $I$, $J$ lần lượt là trung điểm của $AB$ và $CD$, $M$ là một điểm trên đoạn $IJ$. Gọi $(P)$ là mặt phẳng qua $M$ và song song với $AB$ và $CD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm giao tuyến của mặt phẳng $(P)$ và $(ICD)$.
+		\item Xác định giao tuyến của mặt phẳng $(P)$ với các mặt của tứ diện. Hình tạo bởi các giao tuyến là hình gì?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $M$ là điểm chung, $(ICD)$ chứa $CD\parallel(P)$ nên $(P)\cap(ICD)$ là đường thẳng qua $M$ song song $CD$, cắt $IC$, $ID$ lần lượt tại $E$, $F$. Vậy $(P)\cap(ICD)=EF$.
+			\item Trong $(ABC)$, qua $E$ kẻ đường song song $AB$ cắt $CA$, $CB$ lần lượt tại $Q$, $R$. Trong $(ABD)$, qua $F$ kẻ đường song song $AB$ cắt $DA$, $DB$ lần lượt tại $P'$, $S'$. Khi đó
+			\[(P)\cap(ABC)=QR,\ (P)\cap(ABD)=P'S',\ (P)\cap(ACD)=QP',\ (P)\cap(BCD)=RS'.\]
+			Vì $(P)\parallel CD$ nên $QP'\parallel CD$, $RS'\parallel CD$; vì $(P)\parallel AB$ nên $QR\parallel AB\parallel P'S'$. Vậy tứ giác $QRS'P'$ là hình bình hành.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $K$ và $J$ lần lượt là trọng tâm của các tam giác $ABC$ và $SBC$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh $KJ\parallel(SAB)$.
+		\item Gọi $(P)$ là mặt phẳng chứa $KJ$ và song song với $AD$. Xác định giao tuyến của mặt phẳng $(P)$ với các mặt của hình chóp. Hình tạo bởi các giao tuyến là hình gì?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Gọi $M$ là trung điểm $BC$. Ta có $K\in AM$, $J\in SM$ và $\dfrac{MK}{MA}=\dfrac{MJ}{MS}=\dfrac{1}{3}$ nên $KJ\parallel SA\subset(SAB)$. Vậy $KJ\parallel(SAB)$.
+			\item Trong $(ABCD)$, qua $K$ kẻ đường song song $AD$ cắt $AB$, $CD$ lần lượt tại $E$, $F$. Trong $(SBC)$, qua $J$ kẻ đường song song $BC$ (cũng song song $AD$) cắt $SB$, $SC$ lần lượt tại $H$, $L$. Khi đó
+			\[(P)\cap(ABCD)=EF,\ (P)\cap(SBC)=HL,\ (P)\cap(SAB)=EH,\ (P)\cap(SCD)=FL,\]
+			và $(P)$ không cắt mặt $(SAD)$ (vì $(P)\parallel AD$, $(P)\parallel SA$).\\
+			Tứ giác $EFLH$ có $EF\parallel HL$ (cùng song song $BC$), $EF=BC$, $HL=\dfrac{2}{3}BC$. Vậy $EFLH$ là hình thang.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tứ diện $ABCD$. Lấy điểm $M$ trên cạnh $AB$ sau cho $AM=2MB$. Gọi $G$ là trọng tâm $\triangle BCD$ và $I$ là trung điểm $CD$, $H$ là điểm đối xứng của $G$ qua $I$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh $GD\parallel(MCH)$.
+		\item Tìm giao điểm $K$ của $MG$ với $(ACD)$. Tính tỉ số $\dfrac{GK}{GM}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Tứ giác $GCHD$ có hai đường chéo $GH$, $CD$ cắt nhau tại trung điểm $I$ của mỗi đường nên là hình bình hành, suy ra $GD\parallel CH\subset(MCH)$. Mà $GD\not\subset(MCH)$. Vậy $GD\parallel(MCH)$.
+			\item $B$, $G$, $I$ thẳng hàng nên $MG\subset(ABI)$. Trong $(ABI)$, gọi $K=MG\cap AI$. Vì $AI\subset(ACD)$ nên $K=MG\cap(ACD)$.\\
+			Menelaus cho tam giác $ABI$ với cát tuyến $MGK$: $\dfrac{MA}{MB}\cdot\dfrac{GB}{GI}\cdot\dfrac{KI}{KA}=1\Leftrightarrow 2\cdot2\cdot\dfrac{KI}{KA}=1\Rightarrow\dfrac{KI}{KA}=\dfrac{1}{4}$.\\
+			Suy ra $K$ nằm trên tia $AI$, ngoài đoạn $AI$ và $\overrightarrow{AK}=\dfrac{4}{3}\overrightarrow{AI}$.\\
+			Đặt $B$ làm gốc: $\overrightarrow{BM}=\dfrac{1}{3}\overrightarrow{BA}$, $\overrightarrow{BG}=\dfrac{2}{3}\overrightarrow{BI}$, $\overrightarrow{BK}=\overrightarrow{BA}+\dfrac{4}{3}\left(\overrightarrow{BI}-\overrightarrow{BA}\right)=\dfrac{4}{3}\overrightarrow{BI}-\dfrac{1}{3}\overrightarrow{BA}$.\\
+			Khi đó $\overrightarrow{BM}+\overrightarrow{BK}=\dfrac{4}{3}\overrightarrow{BI}=2\overrightarrow{BG}$, nên $G$ là trung điểm của $MK$. Vậy $\dfrac{GK}{GM}=1$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$, $M$ là trung điểm của $SA$. Gọi $(P)$ là mặt phẳng qua $O$, song song với $BM$ và $SD$. Tìm giao tuyến của $(P)$ và $(SAD)$.
+	\loigiai{
+		\begin{itemize}
+			\item Trong $(SBD)$, qua $O$ kẻ đường song song $SD$ cắt $SB$ tại $N$; vì $O$ là trung điểm $BD$ nên $N$ là trung điểm $SB$. Do đó $N\in(P)$.
+			\item $N$ là điểm chung của $(P)$ và $(SAB)$; $(SAB)$ chứa $BM\parallel(P)$ nên $(P)\cap(SAB)$ là đường thẳng qua $N$ song song $BM$, cắt $SA$ tại $E$. Vì $N$ là trung điểm $SB$ nên $E$ là trung điểm $SM$, tức $SE=\dfrac{1}{4}SA$.
+			\item $E$ là điểm chung của $(P)$ và $(SAD)$; $(SAD)$ chứa $SD\parallel(P)$ nên $(P)\cap(SAD)$ là đường thẳng qua $E$ song song $SD$, cắt $AD$ tại $F$ với $\dfrac{AF}{AD}=\dfrac{AE}{AS}=\dfrac{3}{4}$.
+		\end{itemize}
+		Vậy $(P)\cap(SAD)=EF$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp tứ giác $S.ABCD$ và $E$ là một điểm bất kì thuộc cạnh $SA$. Gọi $(P)$ là mặt phẳng qua $E$ và song song với hai đường thẳng $SB$, $SD$. Gọi $M$, $N$ lần lượt là giao điểm của $(P)$ và các cạnh $AB$, $AD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh rằng $EM\parallel SB$ và $EN\parallel SD$.
+		\item Giả sử đường thẳng $MN$ cắt các đường thẳng $BC$, $CD$. Xác định giao tuyến của mặt phẳng $(P)$ và các mặt phẳng $(SBC)$, $(SCD)$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $E$, $M$ là hai điểm chung của $(P)$ và $(SAB)$ nên $(P)\cap(SAB)=EM$. Mặt phẳng $(SAB)$ chứa $SB\parallel(P)$ nên $EM\parallel SB$ (Định lý 3). Tương tự $(P)\cap(SAD)=EN$ và $EN\parallel SD$.
+			\item Gọi $I=MN\cap BC$, $J=MN\cap CD$. $I$ là điểm chung của $(P)$ và $(SBC)$; $(SBC)$ chứa $SB\parallel(P)$ nên $(P)\cap(SBC)$ là đường thẳng qua $I$ song song $SB$, cắt $SC$ tại $K$. Vậy $(P)\cap(SBC)=IK$.\\
+			$J$, $K$ là hai điểm chung của $(P)$ và $(SCD)$ nên $(P)\cap(SCD)=JK$ (và $JK\parallel SD$).
+		\end{enumerate}
+	}
+\end{bt}
+%=====================================================================
+\section{Hai mặt phẳng song song}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Kiến thức cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Vị trí tương đối của hai mặt phẳng}
+Cho hai mặt phẳng $(P)$ và $(Q)$. Các trường hợp có thể xảy ra:
+\begin{itemize}
+	\item \textbf{Trường hợp 1:} $(P)$ và $(Q)$ trùng nhau.
+	\item \textbf{Trường hợp 2:} $(P)$ và $(Q)$ có một điểm chung. Khi đó chúng sẽ có điểm chung khác nữa. Tập hợp tất cả các điểm chung đó gọi là giao tuyến của hai mặt phẳng $(P)$ và $(Q)$ (Hình 1).
+	\item \textbf{Trường hợp 3:} $(P)$ và $(Q)$ không có điểm chung. Khi đó ta nói $(P)$ song song $(Q)$ (Hình 2).
+	\begin{itemize}
+		\item Kí hiệu $(P)\parallel(Q)$;
+		\item Khi $(P)\parallel(Q)$ và $a\subset(P)$ thì $a\parallel(Q)$.
+	\end{itemize}
+\end{itemize}
+\begin{center}
+	\begin{tabular}{cc}
+		\begin{tikzpicture}[scale=0.75]
+			\draw (0,0)--(4,0)--(5,1.4)--(1,1.4)--cycle; \node[font=\scriptsize] at (0.45,0.2){$P$};
+			\draw (1.6,0.7)--(1.6,2.8)--(4.4,2.8)--(4.4,0.7); \draw[dashed] (1.6,0.7)--(1.6,0.5); \draw (1.6,0.7)--(4.4,0.7);
+			\node[font=\scriptsize] at (1.9,2.55){$Q$}; \node[font=\scriptsize] at (4.1,0.5){$d$};
+		\end{tikzpicture}
+		&\hspace{1.5cm}
+		\begin{tikzpicture}[scale=0.75]
+			\draw (0,0)--(4,0)--(5,1.4)--(1,1.4)--cycle; \node[font=\scriptsize] at (0.45,0.2){$Q$};
+			\draw (0,1.9)--(4,1.9)--(5,3.3)--(1,3.3)--cycle; \node[font=\scriptsize] at (0.45,2.1){$P$};
+			\draw (1.4,2.4)--(4,2.9); \node[font=\scriptsize] at (4.2,2.95){$a$};
+		\end{tikzpicture}\\
+		\textbf{Hình 1.} & \hspace{1.5cm}\textbf{Hình 2.}\\
+		\footnotesize $(P)$, $(Q)$ cắt nhau: $(P)\cap(Q)=d$ & \hspace{1.5cm}\footnotesize $(P)$, $(Q)$ không có điểm chung: $(P)\parallel(Q)$
+	\end{tabular}
+\end{center}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hình hộp chữ nhật $ABCD.A'B'C'D'$. Xét vị trí tương đối của các cặp mặt phẳng: a) $(ABCD)$ và $(A'B'C'D')$; \quad b) $(ABB'A')$ và $(BCC'B')$; \quad c) $(ACC'A')$ và $(ACD)$.
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Hai mặt đáy đối diện của hình hộp không có điểm chung nên $(ABCD)\parallel(A'B'C'D')$.
+			\item Hai mặt phẳng phân biệt có hai điểm chung $B$, $B'$ nên cắt nhau theo giao tuyến $BB'$.
+			\item $(ACD)$ chính là $(ABCD)$; hai mặt phẳng $(ACC'A')$ và $(ABCD)$ phân biệt, có hai điểm chung $A$, $C$ nên cắt nhau theo giao tuyến $AC$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Các định lý cơ bản}
+\immini{
+	\begin{itemize}
+		\item \textbf{Định lý 1:} Nếu mặt phẳng $(\alpha)$ chứa hai đường thẳng cắt nhau $a$, $b$ và $a$, $b$ cùng song song với mặt phẳng $(\beta)$ thì $(\alpha)$ song song với $(\beta)$.
+	\end{itemize}
+}{
+	\begin{tikzpicture}[scale=0.7]
+		\draw (0,0)--(3.6,0)--(4.4,1.3)--(0.8,1.3)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\beta$};
+		\draw (0,1.9)--(3.6,1.9)--(4.4,3.2)--(0.8,3.2)--cycle; \node[font=\scriptsize] at (0.45,2.1){$\alpha$};
+		\draw (0.9,2.3)--(3.6,2.9) (1.2,2.9)--(3.6,2.2); \fill (2.35,2.6) circle (1.2pt) node[above]{$M$};
+		\node[font=\scriptsize] at (1,2.55){$a$}; \node[font=\scriptsize] at (3.75,2.25){$b$};
+	\end{tikzpicture}
+}
+\begin{note}
+	\begin{itemize}
+		\item Muốn chứng minh hai mặt phẳng song song, ta phải chứng minh có hai đường thẳng cắt nhau thuộc mặt phẳng này lần lượt song song với mặt phẳng kia.
+		\item Muốn chứng minh đường thẳng $a\parallel(Q)$, ta chứng minh đường thẳng $a$ nằm trong mặt phẳng $(P)$ và $(P)\parallel(Q)$.
+	\end{itemize}
+\end{note}
+\immini{
+	\begin{itemize}
+		\item \textbf{Định lý 2:} Qua một điểm nằm ngoài một mặt phẳng cho trước có một và chỉ một mặt phẳng song song với mặt phẳng đã cho.
+	\end{itemize}
+}{
+	\begin{tikzpicture}[scale=0.7]
+		\draw (0,0)--(3.6,0)--(4.4,1.3)--(0.8,1.3)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\beta$};
+		\draw (0,1.9)--(3.6,1.9)--(4.4,3.2)--(0.8,3.2)--cycle; \node[font=\scriptsize] at (0.45,2.1){$\alpha$};
+		\fill (2.2,2.55) circle (1.2pt) node[above]{$A$};
+	\end{tikzpicture}
+}
+\begin{center}
+	\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+		\textbf{Định lý 3:} Cho hai mặt phẳng song song. Nếu một mặt phẳng cắt mặt phẳng này thì cũng cắt mặt phẳng kia và hai giao tuyến song song với nhau.
+		&
+		\textbf{Định lý 4:} (Định lí Thales) Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì những đoạn thẳng tương ứng tỉ lệ.\\
+		\centering
+		\begin{tikzpicture}[scale=0.65]
+			\draw (0,0)--(3.6,0)--(4.4,1.3)--(0.8,1.3)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\beta$};
+			\draw (0,2.2)--(3.6,2.2)--(4.4,3.5)--(0.8,3.5)--cycle; \node[font=\scriptsize] at (0.45,2.4){$\alpha$};
+			\draw (1.3,0.65)--(1.3,4.3)--(3.3,4.6)--(3.3,0.95)--cycle; \node[font=\scriptsize] at (1.6,4.1){$\gamma$};
+			\node[font=\scriptsize] at (3.55,2.95){$b$}; \node[font=\scriptsize] at (3.55,0.75){$a$};
+		\end{tikzpicture}
+		&
+		\centering
+		\begin{tikzpicture}[scale=0.65]
+			\foreach \y/\n in {0/\gamma,1.7/\beta,3.4/\alpha}{\draw (0,\y)--(3.6,\y)--(4.4,\y+1.1)--(0.8,\y+1.1)--cycle; \node[font=\scriptsize] at (0.45,\y+0.2){$\n$};}
+			\coordinate (A) at (1.6,4); \coordinate (B) at (1.4,2.2); \coordinate (C) at (1.2,0.5);
+			\coordinate (A') at (3,4.2); \coordinate (B') at (3.4,2.3); \coordinate (C') at (3.8,0.4);
+			\draw ($(A)!-0.25!(C)$)--($(C)!-0.25!(A)$) ($(A')!-0.25!(C')$)--($(C')!-0.25!(A')$);
+			\foreach \p/\q/\l in {A/left/A,B/left/B,C/left/C,A'/right/A',B'/right/B',C'/right/C'}{\fill (\p) circle (1pt) node[\q]{$\l$};}
+		\end{tikzpicture}
+	\end{tabular}
+\end{center}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hình chóp $S.ABC$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$, $SB$ và $P$ là điểm trên cạnh $SC$ sao cho $SP=\dfrac{1}{2}SC$. Chứng minh $(MNP)\parallel(ABC)$.
+	\loigiai{
+		$MN$ là đường trung bình của tam giác $SAB$ nên $MN\parallel AB\subset(ABC)$, suy ra $MN\parallel(ABC)$. Tương tự $P$ là trung điểm $SC$ nên $MP\parallel AC$, suy ra $MP\parallel(ABC)$.\\
+		Mặt phẳng $(MNP)$ chứa hai đường thẳng cắt nhau $MN$, $MP$ cùng song song với $(ABC)$ nên $(MNP)\parallel(ABC)$ (Định lý 1).
+	}
+\end{vd}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho ba mặt phẳng song song $(\alpha)$, $(\beta)$, $(\gamma)$. Hai đường thẳng $d$, $d'$ lần lượt cắt ba mặt phẳng trên tại $A$, $B$, $C$ và $A'$, $B'$, $C'$. Biết $AB=3$, $BC=5$, $A'C'=12$. Tính $A'B'$.
+	\loigiai{
+		Theo định lí Thales: $\dfrac{A'B'}{AB}=\dfrac{A'C'}{AC}=\dfrac{12}{8}$. Suy ra $A'B'=3\cdot\dfrac{3}{2}=\dfrac{9}{2}$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Hình lăng trụ và hình hộp}
+\immini{
+	\textbf{Định nghĩa:} Cho hai mặt phẳng $(\alpha)\parallel(\alpha')$. Trong $(\alpha)$ cho đa giác lồi $A_1A_2\ldots A_n$. Qua các điểm $A_1$, $A_2$, \ldots, $A_n$ ta dựng các đường song song với nhau và cắt $(\alpha')$ tại $A_1'$, $A_2'$, \ldots, $A_n'$.\\
+	Hình tạo thành bởi hai đa giác $A_1A_2\ldots A_n$, $A_1'A_2'\ldots A_n'$ cùng với các hình bình hành $A_1A_2A_2'A_1'$, $A_2A_3A_3'A_2'$, \ldots, $A_nA_1A_1'A_n'$ được gọi là hình lăng trụ và được ký hiệu bởi $A_1A_2\ldots A_n.A_1'A_2'\ldots A_n'$.
+}{
+	\begin{tikzpicture}[scale=0.6]
+		\draw (-0.6,-0.4)--(4.8,-0.4)--(5.8,1.6)--(0.4,1.6)--cycle; \node[font=\scriptsize] at (-0.1,-0.2){$\alpha$};
+		\draw (-0.6,3.4)--(4.8,3.4)--(5.8,5.4)--(0.4,5.4)--cycle; \node[font=\scriptsize] at (-0.1,3.6){$\alpha'$};
+		\coordinate (A1) at (0.6,0.4); \coordinate (A2) at (2,0); \coordinate (A3) at (4,0.3); \coordinate (A4) at (4.6,1.2); \coordinate (A5) at (2.4,1.4);
+		\foreach \i in {1,...,5}{\coordinate (B\i) at ($(A\i)+(0,3.8)$);}
+		\draw (A1)--(A2)--(A3)--(A4) (B1)--(B2)--(B3)--(B4)--(B5)--cycle (A1)--(B1) (A2)--(B2) (A3)--(B3) (A4)--(B4);
+		\draw[dashed] (A4)--(A5)--(A1) (A5)--(B5);
+		\foreach \p/\q/\l in {A1/left/A_1,A2/below/A_2,A3/below/A_3,A4/right/A_4,A5/above/A_5,B1/left/A_1',B2/below/A_2',B3/below right/A_3',B4/right/A_4',B5/above/A_5'}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+	\end{tikzpicture}
+}
+\begin{itemize}
+	\item Hai đa giác $A_1A_2\ldots A_n$, $A_1'A_2'\ldots A_n'$ được gọi là hai mặt đáy (bằng nhau) của hình lăng trụ.
+	\item Các đoạn thẳng $A_1A_1'$, $A_2A_2'$,\ldots, $A_nA_n'$ gọi là các cạnh bên của hình lăng trụ.
+	\item Các hình bình hành $A_1A_2A_2'A_1'$, $A_2A_3A_3'A_2'$,\ldots, $A_nA_1A_1'A_n'$ gọi là các mặt bên của hình lăng trụ.
+	\item Các đỉnh của hai đa giác đáy gọi là các đỉnh của hình lăng trụ.
+\end{itemize}
+\textbf{Tính chất:}
+\begin{itemize}
+	\item Các cạnh bên của hình lăng trụ thì song song và bằng nhau.
+	\item Các mặt bên của hình lăng trụ đều là hình bình hành.
+	\item Hai đáy của hình lăng trụ là hai đa giác bằng nhau.
+\end{itemize}
+\begin{luuy}
+	Hình lăng trụ có đáy là hình bình hành gọi là hình hộp.
+	\begin{itemize}
+		\item Các mặt của hình hộp là hình bình hành.
+		\item Hai mặt phẳng lần lượt chứa hai mặt đối diện của hình hộp thì song song nhau.
+	\end{itemize}
+\end{luuy}
+\textbf{Minh họa vài mô hình thường gặp:}
+\begin{center}
+	\begin{tabular}{cccc}
+		\begin{tikzpicture}[scale=0.55]
+			\coordinate (A) at (0,0); \coordinate (B) at (1.4,-0.6); \coordinate (C) at (2.8,0.4);
+			\foreach \p in {A,B,C}{\coordinate (\p') at ($(\p)+(0,2.6)$);}
+			\draw (A)--(B)--(C)--(C')--(A')--(A) (B)--(B') (A')--(B')--(C'); \draw[dashed] (A)--(C);
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.55]
+			\coordinate (A) at (0,0); \coordinate (B) at (1.6,-0.5); \coordinate (C) at (3,0.2); \coordinate (D) at (1,0.9);
+			\foreach \p in {A,B,C,D}{\coordinate (\p') at ($(\p)+(0,2.6)$);}
+			\draw (A)--(B)--(C)--(C')--(D')--(A')--(A) (B)--(B') (A')--(B')--(C'); \draw[dashed] (A)--(D)--(C) (D)--(D');
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.55]
+			\coordinate (A) at (0,0); \coordinate (B) at (2.2,0); \coordinate (C) at (3.2,1); \coordinate (D) at (1,1);
+			\foreach \p in {A,B,C,D}{\coordinate (\p') at ($(\p)+(0,2.2)$);}
+			\draw (A)--(B)--(C)--(C')--(D')--(A')--(A) (B)--(B') (A')--(B')--(C'); \draw[dashed] (A)--(D)--(C) (D)--(D');
+		\end{tikzpicture}
+		&
+		\begin{tikzpicture}[scale=0.55]
+			\coordinate (A) at (0,0.4); \coordinate (B) at (1.2,-0.3); \coordinate (C) at (2.8,0); \coordinate (D) at (3.2,0.9); \coordinate (E) at (1.6,1.2);
+			\foreach \p in {A,B,C,D,E}{\coordinate (\p') at ($(\p)+(0,2.6)$);}
+			\draw (A)--(B)--(C)--(D)--(D')--(E')--(A')--(A) (B)--(B') (C)--(C') (A')--(B')--(C')--(D'); \draw[dashed] (D)--(E)--(A) (E)--(E');
+		\end{tikzpicture}\\
+		\footnotesize * Lăng trụ tam giác & \footnotesize * Lăng trụ tứ giác & \footnotesize * Hình hộp & \footnotesize * Lăng trụ ngũ giác
+	\end{tabular}
+\end{center}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$, $M'$ lần lượt là trung điểm của $BC$ và $B'C'$. Chứng minh $AMM'A'$ là hình bình hành và $(AMM'A')$ chứa đường thẳng song song với mặt bên $(ABB'A')$.
+	\loigiai{
+		$BCC'B'$ là hình bình hành nên $MM'\parallel BB'$, $MM'=BB'$. Mà $BB'\parallel AA'$, $BB'=AA'$ nên $MM'\parallel AA'$, $MM'=AA'$. Vậy $AMM'A'$ là hình bình hành.\\
+		Đường thẳng $MM'\subset(AMM'A')$ song song với $BB'\subset(ABB'A')$ và $MM'\not\subset(ABB'A')$ nên $MM'\parallel(ABB'A')$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại, phương pháp giải toán}
+
+\begin{dang}{Chứng minh hai mặt phẳng song song}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\immini{
+		Chứng minh trên mặt phẳng này có hai đường thẳng cắt nhau cùng song song với mặt phẳng còn lại.
+		\[\heva{&a\text{ cắt }b\\&a,b\subset(\alpha)\\&a\parallel(\beta),b\parallel(\beta)}\Rightarrow(\alpha)\parallel(\beta).\]
+	}{
+		\begin{tikzpicture}[scale=0.65]
+			\draw (0,0)--(3.6,0)--(4.4,1.3)--(0.8,1.3)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\beta$};
+			\draw (0,1.9)--(3.6,1.9)--(4.4,3.2)--(0.8,3.2)--cycle; \node[font=\scriptsize] at (0.45,2.1){$\alpha$};
+			\draw (0.9,2.3)--(3.6,2.9) (1.2,2.9)--(3.6,2.2); \node[font=\scriptsize] at (1,2.55){$a$}; \node[font=\scriptsize] at (3.75,2.25){$b$};
+		\end{tikzpicture}
+	}
+	\begin{chuy}
+		Hai mặt phẳng phân biệt cùng song song với mặt phẳng thứ ba thì song song nhau.
+	\end{chuy}
+\end{pp}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Gọi $M$, $N$, $P$ lần lượt là trung điểm của $SA$, $SD$ và $SB$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh rằng $(MNP)\parallel(ABCD)$.
+		\item Chứng minh rằng $(OMN)\parallel(SBC)$.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $MN$, $MP$ lần lượt là đường trung bình của các tam giác $SAD$, $SAB$ nên $MN\parallel AD$, $MP\parallel AB$. Suy ra $MN\parallel(ABCD)$, $MP\parallel(ABCD)$. Mà $MN$, $MP$ cắt nhau tại $M$ và nằm trong $(MNP)$. Vậy $(MNP)\parallel(ABCD)$.
+				\item $OM$ là đường trung bình của tam giác $SAC$ nên $OM\parallel SC$; $ON$ là đường trung bình của tam giác $SBD$ nên $ON\parallel SB$. Do đó $OM\parallel(SBC)$, $ON\parallel(SBC)$; $OM$, $ON$ cắt nhau tại $O$. Vậy $(OMN)\parallel(SBC)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4.2); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+				\coordinate (O) at ($(A)!0.5!(C)$); \coordinate (M) at ($(S)!0.5!(A)$); \coordinate (N) at ($(S)!0.5!(D)$); \coordinate (P) at ($(S)!0.5!(B)$);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C); \draw[dashed] (S)--(A) (B)--(A)--(D) (A)--(C) (B)--(D) (M)--(N) (M)--(P) (P)--(N) (O)--(M) (O)--(N);
+				\foreach \p/\q in {S/above,A/above left,B/left,C/right,D/right,O/below,M/left,N/right,P/left}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ với đáy $ABCD$ là hình thang mà $AD\parallel BC$ và $AD=2BC$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$ và $AD$. Chứng minh: $(BMN)\parallel(SCD)$.
+	\loigiai{
+		\immini{
+			$N$ là trung điểm $AD$ nên $ND=\dfrac{1}{2}AD=BC$; lại có $ND\parallel BC$ nên $BCDN$ là hình bình hành, suy ra $BN\parallel CD$, do đó $BN\parallel(SCD)$.\\
+			$MN$ là đường trung bình của tam giác $SAD$ nên $MN\parallel SD$, do đó $MN\parallel(SCD)$.\\
+			Mặt phẳng $(BMN)$ chứa hai đường thẳng cắt nhau $BN$, $MN$ cùng song song với $(SCD)$. Vậy $(BMN)\parallel(SCD)$.
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.2,4.2); \coordinate (A) at (0,1.2); \coordinate (B) at (1,0); \coordinate (C) at (3,0); \coordinate (D) at (4.4,1.2);
+				\coordinate (M) at ($(S)!0.5!(A)$); \coordinate (N) at ($(A)!0.5!(D)$);
+				\draw (S)--(A)--(B)--(C)--(D)--cycle (S)--(B) (S)--(C) (M)--(B); \draw[dashed] (A)--(D) (M)--(N)--(B);
+				\foreach \p/\q in {S/above,A/left,B/below,C/below,D/right,M/left,N/above}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai hình bình hành $ABCD$ và $ABEF$ có chung cạnh $AB$ và không đồng phẳng. Gọi $I$, $J$, $K$ lần lượt là trung điểm $AB$, $CD$, $EF$. Chứng minh
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $(ADF)\parallel(BCE)$. & b) $(DIK)\parallel(JBE)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $AD\parallel BC$ nên $AD\parallel(BCE)$; $AF\parallel BE$ nên $AF\parallel(BCE)$. Mà $AD$, $AF$ cắt nhau tại $A$ và nằm trong $(ADF)$. Vậy $(ADF)\parallel(BCE)$.
+				\item $DJ\parallel IB$, $DJ=IB=\dfrac{1}{2}AB$ nên $DIBJ$ là hình bình hành, suy ra $DI\parallel BJ$, do đó $DI\parallel(JBE)$.\\
+				$IB\parallel KE$, $IB=KE$ nên $IBEK$ là hình bình hành, suy ra $IK\parallel BE$, do đó $IK\parallel(JBE)$.\\
+				Mà $DI$, $IK$ cắt nhau tại $I$ và nằm trong $(DIK)$. Vậy $(DIK)\parallel(JBE)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (A) at (0,2); \coordinate (B) at (3,2); \coordinate (D) at (0.8,0); \coordinate (C) at (3.8,0); \coordinate (F) at (1.2,4); \coordinate (E) at (4.2,4);
+				\coordinate (I) at ($(A)!0.5!(B)$); \coordinate (J) at ($(C)!0.5!(D)$); \coordinate (K) at ($(E)!0.5!(F)$);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(F)--(E)--(B) (D)--(I)--(K) (J)--(B); \draw[dashed] (D)--(K) (J)--(E);
+				\foreach \p/\q in {A/left,B/right,C/right,D/left,E/right,F/left,I/below,J/below,K/above}{\fill (\p) circle (1pt) node[\q]{$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình lăng trụ $ABC.A'B'C'$. Gọi $I$, $J$, $K$ lần lượt là trọng tâm các tam giác $ABC$, $ACC'$, $A'B'C'$. Chứng minh rằng $(IJK)\parallel(BCC'B')$ và $(A'JK)\parallel(AIB')$.
+	\loigiai{
+		\immini{
+			Gọi $E$ là trung điểm $AC$; $M$, $M'$ lần lượt là trung điểm của $BC$, $B'C'$.
+			\begin{itemize}
+				\item $I\in BE$, $J\in C'E$ và $\dfrac{EI}{EB}=\dfrac{EJ}{EC'}=\dfrac{1}{3}$ nên $IJ\parallel BC'$, suy ra $IJ\parallel(BCC'B')$.\\
+				$AMM'A'$ là hình bình hành, $I\in AM$, $K\in A'M'$ với $AI=\dfrac{2}{3}AM=A'K$ nên $AIKA'$ là hình bình hành, suy ra $IK\parallel AA'\parallel BB'$, do đó $IK\parallel(BCC'B')$.\\
+				Vậy $(IJK)\parallel(BCC'B')$.
+				\item Trọng tâm $J$ của tam giác $ACC'$ nằm trên trung tuyến kẻ từ $C$, tức là trên đường chéo $CA'$ của hình bình hành $ACC'A'$. Do đó $(A'JK)\equiv(A'CK)$.\\
+				Ta có $A'K\parallel AI$ (vì $AIKA'$ là hình bình hành) nên $A'K\parallel(AIB')$.\\
+				Gọi $D$ là điểm đối xứng của $A$ qua $M$ ($ABDC$ là hình bình hành), $D\in AI$. Khi đó $A'B'\parallel AB\parallel CD$, $A'B'=CD$ nên $A'B'DC$ là hình bình hành, suy ra $A'C\parallel B'D\subset(AIB')$, do đó $A'C\parallel(AIB')$.\\
+				Mặt phẳng $(A'JK)$ chứa hai đường thẳng cắt nhau $A'K$, $A'C$ cùng song song với $(AIB')$. Vậy $(A'JK)\parallel(AIB')$.
+			\end{itemize}
+		}{
+			\begin{tikzpicture}[scale=0.65]
+				\coordinate (A) at (0,0); \coordinate (B) at (1.6,-0.8); \coordinate (C) at (3.4,0.3);
+				\foreach \p in {A,B,C}{\coordinate (\p') at ($(\p)+(0,3.4)$);}
+				\coordinate (E) at ($(A)!0.5!(C)$); \coordinate (M) at ($(B)!0.5!(C)$); \coordinate (M') at ($(B')!0.5!(C')$);
+				\coordinate (I) at ($(A)!2/3!(M)$); \coordinate (K) at ($(A')!2/3!(M')$); \coordinate (J) at ($(E)!1/3!(C')$);
+				\draw (A)--(B)--(C)--(C')--(A')--(A) (B)--(B') (A')--(B')--(C') (A')--(K) (B)--(C'); \draw[dashed] (A)--(C) (A)--(M) (B)--(E) (E)--(C') (I)--(J) (I)--(K) (A')--(C) (A')--(J) (J)--(K);
+				\foreach \p/\q/\l in {A/left/A,B/below/B,C/right/C,A'/left/A',B'/below/B',C'/right/C',E/above/E,I/below/I,K/below/K,J/above/J,M/below right/M}{\fill (\p) circle (1pt) node[\q]{$\l$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai hình vuông $ABCD$ và $ABEF$ ở trong hai mặt phẳng phân biệt. Trên các đường chéo $AC$ và $BF$ lần lượt lấy các điểm $M$, $N$ sao cho $AM=BN$. Các đường thẳng song song với $AB$ vẽ từ $M$, $N$ lần lượt cắt $AD$ và $AF$ tại $M'$ và $N'$.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Chứng minh rằng $(ADF)\parallel(BCE)$. & b) Chứng minh rằng $(CDF)\parallel(MM'N'N)$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $AD\parallel BC$, $AF\parallel BE$ nên $AD\parallel(BCE)$, $AF\parallel(BCE)$; mà $AD$, $AF$ cắt nhau và nằm trong $(ADF)$. Vậy $(ADF)\parallel(BCE)$.
+				\item $MM'\parallel AB\parallel CD$ nên $MM'\parallel(CDF)$.\\
+				Trong tam giác $ACD$: $\dfrac{AM'}{AD}=\dfrac{AM}{AC}$. Trong tam giác $FAB$: $\dfrac{AN'}{AF}=\dfrac{BN}{BF}$.\\
+				Hai hình vuông có chung cạnh $AB$ nên $AC=BF$, mà $AM=BN$ nên $\dfrac{AM'}{AD}=\dfrac{AN'}{AF}$, suy ra $M'N'\parallel DF$, do đó $M'N'\parallel(CDF)$.\\
+				$MM'$, $M'N'$ cắt nhau và nằm trong $(MM'N'N)$. Vậy $(CDF)\parallel(MM'N'N)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (A) at (0,2); \coordinate (B) at (3,2); \coordinate (D) at (0.8,0); \coordinate (C) at (3.8,0); \coordinate (F) at (1.2,4); \coordinate (E) at (4.2,4);
+				\coordinate (M) at ($(A)!0.4!(C)$); \coordinate (N) at ($(B)!0.4!(F)$); \coordinate (M') at ($(A)!0.4!(D)$); \coordinate (N') at ($(A)!0.6!(F)$);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(F)--(E)--(B) (A)--(C) (B)--(F) (M)--(M') (N)--(N'); \draw[dashed] (D)--(F) (M')--(N') (C)--(F);
+				\foreach \p/\q/\l in {A/left/A,B/right/B,C/right/C,D/left/D,E/right/E,F/left/F,M/below/M,N/above/N,M'/left/M',N'/left/N'}{\fill (\p) circle (1pt) node[\q]{$\l$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{dang}{Chứng minh đường thẳng song song với mặt phẳng}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	Để chứng minh $a$ song song $(P)$, ta thường sử dụng một trong hai cách sau
+	\begin{itemize}
+		\item \textbf{Cách 1:} (Đã xét ở bài học trước) Ta cần chứng tỏ các ý sau:
+		\begin{itemize}
+			\item $a$ không nằm trên $(P)$;
+			\item $a$ song song với một đường thẳng $b$ nằm trong $(P)$. Suy ra $a\parallel(P)$ hay $\heva{&a\not\subset(P)\\&a\parallel b\\&b\subset(P)}\Rightarrow a\parallel(P)$.
+		\end{itemize}
+		\item \textbf{Cách 2:} Ta chứng minh đường thẳng $a$ nằm trong mặt phẳng $(Q)$ và $(Q)\parallel(P)$ thì $a\parallel(P)$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $G_1$, $G_2$, $G_3$ lần lượt là trọng tâm các tam giác $SAB$, $ABC$, $SBD$. Gọi $M$ là một điểm thuộc đường thẳng $G_2G_3$. Chứng minh $G_1M\parallel(SBC)$.
+	\loigiai{
+		\immini{
+			Gọi $I$ là trung điểm $AB$, $O=AC\cap BD$.
+			\begin{itemize}
+				\item $G_1\in SI$, $G_2\in CI$ và $\dfrac{IG_1}{IS}=\dfrac{IG_2}{IC}=\dfrac{1}{3}$ nên $G_1G_2\parallel SC$, suy ra $G_1G_2\parallel(SBC)$.
+				\item $G_2\in BO$ với $\dfrac{OG_2}{OB}=\dfrac{1}{3}$; $G_3\in SO$ với $\dfrac{OG_3}{OS}=\dfrac{1}{3}$ nên $G_2G_3\parallel SB$, suy ra $G_2G_3\parallel(SBC)$.
+			\end{itemize}
+			Do đó $(G_1G_2G_3)\parallel(SBC)$. Vì $G_1M\subset(G_1G_2G_3)$ nên $G_1M\parallel(SBC)$.
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4.2); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+				\coordinate (O) at ($(A)!0.5!(C)$); \coordinate (I) at ($(A)!0.5!(B)$);
+				\coordinate (G1) at ($(I)!1/3!(S)$); \coordinate (G2) at ($(I)!1/3!(C)$); \coordinate (G3) at ($(O)!1/3!(S)$);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C); \draw[dashed] (S)--(A) (B)--(A)--(D) (A)--(C) (B)--(D) (S)--(I) (I)--(C) (S)--(O) (G1)--(G2)--(G3)--cycle;
+				\foreach \p/\q/\l in {S/above/S,A/above left/A,B/left/B,C/right/C,D/right/D,O/below right/O,I/left/I,G1/left/G_1,G2/below/G_2,G3/right/G_3}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$ và $CD$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh hai mặt phẳng $(OMN)$ và $(SBC)$ song song với nhau.
+		\item Gọi $I$ là trung điểm của $SD$, $J$ là một điểm trên $(ABCD)$ và cách đều $AB$, $CD$. Chứng minh $IJ$ song song với $(SAB)$.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $OM$ là đường trung bình của tam giác $SAC$ nên $OM\parallel SC$; $ON$ là đường trung bình của tam giác $BCD$ nên $ON\parallel BC$. Suy ra $OM\parallel(SBC)$, $ON\parallel(SBC)$ và $OM$, $ON$ cắt nhau tại $O$. Vậy $(OMN)\parallel(SBC)$.
+				\item Gọi $P$, $Q$ lần lượt là trung điểm của $AD$, $BC$. Tập hợp các điểm thuộc $(ABCD)$ cách đều hai đường thẳng song song $AB$, $CD$ là đường thẳng $PQ$, nên $J\in PQ$.\\
+				$IP$ là đường trung bình của tam giác $SAD$ nên $IP\parallel SA$; $PQ\parallel AB$. Suy ra $(IPQ)\parallel(SAB)$.\\
+				Vì $IJ\subset(IPQ)$ nên $IJ\parallel(SAB)$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (S) at (1.6,4.2); \coordinate (A) at (1.2,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (D) at (4.2,1.2);
+				\coordinate (O) at ($(A)!0.5!(C)$); \coordinate (M) at ($(S)!0.5!(A)$); \coordinate (N) at ($(C)!0.5!(D)$);
+				\coordinate (I) at ($(S)!0.5!(D)$); \coordinate (P) at ($(A)!0.5!(D)$); \coordinate (Q) at ($(B)!0.5!(C)$); \coordinate (J) at ($(P)!0.3!(Q)$);
+				\draw (S)--(B)--(C)--(D)--cycle (S)--(C); \draw[dashed] (S)--(A) (B)--(A)--(D) (A)--(C) (B)--(D) (O)--(M) (O)--(N) (M)--(N) (P)--(Q) (I)--(P) (I)--(J);
+				\foreach \p/\q in {S/above,A/above left,B/left,C/right,D/right,O/below,M/left,N/right,I/right,P/above,Q/below,J/left}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{dang}{Định lý Thales}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Xác định ba (hoặc nhiều) mặt phẳng đôi một song song và các cát tuyến cắt chúng.
+		\item Nếu $(P)\parallel(Q)\parallel(R)$, đường thẳng $a$ cắt chúng tại $A$, $B$, $C$ và đường thẳng $b$ cắt chúng tại $A'$, $B'$, $C'$ thì
+		\[\dfrac{AB}{A'B'}=\dfrac{BC}{B'C'}=\dfrac{AC}{A'C'}.\]
+		\item Khi cát tuyến đi qua đỉnh $S$ của hình chóp, có thể dựng thêm mặt phẳng qua $S$ song song với đáy (hoặc dùng định lí Thales trong tam giác) để lập tỉ số.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho ba mặt phẳng $(P)$, $(Q)$, $(R)$ đôi một song song với nhau. Đường thẳng $a$ cắt các mặt phẳng $(P)$, $(Q)$, $(R)$ lần lượt tại $A$, $B$, $C$ sao cho $\dfrac{AB}{BC}=\dfrac{2}{3}$ và đường thẳng $b$ cắt các mặt phẳng $(P)$, $(Q)$, $(R)$ lần lượt tại $A'$, $B'$, $C'$. Tính tỉ số $\dfrac{A'B'}{B'C'}$.
+	\loigiai{
+		Theo định lí Thales: $\dfrac{AB}{A'B'}=\dfrac{BC}{B'C'}$, suy ra $\dfrac{A'B'}{B'C'}=\dfrac{AB}{BC}=\dfrac{2}{3}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình tứ diện $S.ABC$. Trên cạnh $SA$ lấy các điểm $A_1$, $A_2$ sao cho $2AA_1=2A_1A_2=A_2S$. Gọi $(P)$ và $(Q)$ là hai mặt phẳng song song với mặt phẳng $(ABC)$ và lần lượt đi qua $A_1$, $A_2$. Mặt phẳng $(P)$ cắt các cạnh $SB$, $SC$ lần lượt tại $B_1$, $C_1$. Mặt phẳng $(Q)$ cắt các cạnh $SB$, $SC$ lần lượt tại $B_2$, $C_2$. Chứng minh $2BB_1=2B_1B_2=B_2S$ và $2CC_1=2C_1C_2=C_2S$.
+	\loigiai{
+		\immini{
+			Gọi $(R)$ là mặt phẳng qua $S$ song song với $(ABC)$. Bốn mặt phẳng $(ABC)$, $(P)$, $(Q)$, $(R)$ đôi một song song.\\
+			Hai cát tuyến $SA$, $SB$ cắt chúng lần lượt tại $A$, $A_1$, $A_2$, $S$ và $B$, $B_1$, $B_2$, $S$. Theo định lí Thales
+			\[\dfrac{BB_1}{AA_1}=\dfrac{B_1B_2}{A_1A_2}=\dfrac{B_2S}{A_2S}=k.\]
+			Do $2AA_1=2A_1A_2=A_2S$ nên nhân với $k$ ta được $2BB_1=2B_1B_2=B_2S$.\\
+			Tương tự với cát tuyến $SC$: $2CC_1=2C_1C_2=C_2S$.
+		}{
+			\begin{tikzpicture}[scale=0.7]
+				\coordinate (S) at (1.6,4.2); \coordinate (A) at (0,0.6); \coordinate (B) at (1.6,-0.4); \coordinate (C) at (3.8,0.6);
+				\foreach \t/\i in {0.25/1,0.5/2}{\coordinate (A\i) at ($(A)!\t!(S)$); \coordinate (B\i) at ($(B)!\t!(S)$); \coordinate (C\i) at ($(C)!\t!(S)$);}
+				\draw (S)--(A)--(B)--(C)--cycle (S)--(B) (A1)--(B1)--(C1) (A2)--(B2)--(C2); \draw[dashed] (A)--(C) (A1)--(C1) (A2)--(C2);
+				\foreach \p/\q/\l in {S/above/S,A/left/A,B/below/B,C/right/C,A1/left/A_1,A2/left/A_2,B1/right/B_1,B2/right/B_2,C1/right/C_1,C2/right/C_2}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình chóp $S.ABC$ có $SA=9$, $SB=12$, $SC=15$. Trên cạnh $SA$ lấy các điểm $M$, $N$ sao cho $SM=4$, $MN=3$, $NA=2$. Vẽ hai mặt phẳng song song với $(ABC)$ lần lượt đi qua $M$, $N$, cắt $SB$ theo thứ tự $M'$, $N'$ và cắt $SC$ theo thứ tự $M''$, $N''$. Tính độ dài các đoạn thẳng $SM'$, $M'N'$, $M''N''$, $N''C$.
+	\loigiai{
+		Gọi $(R)$ là mặt phẳng qua $S$ song song với $(ABC)$. Theo định lí Thales cho bốn mặt phẳng song song và các cát tuyến $SA$, $SB$, $SC$:
+		\[\dfrac{SM'}{SM}=\dfrac{M'N'}{MN}=\dfrac{N'B}{NA}=\dfrac{SB}{SA}=\dfrac{12}{9}=\dfrac{4}{3};\qquad\dfrac{SM''}{SM}=\dfrac{M''N''}{MN}=\dfrac{N''C}{NA}=\dfrac{SC}{SA}=\dfrac{15}{9}=\dfrac{5}{3}.\]
+		Suy ra $SM'=\dfrac{4}{3}\cdot4=\dfrac{16}{3}$; $M'N'=\dfrac{4}{3}\cdot3=4$; $M''N''=\dfrac{5}{3}\cdot3=5$; $N''C=\dfrac{5}{3}\cdot2=\dfrac{10}{3}$.
+	}
+\end{vd}
+
+\begin{dang}{Hình hộp, hình lăng trụ}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Sử dụng tính chất: các cạnh bên của lăng trụ song song và bằng nhau, các mặt bên là hình bình hành, hai đáy nằm trong hai mặt phẳng song song.
+		\item Với hình hộp: các cặp mặt đối diện nằm trong các mặt phẳng song song. Nếu một mặt phẳng cắt hai mặt phẳng song song thì hai giao tuyến song song (Định lý 3).
+		\item Để chứng minh một hình là hình lăng trụ (hình hộp), ta chỉ ra hai đáy nằm trong hai mặt phẳng song song và các cạnh nối các đỉnh tương ứng song song, bằng nhau.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho hình hộp $ABCD.A'B'C'D'$ và một mặt phẳng $(\alpha)$ cắt các mặt của hình hộp theo các giao tuyến $MN$, $NP$, $PQ$, $QR$, $RS$, $SM$ như hình vẽ. Chứng minh các cặp cạnh đối của lục giác $MNPQRS$ song song nhau.
+	\loigiai{
+		\textbf{Ghi chú:} Đề gốc nhắc ``như hình vẽ'' nhưng không có hình kèm theo; ta giả sử $MN\subset(ABCD)$, $NP\subset(BCC'B')$, $PQ\subset(CDD'C')$, $QR\subset(A'B'C'D')$, $RS\subset(ADD'A')$, $SM\subset(ABB'A')$ như hình dưới.
+		\immini{
+			Các cặp mặt đối diện của hình hộp nằm trong các mặt phẳng song song:
+			\[(ABCD)\parallel(A'B'C'D'),\ (BCC'B')\parallel(ADD'A'),\ (CDD'C')\parallel(ABB'A').\]
+			Mặt phẳng $(\alpha)$ cắt hai mặt phẳng song song theo hai giao tuyến song song (Định lý 3), nên
+			\[MN\parallel QR,\quad NP\parallel RS,\quad PQ\parallel SM.\]
+			Vậy các cặp cạnh đối của lục giác $MNPQRS$ song song nhau.
+		}{
+			\begin{tikzpicture}[scale=0.65]
+				\coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (4.2,1.2); \coordinate (D) at (1.2,1.2);
+				\foreach \p in {A,B,C,D}{\coordinate (\p') at ($(\p)+(0,3)$);}
+				\coordinate (M) at ($(A)!0.5!(B)$); \coordinate (N) at ($(B)!0.5!(C)$); \coordinate (P) at ($(C)!0.5!(C')$);
+				\coordinate (Q) at ($(C')!0.5!(D')$); \coordinate (R) at ($(D')!0.5!(A')$); \coordinate (S) at ($(A)!0.5!(A')$);
+				\draw (A)--(B)--(C)--(C')--(D')--(A')--cycle (B)--(B') (A')--(B')--(C') (N)--(P) (Q)--(R) (S)--(M);
+				\draw[dashed] (A)--(D)--(C) (D)--(D') (M)--(N) (P)--(Q) (R)--(S);
+				\foreach \p/\q/\l in {A/left/A,B/below/B,C/right/C,D/left/D,A'/left/A',B'/below right/B',C'/right/C',D'/above/D',M/below/M,N/right/N,P/right/P,Q/above/Q,R/above left/R,S/left/S}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình lăng trụ tứ giác $ABCD.A'B'C'D'$ với đáy là hình thang $AB\parallel CD$. Một mặt phẳng song song với mặt phẳng $(AA'B'B)$ cắt các cạnh $AD$, $BC$, $B'C'$, $A'D'$ lần lượt tại $E$, $F$, $M$, $H$. Hỏi hình tạo bởi các điểm $E$, $F$, $M$, $H$, $D$, $D'$, $C'$, $C$ là hình gì?
+	\loigiai{
+		\immini{
+			Gọi $(P)$ là mặt phẳng đã cho, $(P)\parallel(AA'B'B)$.
+			\begin{itemize}
+				\item $(P)$ cắt $(ABCD)$ theo giao tuyến $EF\parallel AB$; cắt $(A'B'C'D')$ theo giao tuyến $HM\parallel A'B'$. Do đó $EF\parallel CD$ và $EFCD$ là hình thang, tương tự $HMC'D'$ là hình thang.
+				\item $(ABCD)\parallel(A'B'C'D')$ nên hai hình thang $EFCD$ và $HMC'D'$ nằm trong hai mặt phẳng song song.
+				\item $(P)\parallel(AA'B'B)$ nên $(P)$ cắt $(ADD'A')$ theo $EH\parallel AA'$, cắt $(BCC'B')$ theo $FM\parallel BB'$. Vậy $EH$, $FM$, $CC'$, $DD'$ song song và bằng nhau (cùng bằng $AA'$).
+			\end{itemize}
+			Do đó hình tạo bởi các điểm trên là hình lăng trụ $EFCD.HMC'D'$ (lăng trụ tứ giác có đáy là hình thang).
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (3.2,1.4); \coordinate (D) at (1.2,1.4);
+				\foreach \p in {A,B,C,D}{\coordinate (\p') at ($(\p)+(0,3)$);}
+				\coordinate (E) at ($(A)!0.5!(D)$); \coordinate (F) at ($(B)!0.5!(C)$); \coordinate (H) at ($(A')!0.5!(D')$); \coordinate (M) at ($(B')!0.5!(C')$);
+				\draw (A)--(B)--(C)--(C')--(D')--(A')--cycle (B)--(B') (A')--(B')--(C') (F)--(M) (H)--(M);
+				\draw[dashed] (A)--(D)--(C) (D)--(D') (E)--(F) (E)--(H);
+				\foreach \p/\q/\l in {A/left/A,B/right/B,C/right/C,D/left/D,A'/left/A',B'/right/B',C'/right/C',D'/above/D',E/left/E,F/right/F,H/above left/H,M/right/M}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hai hình bình hành $ABCD$ và $ABEF$ không cùng nằm trong một mặt phẳng. Trên các đường chéo $AC$, $BF$ lần lượt lấy các điểm $M$, $N$ sao cho $\dfrac{AM}{AC}=\dfrac{BN}{BF}$. Qua $M$ vẽ đường thẳng song song với $AB$ cắt $AD$ tại $M'$, qua $N$ vẽ đường thẳng song song với $AB$ cắt $AF$ tại $N'$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh rằng $(MNN')\parallel(CDE)$.
+		\item Gọi $(P)$ là mặt phẳng đi qua $M$ và song song với mặt phẳng $(AFD)$. Mặt phẳng $(P)$ cắt đường thẳng $EF$ tại $I$. Tính $\dfrac{FI}{FE}$, biết $\dfrac{AM}{AC}=\dfrac{1}{3}$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Đặt $k=\dfrac{AM}{AC}=\dfrac{BN}{BF}$. Trong tam giác $ACD$: $MM'\parallel CD$ nên $\dfrac{AM'}{AD}=k$. Trong tam giác $FAB$: $NN'\parallel AB$ nên $\dfrac{AN'}{AF}=\dfrac{BN}{BF}=k$. Suy ra $M'N'\parallel DF$.\\
+			$MM'\parallel AB\parallel NN'$ nên $M$, $M'$, $N'$, $N$ đồng phẳng, tức $(MNN')\equiv(MM'N'N)$.\\
+			$CD\parallel AB\parallel EF$ và $CD=AB=EF$ nên $CDFE$ là hình bình hành, do đó $(CDE)\equiv(CDFE)$.\\
+			$MM'\parallel CD\subset(CDE)$ và $M'N'\parallel DF\subset(CDE)$; $MM'$, $M'N'$ cắt nhau tại $M'$. Vậy $(MNN')\parallel(CDE)$.
+			\item Ta có $(BCE)\parallel(AFD)$ ($BC\parallel AD$, $BE\parallel AF$). Ba mặt phẳng $(AFD)$, $(P)$, $(BCE)$ đôi một song song. Cát tuyến $AC$ cắt chúng tại $A$, $M$, $C$; cát tuyến $FE$ cắt chúng tại $F$, $I$, $E$. Theo định lí Thales: $\dfrac{FI}{FE}=\dfrac{AM}{AC}=\dfrac{1}{3}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tự luyện}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M$, $N$ lần lượt là trung điểm của $SA$ và $CD$. Chứng minh hai mặt phẳng $(MNO)$ và $(SBC)$ song song.
+	\loigiai{
+		$OM$ là đường trung bình của tam giác $SAC$ nên $OM\parallel SC$; $ON$ là đường trung bình của tam giác $BCD$ nên $ON\parallel BC$. Hai đường thẳng cắt nhau $OM$, $ON$ của $(MNO)$ cùng song song với $(SBC)$. Vậy $(MNO)\parallel(SBC)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $S.ABCD$, đáy $ABCD$ là hình thang có $AB\parallel CD$ và $AB=2CD$, $I$ là giao điểm của $AC$ và $BD$. Gọi $M$ là trung điểm của $SD$, $E$ là trung điểm đoạn $CM$ và $G$ là điểm đối xứng của $E$ qua $M$, $SE$ cắt $CD$ tại $K$. Chứng minh $(IKE)\parallel(ADG)$.
+	\loigiai{
+		\begin{itemize}
+			\item $AB\parallel CD$, $AB=2CD$ nên $\dfrac{IC}{IA}=\dfrac{CD}{AB}=\dfrac{1}{2}$, suy ra $\dfrac{CI}{CA}=\dfrac{1}{3}$.
+			\item Trong tam giác $CMD$, đường thẳng $SEK$ cắt $CM$, $CD$, $DM$ tại $E$, $K$, $S$. Menelaus: $\dfrac{KC}{KD}\cdot\dfrac{SD}{SM}\cdot\dfrac{EM}{EC}=1\Leftrightarrow\dfrac{KC}{KD}\cdot2\cdot1=1$, suy ra $\dfrac{CK}{CD}=\dfrac{1}{3}$.
+			\item Do đó $\dfrac{CK}{CD}=\dfrac{CI}{CA}$ nên $IK\parallel AD$, suy ra $IK\parallel(ADG)$.
+			\item $G$ đối xứng $E$ qua $M$ nên $CG=CM+MG=\dfrac{3}{2}CM$, $CE=\dfrac{1}{2}CM$, suy ra $\dfrac{CE}{CG}=\dfrac{1}{3}=\dfrac{CK}{CD}$. Do đó $KE\parallel DG$, suy ra $KE\parallel(ADG)$.
+		\end{itemize}
+		$IK$, $KE$ cắt nhau tại $K$ và nằm trong $(IKE)$. Vậy $(IKE)\parallel(ADG)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho tứ diện $ABCD$. Gọi $G_1$, $G_2$, $G_3$ lần lượt là trọng tâm của các tam giác $ABC$, $ACD$, $ADB$. Chứng minh $(G_1G_2G_3)\parallel(BCD)$.
+	\loigiai{
+		Gọi $M$, $N$, $P$ lần lượt là trung điểm của $BC$, $CD$, $DB$. Ta có $\dfrac{AG_1}{AM}=\dfrac{AG_2}{AN}=\dfrac{AG_3}{AP}=\dfrac{2}{3}$ nên $G_1G_2\parallel MN$, $G_2G_3\parallel NP$. Suy ra $G_1G_2\parallel(BCD)$, $G_2G_3\parallel(BCD)$; hai đường thẳng này cắt nhau tại $G_2$. Vậy $(G_1G_2G_3)\parallel(BCD)$.
+	}
+\end{bt}
+
+\begin{bt}
+	Cho hình chóp $SABC$ có $G$ là trọng tâm tam giác $ABC$. Trên đoạn $SA$ lấy hai điểm $M$, $N$ sao cho $SM=MN=NA$.
+	\begin{enumerate}[label=\alph*)]
+		\item Chứng minh rằng $GM\parallel(SBC)$.
+		\item Gọi $D$ là điểm đối xứng với $A$ qua $G$. Chứng minh rằng $(MCD)\parallel(NBG)$.
+	\end{enumerate}
+	\loigiai{
+		Gọi $I$ là trung điểm $BC$.
+		\begin{enumerate}[label=\alph*)]
+			\item $\dfrac{AG}{AI}=\dfrac{2}{3}=\dfrac{AM}{AS}$ nên $GM\parallel SI\subset(SBC)$. Vậy $GM\parallel(SBC)$.
+			\item $AD=2AG=\dfrac{4}{3}AI$ nên $I$ là trung điểm của $GD$; $I$ cũng là trung điểm $BC$ nên $BGCD$ là hình bình hành, suy ra $CD\parallel BG$, do đó $CD\parallel(NBG)$.\\
+			$\dfrac{AN}{AM}=\dfrac{1}{2}=\dfrac{AG}{AD}$ nên $NG\parallel MD$, do đó $MD\parallel(NBG)$.\\
+			$CD$, $MD$ cắt nhau tại $D$ và nằm trong $(MCD)$. Vậy $(MCD)\parallel(NBG)$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{
+		Cho hình hộp $ABCD.A'B'C'D'$. Một mặt phẳng song song với mặt đáy $(ABCD)$ của hình hộp và cắt các cạnh $AA'$, $BB'$, $CC'$, $DD'$ lần lượt tại $M$, $N$, $M'$, $N'$. Chứng minh rằng $ABCD.MNM'N'$ là hình hộp.
+	}{
+		\begin{tikzpicture}[scale=0.55]
+			\coordinate (B) at (0,0); \coordinate (C) at (3.4,0); \coordinate (D) at (4.6,1.2); \coordinate (A) at (1.2,1.2);
+			\foreach \p in {A,B,C,D}{\coordinate (\p') at ($(\p)+(0,2.8)$);}
+			\draw (B)--(C)--(D)--(D')--(A')--(B')--cycle (C)--(C') (B')--(C')--(D'); \draw[dashed] (B)--(A)--(D) (A)--(A');
+			\foreach \p/\q/\l in {A/above right/A,B/left/B,C/right/C,D/right/D,A'/above/A',B'/left/B',C'/below right/C',D'/above/D'}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Gọi $(P)$ là mặt phẳng đã cho, $(P)\parallel(ABCD)$.
+		\begin{itemize}
+			\item $(P)$ cắt các mặt bên $(ABB'A')$, $(BCC'B')$, $(CDD'C')$, $(DAA'D')$ theo các giao tuyến $MN\parallel AB$, $NM'\parallel BC$, $M'N'\parallel CD$, $N'M\parallel DA$. Do đó tứ giác $MNM'N'$ có các cặp cạnh đối song song nên là hình bình hành.
+			\item Hai đáy $ABCD$ và $MNM'N'$ nằm trong hai mặt phẳng song song; các đoạn $AM$, $BN$, $CM'$, $DN'$ nằm trên các cạnh bên song song của hình hộp.
+			\item Các tứ giác $ABNM$, $BCM'N$, $CDN'M'$, $DAMN'$ có cặp cạnh đối song song nên là hình bình hành.
+		\end{itemize}
+		Vậy $ABCD.MNM'N'$ là hình lăng trụ có đáy là hình bình hành, tức là hình hộp.
+	}
+\end{bt}
+
+\begin{bt}
+	\immini{
+		Một kệ để đồ bằng gỗ có mâm tầng dưới $(ABCD)$ và mâm tầng trên $(EFGH)$ song song với nhau. Bác thợ mộc đo được $AE=81$ cm, $CG=92$ cm và muốn đóng thêm một mâm tầng giữa $(IJKL)$ song song với hai mâm tầng trên và dưới sao cho khoảng cách $EI=36$ cm (Hình bên). Hãy giúp bác thợ mộc tính độ dài $GK$ để đặt mâm tầng giữa cho kệ để đồ đúng vị trí (\textit{kết quả làm tròn đến một chữ số thập phân}).
+	}{
+		\begin{tikzpicture}[scale=0.55]
+			\coordinate (A) at (0,0); \coordinate (D) at (4,-0.3); \coordinate (C) at (5,0.6); \coordinate (B) at (1,0.4);
+			\coordinate (E) at (0,3.6); \coordinate (H) at (3.2,3.5); \coordinate (G) at (4,4.4); \coordinate (F) at (1,4.4);
+			\coordinate (I) at ($(E)!0.444!(A)$); \coordinate (L) at ($(H)!0.444!(D)$); \coordinate (K) at ($(G)!0.444!(C)$); \coordinate (J) at ($(F)!0.444!(B)$);
+			\draw (A)--(D)--(C) (E)--(H)--(G)--(F)--cycle (A)--(E) (D)--(H) (C)--(G) (I)--(L)--(K); \draw[dashed] (A)--(B)--(C) (B)--(F) (I)--(J)--(K);
+			\foreach \p/\q in {A/left,B/above left,C/right,D/below,E/left,F/above,G/above right,H/below,I/left,J/left,K/right,L/below}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\p$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		Ba mặt phẳng $(EFGH)$, $(IJKL)$, $(ABCD)$ đôi một song song, chắn trên hai cát tuyến $EA$ và $GC$ các đoạn thẳng tương ứng tỉ lệ (định lí Thales):
+		\[\dfrac{EI}{EA}=\dfrac{GK}{GC}\Rightarrow GK=\dfrac{EI\cdot GC}{EA}=\dfrac{36\cdot92}{81}\approx40{,}9\ \text{(cm)}.\]
+	}
+\end{bt}
+%=====================================================================
+\section{Phép chiếu phẳng song song}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Kiến thức cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Định nghĩa}
+Cho mặt phẳng $(\alpha)$ và đường thẳng $\Delta$ cắt $(\alpha)$. Với mỗi điểm $M$ trong không gian ta xác định điểm $M'$ như sau:
+\immini{
+	\begin{itemize}
+		\item Nếu $M$ thuộc $\Delta$ thì $M'$ là giao điểm của $\Delta$ và $(\alpha)$.
+		\item Nếu $M$ không thuộc $\Delta$ thì $M'$ là giao điểm của $(\alpha)$ và đường thẳng qua $M$ song song $\Delta$.
+		\item Điểm $M'$ gọi là hình chiếu song song của $M$ trên $(\alpha)$ theo phương $\Delta$.
+		\item Phép đặt tương ứng mối điểm $M$ với hình chiếu $M'$ của nó được gọi là phép chiếu song song lên $(\alpha)$ theo phương $\Delta$.
+		\item Mặt phẳng $(\alpha)$ gọi là mặt phẳng chiếu; phương $\Delta$ gọi là phương chiếu.
+	\end{itemize}
+}{
+	\begin{tikzpicture}[scale=0.7]
+		\draw (0,0)--(4.4,0)--(5.4,1.6)--(1,1.6)--cycle; \node[font=\scriptsize] at (0.45,0.2){$\alpha$};
+		\draw (1.2,3.6)--(1.6,1.6); \draw[dashed] (1.6,1.6)--(1.72,1); \draw (1.72,1)--(1.85,0.35); \node[font=\scriptsize] at (1,3.4){$\Delta$};
+		\coordinate (M) at (3.2,3.6); \coordinate (M') at (3.72,1);
+		\draw (M)--(3.52,2); \draw[dashed] (3.52,2)--(M'); \fill (M) circle (1.2pt) node[right]{$M$}; \fill (M') circle (1.2pt) node[right]{$M'$};
+	\end{tikzpicture}
+}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho hình lập phương $ABCD.A'B'C'D'$. Xác định hình chiếu song song của các điểm $A'$, $B'$, $C'$, $D'$ lên mặt phẳng $(ABCD)$ theo phương $AA'$.
+	\loigiai{
+		Các đường thẳng $A'A$, $B'B$, $C'C$, $D'D$ cùng song song (trùng) với phương $AA'$ và cắt $(ABCD)$ lần lượt tại $A$, $B$, $C$, $D$. Vậy hình chiếu của $A'$, $B'$, $C'$, $D'$ lần lượt là $A$, $B$, $C$, $D$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Tính chất}
+Phép chiếu song song có các tính chất sau:
+\begin{enumerate}[label=\protect\circled{\arabic*}]
+	\item Biến ba điểm thẳng hàng thành ba điểm thẳng hàng.
+	\item Biến đường thẳng thành đường thẳng , biến tia thành tia, đoạn thẳng thành đoạn thẳng.
+	\item Biến hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau.
+	\item Giữ nguyên tỉ số độ dài của hai đoạn thẳng cùng nằm trên một đường thẳng hoặc nằm trên hai đường thẳng song song.
+\end{enumerate}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Qua một phép chiếu song song, ba điểm thẳng hàng $A$, $B$, $C$ (với $B$ nằm giữa $A$, $C$ và $AB=2BC$) có hình chiếu lần lượt là $A'$, $B'$, $C'$ phân biệt. Tính $\dfrac{A'B'}{B'C'}$.
+	\loigiai{
+		Theo tính chất \circled{1}, $A'$, $B'$, $C'$ thẳng hàng và $B'$ nằm giữa $A'$, $C'$ (đoạn thẳng biến thành đoạn thẳng). Theo tính chất \circled{4}, tỉ số độ dài được giữ nguyên nên $\dfrac{A'B'}{B'C'}=\dfrac{AB}{BC}=2$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Hình biểu diễn của một hình không gian}
+\begin{enumerate}[label=\protect\circled{\arabic*}]
+	\item Hình biểu diễn của hình trong không gian là hình chiếu song song của hình đó trên một mặt phẳng theo một phương chiếu nào đó hoặc hình đồng dạng với hình chiếu đó.
+	\item Hình biểu diễn của một hình không gian ( trong trường hợp hình phẳng nằm trong mặt phẳng không song song với phương chiếu) có các tính chất sau:
+	\begin{itemize}
+		\item Hình biểu diễn của một tam giác là một tam giác.
+		\item Hình biểu diễn của hình chữ nhật, hình vuông, hình thoi, hình bình hành là hình bình hành.
+		\item Hình biểu diễn của hình thang $ABCD$ với $AB\parallel CD$ là một hình thang $A'B'C'D'$ với $A'B'\parallel C'D'$ thoả mãn $\dfrac{AB}{CD}=\dfrac{A'B'}{C'D'}$.
+		\item Hình biểu diễn của hình tròn là hình elip.
+	\end{itemize}
+\end{enumerate}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Vẽ hình biểu diễn của một hình vuông $ABCD$ cùng tâm $O$ của nó.
+	\loigiai{
+		\immini{
+			Hình biểu diễn của hình vuông là một hình bình hành $A'B'C'D'$. Tâm $O$ là trung điểm của hai đường chéo nên hình biểu diễn $O'$ là giao điểm hai đường chéo $A'C'$, $B'D'$ của hình bình hành (tỉ số trung điểm được giữ nguyên).
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (4.2,1.5); \coordinate (D) at (1.2,1.5); \coordinate (O) at ($(A)!0.5!(C)$);
+				\draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+				\foreach \p/\q/\l in {A/left/A',B/right/B',C/right/C',D/left/D',O/below/O'}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại, phương pháp giải toán}
+
+\begin{dang}{Xác định ảnh của một hình qua phép chiếu song song}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Để tìm hình chiếu $M'$ của điểm $M$ lên $(\alpha)$ theo phương $\Delta$: dựng đường thẳng qua $M$ song song (hoặc trùng) với $\Delta$, giao điểm của đường thẳng đó với $(\alpha)$ là $M'$. Thường chọn một mặt phẳng chứa $M$ và song song với $\Delta$ để dựng trong mặt phẳng đó.
+		\item Để tìm ảnh của một hình (đoạn thẳng, tam giác, đa giác,\ldots), ta tìm ảnh của các đỉnh rồi nối lại.
+		\item Dùng các tính chất: bảo toàn tính thẳng hàng, tính song song và tỉ số độ dài trên cùng một đường thẳng (hoặc hai đường thẳng song song); đặc biệt trung điểm biến thành trung điểm.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	\immini{
+		Cho hình hộp $ABCD.A'B'C'D'$.
+		\begin{enumerate}[label=\alph*)]
+			\item Xác định hình chiếu của các điểm $A'$, $B'$, $D'$ qua phép chiếu song song lên mặt phẳng $(ABCD)$ theo phương $D'C$.
+			\item Xác định ảnh của tam giác $A'C'B$ qua phép chiếu song song lên mặt phẳng $(ABCD)$ theo phương $DD'$.
+		\end{enumerate}
+	}{
+		\begin{tikzpicture}[scale=0.6]
+			\coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (4.2,1.2); \coordinate (D) at (1.2,1.2);
+			\foreach \p in {A,B,C,D}{\coordinate (\p') at ($(\p)+(0,2.6)$);}
+			\draw (A)--(B)--(C)--(C')--(D')--(A')--cycle (B)--(B') (A')--(B')--(C'); \draw[dashed] (A)--(D)--(C) (D)--(D');
+			\foreach \p/\q/\l in {A/left/A,B/below/B,C/right/C,D/left/D,A'/left/A',B'/below right/B',C'/right/C',D'/above/D'}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+		\end{tikzpicture}
+	}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item $A'D'\parallel BC$, $A'D'=BC$ nên $A'D'CB$ là hình bình hành, suy ra $A'B\parallel D'C$. Vậy hình chiếu của $A'$ là $B$.\\
+				$D'\in D'C$ nên hình chiếu của $D'$ là $C$.\\
+				Lấy điểm $E$ đối xứng với $A$ qua $B$. Ta có $\overrightarrow{BE}=\overrightarrow{AB}=\overrightarrow{DC}$ và $\overrightarrow{B'B}=\overrightarrow{D'D}$ nên $\overrightarrow{B'E}=\overrightarrow{B'B}+\overrightarrow{BE}=\overrightarrow{D'D}+\overrightarrow{DC}=\overrightarrow{D'C}$. Do đó $B'E\parallel D'C$, $E\in(ABCD)$. Vậy hình chiếu của $B'$ là $E$ (điểm đối xứng của $A$ qua $B$).
+				\item Các đường thẳng $A'A$, $C'C$ song song với $DD'$ nên hình chiếu của $A'$, $C'$ lần lượt là $A$, $C$; $B\in(ABCD)$ nên hình chiếu của $B$ là chính nó. Vậy ảnh của tam giác $A'C'B$ là tam giác $ACB$.
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (4.2,1.2); \coordinate (D) at (1.2,1.2); \coordinate (E) at (6,0);
+				\foreach \p in {A,B,C,D}{\coordinate (\p') at ($(\p)+(0,2.6)$);}
+				\draw (A)--(B)--(C)--(C')--(D')--(A')--cycle (B)--(B') (A')--(B')--(C') (B)--(E) (B')--(E) (A')--(B); \draw[dashed] (A)--(D)--(C) (D)--(D') (D')--(C);
+				\foreach \p/\q/\l in {A/left/A,B/below/B,C/right/C,D/left/D,A'/left/A',B'/below right/B',C'/right/C',D'/above/D',E/below/E}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho hình lăng trụ tam giác $ABC.A'B'C'$. Gọi $M$ là điểm thuộc cạnh $BC$ sao cho $MB=2MC$.
+	\begin{enumerate}[label=\alph*)]
+		\item Xác định hình chiếu $M'$ của $M$ qua phép chiếu song song lên mặt phẳng $(A'B'C')$ theo phương $AA'$.
+		\item Chứng minh rằng $M'B'=2M'C'$.
+	\end{enumerate}
+	\loigiai{
+		\immini{
+			\begin{enumerate}[label=\alph*)]
+				\item Trong mặt phẳng $(BCC'B')$, qua $M$ kẻ đường thẳng song song với $BB'$ (cũng song song với $AA'$), cắt $B'C'$ tại $M'$. Khi đó $M'$ là hình chiếu của $M$.
+				\item Phép chiếu biến $B$, $C$ thành $B'$, $C'$, biến $M$ thành $M'$. Ba điểm $B$, $M$, $C$ thẳng hàng nên tỉ số độ dài được giữ nguyên: $\dfrac{M'B'}{M'C'}=\dfrac{MB}{MC}=2$. Vậy $M'B'=2M'C'$.\\
+				(Hoặc: $BMM'B'$ và $MCC'M'$ là các hình bình hành nên $M'B'=MB$, $M'C'=MC$.)
+			\end{enumerate}
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (A) at (0,0); \coordinate (B) at (1.6,-0.8); \coordinate (C) at (3.6,0.3);
+				\foreach \p in {A,B,C}{\coordinate (\p') at ($(\p)+(0,3)$);}
+				\coordinate (M) at ($(B)!2/3!(C)$); \coordinate (M') at ($(B')!2/3!(C')$);
+				\draw (A)--(B)--(C)--(C')--(A')--(A) (B)--(B') (A')--(B')--(C') (M)--(M'); \draw[dashed] (A)--(C);
+				\foreach \p/\q/\l in {A/left/A,B/below/B,C/right/C,A'/left/A',B'/below/B',C'/right/C',M/below right/M,M'/above/M'}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\l$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
+
+\begin{vd}
+	Phép chiếu song song biến hình bình hành $ABCD$ thành hình bình hành $A'B'C'D'$. Chứng minh rằng phép chiếu đó biến tâm của hình bình hành $ABCD$ thành tâm của hình bình hành $A'B'C'D'$.
+	\loigiai{
+		Gọi $O$ là tâm của hình bình hành $ABCD$, $O'$ là hình chiếu của $O$. Vì $A$, $O$, $C$ thẳng hàng và $OA=OC$ nên $A'$, $O'$, $C'$ thẳng hàng và $\dfrac{O'A'}{O'C'}=\dfrac{OA}{OC}=1$, tức $O'$ là trung điểm của $A'C'$.\\
+		Trung điểm của đường chéo $A'C'$ chính là tâm của hình bình hành $A'B'C'D'$. Vậy $O'$ là tâm của hình bình hành $A'B'C'D'$.
+	}
+\end{vd}
+
+\begin{vd}
+	Phép chiếu song song biến tam giác $ABC$ thành tam giác $A'B'C'$. Chứng minh rằng phép chiếu đó biến đường trung bình của tam giác $ABC$ thành đường trung bình của tam giác $A'B'C'$.
+	\loigiai{
+		Xét đường trung bình $MN$ của tam giác $ABC$ với $M$, $N$ lần lượt là trung điểm $AB$, $AC$. Gọi $M'$, $N'$ là hình chiếu của $M$, $N$.\\
+		Vì $A$, $M$, $B$ thẳng hàng và $MA=MB$ nên $M'$ thuộc đoạn $A'B'$ và $M'A'=M'B'$, tức $M'$ là trung điểm của $A'B'$. Tương tự $N'$ là trung điểm của $A'C'$.\\
+		Phép chiếu biến đoạn $MN$ thành đoạn $M'N'$, là đường trung bình của tam giác $A'B'C'$. Các đường trung bình còn lại chứng minh tương tự.
+	}
+\end{vd}
+
+\begin{dang}{Vẽ hình biểu diễn của một số hình khối đơn giản}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Phân tích hình cần vẽ thành các yếu tố cơ bản: tam giác, hình bình hành, trung điểm, các đoạn song song và tỉ số trên cùng đường thẳng.
+		\item Vẽ các yếu tố đó theo tính chất của phép chiếu song song: giữ quan hệ thuộc, song song và tỉ số độ dài trên các đường song song; tam giác vẽ thành tam giác bất kì, hình bình hành (vuông, chữ nhật, thoi) vẽ thành hình bình hành, đường tròn vẽ thành elip.
+		\item Với hình khối: vẽ đáy trước, sau đó vẽ các cạnh bên; nét bị che khuất vẽ bằng nét đứt.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Vẽ hình biểu diễn của các hình sau:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) hình lục giác đều. & b) hình ngũ giác đều. & c) tam giác vuông nội tiếp một đường tròn.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Lục giác đều $ABCDEF$ tâm $O$ có $OABC$, $OCDE$, $OEFA$ là các hình thoi. Ta vẽ hình bình hành $O'A'B'C'$ bất kì, rồi lấy $D'$, $E'$, $F'$ lần lượt là điểm đối xứng của $A'$, $B'$, $C'$ qua $O'$. Lục giác $A'B'C'D'E'F'$ là hình biểu diễn cần vẽ.
+			\item Với ngũ giác đều $ABCDE$, ta dùng tính chất: đường chéo $BE\parallel CD$, $AC\parallel DE$, $AD\parallel BC$ và các giao điểm của các đường chéo chia chúng theo tỉ lệ vàng. Vẽ hình thang $B'C'D'E'$ có $B'E'\parallel C'D'$ với $\dfrac{C'D'}{B'E'}=\dfrac{\sqrt{5}-1}{2}\approx0{,}62$, rồi lấy $A'$ sao cho $A'$ nằm trên đường thẳng qua trung điểm hai đáy, với $A'C'\parallel D'E'$ (tương đương $A'D'\parallel B'C'$).
+			\item Vẽ elip biểu diễn đường tròn, tâm $O'$. Cạnh huyền của tam giác vuông nội tiếp là một đường kính nên ta vẽ một dây $B'C'$ đi qua tâm $O'$ của elip, rồi lấy điểm $A'$ bất kì trên elip. Tam giác $A'B'C'$ là hình biểu diễn cần vẽ.
+		\end{enumerate}
+		\begin{center}
+			\begin{tabular}{ccc}
+				\begin{tikzpicture}[scale=0.55]
+					\begin{scope}[cm={1,0,0.5,0.55,(0,0)}]
+						\foreach \i/\l in {0/A',1/B',2/C',3/D',4/E',5/F'}{\coordinate (\l) at (60*\i:2);}
+						\draw (A')--(B')--(C')--(D')--(E')--(F')--cycle; \draw[dashed] (A')--(0,0)--(C') (0,0)--(E');
+						\fill (0,0) circle (1pt) node[below]{\scriptsize$O'$};
+					\end{scope}
+					\foreach \l/\q in {A'/right,B'/above,C'/above,D'/left,E'/below,F'/below}{\fill (\l) circle (1pt) node[\q]{\scriptsize$\l$};}
+				\end{tikzpicture}
+				&
+				\begin{tikzpicture}[scale=0.55]
+					\begin{scope}[cm={1,0,0.5,0.55,(0,0)}]
+						\foreach \i/\l in {0/A',1/B',2/C',3/D',4/E'}{\coordinate (\l) at (90+72*\i:2);}
+						\draw (A')--(B')--(C')--(D')--(E')--cycle; \draw[dashed] (B')--(E') (A')--(C') (A')--(D');
+					\end{scope}
+					\foreach \l/\q in {A'/above,B'/left,C'/below,D'/below,E'/right}{\fill (\l) circle (1pt) node[\q]{\scriptsize$\l$};}
+				\end{tikzpicture}
+				&
+				\begin{tikzpicture}[scale=0.55]
+					\draw (0,0) ellipse (2.2 and 1.1);
+					\coordinate (B') at (-2.05,-0.4); \coordinate (C') at (2.05,0.4); \coordinate (A') at (0.8,1.025);
+					\draw (A')--(B')--(C')--cycle; \fill (0,0) circle (1pt) node[below]{\scriptsize$O'$};
+					\foreach \l/\q in {A'/above,B'/left,C'/right}{\fill (\l) circle (1pt) node[\q]{\scriptsize$\l$};}
+				\end{tikzpicture}\\
+				\footnotesize a) Lục giác đều & \footnotesize b) Ngũ giác đều & \footnotesize c) Tam giác vuông nội tiếp
+			\end{tabular}
+		\end{center}
+	}
+\end{vd}
+
+\begin{vd}
+	Vẽ hình biểu diễn của hình chóp $S.ABCD$ có đáy là hình thang $ABCD$ với $AB$ song song $CD$; $AB=2$ cm, $CD=6$ cm.
+	\loigiai{
+		\immini{
+			Hình biểu diễn của hình thang $ABCD$ ($AB\parallel CD$) là hình thang $A'B'C'D'$ với $A'B'\parallel C'D'$ và $\dfrac{A'B'}{C'D'}=\dfrac{AB}{CD}=\dfrac{1}{3}$.\\
+			Cách vẽ: vẽ đoạn $C'D'$ (chẳng hạn dài $6$ đơn vị theo phương ngang), vẽ đoạn $A'B'$ song song cùng chiều với $D'C'$ và dài bằng $\dfrac{1}{3}C'D'$. Lấy điểm $S$ nằm phía trên đáy, nối $S$ với các đỉnh của đáy; các nét bị che khuất vẽ nét đứt.
+		}{
+			\begin{tikzpicture}[scale=0.6]
+				\coordinate (D) at (0,0); \coordinate (C) at (4.5,0); \coordinate (A) at (1.6,1.4); \coordinate (B) at (3.1,1.4); \coordinate (S) at (2,4.2);
+				\draw (S)--(D)--(C)--cycle (S)--(B)--(C); \draw[dashed] (D)--(A)--(B) (S)--(A);
+				\foreach \p/\q in {S/above,A/left,B/right,C/right,D/left}{\fill (\p) circle (1pt) node[\q]{\scriptsize$\p$};}
+			\end{tikzpicture}
+		}
+	}
+\end{vd}
