@@ -1,0 +1,2266 @@
+%\setcounter{chapter}{1}
+\chapter{Dãy số. Cấp số cộng và cấp số nhân}
+%=====================================================================
+\section{Dãy số}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Định nghĩa dãy số}
+\begin{dn}
+	\textbf{Định nghĩa dãy số:} Mỗi hàm số $u$ xác định trên tập các số nguyên dương $\mathbb{N}^*$ được gọi là một dãy số vô hạn (gọi tắt là dãy số). Kí hiệu $u=u(n)$.
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Ta thường viết $u_n$ thay cho $u(n)$ và kí hiệu dãy số $u=u(n)$ bởi $(u_n)$. Do đó dãy số $(u_n)$ được viết dưới dạng khai triển $u_1,u_2,u_3,\ldots,u_n,\ldots$, trong đó
+		\begin{itemize}
+			\item $u_1$ là số hạng đầu;
+			\item $u_n$ là số hạng thứ $n$ và là số hạng tổng quát của dãy số.
+		\end{itemize}
+		\item Nếu $\forall n\in\mathbb{N}^*$, $u_n=c$ thì $(u_n)$ được gọi là dãy số không đổi.
+	\end{enumerate}
+	\textbf{Định nghĩa dãy số hữu hạn:}
+	\begin{itemize}
+		\item Mỗi hàm số $u$ xác định trên tập $M=\{1,2,3,\ldots,m\}$ với $m\in\mathbb{N}^*$ được gọi là một dãy số hữu hạn.
+		\item Dạng khai triển của nó là $u_1,u_2,u_3,\ldots,u_m$, trong đó $u_1$ là số hạng đầu, $u_m$ là số hạng cuối.
+	\end{itemize}
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho dãy số $(u_n)$ với $u_n=n^2-2n$. Viết dạng khai triển của dãy số và cho biết số hạng thứ $10$.
+	\loigiai{
+		$u_1=-1$, $u_2=0$, $u_3=3$, $u_4=8$, $u_5=15$. Dạng khai triển: $-1;0;3;8;15;\ldots;n^2-2n;\ldots$\\
+		Số hạng thứ $10$ là $u_{10}=100-20=80$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Cách cho một dãy số}
+Ta thường gặp một trong các cách sau đây:
+\begin{enumerate}[label=\protect\circled{\arabic*}]
+	\item Liệt kê các số hạng (chỉ dùng cho các dãy hữu hạn và có ít số hạng);
+	\item Dãy số cho bằng công thức của số hạng tổng quát;
+	\item Dãy số cho bằng phương pháp mô tả;
+	\item Dãy số cho bằng phương pháp truy hồi, nghĩa là
+	\begin{itemize}
+		\item Cho số hạng đầu (hay vài số hạng đầu).
+		\item Cho hệ thức truy hồi, tức là hệ thức biểu thị số hạng thứ $n$ qua số hạng (hay vài số hạng) đứng trước nó.
+	\end{itemize}
+\end{enumerate}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Viết năm số hạng đầu của mỗi dãy số sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Dãy các số nguyên tố theo thứ tự tăng dần; & b) $\heva{&u_1=2\\&u_{n+1}=3u_n-1,\ n\ge 1.}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item (Cho bằng phương pháp mô tả) $2;3;5;7;11$.
+			\item (Cho bằng phương pháp truy hồi) $u_1=2$, $u_2=3\cdot 2-1=5$, $u_3=14$, $u_4=41$, $u_5=122$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Dãy số tăng, dãy số giảm}
+\begin{dn}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Dãy số $(u_n)$ được gọi là dãy số tăng nếu ta có $u_{n+1}>u_n$ với mọi $n\in\mathbb{N}^*$.
+		\item Dãy số $(u_n)$ được gọi là dãy số giảm nếu ta có $u_{n+1}<u_n$ với mọi $n\in\mathbb{N}^*$.
+	\end{enumerate}
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Xét tính tăng, giảm của các dãy số: a) $u_n=3n-5$; \quad b) $v_n=\dfrac{1}{n+2}$.
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_{n+1}-u_n=3(n+1)-5-(3n-5)=3>0,\ \forall n\in\mathbb{N}^*$ nên $(u_n)$ là dãy số tăng.
+			\item $v_{n+1}-v_n=\dfrac{1}{n+3}-\dfrac{1}{n+2}=\dfrac{-1}{(n+2)(n+3)}<0,\ \forall n\in\mathbb{N}^*$ nên $(v_n)$ là dãy số giảm.
+		\end{enumerate}
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Dãy số bị chặn}
+\begin{dn}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Dãy số $(u_n)$ được gọi là bị chặn trên nếu tồn tại một số $M$ sao cho $u_n\le M,\forall n\in\mathbb{N}^*$.
+		\item Dãy số $(u_n)$ được gọi là bị chặn dưới nếu tồn tại một số $m$ sao cho $u_n\ge m,\forall n\in\mathbb{N}^*$.
+		\item Dãy số $(u_n)$ được gọi là bị chặn nếu nó vừa bị chặn trên vừa bị chặn dưới, tức là tồn tại các số $m$, $M$ sao cho $m\le u_n\le M,\forall n\in\mathbb{N}^*$.
+	\end{enumerate}
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Chứng minh dãy số $(u_n)$ với $u_n=\dfrac{n}{n+1}$ bị chặn.
+	\loigiai{
+		Với mọi $n\in\mathbb{N}^*$ ta có $u_n>0$ và $u_n=1-\dfrac{1}{n+1}<1$. Vậy $0<u_n<1$, $\forall n\in\mathbb{N}^*$, nên $(u_n)$ bị chặn.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại và phương pháp giải toán}
+
+\begin{dang}{Tìm các số hạng của dãy số cho bởi công thức tổng quát}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Muốn tìm số hạng $u_k$, ta thay $n=k$ vào công thức $u_n$.
+		\item Muốn biết số $a$ có là số hạng của dãy không, ta giải phương trình $u_n=a$ với ẩn $n\in\mathbb{N}^*$. Nếu phương trình có nghiệm $n=k\in\mathbb{N}^*$ thì $a$ là số hạng thứ $k$.
+		\item Tìm số hạng nguyên: tách $u_n$ thành phần nguyên và phần phân thức, rồi dùng tính chia hết.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho dãy số $(u_n)$, biết $u_n=\dfrac{n}{3^n-1}$. Tìm ba số hạng đầu tiên của dãy số.
+	\loigiai{
+		$u_1=\dfrac{1}{3-1}=\dfrac{1}{2}$; $u_2=\dfrac{2}{9-1}=\dfrac{1}{4}$; $u_3=\dfrac{3}{27-1}=\dfrac{3}{26}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho dãy số $(u_n)$ được xác định bởi $u_n=\dfrac{n^2+3n+7}{n+1}$.
+	\begin{enumerate}[label=\alph*)]
+		\item Viết năm số hạng đầu của dãy.
+		\item Dãy số có bao nhiêu số hạng nhận giá trị nguyên?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_1=\dfrac{11}{2}$; $u_2=\dfrac{17}{3}$; $u_3=\dfrac{25}{4}$; $u_4=\dfrac{35}{5}=7$; $u_5=\dfrac{47}{6}$.
+			\item $u_n=n+2+\dfrac{5}{n+1}$. $u_n$ nguyên $\Leftrightarrow (n+1)\mid 5$. Vì $n+1\ge 2$ nên $n+1=5\Leftrightarrow n=4$. Vậy dãy có đúng $1$ số hạng nguyên là $u_4=7$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho dãy số $(u_n)$ có số hạng tổng quát $u_n=\dfrac{2n+1}{n+2}$.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Viết năm số hạng đầu của dãy số. & b) Tìm số hạng thứ $100$ và $200$.\\[12pt]
+			c) Số $\dfrac{167}{84}$ là số hạng thứ mấy? & d) Dãy số có bao nhiêu số hạng là số nguyên?
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_1=1$; $u_2=\dfrac{5}{4}$; $u_3=\dfrac{7}{5}$; $u_4=\dfrac{3}{2}$; $u_5=\dfrac{11}{7}$.
+			\item $u_{100}=\dfrac{201}{102}=\dfrac{67}{34}$; $u_{200}=\dfrac{401}{202}$.
+			\item $\dfrac{2n+1}{n+2}=\dfrac{167}{84}\Leftrightarrow 168n+84=167n+334\Leftrightarrow n=250$. Vậy $\dfrac{167}{84}$ là số hạng thứ $250$.
+			\item $u_n=2-\dfrac{3}{n+2}$ nguyên $\Leftrightarrow (n+2)\mid 3$. Vì $n+2\ge 3$ nên $n+2=3\Leftrightarrow n=1$. Dãy có $1$ số hạng nguyên là $u_1=1$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tìm các số hạng của dãy số cho bởi công thức truy hồi}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Từ số hạng đầu (hay vài số hạng đầu), thay lần lượt $n=1,2,3,\ldots$ vào hệ thức truy hồi để tính các số hạng tiếp theo.
+		\item Để tìm công thức số hạng tổng quát: tính vài số hạng đầu, dự đoán công thức rồi chứng minh bằng quy nạp (hoặc biến đổi đưa về dãy quen thuộc).
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho dãy số $(u_n)$, biết $\heva{&u_1=-1\\&u_{n+1}=u_n+3}$ với $n\ge 0$. Tìm ba số hạng đầu tiên của dãy số.
+	\loigiai{
+		$u_1=-1$; $u_2=u_1+3=2$; $u_3=u_2+3=5$.\\
+		\textbf{Ghi chú:} Đề gốc ghi ``$n\ge 0$''; vì dãy bắt đầu từ $u_1$ nên cần hiểu là $n\ge 1$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho dãy số $(u_n)$ được xác định bởi $\heva{&u_1=1\\&u_n=2u_{n-1}+1,\ (n\ge 2).}$
+	\begin{enumerate}[label=\alph*)]
+		\item Hãy viết dạng khai triển của dãy số trên.
+		\item Tính $u_8$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_1=1$, $u_2=3$, $u_3=7$, $u_4=15$, $u_5=31$, \ldots Dạng khai triển: $1;3;7;15;31;\ldots$\\
+			(Dự đoán $u_n=2^n-1$; thật vậy $u_n+1=2(u_{n-1}+1)$ nên $u_n+1=2^{n-1}(u_1+1)=2^n$.)
+			\item $u_8=2^8-1=255$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho dãy số $(u_n)$ được xác định bởi $\heva{&u_1=1,u_2=1\\&u_n=u_{n-1}+u_{n-2},\ (n\ge 3)}$ (dãy số Phi-bô-na-xi).
+	\begin{enumerate}[label=\alph*)]
+		\item Hãy viết dạng khai triển của dãy số trên.
+		\item Tính $u_7$.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_3=2$, $u_4=3$, $u_5=5$, $u_6=8$, $u_7=13$, \ldots Dạng khai triển: $1;1;2;3;5;8;13;\ldots$
+			\item $u_7=13$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Xét sự tăng giảm của dãy số}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\begin{itemize}
+		\item \textbf{Phương pháp 1:} Xét dấu của hiệu số $u_{n+1}-u_n$.
+		\begin{itemize}
+			\item Nếu $u_{n+1}-u_n>0,\ \forall n\in\mathbb{N}^*$ thì $(u_n)$ là dãy số tăng.
+			\item Nếu $u_{n+1}-u_n<0,\ \forall n\in\mathbb{N}^*$ thì $(u_n)$ là dãy số giảm.
+		\end{itemize}
+		\item \textbf{Phương pháp 2:} Nếu $u_n>0,\ \forall n\in\mathbb{N}^*$ thì ta có thể so sánh thương $\dfrac{u_{n+1}}{u_n}$ với $1$.
+		\begin{itemize}
+			\item Nếu $\dfrac{u_{n+1}}{u_n}>1$ thì $(u_n)$ là dãy số tăng.
+			\item Nếu $\dfrac{u_{n+1}}{u_n}<1$ thì $(u_n)$ là dãy số giảm.
+		\end{itemize}
+		Nếu $u_n<0,\ \forall n\in\mathbb{N}^*$ thì ta có thể so sánh thương $\dfrac{u_{n+1}}{u_n}$ với $1$.
+		\begin{itemize}
+			\item Nếu $\dfrac{u_{n+1}}{u_n}<1$ thì $(u_n)$ là dãy số tăng.
+			\item Nếu $\dfrac{u_{n+1}}{u_n}>1$ thì $(u_n)$ là dãy số giảm.
+		\end{itemize}
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Xét tính tăng giảm của dãy số sau $(u_n)$ với
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $u_n=n^2$. & b) $u_n=\dfrac{2n+1}{n+1}$. & c) $u_n=\dfrac{4n-1}{4n+5}$.\\[12pt]
+			d) $u_n=\dfrac{n}{3^n}$. & e) $u_n=(-1)^n$. & f) $u_n=\sqrt{n}-\sqrt{n+3}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_{n+1}-u_n=(n+1)^2-n^2=2n+1>0$ nên dãy tăng.
+			\item $u_n=2-\dfrac{1}{n+1}$; $u_{n+1}-u_n=\dfrac{1}{n+1}-\dfrac{1}{n+2}=\dfrac{1}{(n+1)(n+2)}>0$ nên dãy tăng.
+			\item $u_n=1-\dfrac{6}{4n+5}$; $u_{n+1}-u_n=\dfrac{6}{4n+5}-\dfrac{6}{4n+9}=\dfrac{24}{(4n+5)(4n+9)}>0$ nên dãy tăng.
+			\item $u_n>0$ và $\dfrac{u_{n+1}}{u_n}=\dfrac{n+1}{3^{n+1}}\cdot\dfrac{3^n}{n}=\dfrac{n+1}{3n}<1$ (vì $n+1<3n$ với $n\ge 1$) nên dãy giảm.
+			\item $u_1=-1$, $u_2=1$, $u_3=-1$: $u_1<u_2$ và $u_2>u_3$ nên dãy không tăng, không giảm.
+			\item $u_n=\dfrac{-3}{\sqrt{n}+\sqrt{n+3}}$. Khi $n$ tăng thì mẫu số dương tăng nên $u_n$ tăng, tức là $u_{n+1}>u_n$. Dãy tăng.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Anh Thanh vừa được tuyển dụng vào một công ty công nghệ, được cam kết lương năm đầu sẽ là $200$ triệu đồng và lương mỗi năm tiếp theo sẽ được tăng thêm $25$ triệu đồng. Gọi $s_n$ (triệu đồng) là lương vào năm thứ $n$ mà anh Thanh làm việc cho công ty đó. Khi đó ta có:
+	\[s_1=200,\ s_n=s_{n-1}+25\text{ với }n\ge 2.\]
+	\begin{enumerate}[label=\alph*)]
+		\item Tính lương của anh Thanh vào năm thứ $5$ làm việc cho công ty.
+		\item Chứng minh $(s_n)$ là dãy số tăng. Giải thích ý nghĩa thực tế của kết quả này.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $s_2=225$, $s_3=250$, $s_4=275$, $s_5=300$. Lương năm thứ $5$ là $300$ triệu đồng.
+			\item $s_n-s_{n-1}=25>0,\ \forall n\ge 2$ nên $(s_n)$ là dãy số tăng. Ý nghĩa: lương của anh Thanh tăng lên qua từng năm làm việc.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Xét tính bị chặn của dãy số}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\begin{itemize}
+		\item Để chứng minh dãy số $(u_n)$ bị chặn trên bởi $M$, ta chứng minh $u_n\le M,\ \forall n\in\mathbb{N}^*$.
+		\item Để chứng minh dãy số $(u_n)$ bị chặn dưới bởi $m$, ta chứng minh $u_n\ge m,\ \forall n\in\mathbb{N}^*$.
+		\item Để chứng minh dãy số bị chặn ta chứng minh nó bị chặn trên và bị chặn dưới.
+		\item Nếu dãy số $(u_n)$ tăng thì bị chặn dưới bởi $u_1$; dãy số $(u_n)$ giảm thì bị chặn trên bởi $u_1$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Xét tính bị chặn của các dãy số $(u_n)$ sau, với
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $u_n=\dfrac{1}{2^n}$. & b) $u_n=2\sin n^2$ & c) $u_n=\dfrac{3n-1}{3n+1}$.\\[12pt]
+			d) $u_n=\dfrac{n^2+1}{2n^2-3}$. & e) $u_n=\dfrac{1}{n(n+1)}$. & f) $u_n=\dfrac{2n-1}{\sqrt{n^2+2}}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $0<\dfrac{1}{2^n}\le\dfrac{1}{2}$ nên dãy bị chặn.
+			\item $-2\le 2\sin n^2\le 2$ nên dãy bị chặn.
+			\item $u_n=1-\dfrac{2}{3n+1}$. Vì $3n+1\ge 4$ nên $\dfrac{1}{2}\le u_n<1$. Dãy bị chặn.
+			\item $u_1=-2$. Với $n\ge 2$: $u_n=\dfrac{1}{2}+\dfrac{5}{2(2n^2-3)}$, mà $2n^2-3\ge 5$ nên $\dfrac{1}{2}<u_n\le 1$. Vậy $-2\le u_n\le 1,\ \forall n\in\mathbb{N}^*$; dãy bị chặn.
+			\item $0<\dfrac{1}{n(n+1)}\le\dfrac{1}{2}$ nên dãy bị chặn.
+			\item Với $n\ge 1$: $2n-1>0$ nên $u_n>0$; và $2n-1<2n<2\sqrt{n^2+2}$ nên $u_n<2$. Vậy $0<u_n<2$; dãy bị chặn.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Chứng minh rằng dãy số $(u_n)$ xác định bởi $u_n=\dfrac{8n+3}{3n+5}$ là một dãy số bị chặn.
+	\loigiai{
+		$u_n=\dfrac{8}{3}-\dfrac{31}{3(3n+5)}$. Vì $3n+5\ge 8$ nên $0<\dfrac{31}{3(3n+5)}\le\dfrac{31}{24}$. Suy ra $\dfrac{11}{8}\le u_n<\dfrac{8}{3},\ \forall n\in\mathbb{N}^*$. Vậy dãy bị chặn.
+	}
+\end{vd}
+
+\begin{vd}
+	Chứng minh rằng dãy số $(u_n)$ với $u_n=\dfrac{3n}{n^2+9}$ bị chặn trên bởi $\dfrac{1}{2}$.
+	\loigiai{
+		$\dfrac{3n}{n^2+9}\le\dfrac{1}{2}\Leftrightarrow 6n\le n^2+9\Leftrightarrow (n-3)^2\ge 0$ (luôn đúng). Vậy $u_n\le\dfrac{1}{2},\ \forall n\in\mathbb{N}^*$ (dấu bằng khi $n=3$).
+	}
+\end{vd}
+
+\begin{dang}{Vận dụng thực tiễn}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Gọi $u_n$ là đại lượng cần xét tại thời điểm thứ $n$ (năm, tháng,\ldots).
+		\item Lập công thức số hạng tổng quát hoặc hệ thức truy hồi giữa $u_n$ và $u_{n-1}$ từ dữ kiện (tăng thêm một lượng, tăng theo phần trăm, trả bớt,\ldots).
+		\item Tính các số hạng cần tìm và trả lời theo yêu cầu thực tế (chú ý làm tròn).
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Biết rằng năm 2016, dân số của Việt Nam là $93{,}422$ triệu người. Tỷ lệ tăng dân số hàng năm của Việt Nam là $1{,}07\%$ thì số dân $P_n$ (triệu người) của Việt Nam sau $n$ năm, kể từ năm 2016, được tính bằng công thức $P_n=93{,}422(1+0{,}0107)^n$. Hỏi nếu tăng trưởng theo quy luật như vậy thì vào năm 2026, dân số Việt Nam khoảng bao nhiêu triệu người?
+	\loigiai{
+		Năm 2026 ứng với $n=10$: $P_{10}=93{,}422\cdot 1{,}0107^{10}\approx 103{,}91$ (triệu người).
+	}
+\end{vd}
+
+\begin{vd}
+	Chị Hương vay trả góp một khoản tiền $100$ triệu đồng và đồng ý trả dần $2$ triệu đồng mỗi tháng với lãi suất $0{,}8\%$ số tiền còn lại của mỗi tháng.\\
+	Gọi $A_n$ $(n\in\mathbb{N})$ là số tiền còn nợ (triệu đồng) của chị Hương sau $n$ tháng.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm lần lượt $A_0,A_1,A_2,A_3,A_4,A_5,A_6$ để tính số tiền còn nợ của chị Hương sau $6$ tháng.
+		\item Dự đoán hệ thức truy hồi đối với dãy số $(A_n)$.
+	\end{enumerate}
+	\loigiai{
+		Mỗi tháng, số nợ được cộng thêm $0{,}8\%$ lãi rồi trừ đi $2$ triệu đồng trả nợ.
+		\begin{enumerate}[label=\alph*)]
+			\item $A_0=100$; $A_1=100\cdot 1{,}008-2=98{,}8$; $A_2=98{,}8\cdot 1{,}008-2=97{,}5904$;\\
+			$A_3\approx 96{,}3711$; $A_4\approx 95{,}1421$; $A_5\approx 93{,}9032$; $A_6\approx 92{,}6545$.\\
+			Sau $6$ tháng chị Hương còn nợ khoảng $92{,}65$ triệu đồng.
+			\item $A_n=1{,}008A_{n-1}-2$ với $n\ge 1$, $A_0=100$.
+		\end{enumerate}
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tổng hợp tự luyện}
+
+\begin{bt}
+	Tìm $4$ số hạng đầu tiên của các dãy số $(u_n)$ biết số hạng tổng quát:
+	\begin{center}
+		\begin{tabular}{p{0.3\linewidth}p{0.3\linewidth}p{0.3\linewidth}}
+			a) $u_n=\dfrac{1+n}{\sqrt{n^2+1}}$. & b) $u_n=\dfrac{2^n-1}{2^n+1}$. & c) $u_n=(-1)^n\sqrt{4^n}$.\\[12pt]
+			d) $u_n=\dfrac{1+(-1)^n}{n}$. & e) $u_n=\sin^2\dfrac{n\pi}{4}+\cos\dfrac{2n\pi}{3}$. &
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_1=\sqrt{2}$; $u_2=\dfrac{3}{\sqrt{5}}$; $u_3=\dfrac{4}{\sqrt{10}}$; $u_4=\dfrac{5}{\sqrt{17}}$.
+			\item $u_1=\dfrac{1}{3}$; $u_2=\dfrac{3}{5}$; $u_3=\dfrac{7}{9}$; $u_4=\dfrac{15}{17}$.
+			\item $u_n=(-1)^n2^n$: $u_1=-2$; $u_2=4$; $u_3=-8$; $u_4=16$.
+			\item $u_1=0$; $u_2=1$; $u_3=0$; $u_4=\dfrac{1}{2}$.
+			\item $u_1=\dfrac{1}{2}-\dfrac{1}{2}=0$; $u_2=1-\dfrac{1}{2}=\dfrac{1}{2}$; $u_3=\dfrac{1}{2}+1=\dfrac{3}{2}$; $u_4=0-\dfrac{1}{2}=-\dfrac{1}{2}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho dãy số $(u_n)$ với số hạng tổng quát $u_n=\dfrac{2n+1}{n+2}$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm $4$ số hạng đầu tiên của dãy số $(u_n)$.
+		\item Số $\dfrac{105}{54}$ là số hạng thứ mấy của dãy số $(u_n)$?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_1=1$; $u_2=\dfrac{5}{4}$; $u_3=\dfrac{7}{5}$; $u_4=\dfrac{3}{2}$.
+			\item $\dfrac{2n+1}{n+2}=\dfrac{105}{54}\Leftrightarrow 108n+54=105n+210\Leftrightarrow n=52$. Đó là số hạng thứ $52$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Viết năm số hạng đầu tiên của dãy số $(u_n)$ và dự đoán công thức số hạng tổng quát $u_n$ theo $n$ của các dãy số $(u_n)$ sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\heva{&u_1=3\\&u_{n+1}=\sqrt{1+u_n^2},\forall n\ge 1.}$ & b) $\heva{&u_1=1\\&u_{n+1}=2u_n+3,\forall n\ge 1.}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_1=3=\sqrt{9}$; $u_2=\sqrt{10}$; $u_3=\sqrt{11}$; $u_4=\sqrt{12}$; $u_5=\sqrt{13}$. Dự đoán $u_n=\sqrt{n+8}$ (đúng vì $u_{n+1}^2=u_n^2+1$).
+			\item $u_1=1$; $u_2=5$; $u_3=13$; $u_4=29$; $u_5=61$. Ta có $u_{n+1}+3=2(u_n+3)$, dãy $u_n+3$ là $4;8;16;\ldots$ Dự đoán $u_n=2^{n+1}-3$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Xét tính tăng giảm của dãy số $(u_n)$, biết
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $u_n=n^3-2n+1$. & b) $u_n=\dfrac{1}{n}-2$.\\[12pt]
+			c) $u_n=\dfrac{\sqrt{2}}{3^n}$. & d) $u_n=\dfrac{1}{n+1}+\dfrac{1}{n+2}+\ldots+\dfrac{1}{2n}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_{n+1}-u_n=(n+1)^3-n^3-2=3n^2+3n-1>0,\ \forall n\ge 1$. Dãy tăng.
+			\item $u_{n+1}-u_n=\dfrac{1}{n+1}-\dfrac{1}{n}<0$. Dãy giảm.
+			\item $u_n>0$, $\dfrac{u_{n+1}}{u_n}=\dfrac{1}{3}<1$. Dãy giảm.
+			\item $u_{n+1}-u_n=\dfrac{1}{2n+1}+\dfrac{1}{2n+2}-\dfrac{1}{n+1}=\dfrac{1}{2n+1}-\dfrac{1}{2n+2}>0$. Dãy tăng.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Việt Nam là quốc gia nằm ở phía Đông bán đảo Đông Dương thuộc khu vực Đông Nam Á. Với dân số ước tính $93{,}7$ triệu dân vào đầu năm 2018, tỉ lệ tăng dân số hàng năm là $1{,}2\%$. Giả sử tỉ lệ tăng dân số từ năm 2018 đến năm 2030 không thay đổi thì dân số nước ta đầu năm 2030 khoảng bao nhiêu?
+	\loigiai{
+		Dân số sau $n$ năm: $P_n=93{,}7\cdot 1{,}012^n$. Đầu năm 2030 ứng với $n=12$: $P_{12}=93{,}7\cdot 1{,}012^{12}\approx 108{,}12$ (triệu người).
+	}
+\end{bt}
+
+\begin{bt}
+	Ông An gửi tiết kiệm $100$ triệu đồng kì hạn $1$ tháng với lãi suất $6\%$ một năm theo hình thức tính lãi kép. Số tiền (triệu đồng) của ông An thu được sau $n$ tháng được cho bởi công thức
+	\[A_n=100\left(1+\dfrac{0{,}06}{12}\right)^n.\]
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm số tiền ông An nhận được sau tháng thứ nhất, sau tháng thứ hai.
+		\item Tìm số tiền ông An nhận được sau $1$ năm.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $A_1=100\cdot 1{,}005=100{,}5$ (triệu đồng); $A_2=100\cdot 1{,}005^2=101{,}0025$ (triệu đồng).
+			\item $A_{12}=100\cdot 1{,}005^{12}\approx 106{,}168$ (triệu đồng).
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Chị Mai gửi tiền tiết kiệm vào ngân hàng theo thể thức lãi kép như sau: Lần đầu chị gửi $100$ triệu đồng. Sau đó, cứ hết $1$ tháng chị lại gửi thêm vào ngân hàng $6$ triệu đồng. Biết lãi suất của ngân hàng là $0{,}5\%$ một tháng. Gọi $P_n$ (triệu đồng) là số tiền chị có trong ngân hàng sau $n$ tháng.
+	\begin{enumerate}[label=\alph*)]
+		\item Tính số tiền chị có trong ngân hàng sau $1$ tháng.
+		\item Tính số tiền chị có trong ngân hàng sau $3$ tháng.
+		\item Dự đoán hệ thức truy hồi đối với dãy $P_n$.
+	\end{enumerate}
+	\loigiai{
+		\textbf{Giả thiết bổ sung:} Hiểu là cuối mỗi tháng, sau khi tính lãi, chị gửi thêm $6$ triệu đồng.
+		\begin{enumerate}[label=\alph*)]
+			\item $P_1=100\cdot 1{,}005+6=106{,}5$ (triệu đồng).
+			\item $P_2=106{,}5\cdot 1{,}005+6=113{,}0325$; $P_3=113{,}0325\cdot 1{,}005+6\approx 119{,}598$ (triệu đồng).
+			\item $P_n=1{,}005P_{n-1}+6$ với $n\ge 1$, $P_0=100$.
+		\end{enumerate}
+	}
+\end{bt}
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+
+\cautn\par
+\noindent Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	Cho dãy số $(u_n)$, biết $u_n=(-1)^n\cdot 2n$. Mệnh đề nào sau đây \textbf{sai}?
+	\choice
+	{$u_3=-6$}
+	{$u_2=4$}
+	{\True $u_4=-8$}
+	{$u_1=-2$}
+	\loigiai{$u_4=(-1)^4\cdot 8=8\ne-8$. Các mệnh đề còn lại đúng.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$ với $u_n=2n+1$. Tìm $u_5$.
+	\choice
+	{\True $11$}
+	{$2$}
+	{$1$}
+	{$3$}
+	\loigiai{$u_5=2\cdot 5+1=11$.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$, biết $u_n=\dfrac{n}{3^n-1}$. Ba số hạng đầu tiên của dãy số đó lần lượt là những số nào dưới đây?
+	\choice
+	{$\dfrac{1}{2};\dfrac{1}{4};\dfrac{1}{16}$}
+	{$\dfrac{1}{2};\dfrac{2}{3};\dfrac{3}{4}$}
+	{\True $\dfrac{1}{2};\dfrac{1}{4};\dfrac{3}{26}$}
+	{$\dfrac{1}{2};\dfrac{1}{4};\dfrac{1}{8}$}
+	\loigiai{$u_1=\dfrac{1}{2}$, $u_2=\dfrac{2}{8}=\dfrac{1}{4}$, $u_3=\dfrac{3}{26}$.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$ xác định bởi $\heva{&u_1=3\\&u_{n+1}=\sqrt{1+u_n^2}\text{ với }n\ge 1}$. Tìm số hạng thứ hai của dãy số $(u_n)$.
+	\choice
+	{$u_2=2$}
+	{\True $u_2=\sqrt{10}$}
+	{$u_2=10$}
+	{$u_2=\sqrt{2}$}
+	\loigiai{$u_2=\sqrt{1+u_1^2}=\sqrt{10}$.}
+\end{ex}
+
+\begin{ex}
+	Dãy $(u_n)$ gồm có $5$ phần tử cho bởi $\heva{&u_1=1\\&u_{n+1}=u_n+2,\ \forall n\ge 1.}$ Phần tử thứ $5$ của dãy bằng
+	\choice
+	{$7$}
+	{$5$}
+	{\True $9$}
+	{$3$}
+	\loigiai{Dãy là $1;3;5;7;9$. Phần tử thứ $5$ là $9$.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n):\heva{&u_1=u_2=1\\&u_n=u_{n-1}+u_{n-2},\forall n\ge 3.}$ Tìm số hạng thứ $7$ của dãy.
+	\choice
+	{\True $u_7=13$}
+	{$u_7=21$}
+	{$u_7=17$}
+	{$u_7=7$}
+	\loigiai{Dãy là $1;1;2;3;5;8;13;\ldots$ Vậy $u_7=13$.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$ với $u_n=\dfrac{3n-4}{2n+5}$. Số $\dfrac{14}{17}$ là số hạng thứ bao nhiêu của dãy?
+	\choice
+	{$4$}
+	{$7$}
+	{$5$}
+	{\True $6$}
+	\loigiai{$\dfrac{3n-4}{2n+5}=\dfrac{14}{17}\Leftrightarrow 51n-68=28n+70\Leftrightarrow 23n=138\Leftrightarrow n=6$.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$, biết $u_n=\dfrac{n+1}{2n+1}$. Số $\dfrac{8}{15}$ là số hạng thứ mấy của dãy số?
+	\choice
+	{\True $7$}
+	{$6$}
+	{$5$}
+	{$8$}
+	\loigiai{$\dfrac{n+1}{2n+1}=\dfrac{8}{15}\Leftrightarrow 15n+15=16n+8\Leftrightarrow n=7$.}
+\end{ex}
+
+\begin{ex}
+	Cho các dãy số sau, dãy số nào là dãy tăng?
+	\choice
+	{$1;-\dfrac{1}{2};\dfrac{1}{3};-\dfrac{1}{4}$}
+	{$1;\dfrac{1}{2};\dfrac{1}{4};\dfrac{1}{6}$}
+	{$-1;3;5;3$}
+	{\True $2;4;6;8$}
+	\loigiai{Dãy $2;4;6;8$ có mỗi số hạng lớn hơn số hạng đứng trước nên là dãy tăng. Các dãy còn lại không tăng.}
+\end{ex}
+
+\begin{ex}
+	Dãy số nào có công thức số hạng tổng quát dưới đây là dãy số tăng?
+	\choice
+	{$u_n=\left(\dfrac{1}{2}\right)^n$}
+	{$u_n=(-3)^n$}
+	{$u_n=2020-3n$}
+	{\True $u_n=2018+2n$}
+	\loigiai{$u_{n+1}-u_n=2>0$ nên dãy $u_n=2018+2n$ tăng. Dãy A, C giảm; dãy B đổi dấu nên không tăng, không giảm.}
+\end{ex}
+
+\begin{ex}
+	Trong các dãy số $(u_n)$ sau đây, hãy chọn dãy số giảm.
+	\choice
+	{\True $u_n=\sqrt{n}-\sqrt{n-1}$}
+	{$u_n=\sin n$}
+	{$u_n=\dfrac{n^2+1}{n}$}
+	{$(-1)^n\left(2^n+1\right)$}
+	\loigiai{$u_n=\sqrt{n}-\sqrt{n-1}=\dfrac{1}{\sqrt{n}+\sqrt{n-1}}$, mẫu dương tăng theo $n$ nên $(u_n)$ giảm. Dãy C có $u_{n+1}-u_n=1-\dfrac{1}{n(n+1)}\ge 0$; dãy B, D không đơn điệu.}
+\end{ex}
+
+\begin{ex}
+	Trong các dãy số $(u_n)$ sau, dãy số nào là dãy số bị chặn?
+	\choice
+	{\True $u_n=\dfrac{n}{n+1}$}
+	{$u_n=\sqrt{n^2+1}$}
+	{$u_n=2^n+1$}
+	{$u_n=n+\dfrac{1}{n}$}
+	\loigiai{$0<\dfrac{n}{n+1}<1$ nên dãy A bị chặn. Các dãy B, C, D không bị chặn trên.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$ biết $u_n=2^n$. Mệnh đề nào sau đây là mệnh đề đúng?
+	\choice
+	{$u_{n+2}=2^2$}
+	{$u_{n+2}=2^n+2$}
+	{$u_{n+2}=2\cdot 2^n$}
+	{\True $u_{n+2}=4\cdot 2^n$}
+	\loigiai{$u_{n+2}=2^{n+2}=4\cdot 2^n$.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy $(u_n)$ là: $0;\dfrac{1}{2};\dfrac{2}{3};\dfrac{3}{4};\dfrac{4}{5};\ldots$. Số hạng tổng quát $(u_n)$ là
+	\choice
+	{$\dfrac{n+1}{n}$}
+	{\True $\dfrac{n-1}{n}$}
+	{$\dfrac{n}{n+1}$}
+	{$\dfrac{n^2-n}{n+1}$}
+	\loigiai{Với $u_n=\dfrac{n-1}{n}$: $u_1=0$, $u_2=\dfrac{1}{2}$, $u_3=\dfrac{2}{3}$, \ldots phù hợp.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số có các số hạng đầu là: $-2;0;2;4;6;\ldots$. Số hạng tổng quát của dãy số này là công thức nào dưới đây?
+	\choice
+	{$u_n=-2(n+1)$}
+	{$u_n=-2n$}
+	{\True $u_n=2n-4$}
+	{$u_n=n-2$}
+	\loigiai{$u_n=2n-4$ cho $u_1=-2$, $u_2=0$, $u_3=2$, $u_4=4$, $u_5=6$.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$, được xác định $\heva{&u_1=2\\&u_{n+1}=2u_n.}$ Số hạng tổng quát $u_n$ của dãy số là số hạng nào dưới đây?
+	\choice
+	{\True $u_n=2^n$}
+	{$u_n=2^{n+1}$}
+	{$u_n=2$}
+	{$u_n=n^{n-1}$}
+	\loigiai{$u_1=2$, $u_2=4$, $u_3=8$, \ldots Dự đoán và kiểm chứng: $u_n=2^n$ thỏa $u_1=2$ và $u_{n+1}=2^{n+1}=2u_n$.}
+\end{ex}
+
+\cauds\par
+\noindent Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Cho dãy số $(u_n)$ với $u_n=\dfrac{2n+1}{n+2}$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $u_3+u_5=\dfrac{104}{35}$}
+	{\True $(u_n)$ có đúng một số hạng là số nguyên}
+	{$(u_n)$ là dãy số giảm}
+	{\True $(u_n)$ là dãy số bị chặn}
+	\loigiai{
+		$u_n=2-\dfrac{3}{n+2}$.
+		\begin{itemchoice}
+			\itemch Đúng. $u_3+u_5=\dfrac{7}{5}+\dfrac{11}{7}=\dfrac{104}{35}$.
+			\itemch Đúng. $u_n$ nguyên $\Leftrightarrow(n+2)\mid 3\Leftrightarrow n=1$.
+			\itemch Sai. $u_{n+1}-u_n=\dfrac{3}{n+2}-\dfrac{3}{n+3}>0$ nên dãy tăng.
+			\itemch Đúng. $1\le u_n<2$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$, với $u_n=2024^n$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $\dfrac{u_2}{u_1}=2024$}
+	{Số hạng thứ $n+1$ là $u_{n+1}=2024^n+1$}
+	{\True Dãy số $(u_n)$ là một dãy số tăng}
+	{Dãy số $(u_n)$ là dãy số bị chặn}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $\dfrac{u_2}{u_1}=\dfrac{2024^2}{2024}=2024$.
+			\itemch Sai. $u_{n+1}=2024^{n+1}$.
+			\itemch Đúng. $\dfrac{u_{n+1}}{u_n}=2024>1$ và $u_n>0$.
+			\itemch Sai. $u_n$ lớn tùy ý nên dãy không bị chặn trên.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$, biết $u_n=\sin\left[(2n-1)\dfrac{\pi}{4}\right]$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{Số hạng đầu tiên của dãy là $u_1=1$}
+	{Dãy $(u_n)$ là dãy số tăng}
+	{\True $u_{n+4}=u_n$, với mọi $n\ge 1$}
+	{\True Tổng $12$ số hạng đầu của dãy số bằng $0$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Sai. $u_1=\sin\dfrac{\pi}{4}=\dfrac{\sqrt{2}}{2}$.
+			\itemch Sai. $u_2=\sin\dfrac{3\pi}{4}=\dfrac{\sqrt{2}}{2}=u_1$; $u_3=-\dfrac{\sqrt{2}}{2}<u_2$.
+			\itemch Đúng. $u_{n+4}=\sin\left[(2n-1)\dfrac{\pi}{4}+2\pi\right]=u_n$.
+			\itemch Đúng. $u_1+u_2+u_3+u_4=\dfrac{\sqrt{2}}{2}+\dfrac{\sqrt{2}}{2}-\dfrac{\sqrt{2}}{2}-\dfrac{\sqrt{2}}{2}=0$; do tuần hoàn chu kì $4$ nên tổng $12$ số hạng đầu bằng $0$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	\immini{
+		Gọi $u_n$ là tổng diện tích của các hình vuông có ở hàng thứ $n$ trong hình bên (mỗi ô vuông nhỏ là $1$ đơn vị diện tích). Xét tính đúng sai của các khẳng định sau:
+	}{
+		\begin{tikzpicture}[scale=0.2]
+			\foreach \r/\y in {1/0,2/-4,3/-9,4/-15}{
+				\node[left,font=\scriptsize] at (-1,\y-\r/2) {Hàng thứ \r};
+				\foreach \k in {1,...,\r}{
+					\pgfmathsetmacro{\x}{(\k-1)*(\r+1)}
+					\fill[cyan!40] (\x,\y) rectangle ++(\r,-\r);
+					\draw[step=1,very thin] (\x,\y-\r) grid ++(\r,\r);
+					\draw (\x,\y) rectangle ++(\r,-\r);
+				}
+			}
+		\end{tikzpicture}
+	}
+	\choiceTF
+	{\True $u_1=1$}
+	{$u_2=4$}
+	{\True $u_1+u_2+u_3+u_4=100$}
+	{$u_n=n^2$ với $n\in\mathbb{N}^*$}
+	\loigiai{
+		Hàng thứ $n$ có $n$ hình vuông, mỗi hình vuông cạnh $n$ (gồm $n^2$ ô nhỏ), nên $u_n=n\cdot n^2=n^3$.
+		\begin{itemchoice}
+			\itemch Đúng. $u_1=1$.
+			\itemch Sai. $u_2=8$.
+			\itemch Đúng. $1+8+27+64=100$.
+			\itemch Sai. $u_n=n^3$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln\par
+
+\begin{ex}
+	Cho dãy số $(u_n)$ có $u_1=2$, $u_2=3$ và $u_{n+1}=2u_n+u_{n-1}$ với mọi $n\ge 2$, $n\in\mathbb{N}$. Tìm số hạng thứ tư của dãy số đó.
+	\shortans{19}
+	\loigiai{$u_3=2u_2+u_1=8$; $u_4=2u_3+u_2=19$.}
+\end{ex}
+
+\begin{ex}
+	Nếu tỉ lệ lạm phát là $3{,}5\%$ mỗi năm và giá trung bình của một căn hộ chung cư mới tại thời điểm hiện tại là $2{,}5$ tỉ đồng thì giá trung bình của một căn hộ chung cư mới sau $n$ năm nữa được cho bởi công thức
+	\[A_n=2{,}5\cdot(1{,}035)^n\text{ (tỉ đồng)}.\]
+	Tìm giá trung bình (tỉ đồng)của một căn hộ chung cư mới sau $5$ năm nữa (kết quả làm tròn đến hàng phần trăm).
+	\shortans{2,97}
+	\loigiai{$A_5=2{,}5\cdot 1{,}035^5\approx 2{,}97$ (tỉ đồng).}
+\end{ex}
+
+\begin{ex}
+	Giá của một chiếc máy photocopy lúc mới mua là $50$ triệu đồng. Biết rằng giá trị của nó sau mỗi năm sử dụng chỉ còn $75\%$ giá trị trong năm liền trước đó. Tính giá trị còn lại (triệu đồng) của chiếc máy photocopy đó sau $5$ năm kể từ khi mua (kết quả làm tròn đến hàng phần chục).
+	\shortans{11,9}
+	\loigiai{Giá trị sau $n$ năm: $u_n=50\cdot 0{,}75^n$. Sau $5$ năm: $u_5=50\cdot 0{,}75^5\approx 11{,}9$ (triệu đồng).}
+\end{ex}
+
+\begin{ex}
+	Một vi sinh đặc biệt $X$ có cách sinh sản vô tính kì lạ, sau một giờ thì đẻ một lần, đặc biệt sống được tới giờ thứ $n$ (với $n$ là số nguyên dương) thì ngay lập tức thời điểm đó nó đẻ một lần ra $2^n$ con $X$ khác, tuy nhiên do chu kì của con $X$ ngắn nên ngay sau khi đẻ xong lần thứ $2$, nó lập tức chết. Hỏi rằng, nếu tại thời điểm ban đầu có đúng $1$ con thì sau $5$ giờ có bao nhiêu con sinh vật $X$ đang sống?
+	\shortans{336}
+	\loigiai{
+		Mỗi con sống được $1$ giờ thì đẻ $2^1=2$ con, sống được $2$ giờ thì đẻ $2^2=4$ con rồi chết.\\
+		Gọi $a_t$ là số con sinh ra tại giờ thứ $t$, $a_0=1$. Ta có $a_t=2a_{t-1}+4a_{t-2}$ ($a_{-1}=0$).\\
+		$a_1=2$, $a_2=2\cdot 2+4\cdot 1=8$, $a_3=2\cdot 8+4\cdot 2=24$, $a_4=2\cdot 24+4\cdot 8=80$, $a_5=2\cdot 80+4\cdot 24=256$.\\
+		Tại giờ thứ $5$, các con đang sống là các con sinh ra ở giờ thứ $4$ và giờ thứ $5$: $80+256=336$ con.
+	}
+\end{ex}
+
+\begin{ex}
+	Bác Hưng để $10$ triệu đồng trong tài khoản ngân hàng. Vào cuối mỗi năm, ngân hàng trả lãi $3\%$ vào tài khoản của bác ấy, nhưng sau đó sẽ tính phí duy tri tài khoản hằng năm là $120$ nghìn đồng. Tìm số dư trong tài khoản của bác Hưng sau $4$ năm (tính bằng triệu đồng và kết quả làm tròn đến hàng phần chục).
+	\shortans{10,8}
+	\loigiai{
+		Gọi $A_n$ là số dư sau $n$ năm: $A_0=10$, $A_n=1{,}03A_{n-1}-0{,}12$.\\
+		$A_1=10{,}18$; $A_2=10{,}3654$; $A_3\approx 10{,}5564$; $A_4\approx 10{,}7531\approx 10{,}8$ (triệu đồng).
+	}
+\end{ex}
+%=====================================================================
+\section{Cấp số cộng}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Định nghĩa}
+\begin{dn}
+	Cấp số cộng là một dãy số (hữu hạn hoặc vô hạn), trong đó kể từ số hạng thứ hai, mỗi số hạng đều bằng số hạng đứng ngay trước nó cộng với một số không đổi $d$. Nghĩa là
+	\[u_{n+1}=u_n+d\text{ với }n\in\mathbb{N}^*.\]
+	\begin{itemize}
+		\item Số $d$ được gọi là công sai của cấp số cộng.
+		\item Đặc biệt khi $d=0$ thì cấp số cộng là một dãy số không đổi (tất cả các số hạng đều bằng nhau).
+	\end{itemize}
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Dãy số $-3;1;5;9;13$ có phải là cấp số cộng không? Nếu có, tìm công sai.
+	\loigiai{
+		Ta có $1-(-3)=5-1=9-5=13-9=4$. Vậy dãy số là cấp số cộng với công sai $d=4$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Số hạng tổng quát}
+\begin{dl}
+	Nếu cấp số cộng $(u_n)$ có số hạng đầu $u_1$ và công sai $d$ thì số hạng tổng quát $u_n$ của nó được xác định theo công thức
+	\[u_n=u_1+(n-1)d\]
+\end{dl}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho cấp số cộng $(u_n)$ có $u_1=-2$, $d=5$. Viết công thức số hạng tổng quát và tính $u_{20}$.
+	\loigiai{
+		$u_n=-2+(n-1)\cdot 5=5n-7$. Suy ra $u_{20}=100-7=93$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Tính chất của ba số hạng liên tiếp}
+\begin{tc}
+	Gọi $u_{k-1}$,$u_k$, $u_{k+1}$ là ba số hạng lien tiếp của một cấp số cộng thì
+	\[u_k=\dfrac{u_{k-1}+u_{k+1}}{2}\text{ với }k\ge 2\]
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tìm $x$ để ba số $x-1$; $2x+1$; $5x-3$ theo thứ tự lập thành cấp số cộng.
+	\loigiai{
+		Điều kiện: $(x-1)+(5x-3)=2(2x+1)\Leftrightarrow 6x-4=4x+2\Leftrightarrow x=3$. Khi đó ba số là $2;7;12$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Tổng n số hạng đầu của một cấp số cộng}
+\begin{dl}
+	Cho $(u_n)$ là một cấp số cộng với số hạng đầu là $u_1$ và công sai $d$. Đặt
+	\[S_n=u_1+u_2+u_3+\cdots+u_n\]
+	Khi đó:
+	\[S_n=\dfrac{n\left(u_1+u_n\right)}{2}=\dfrac{n\left(u_2+u_{n-1}\right)}{2}=\dfrac{n\left(u_3+u_{n-2}\right)}{2}=\cdots\]
+	hoặc
+	\[S_n=\dfrac{n}{2}\left(2u_1+(n-1)d\right)\]
+\end{dl}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính tổng $20$ số hạng đầu của cấp số cộng $3;7;11;\ldots$
+	\loigiai{
+		$u_1=3$, $d=4$. $S_{20}=\dfrac{20}{2}\left(2\cdot 3+19\cdot 4\right)=10\cdot 82=820$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại và phương pháp giải toán}
+
+\begin{dang}{Chứng minh dãy số là một cấp số cộng}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	Ta cần chứng minh $u_{n+1}-u_n=d$, với $d$ là một số không đổi (công sai).
+\end{pp}
+
+\begin{vd}
+	Trong các dãy số sau, dãy số nào là cấp số cộng? Vì sao?
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $10,-2,-14,-26,-38$; & b) $\dfrac{1}{2},\dfrac{5}{4},2,\dfrac{11}{4},\dfrac{7}{2}$;\\[12pt]
+			c) $\sqrt{1},\sqrt{2},\sqrt{3},\sqrt{4},\sqrt{5}$; & d) $1,4,7,10,13$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Mỗi số hạng bằng số hạng trước cộng $-12$: cấp số cộng với $d=-12$.
+			\item Mỗi số hạng bằng số hạng trước cộng $\dfrac{3}{4}$: cấp số cộng với $d=\dfrac{3}{4}$.
+			\item $\sqrt{2}-1\ne\sqrt{3}-\sqrt{2}$ nên không phải cấp số cộng.
+			\item Mỗi số hạng bằng số hạng trước cộng $3$: cấp số cộng với $d=3$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Viết $5$ số hạng đầu của mỗi dãy $(u_n)$ sau và xem nó có phải là một cấp số cộng hay không? Nếu dãy là một cấp số cộng, hãy tìm công sai.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $u_n=3n+2$ & b) $u_n=3^n-1$\\[12pt]
+			c) $u_n=(n+2)^2-n^2$ & d) $\heva{&u_1=2\\&u_{n+1}=3-u_n,\text{ với }n\ge 1.}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $5;8;11;14;17$. $u_{n+1}-u_n=3$ nên là cấp số cộng, $d=3$.
+			\item $2;8;26;80;242$. Vì $8-2\ne 26-8$ nên không phải cấp số cộng.
+			\item $u_n=4n+4$: $8;12;16;20;24$. $u_{n+1}-u_n=4$ nên là cấp số cộng, $d=4$.
+			\item $2;1;2;1;2$. Vì $1-2\ne 2-1$ nên không phải cấp số cộng.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Chứng minh các dãy số sau là một cấp số cộng. Xác định công sai và số hạng đầu tiên của cấp số cộng đó.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Dãy số $(u_n)$ với $u_n=19n-5$. & b) Dãy số $(u_n)$ với $u_n=-3n+1$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_{n+1}-u_n=19(n+1)-5-(19n-5)=19$ (không đổi) nên $(u_n)$ là cấp số cộng với $d=19$, $u_1=14$.
+			\item $u_{n+1}-u_n=-3(n+1)+1-(-3n+1)=-3$ nên $(u_n)$ là cấp số cộng với $d=-3$, $u_1=-2$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Công sai, số hạng đầu và số hạng tổng quát của cấp số cộng}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Biểu diễn các số hạng đã cho theo $u_1$ và $d$ nhờ công thức $u_n=u_1+(n-1)d$.
+		\item Lập hệ phương trình hai ẩn $u_1$, $d$ và giải; từ đó viết $u_n$.
+		\item Muốn biết số $a$ có là số hạng của cấp số cộng không, giải $u_n=a$ tìm $n\in\mathbb{N}^*$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1=4$ và công sai $d=3$.
+	\begin{enumerate}[label=\alph*)]
+		\item Viết công thức số hạng tổng quát $u_n$.
+		\item Số $832$ là số hạng thứ mấy của cấp số cộng trên?
+		\item Số $2024$ có là số hạng nào của cấp số cộng trên không?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_n=4+3(n-1)=3n+1$.
+			\item $3n+1=832\Leftrightarrow n=277$. Số $832$ là số hạng thứ $277$.
+			\item $3n+1=2024\Leftrightarrow n=\dfrac{2023}{3}\notin\mathbb{N}^*$. Vậy $2024$ không là số hạng của cấp số cộng.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Viết sáu số xen giữa hai số $3$ và $24$ để được cấp số cộng có tám số hạng. Tìm cấp số cộng đó.
+	\loigiai{
+		$u_1=3$, $u_8=24\Rightarrow 3+7d=24\Rightarrow d=3$. Cấp số cộng là $3;6;9;12;15;18;21;24$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm số hạng đầu, công sai và số hạng tổng quát của cấp số cộng, biết
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\heva{&u_7=27\\&u_{15}=59.}$ & b) $\heva{&u_9=5u_2\\&u_{13}=2u_6+5.}$\\[16pt]
+			c) $\heva{&u_2+u_4-u_6=-7\\&u_8-u_7=2u_4.}$ & d) $\heva{&u_3-u_7=-8\\&u_2\cdot u_7=75.}$\\[16pt]
+			e) $\heva{&u_1+u_5=\dfrac{5}{3}\\&u_3\cdot u_4=\dfrac{65}{72}.}$ & f) $\heva{&u_1+u_2+u_3=9\\&u_1^2+u_2^2+u_3^2=35.}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\heva{&u_1+6d=27\\&u_1+14d=59}\Leftrightarrow\heva{&d=4\\&u_1=3.}$ Vậy $u_n=4n-1$.
+			\item $\heva{&u_1+8d=5(u_1+d)\\&u_1+12d=2(u_1+5d)+5}\Leftrightarrow\heva{&4u_1=3d\\&u_1=2d-5}\Leftrightarrow\heva{&d=4\\&u_1=3.}$ Vậy $u_n=4n-1$.
+			\item $\heva{&u_1-d=-7\\&d=2(u_1+3d)}\Leftrightarrow\heva{&u_1-d=-7\\&2u_1+5d=0}\Leftrightarrow\heva{&d=2\\&u_1=-5.}$ Vậy $u_n=2n-7$.
+			\item $-4d=-8\Rightarrow d=2$. $(u_1+2)(u_1+12)=75\Leftrightarrow u_1^2+14u_1-51=0\Leftrightarrow u_1=3$ hoặc $u_1=-17$.\\
+			Vậy $u_1=3$, $d=2$, $u_n=2n+1$ hoặc $u_1=-17$, $d=2$, $u_n=2n-19$.
+			\item $u_1+u_5=2u_3=\dfrac{5}{3}\Rightarrow u_3=\dfrac{5}{6}$. $u_4=\dfrac{65}{72}:\dfrac{5}{6}=\dfrac{13}{12}\Rightarrow d=u_4-u_3=\dfrac{1}{4}$, $u_1=u_3-2d=\dfrac{1}{3}$.\\
+			Vậy $u_n=\dfrac{1}{3}+\dfrac{n-1}{4}=\dfrac{3n+1}{12}$.
+			\item $3u_2=9\Rightarrow u_2=3$. $(3-d)^2+9+(3+d)^2=35\Leftrightarrow 2d^2=8\Leftrightarrow d=\pm 2$.\\
+			$d=2$: $u_1=1$, $u_n=2n-1$; \quad $d=-2$: $u_1=5$, $u_n=7-2n$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tổng của $n$ số hạng đầu tiên của một cấp số cộng}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\textbf{Tổng của $n$ số hạng đầu tiên:} Đặt $S_n=u_1+u_2+u_3+\cdots+u_n$. Khi đó
+	\begin{itemize}
+		\item $S_n=\dfrac{n\left(u_1+u_n\right)}{2}=\dfrac{n\left(u_2+u_{n-1}\right)}{2}=\dfrac{n\left(u_3+u_{n-2}\right)}{2}=\cdots$
+		\item Vì $u_n=u_1+(n-1)d$ nên công thức trên có thể viết lại là $S_n=nu_1+\dfrac{n(n-1)}{2}d$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho một cấp số cộng $(u_n)$ có $u_3+u_{28}=100$. Hãy tính tổng của $30$ số hạng đầu tiên của cấp số cộng đó.
+	\loigiai{
+		$u_1+u_{30}=2u_1+29d=u_3+u_{28}=100$. Vậy $S_{30}=\dfrac{30(u_1+u_{30})}{2}=15\cdot 100=1500$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho một cấp số cộng $(u_n)$ có $S_6=18$ và $S_{10}=110$. Tính $S_{20}$.
+	\loigiai{
+		$\heva{&6u_1+15d=18\\&10u_1+45d=110}\Leftrightarrow\heva{&2u_1+5d=6\\&2u_1+9d=22}\Leftrightarrow\heva{&d=4\\&u_1=-7.}$\\
+		$S_{20}=20\cdot(-7)+\dfrac{20\cdot 19}{2}\cdot 4=-140+760=620$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm số hạng đầu và công sai của cấp số cộng, biết
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\heva{&u_1^2+u_2^2+u_3^2=155\\&S_3=21.}$ & b) $\heva{&S_3=12\\&S_5=35.}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $S_3=3u_2=21\Rightarrow u_2=7$. $(7-d)^2+49+(7+d)^2=155\Leftrightarrow 2d^2=8\Leftrightarrow d=\pm 2$.\\
+			Vậy $u_1=5$, $d=2$ hoặc $u_1=9$, $d=-2$.
+			\item $\heva{&3u_1+3d=12\\&5u_1+10d=35}\Leftrightarrow\heva{&u_1+d=4\\&u_1+2d=7}\Leftrightarrow\heva{&d=3\\&u_1=1.}$
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm số hạng tổng quát của cấp số cộng, biết $\heva{&S_4=20\\&\dfrac{1}{u_1}+\dfrac{1}{u_2}+\dfrac{1}{u_3}+\dfrac{1}{u_4}=\dfrac{25}{24}}$ và cấp số cộng có công sai là một số nguyên âm.
+	\loigiai{
+		Đặt bốn số hạng là $a-3x$, $a-x$, $a+x$, $a+3x$ (công sai $d=2x$). $S_4=4a=20\Rightarrow a=5$.\\
+		$\dfrac{1}{5-3x}+\dfrac{1}{5+3x}+\dfrac{1}{5-x}+\dfrac{1}{5+x}=\dfrac{10}{25-9x^2}+\dfrac{10}{25-x^2}=\dfrac{25}{24}$\\
+		$\Leftrightarrow 240(50-10x^2)=25(25-9x^2)(25-x^2)\Leftrightarrow 9x^4-154x^2+145=0\Leftrightarrow x^2=1$ hoặc $x^2=\dfrac{145}{9}$.\\
+		Vì $d=2x$ là số nguyên âm nên $x=-1$, $d=-2$, $u_1=a-3x=8$. Vậy $u_n=8-2(n-1)=10-2n$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tính các tổng sau
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $S=1+3+5+\cdots+(2n-1)+(2n+1)$. & b) $S=100^2-99^2+98^2-97^2+\cdots+2^2-1^2$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Đây là tổng $n+1$ số hạng đầu của cấp số cộng $u_1=1$, $d=2$: $S=\dfrac{(n+1)(1+2n+1)}{2}=(n+1)^2$.
+			\item $S=(100-99)(100+99)+(98-97)(98+97)+\cdots+(2-1)(2+1)=199+195+\cdots+3$.\\
+			Đó là tổng $50$ số hạng của cấp số cộng $u_1=199$, $d=-4$: $S=\dfrac{50(199+3)}{2}=5050$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tính chất của cấp số cộng}
+\end{dang}
+\begin{pp}\par\vspace{4pt}
+	\begin{enumerate}[label=\protect\circled{\arabic*}]
+		\item Nếu $a;b;c$ theo thứ tự lập thành cấp số cộng thì $a+c=2b$.
+		\item Lưu ý:
+		\begin{itemize}
+			\item Nếu cho ba số liên tiếp của một cấp số cộng, ta có thể xem ba số đó là
+			\[a-d;\quad a;\quad a+d\]
+			\item Nếu cho bốn số liên tiếp của một cấp số cộng, ta có thể xem ba số đó là
+			\[a-3d;\quad a-d;\quad a+d;\quad a+3d.\]
+		\end{itemize}
+	\end{enumerate}
+\end{pp}
+
+\begin{vd}
+	Tìm ba số hạng liên tiếp của một cấp số cộng biết tổng của chúng bằng $27$ và tổng các bình phương của chúng là $293$.
+	\loigiai{
+		Gọi ba số là $a-d$, $a$, $a+d$. Ta có $3a=27\Rightarrow a=9$; $(9-d)^2+81+(9+d)^2=293\Leftrightarrow 2d^2=50\Leftrightarrow d=\pm 5$.\\
+		Vậy ba số là $4;9;14$ (hoặc $14;9;4$).
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm bốn số hạng liên tiếp của một cấp số cộng, biết tổng của chúng bằng $10$ và tổng bình phương của chúng bằng $30$.
+	\loigiai{
+		Gọi bốn số là $a-3d$, $a-d$, $a+d$, $a+3d$. Ta có $4a=10\Rightarrow a=\dfrac{5}{2}$;\\
+		$(a-3d)^2+(a-d)^2+(a+d)^2+(a+3d)^2=4a^2+20d^2=30\Leftrightarrow 25+20d^2=30\Leftrightarrow d=\pm\dfrac{1}{2}$.\\
+		Vậy bốn số là $1;2;3;4$ (hoặc $4;3;2;1$).
+	}
+\end{vd}
+
+\begin{vd}
+	Ba góc của một tam giác vuông lập thành một cấp số cộng. Tìm ba góc đó.
+	\loigiai{
+		Gọi ba góc là $a-d$, $a$, $a+d$ ($d\ge 0$). Tổng ba góc: $3a=180^\circ\Rightarrow a=60^\circ$. Góc lớn nhất là góc vuông: $60^\circ+d=90^\circ\Rightarrow d=30^\circ$.\\
+		Vậy ba góc là $30^\circ$, $60^\circ$, $90^\circ$.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho $a$, $b$, $c$ là ba số hạng liên tiếp của một cấp số cộng. Chứng minh rằng
+	\begin{enumerate}[label=\alph*)]
+		\item $a^2+2bc=c^2+2ab$.
+		\item $2(a+b+c)^3=9\left[a^2(b+c)+b^2(a+c)+c^2(a+b)\right]$.
+		\item $b^2+bc+c^2$, $a^2+ac+c^2$, $a^2+ab+b^2$ cũng là một cấp số cộng.
+	\end{enumerate}
+	\loigiai{
+		Vì $a$, $b$, $c$ là cấp số cộng nên $a+c=2b$.
+		\begin{enumerate}[label=\alph*)]
+			\item $a^2+2bc-c^2-2ab=(a-c)(a+c)-2b(a-c)=(a-c)(a+c-2b)=0$. Suy ra điều phải chứng minh.
+			\item $VT=2(3b)^3=54b^3$. Ta có $a^2(b+c)+b^2(a+c)+c^2(a+b)=b(a^2+c^2)+ac(a+c)+b^2(a+c)$\\
+			$=b\left[(a+c)^2-2ac\right]+2abc+2b^3=b(4b^2-2ac)+2abc+2b^3=6b^3$. Do đó $VP=9\cdot 6b^3=54b^3=VT$.
+			\item Cần chứng minh $(b^2+bc+c^2)+(a^2+ab+b^2)=2(a^2+ac+c^2)$. Hiệu hai vế bằng\\
+			$2b^2+b(a+c)-(a^2+2ac+c^2)=2b^2+2b^2-(a+c)^2=4b^2-4b^2=0$. Suy ra điều phải chứng minh.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Vận dụng, thực tiễn}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Nhận ra đại lượng tăng (giảm) thêm một lượng không đổi sau mỗi bước $\Rightarrow$ đó là một cấp số cộng; xác định $u_1$ và $d$.
+		\item Dùng công thức $u_n=u_1+(n-1)d$ để tìm giá trị ở bước thứ $n$, dùng $S_n$ để tính tổng tích lũy; giải phương trình (bất phương trình) với ẩn $n\in\mathbb{N}^*$ nếu cần.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Một người trồng $3003$ cây theo một hình tam giác như sau: ``Hàng thứ nhất có một cây, hàng thứ hai có $2$ cây, hàng thứ ba có $3$ cây, \ldots''. Hỏi có bao nhiêu hàng cây được trồng như thế?
+	\loigiai{
+		Số cây ở các hàng lập thành cấp số cộng $u_1=1$, $d=1$. $S_n=\dfrac{n(n+1)}{2}=3003\Leftrightarrow n^2+n-6006=0\Leftrightarrow n=77$ (nhận) hoặc $n=-78$ (loại). Có $77$ hàng cây.
+	}
+\end{vd}
+
+\begin{vd}
+	Bạn A muốn mua món quà tặng mẹ và chị nhân ngày Quốc tế phụ nữ 8/3. Do đó A quyết định tiết kiệm từ ngày 1/1 của năm đó với ngày đầu là $500$ đồng/ngày, ngày sau cao hơn ngày trước $500$ đồng. Hỏi đúng đến ngày 8/3 bạn A có đủ tiền để mua quà cho mẹ và chị không? Giả sử rằng món quà A dự định mua khoảng $800$ ngàn đồng và từ ngày 1/1 đến ngày 8/3 có số ngày ít nhất là $67$ ngày.
+	\loigiai{
+		Số tiền mỗi ngày lập thành cấp số cộng $u_1=500$, $d=500$. Trong $67$ ngày, A tiết kiệm được
+		\[S_{67}=\dfrac{67}{2}\left(2\cdot 500+66\cdot 500\right)=1\,139\,000\text{ (đồng)}>800\,000\text{ (đồng)}.\]
+		Vậy bạn A đủ tiền mua quà.
+	}
+\end{vd}
+
+\begin{vd}
+	Một gia đình cần khoan một cái giếng để lấy nước. Họ thuê một đội khoan giếng nước. Biết giá của mét khoan đầu tiên là $80000$ đồng, kể từ mét khoan thứ hai giá của mỗi mét khoan tăng thêm $5000$ đồng so với giá của mét khoan trước đó. Biết cần phải khoan sâu xuống $50$m mới có nước. Hỏi phải trả bao nhiêu tiền để khoan cái giếng đó?
+	\loigiai{
+		Giá mỗi mét lập thành cấp số cộng $u_1=80000$, $d=5000$. Số tiền phải trả:
+		\[S_{50}=\dfrac{50}{2}\left(2\cdot 80000+49\cdot 5000\right)=25\cdot 405000=10\,125\,000\text{ (đồng)}.\]
+	}
+\end{vd}
+
+\begin{vd}
+	Anh Nam được nhận vào làm việc ở một công ty về công nghệ với mức lương khởi điểm là $100$ triệu đồng một năm. Công ty sẽ tăng thêm lương cho anh Nam mỗi năm là $20$ triệu đồng. Tính tổng số tiền lương mà anh Nam nhận được sau $10$ năm làm việc cho công ty đó.
+	\loigiai{
+		Lương mỗi năm lập thành cấp số cộng $u_1=100$, $d=20$. $S_{10}=\dfrac{10}{2}\left(2\cdot 100+9\cdot 20\right)=1900$ (triệu đồng).
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tổng hợp tự luyện}
+
+\begin{bt}
+	Cho cấp số cộng $(u_n)$ với $u_1=9$, công sai $d=-2$. Viết ba số hạng đầu của cấp số cộng đó.
+	\loigiai{$u_1=9$, $u_2=7$, $u_3=5$.}
+\end{bt}
+
+\begin{bt}
+	Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1=2$ và công sai $d=3$. Hãy viết năm số hạng đầu của cấp số cộng này.
+	\loigiai{$2;5;8;11;14$.}
+\end{bt}
+
+\begin{bt}
+	Cho dãy số $(u_n)$ với $u_n=5n-1$. Chứng minh rằng $(u_n)$ là một cấp số cộng. Tìm số hạng đầu $u_1$ và công sai $d$ của nó.
+	\loigiai{$u_{n+1}-u_n=5(n+1)-1-(5n-1)=5$ không đổi nên $(u_n)$ là cấp số cộng với $u_1=4$, $d=5$.}
+\end{bt}
+
+\begin{bt}
+	Cho dãy số $(u_n)$ với $u_n=-2n+3$. Chứng minh rằng $(u_n)$ là một cấp số cộng. Xác định số hạng đầu và công sai của cấp số cộng này.
+	\loigiai{$u_{n+1}-u_n=-2(n+1)+3-(-2n+3)=-2$ không đổi nên $(u_n)$ là cấp số cộng với $u_1=1$, $d=-2$.}
+\end{bt}
+
+\begin{bt}
+	Tìm năm số hạng đầu và số hạng thứ $100$ của cấp số cộng $(u_n):10,5,\ldots$.
+	\loigiai{$u_1=10$, $d=-5$: $10;5;0;-5;-10$. $u_{100}=10+99\cdot(-5)=-485$.}
+\end{bt}
+
+\begin{bt}
+	Số hạng thứ $10$ của một cấp số cộng $(u_n)$ bằng $48$ và số hạng thứ $18$ bằng $88$. Tìm số hạng thứ $100$ của cấp số cộng đó.
+	\loigiai{$\heva{&u_1+9d=48\\&u_1+17d=88}\Leftrightarrow\heva{&d=5\\&u_1=3.}$ Vậy $u_{100}=3+99\cdot 5=498$.}
+\end{bt}
+
+\begin{bt}
+	Cần lấy tổng của bao nhiêu số hạng đầu của cấp số cộng $2,5,8,\ldots$ để được kết quả bằng $345$?
+	\loigiai{$u_1=2$, $d=3$. $S_n=\dfrac{n}{2}\left(4+3(n-1)\right)=345\Leftrightarrow 3n^2+n-690=0\Leftrightarrow n=15$ (nhận) hoặc $n=-\dfrac{46}{3}$ (loại). Cần lấy $15$ số hạng.}
+\end{bt}
+
+\begin{bt}
+	Một nhà thi đấu có $20$ hàng ghế dành cho khán giả. Hàng thứ nhất có $20$ ghế, hàng thứ hai có $21$ ghế, hàng thứ ba có $22$ ghế, \ldots. Cứ như thế, số ghế ở hàng sau nhiều hơn số ghế ở hàng trước là $1$ ghế. Trong một giải thi đấu, ban tổ chức đã bán được hết số vé phát ra và số tiền thu được từ bán vé là $70\,800\,000$ đồng. Tính giá tiền của mỗi vé (đơn vị: đồng), biết số vé bán ra bằng số ghế dành cho khán giả của nhà thi đấu và các vé là đồng giá.
+	\loigiai{Số ghế: $S_{20}=\dfrac{20}{2}(2\cdot 20+19\cdot 1)=590$. Giá mỗi vé: $70\,800\,000:590=120\,000$ (đồng).}
+\end{bt}
+
+\begin{bt}
+	Giá của một chiếc xe ô tô lúc mới mua là $680$ triệu đồng. Cứ sau mỗi năm sử dụng, giá của chiếc xe ô tô giảm $55$ triệu đồng. Tính giá còn lại của chiếc xe sau $5$ năm sử dụng.
+	\loigiai{Giá xe sau mỗi năm lập thành cấp số cộng với công sai $-55$. Sau $5$ năm: $680-5\cdot 55=405$ (triệu đồng).}
+\end{bt}
+
+\begin{bt}
+	Một kiến trúc sư thiết kế một hội trường với $15$ ghế ngồi ở hàng thứ nhất, $18$ ghế ngồi ở hàng thứ hai, $21$ ghế ngồi ở hàng thứ ba, và cứ như vậy (số ghế ở hàng sau nhiều hơn $3$ ghế so với số ghế ở hàng liền trước nó). Nếu muốn hội trường đó có sức chứa ít nhất $870$ ghế ngồi thì kiến trúc sư đó phải thiết kế tối thiểu bao nhiêu hàng ghế?
+	\loigiai{$u_1=15$, $d=3$. $S_n=\dfrac{n}{2}\left(30+3(n-1)\right)\ge 870\Leftrightarrow n^2+9n-580\ge 0\Leftrightarrow n\ge 20$ (vì $n>0$). Tối thiểu $20$ hàng ghế.}
+\end{bt}
+
+\begin{bt}
+	Vào năm 2020, dân số của một thành phố là khoảng $1{,}2$ triệu người. Giả sử mỗi năm, dân số của thành phố này tăng thêm khoảng $30$ nghìn người. Hãy ước tính dân số của thành phố này vào năm 2030.
+	\loigiai{Dân số mỗi năm lập thành cấp số cộng $u_1=1{,}2$ (năm 2020), $d=0{,}03$. Năm 2030 ứng với $u_{11}=1{,}2+10\cdot 0{,}03=1{,}5$ (triệu người).}
+\end{bt}
+
+\begin{bt}
+	Chiều cao (đơn vị: centimét) của một đứa trẻ $n$ tuổi phát triển bình thường được cho bởi công thức:
+	\[x_n=75+5(n-1).\]
+	\hfill(Nguồn: https://bibabo.vn)
+	\begin{enumerate}[label=\alph*)]
+		\item Một đứa trẻ phát triển bình thường có chiều cao năm $3$ tuổi là bao nhiêu centimét?
+		\item Dãy số $(x_n)$ có là một cấp số cộng không? Trung bình một năm, chiều cao mỗi đứa trẻ phát triển bình thường tăng lên bao nhiêu centimét?
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $x_3=75+5\cdot 2=85$ (cm).
+			\item $x_{n+1}-x_n=5$ không đổi nên $(x_n)$ là cấp số cộng với công sai $5$. Trung bình mỗi năm chiều cao tăng $5$ cm.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Ở một loài thực vật lưỡng bội, tính trạng chiều cao cây do hai gene không alen là A và B cùng quy định theo kiểu tương tác cộng gộp. Trong kiểu gene nếu cứ thêm một alen trội A hay B thì chiều cao cây tăng thêm $5$ cm. Khi trưởng thành, cây thấp nhất của loài này với kiểu gene aabb có chiều cao $100$ cm. Hỏi cây cao nhất với kiểu gene AABB có chiều cao bao nhiêu?
+	\loigiai{Chiều cao theo số alen trội $0;1;2;3;4$ lập thành cấp số cộng $u_1=100$, $d=5$. Cây AABB có $4$ alen trội: $u_5=100+4\cdot 5=120$ (cm).}
+\end{bt}
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+
+\cautn\par
+\noindent Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	Trong các dãy số hữu hạn sau, dãy số nào là cấp số cộng?
+	\choice
+	{$2;8;32$}
+	{$3;7;11;16$}
+	{\True $(u_n)$ với $u_n=4+3n$}
+	{$(v_n)$ với $v_n=n^3$}
+	\loigiai{$u_{n+1}-u_n=3$ không đổi nên $(u_n)$ với $u_n=4+3n$ là cấp số cộng. Dãy A: $8-2\ne 32-8$; dãy B: $11-7\ne 16-11$; dãy D: $v_2-v_1=7\ne v_3-v_2=19$.}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số cộng $(u_n)$ biết $u_n=3-5n$. Tìm công sai $d$ của cấp số cộng $(u_n)$.
+	\choice
+	{$d=3$}
+	{\True $d=-5$}
+	{$d=-3$}
+	{$d=5$}
+	\loigiai{$d=u_{n+1}-u_n=3-5(n+1)-(3-5n)=-5$.}
+\end{ex}
+
+\begin{ex}
+	Tìm giá trị của $x$, $y$ sao cho dãy số $-2$, $x$, $4$, $y$ theo thứ tự lập thành một cấp số cộng.
+	\choice
+	{$x=2$, $y=8$}
+	{\True $x=1$, $y=7$}
+	{$x=2$, $y=10$}
+	{$x=-6$, $y=2$}
+	\loigiai{$2x=-2+4\Rightarrow x=1$; $2\cdot 4=x+y\Rightarrow y=7$.}
+\end{ex}
+
+\begin{ex}
+	Cho $9$, $x$, $-1$, $y$ là $4$ số lập thành cấp số cộng, khi đó giá trị của $x$, $y$ là
+	\choice
+	{\True $\heva{&x=4\\&y=-6}$}
+	{$\heva{&x=2\\&y=-6}$}
+	{$\heva{&x=2\\&y=5}$}
+	{$\heva{&x=4\\&y=6}$}
+	\loigiai{$2x=9+(-1)\Rightarrow x=4$; $-2=x+y\Rightarrow y=-6$.}
+\end{ex}
+
+\begin{ex}
+	Tìm số hạng thứ $11$ của cấp số cộng có số hạng đầu bằng $3$ và công sai $d=-2$.
+	\choice
+	{$-21$}
+	{$23$}
+	{\True $-17$}
+	{$-19$}
+	\loigiai{$u_{11}=3+10\cdot(-2)=-17$.}
+\end{ex}
+
+\begin{ex}
+	Cho hai số $-3$ và $23$. Xen kẽ giữa hai số đã cho $n$ số hạng để tất cả các số đó tạo thành cấp số cộng có công sai $d=2$. Tìm $n$.
+	\choice
+	{$n=14$}
+	{$n=15$}
+	{$n=13$}
+	{\True $n=12$}
+	\loigiai{Cấp số cộng có $n+2$ số hạng, $u_1=-3$, $u_{n+2}=23$: $-3+(n+1)\cdot 2=23\Leftrightarrow n=12$.}
+\end{ex}
+
+\begin{ex}
+	Cấp số cộng $(u_n)$ có $u_6=12$, $u_{10}=24$. Tìm số hạng đầu $u_1$.
+	\choice
+	{$u_1=3$}
+	{$u_1=2$}
+	{$u_1=5$}
+	{\True $u_1=-3$}
+	\loigiai{$4d=u_{10}-u_6=12\Rightarrow d=3$; $u_1=u_6-5d=-3$.}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số cộng $(u_n)$ với $u_1=2$, $d=9$. Khi đó số $2018$ là số hạng thứ mấy trong dãy?
+	\choice
+	{$223$}
+	{\True $225$}
+	{$224$}
+	{$226$}
+	\loigiai{$2+9(n-1)=2018\Leftrightarrow n-1=224\Leftrightarrow n=225$.}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$, biết: $u_1=3$, $u_{n+1}=u_n+4$ với $n\geqslant 1$. Tìm $u_{1000}$.
+	\choice
+	{$3900$}
+	{$4000$}
+	{\True $3999$}
+	{$4200$}
+	\loigiai{$(u_n)$ là cấp số cộng $u_1=3$, $d=4$: $u_{1000}=3+999\cdot 4=3999$.}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số cộng $(u_n)$ thỏa mãn $\heva{&u_4=7u_1\\&S_5=75}$. Tìm số hạng thứ hai của cấp số cộng này.
+	\choice
+	{\True $u_2=9$}
+	{$u_2=6$}
+	{$u_2=3$}
+	{$u_2=12$}
+	\loigiai{$u_1+3d=7u_1\Rightarrow d=2u_1$; $S_5=5u_1+10d=25u_1=75\Rightarrow u_1=3$, $d=6$. Vậy $u_2=9$.}
+\end{ex}
+
+\begin{ex}
+	Tính số hạng đầu $u_1$ và và công sai $d$ của cấp số cộng $(u_n)$, biết $\heva{&u_1+u_5-u_3=10\\&u_1+u_6=7.}$
+	\choice
+	{$u_1=-36$, $d=13$}
+	{$u_1=36$, $d=13$}
+	{\True $u_1=36$, $d=-13$}
+	{$u_1=-36$, $d=-13$}
+	\loigiai{$\heva{&u_1+2d=10\\&2u_1+5d=7}\Leftrightarrow\heva{&u_1=36\\&d=-13.}$}
+\end{ex}
+
+\begin{ex}
+	Một cấp số cộng có $15$ số hạng. Biết tổng của $15$ số hạng đó bằng $120$ và công sai bằng $-4$. Tìm số hạng đầu.
+	\choice
+	{$u_1=-20$}
+	{\True $u_1=36$}
+	{$u_1=540$}
+	{$u_1=64$}
+	\loigiai{$S_{15}=15u_1+\dfrac{15\cdot 14}{2}\cdot(-4)=15u_1-420=120\Rightarrow u_1=36$.}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số cộng $(u_n)$ có $u_1=3$ và công sai $d=-2$. Tính $S_{2017}=u_1+u_2+\cdots+u_{2017}$.
+	\choice
+	{$S_{2017}=-4060211$}
+	{\True $S_{2017}=-4060221$}
+	{$S_{2017}=4072323$}
+	{$S_{2017}=4073232$}
+	\loigiai{$S_{2017}=2017\cdot 3+\dfrac{2017\cdot 2016}{2}\cdot(-2)=6051-4066272=-4060221$.}
+\end{ex}
+
+\begin{ex}
+	Tính tổng $S=1+5+9+\cdots+397$ ta được kết quả
+	\choice
+	{$19298$}
+	{$19090$}
+	{$19920$}
+	{\True $19900$}
+	\loigiai{Cấp số cộng $u_1=1$, $d=4$, $u_n=397\Rightarrow n=100$. $S=\dfrac{100(1+397)}{2}=19900$.}
+\end{ex}
+
+\begin{ex}
+	Ông X vay của công ty A một khoản tiền $72$ triệu đồng và ông này trả nợ cho công ty A như sau: Ở quý thứ nhất ông trả $3$ triệu đồng và kể từ quý thứ $2$ mức trả sẽ tăng thêm $0{,}2$ triệu đồng mỗi quý. Hỏi sau bao lâu thì ông X trả hết nợ?
+	\choice
+	{$5$ năm}
+	{$6$ năm}
+	{$3$ năm}
+	{\True $4$ năm}
+	\loigiai{Số tiền trả mỗi quý là cấp số cộng $u_1=3$, $d=0{,}2$. $S_n=3n+0{,}1n(n-1)=72\Leftrightarrow n^2+29n-720=0\Leftrightarrow n=16$ (quý) $=4$ năm.}
+\end{ex}
+
+\begin{ex}
+	Một đa giác có $n$ cạnh và có chu vi bằng $158$ cm. Biết số đo các cạnh của đa giác lập thành một cấp số cộng và công sai $d=3$ cm và cạnh lớn nhất có độ dài là $44$ cm. Đa giác có số cạnh $n$ bằng
+	\choice
+	{$n=5$}
+	{$n=7$}
+	{$n=6$}
+	{\True $n=4$}
+	\loigiai{
+		Xếp các cạnh từ lớn đến nhỏ: cấp số cộng $u_1=44$, công sai $-3$. $S_n=\dfrac{n}{2}\left(88-3(n-1)\right)=158\Leftrightarrow 3n^2-91n+316=0\Leftrightarrow n=4$ hoặc $n=\dfrac{79}{3}$ (loại). Vậy $n=4$ (các cạnh $35;38;41;44$).
+	}
+\end{ex}
+
+\cauds\par
+\noindent Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Cho cấp số cộng $(u_n)$ có số hạng tổng quát $u_n=7n-3$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Số hạng đầu của cấp số cộng $(u_n)$ là $u_1=4$}
+	{Công sai của cấp số cộng $(u_n)$ là $d=-3$}
+	{\True $u_{2012}=14081$}
+	{$S_{100}=697$}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $u_1=7-3=4$.
+			\itemch Sai. $d=u_{n+1}-u_n=7$.
+			\itemch Đúng. $u_{2012}=7\cdot 2012-3=14081$.
+			\itemch Sai. $S_{100}=\dfrac{100(u_1+u_{100})}{2}=50(4+697)=35050$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số cộng $(u_n)$ biết $u_1=5$ và $d=3$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True $u_{99}=299$}
+	{Số hạng tổng quát của cấp số cộng $(u_n)$ là $u_n=3n+5$}
+	{\True Số $1502$ là số hạng thứ $500$ của cấp số cộng $(u_n)$}
+	{\True Tổng của $150$ số hạng đầu bằng $34275$}
+	\loigiai{
+		$u_n=5+3(n-1)=3n+2$.
+		\begin{itemchoice}
+			\itemch Đúng. $u_{99}=3\cdot 99+2=299$.
+			\itemch Sai. $u_n=3n+2$.
+			\itemch Đúng. $3n+2=1502\Leftrightarrow n=500$.
+			\itemch Đúng. $S_{150}=\dfrac{150(5+452)}{2}=34275$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho $(u_n)$ là cấp số cộng có $u_2+u_4=22$, $u_1\cdot u_5=21$ và công sai $d$ dương. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Số hạng đầu là $u_1=1$}
+	{Công sai là $d=4$}
+	{\True $S_{100}=24850$}
+	{$u_1+u_5+u_9+\cdots+u_{101}=6520$}
+	\loigiai{
+		$u_2+u_4=2u_3=22\Rightarrow u_3=11$; $u_1u_5=(11-2d)(11+2d)=121-4d^2=21\Rightarrow d=5$ (vì $d>0$), $u_1=1$.
+		\begin{itemchoice}
+			\itemch Đúng. $u_1=1$.
+			\itemch Sai. $d=5$.
+			\itemch Đúng. $S_{100}=\dfrac{100}{2}(2+99\cdot 5)=24850$.
+			\itemch Sai. $u_1,u_5,\ldots,u_{101}$ là cấp số cộng gồm $26$ số hạng, số hạng đầu $1$, công sai $4d=20$, số hạng cuối $u_{101}=501$. Tổng bằng $\dfrac{26(1+501)}{2}=6526$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Khi kí kết hợp đồng lao động với người lao động, một doanh nghiệp đề xuất hai phương án trả lương như sau:
+	\begin{itemize}
+		\item Phương án 1: Năm thứ nhất, tiền lương là $120$ triệu. Kể từ năm thứ hai trở đi, mỗi năm tiền lương được tăng $18$ triệu.
+		\item Phuơng án 2: Quý thứ nhất, tiền lương là $24$ triệu. Kể từ quý thứ hai trở đi, mỗi quý tiền lương được tăng $1{,}8$ triệu.
+	\end{itemize}
+	Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Theo phương án 1, tổng số tiền người lao động nhận được sau $3$ năm là $414$ triệu đồng}
+	{Theo phương án 2, tổng số tiền người lao động nhận được sau $3$ năm là $416$ triệu đồng}
+	{Nếu kí hợp đồng lao động $3$ năm, thì phương án 2 có lợi hơn}
+	{Nếu kí hợp đồng lao động $10$ năm, thì phương án 1 có lợi hơn}
+	\loigiai{
+		\begin{itemchoice}
+			\itemch Đúng. $120+138+156=414$ (triệu đồng).
+			\itemch Sai. $3$ năm $=12$ quý: $S_{12}=12\cdot 24+\dfrac{12\cdot 11}{2}\cdot 1{,}8=406{,}8$ (triệu đồng).
+			\itemch Sai. $406{,}8<414$ nên phương án 1 có lợi hơn.
+			\itemch Sai. Phương án 1: $10\cdot 120+\dfrac{10\cdot 9}{2}\cdot 18=2010$; phương án 2 ($40$ quý): $40\cdot 24+\dfrac{40\cdot 39}{2}\cdot 1{,}8=2364$. Phương án 2 có lợi hơn.
+		\end{itemchoice}
+		\textbf{Ghi chú:} Bảng đáp án của đề gốc ghi ý a) là Sai; theo tính toán, tổng lương $3$ năm theo phương án 1 đúng bằng $414$ triệu đồng nên ý a) Đúng.
+	}
+\end{ex}
+
+\cautln\par
+
+\begin{ex}
+	Cho cấp số cộng $(u_n)$ có $u_1=123$ và $u_3-u_{15}=84$. Số hạng $u_{17}$ bằng bao nhiêu?
+	\shortans{11}
+	\loigiai{$u_3-u_{15}=-12d=84\Rightarrow d=-7$. $u_{17}=123+16\cdot(-7)=11$.}
+\end{ex}
+
+\begin{ex}
+	Bác Bình muốn trồng cây cà phê trên một ngọn đồi như sau: Từ trên đỉnh đồi trồng hàng thứ nhất $2$ cây; đi xuống hàng thứ hai $5$ cây; đi xuống hàng thứ ba $8$ cây; \ldots; đi xuống hàng cuối cùng dưới chân đồi trồng $26$ cây. Theo cách trồng như trên bác bình trồng được bao nhiêu cây cà phê?
+	\shortans{126}
+	\loigiai{Cấp số cộng $u_1=2$, $d=3$, $u_n=26\Rightarrow n=9$. Tổng số cây: $S_9=\dfrac{9(2+26)}{2}=126$.}
+\end{ex}
+
+\begin{ex}
+	Một công ty trả lương cho anh A mức lương là $4{,}5$ triệu đồng/quý và kể từ quý làm việc thứ $2$ thì mức lương sẽ tăng thêm $0{,}3$ triệu đồng mỗi quý. Hỏi tổng số tiền (tính bằng triệu) sau $3$ năm làm việc anh A nhận được là bao nhiêu?
+	\shortans{73,8}
+	\loigiai{$3$ năm $=12$ quý; $S_{12}=12\cdot 4{,}5+\dfrac{12\cdot 11}{2}\cdot 0{,}3=54+19{,}8=73{,}8$ (triệu đồng).}
+\end{ex}
+
+\begin{ex}
+	Bé An luyện tập khiêu vũ cho buổi dạ hội cuối khóa. Bé bắt đầu luyện tập trong $1$ giờ vào ngày đầu tiên. Mỗi ngày tiếp theo, bé tăng thêm $5$ phút luyện tập so với ngày trước đó. Hỏi sau một tuần, tổng thời gian bé An đã luyện tập là bao nhiêu phút?
+	\shortans{525}
+	\loigiai{Cấp số cộng $u_1=60$ (phút), $d=5$. $S_7=7\cdot 60+\dfrac{7\cdot 6}{2}\cdot 5=525$ (phút).}
+\end{ex}
+
+\begin{ex}
+	Một cầu thang bằng gạch có tổng cộng $30$ bậc. Bậc dưới cùng cần $100$ viên gạch. Mỗi bậc tiếp theo cần ít hơn hai viên gạch so với bậc ngay trước đó. Hỏi cần bao nhiêu viên gạch để xây cầu thang?
+	\shortans{2130}
+	\loigiai{Cấp số cộng $u_1=100$, $d=-2$. $S_{30}=30\cdot 100+\dfrac{30\cdot 29}{2}\cdot(-2)=3000-870=2130$ (viên).}
+\end{ex}
+%=====================================================================
+\section{Cấp số nhân}
+\setcounter{ex}{0}
+\setcounter{vd}{0}
+\setcounter{bt}{0}
+\setcounter{dang}{0}
+%=====================================================================
+\subsection{Lý thuyết cần nhớ}
+
+%---------------------------------------------------------------------
+\subsubsection{Định nghĩa}
+\begin{dn}
+	Cấp số nhân là một dãy số (hữu hạn hoặc vô hạn), trong đó kể từ số hạng thứ hai, mỗi số hạng đều là tích của số hạng đứng ngay trước nó với một số không đổi $q$. Nghĩa là
+	\[u_{n+1}=u_nq\text{ với }n\in\mathbb{N}^*.\]
+	\begin{itemize}
+		\item Số $q$ được gọi là công bội của cấp số nhân.
+		\item Khi $q=0$ cấp số nhân có dạng $u_1,0,0,\ldots,0,\ldots$
+		\item Khi $q=1$ cấp số nhân có dạng $u_1,u_1,u_1,\ldots,u_1,\ldots$
+		\item Khi $u_1=0$ thì với mọi $q$ cấp số nhân có dạng $0,0,0,\ldots,0,\ldots$
+	\end{itemize}
+\end{dn}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Dãy số $3;-6;12;-24;48$ có phải là cấp số nhân không? Nếu có, tìm công bội.
+	\loigiai{
+		$\dfrac{-6}{3}=\dfrac{12}{-6}=\dfrac{-24}{12}=\dfrac{48}{-24}=-2$. Vậy dãy là cấp số nhân với công bội $q=-2$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Số hạng tổng quát}
+\begin{dl}
+	Nếu một cấp số nhân có số hạng đầu $u_1$ và công bội $q$ thì số hạng tổng quát $u_n$ của nó được xác định bởi công thức
+	\[u_n=u_1\cdot q^{n-1}\text{ với }n\ge 2.\]
+\end{dl}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Cho cấp số nhân $(u_n)$ có $u_1=5$, $q=3$. Viết công thức số hạng tổng quát và tính $u_6$.
+	\loigiai{
+		$u_n=5\cdot 3^{n-1}$. Suy ra $u_6=5\cdot 3^5=1215$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Tính chất của ba số hạng liên tiếp}
+\begin{tc}
+	Giả sử $u_{k-1}$, $u_k$, $u_{k+1}$ là ba số hạng liên tiếp của một cấp số nhân thì
+	\[u_k^2=u_{k-1}\cdot u_{k+1}\text{ với }k\ge 2\]
+\end{tc}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tìm $x$ dương để ba số $2$; $x$; $18$ theo thứ tự lập thành cấp số nhân.
+	\loigiai{
+		$x^2=2\cdot 18=36\Rightarrow x=6$ (vì $x>0$). Khi đó dãy $2;6;18$ là cấp số nhân với $q=3$.
+	}
+\end{vd}
+
+%---------------------------------------------------------------------
+\subsubsection{Tổng của n số hạng đầu của một cấp số nhân}
+\begin{dl}
+	Cho cấp số nhân $(u_n)$ với công bội $q\ne 1$. Đặt $S_n=u_1+u_2+\cdots+u_n$. Khi đó
+	\begin{itemize}
+		\item Nếu $q\ne 1$ thì
+		\[S_n=\dfrac{u_1\left(1-q^n\right)}{1-q}.\]
+		\item Nếu $q=1$ thì
+		\[S_n=nu_1\]
+	\end{itemize}
+\end{dl}
+
+%----- VÍ DỤ BỔ SUNG -----
+\begin{vd}
+	Tính tổng $8$ số hạng đầu của cấp số nhân $1;2;4;8;\ldots$
+	\loigiai{
+		$u_1=1$, $q=2$. $S_8=\dfrac{1\cdot\left(1-2^8\right)}{1-2}=255$.
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Phân loại và phương pháp giải toán}
+
+\begin{dang}{Chứng minh dãy số là một cấp số nhân}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Chứng minh $u_{n+1}=u_n\cdot q$ với $q$ là số không đổi; khi $u_n\ne 0$ ta xét thương $\dfrac{u_{n+1}}{u_n}=q$ (không phụ thuộc $n$).
+		\item Nếu thương $\dfrac{u_{n+1}}{u_n}$ phụ thuộc vào $n$ (hoặc tìm được ba số hạng liên tiếp có tỉ số khác nhau) thì dãy không phải là cấp số nhân.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Trong các dãy số sau, dãy nào là cấp số nhân? Xác định số hạng đầu và công bội của cấp số nhân.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Dãy số $(u_n)$ với $u_n=(-3)^{2n+1}$. & b) Dãy số $(u_n)$ với $u_n=n\cdot 5^{2n-1}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $\dfrac{u_{n+1}}{u_n}=\dfrac{(-3)^{2n+3}}{(-3)^{2n+1}}=(-3)^2=9$ không đổi. Vậy $(u_n)$ là cấp số nhân với $u_1=(-3)^3=-27$, $q=9$.
+			\item $\dfrac{u_{n+1}}{u_n}=\dfrac{(n+1)5^{2n+1}}{n\cdot 5^{2n-1}}=\dfrac{25(n+1)}{n}$ phụ thuộc $n$. Vậy $(u_n)$ không phải cấp số nhân.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Chứng minh các dãy số sau là cấp số nhân. Hãy tìm công bội và số hạng đầu của cấp số nhân đó.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Dãy $(u_n)$ với $u_n=(-1)^n.3^{2n}$. & b) Dãy $(v_n)$ với $v_n=\dfrac{5}{3^n}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_n=(-9)^n$, $\dfrac{u_{n+1}}{u_n}=-9$ không đổi. Vậy $(u_n)$ là cấp số nhân với $q=-9$, $u_1=-9$.
+			\item $\dfrac{v_{n+1}}{v_n}=\dfrac{5}{3^{n+1}}\cdot\dfrac{3^n}{5}=\dfrac{1}{3}$ không đổi. Vậy $(v_n)$ là cấp số nhân với $q=\dfrac{1}{3}$, $v_1=\dfrac{5}{3}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Cho dãy số $(u_n)$ xác định bởi $u_1=1$, $u_{n+1}=5.u_n+8$, với $n>1$. Chứng minh $(v_n)$ với $v_n=u_n+2$ là cấp số nhân.
+	\loigiai{
+		$v_{n+1}=u_{n+1}+2=5u_n+10=5(u_n+2)=5v_n$ với mọi $n\ge 1$. Vậy $(v_n)$ là cấp số nhân với $v_1=u_1+2=3$, công bội $q=5$.\\
+		\textbf{Ghi chú:} Đề gốc ghi ``$n>1$''; để hệ thức xác định được $u_2$ cần hiểu là $n\ge 1$.
+	}
+\end{vd}
+
+\begin{dang}{Công bội, số hạng đầu, số hạng tổng quát}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Biểu diễn các số hạng đã cho theo $u_1$ và $q$ nhờ công thức $u_n=u_1q^{n-1}$.
+		\item Lập hệ phương trình ẩn $u_1$, $q$; thường chia vế theo vế hai phương trình để khử $u_1$, tìm $q$ trước.
+		\item Muốn biết số $a$ là số hạng thứ mấy, giải phương trình $u_1q^{n-1}=a$ với $n\in\mathbb{N}^*$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho cấp số nhân $(u_n)$ với công bội dương, biết $u_1=3$ và $u_5=48$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tính $u_8$.
+		\item Hỏi số $1536$ là số hạng thứ mấy?
+	\end{enumerate}
+	\loigiai{
+		$u_5=u_1q^4\Rightarrow q^4=16\Rightarrow q=2$ (vì $q>0$).
+		\begin{enumerate}[label=\alph*)]
+			\item $u_8=3\cdot 2^7=384$.
+			\item $3\cdot 2^{n-1}=1536\Leftrightarrow 2^{n-1}=512=2^9\Leftrightarrow n=10$. Số $1536$ là số hạng thứ $10$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Giữa các số $160$ và $5$ hãy chèn $4$ số nữa để tạo thành một cấp số nhân. Tìm $4$ số đó.
+	\loigiai{
+		$u_1=160$, $u_6=5\Rightarrow q^5=\dfrac{5}{160}=\dfrac{1}{32}\Rightarrow q=\dfrac{1}{2}$. Bốn số cần tìm là $80;40;20;10$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm số hạng đầu $u_1$, công bội $q$ và số hạng tổng quát $u_n$ của cấp số nhân $(u_n)$ biết
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $\heva{&u_1+u_5=51\\&u_2+u_6=102.}$ & b) $\heva{&u_1+u_6=165\\&u_3+u_4=60.}$\\[16pt]
+			c) $\heva{&u_4-u_2=72\\&u_5-u_3=144.}$ & d) $\heva{&u_1+u_2+u_3=13\\&u_4+u_5+u_6=351.}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_2+u_6=q(u_1+u_5)\Rightarrow q=2$; $u_1(1+16)=51\Rightarrow u_1=3$. Vậy $u_n=3\cdot 2^{n-1}$.
+			\item $\heva{&u_1\left(1+q^5\right)=165\\&u_1q^2(1+q)=60}\Rightarrow\dfrac{1-q+q^2-q^3+q^4}{q^2}=\dfrac{11}{4}$.\\
+			Đặt $t=q+\dfrac{1}{q}$ ($|t|\ge 2$): $t^2-t-1=\dfrac{11}{4}\Leftrightarrow 4t^2-4t-15=0\Leftrightarrow t=\dfrac{5}{2}$ (nhận) hoặc $t=-\dfrac{3}{2}$ (loại).\\
+			Suy ra $q=2$ hoặc $q=\dfrac{1}{2}$.
+			\begin{itemize}
+				\item $q=2$: $u_1=\dfrac{165}{33}=5$, $u_n=5\cdot 2^{n-1}$.
+				\item $q=\dfrac{1}{2}$: $u_1=\dfrac{165}{1+\frac{1}{32}}=160$, $u_n=160\cdot\left(\dfrac{1}{2}\right)^{n-1}$.
+			\end{itemize}
+			\item $u_5-u_3=q(u_4-u_2)\Rightarrow q=2$; $u_1q(q^2-1)=6u_1=72\Rightarrow u_1=12$. Vậy $u_n=12\cdot 2^{n-1}$.
+			\item $u_4+u_5+u_6=q^3(u_1+u_2+u_3)\Rightarrow q^3=27\Rightarrow q=3$; $u_1(1+3+9)=13\Rightarrow u_1=1$. Vậy $u_n=3^{n-1}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tính tổng của $n$ số hạng đầu tiên của một cấp số nhân}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Xác định $u_1$, $q$ và số số hạng $n$ của tổng (nếu biết số hạng cuối $u_n$ thì giải $u_1q^{n-1}=u_n$).
+		\item Áp dụng $S_n=\dfrac{u_1\left(1-q^n\right)}{1-q}$ ($q\ne 1$). Khi biết số hạng đầu, số hạng cuối và công bội có thể dùng $S_n=\dfrac{u_nq-u_1}{q-1}$.
+		\item Tổng $u_k+u_{k+1}+\cdots+u_m=S_m-S_{k-1}$.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Cho cấp số nhân $(u_n)$ với $u_n=12.2^{n-1}$.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) Tìm số hạng đầu $u_1$ và công bội $q$. & b) Tính tổng của $10$ số hạng đầu tiên.\\[6pt]
+			c) Tính tổng $S'=u_3+u_4+\ldots+u_{12}$. &
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_1=12$, $q=2$.
+			\item $S_{10}=\dfrac{12\left(1-2^{10}\right)}{1-2}=12\cdot 1023=12276$.
+			\item $S'=S_{12}-S_2=12\left(2^{12}-1\right)-(12+24)=49140-36=49104$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm công bội của một cấp số nhân có số hạng đầu là $7$, số hạng cuối là $448$ và tổng số các số hạng là $889$.
+	\loigiai{
+		$S_n=\dfrac{u_nq-u_1}{q-1}\Rightarrow\dfrac{448q-7}{q-1}=889\Leftrightarrow 448q-7=889q-889\Leftrightarrow q=2$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm số hạng đầu của một cấp số nhân, biết rằng công bội là $3$, tổng số các số hạng là $728$ và số hạng cuối là $486$.
+	\loigiai{
+		$S_n=\dfrac{u_nq-u_1}{q-1}\Rightarrow\dfrac{486\cdot 3-u_1}{2}=728\Leftrightarrow u_1=1458-1456=2$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tính tổng sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $S=1+2+4+\ldots+128$ & b) $S=\dfrac{1}{3}+\dfrac{2}{3}+\dfrac{2^2}{3}+\ldots+\dfrac{2^{12}}{3}$.\\[12pt]
+			c) $A=1+3+3^2+\cdots+3^{2018}$ & d) $B=2-1+\dfrac{1}{2}-\dfrac{1}{4}+\cdots+\dfrac{1}{512}$.
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $u_1=1$, $q=2$, $128=2^7$ là số hạng thứ $8$: $S=2^8-1=255$.
+			\item $u_1=\dfrac{1}{3}$, $q=2$, $13$ số hạng: $S=\dfrac{1}{3}\cdot\dfrac{2^{13}-1}{2-1}=\dfrac{8191}{3}$.
+			\item $u_1=1$, $q=3$, $2019$ số hạng: $A=\dfrac{3^{2019}-1}{2}$.
+			\item $u_1=2$, $q=-\dfrac{1}{2}$; $2\left(-\dfrac{1}{2}\right)^{n-1}=\dfrac{1}{512}\Leftrightarrow\left(-\dfrac{1}{2}\right)^{n-1}=\dfrac{1}{1024}\Leftrightarrow n=11$.\\
+			$B=\dfrac{2\left(1-\left(-\frac{1}{2}\right)^{11}\right)}{1+\frac{1}{2}}=\dfrac{4}{3}\cdot\dfrac{2049}{2048}=\dfrac{683}{512}$.
+		\end{enumerate}
+	}
+\end{vd}
+
+\begin{dang}{Tính chất của cấp số nhân}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Ba số $a;b;c$ theo thứ tự lập thành cấp số nhân $\Leftrightarrow b^2=ac$.
+		\item Khi cho ba số liên tiếp của cấp số nhân, có thể đặt là $\dfrac{b}{q};\ b;\ bq$ (khi đó tích bằng $b^3$).
+		\item Kết hợp với tính chất của cấp số cộng ($a+c=2b$) khi đề bài liên quan cả hai loại cấp số.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Tìm $a$ để ba số $a-2$; $a-4$; $a+2$ theo thứ tự lập thành cấp số nhân.
+	\loigiai{
+		$(a-4)^2=(a-2)(a+2)\Leftrightarrow a^2-8a+16=a^2-4\Leftrightarrow a=\dfrac{5}{2}$.
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm $3$ số hạng liên tiếp của một cấp số nhân biết tổng của chúng là $19$ và tích là $216$.
+	\loigiai{
+		Gọi ba số là $\dfrac{b}{q}$, $b$, $bq$. Tích $b^3=216\Rightarrow b=6$. Tổng: $\dfrac{6}{q}+6+6q=19\Leftrightarrow 6q^2-13q+6=0\Leftrightarrow q=\dfrac{3}{2}$ hoặc $q=\dfrac{2}{3}$.\\
+		Vậy ba số là $4;6;9$ (hoặc $9;6;4$).
+	}
+\end{vd}
+
+\begin{vd}
+	Tìm các số dương $a$ và $b$ sao cho $a$, $a+2b$, $2a+b$ theo thứ tự lập thành một cấp số cộng và $(b+1)^2$, $ab+5$, $(a+1)^2$ theo thứ tự lập thành một cấp số nhân.
+	\loigiai{
+		Cấp số cộng: $2(a+2b)=a+2a+b\Leftrightarrow a=3b$.\\
+		Cấp số nhân: $(ab+5)^2=(b+1)^2(a+1)^2\Rightarrow ab+5=(a+1)(b+1)$ (vì $a,b>0$) $\Leftrightarrow a+b=4$.\\
+		Suy ra $4b=4$, $b=1$, $a=3$.
+	}
+\end{vd}
+
+\begin{vd}
+	Chứng minh rằng nếu $3$ số $\dfrac{2}{y-x},\dfrac{1}{y},\dfrac{2}{y-z}$ theo thứ tự lập thành một cấp số cộng thì $3$ số $x,y,z$ lập thành một cấp số nhân.
+	\loigiai{
+		Theo giả thiết: $\dfrac{2}{y}=\dfrac{2}{y-x}+\dfrac{2}{y-z}\Leftrightarrow\dfrac{1}{y}=\dfrac{2y-x-z}{(y-x)(y-z)}$\\
+		$\Leftrightarrow y^2-xy-yz+xz=2y^2-xy-yz\Leftrightarrow y^2=xz$. Vậy $x$, $y$, $z$ lập thành một cấp số nhân.
+	}
+\end{vd}
+
+\begin{vd}
+	Cho ba số tạo thành một cấp số cộng có tổng $21$. Nếu thêm $2$, $3$, $9$ lần lượt vào số thứ nhất, số thứ hai, số thứ ba tạo thành một cấp số nhân. Tìm $3$ số đó.
+	\loigiai{
+		Gọi ba số là $7-d$, $7$, $7+d$ (tổng $21$). Ba số $9-d$, $10$, $16+d$ lập thành cấp số nhân:\\
+		$(9-d)(16+d)=100\Leftrightarrow d^2+7d-44=0\Leftrightarrow d=4$ hoặc $d=-11$.\\
+		Vậy ba số là $3;7;11$ hoặc $18;7;-4$.
+	}
+\end{vd}
+
+\begin{vd}
+	Ba số khác nhau có tổng bằng $114$ có thể coi là ba số hạng liên tiếp của một cấp số nhân hoặc coi là số hạng thứ nhất, thứ tư và thứ $25$ của $1$ cấp số cộng. Tìm các số đó.
+	\loigiai{
+		Gọi ba số là $u_1$, $u_1+3d$, $u_1+24d$ ($d\ne 0$ vì ba số khác nhau). Điều kiện cấp số nhân:\\
+		$(u_1+3d)^2=u_1(u_1+24d)\Leftrightarrow 9d^2=18u_1d\Leftrightarrow d=2u_1$.\\
+		Ba số là $u_1$, $7u_1$, $49u_1$ với tổng $57u_1=114\Rightarrow u_1=2$. Vậy ba số là $2;14;98$.
+	}
+\end{vd}
+
+\begin{dang}{Vận dụng, thực tiễn}
+\end{dang}
+%----- PHƯƠNG PHÁP BỔ SUNG -----
+\begin{pp}\par\vspace{4pt}
+	\textit{(Đề gốc để trống phần phương pháp; phần dưới đây được bổ sung.)}
+	\begin{itemize}
+		\item Đại lượng tăng (giảm) $r\%$ sau mỗi kì: giá trị sau $n$ kì là $A_n=A_0(1\pm r)^n$ (cấp số nhân công bội $1\pm r$).
+		\item Bài toán gửi (trả) góp đều đặn mỗi kì: lập hệ thức truy hồi rồi dùng công thức tổng $n$ số hạng đầu của cấp số nhân.
+		\item Giải bất phương trình mũ (thử giá trị hoặc dùng lôgarit) để tìm số kì $n$ nhỏ nhất.
+	\end{itemize}
+\end{pp}
+
+\begin{vd}
+	Một khu rừng có trữ lượng gỗ là $4.10^5$ mét khối. Biết tốc độ sinh trưởng của các cây ở khu rừng đó là $4\%$ mỗi năm. Hỏi sau $5$ năm, khu rừng đó sẽ có khoảng bao nhiêu mét khối gỗ?
+	\loigiai{
+		Trữ lượng gỗ sau mỗi năm lập thành cấp số nhân công bội $1{,}04$. Sau $5$ năm: $4\cdot 10^5\cdot 1{,}04^5\approx 486\,661$ (m$^3$).
+	}
+\end{vd}
+
+\begin{vd}
+	Tỷ lệ tăng dân số của tỉnh M là $1{,}2\%$. Biết rằng số dân của tỉnh M hiện nay là $2$ triệu người. Nếu lấy kết quả chính xác đến hàng nghìn thì sau $9$ năm nữa số dân của tỉnh M sẽ là bao nhiêu?
+	\loigiai{
+		Số dân sau $9$ năm: $2\,000\,000\cdot 1{,}012^9\approx 2\,226\,664\approx 2\,227\,000$ (người).
+	}
+\end{vd}
+
+\begin{vd}
+	Một người gửi ngân hàng $150$ triệu đồng theo thể thức lãi kép, lãi suất $0{,}58\%$ một tháng (kể từ tháng thứ $2$, tiền lãi được tính theo phần trăm của tổng tiền lãi tháng trước đó và tiền gốc của tháng trước đó). Sau ít nhất bao nhiêu tháng, người đó có $180$ triệu đồng?
+	\loigiai{
+		Số tiền sau $n$ tháng: $150\cdot 1{,}0058^n\ge 180\Leftrightarrow 1{,}0058^n\ge 1{,}2\Leftrightarrow n\ge\log_{1{,}0058}1{,}2\approx 31{,}53$.\\
+		(Kiểm tra: $150\cdot 1{,}0058^{31}\approx 179{,}45<180$; $150\cdot 1{,}0058^{32}\approx 180{,}49$.) Vậy sau ít nhất $32$ tháng.
+	}
+\end{vd}
+
+\begin{vd}
+	Một của hàng kinh doanh, ban đầu bán mặt hàng A với giá $100$ (đơn vị nghìn đồng). Sau đó, cửa hàng tăng giá mặt hàng A lên $10\%$. Nhưng sau một thời gian, cửa hàng lại tiếp tục tăng giá mặt hàng đó lên $10\%$. Hỏi giá của mặt hàng A của cửa hàng sau hai lần tăng giá là bao nhiêu?
+	\loigiai{
+		Giá sau mỗi lần tăng là cấp số nhân công bội $1{,}1$. Sau hai lần: $100\cdot 1{,}1^2=121$ (nghìn đồng).
+	}
+\end{vd}
+
+%=====================================================================
+\subsection{Bài tập tổng hợp tự luyện}
+
+\begin{bt}
+	Trong các dãy số sau dãy nào là cấp số nhân? Hãy xác định công bội của cấp số nhân đó.
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $1;4;16;64;256$. & b) $2;-2;3;-3;4;-4$.\\[12pt]
+			c) $-1;\dfrac{1}{3};-\dfrac{1}{9};\dfrac{1}{27};-\dfrac{1}{81}$. &
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item Là cấp số nhân với $q=4$.
+			\item $\dfrac{-2}{2}=-1\ne\dfrac{3}{-2}$ nên không phải cấp số nhân.
+			\item Là cấp số nhân với $q=-\dfrac{1}{3}$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Biết ba số $-\dfrac{1}{5};b;-\dfrac{1}{125}$ theo thứ tự lập thành cấp số nhân. Tìm $b$.
+	\loigiai{$b^2=\left(-\dfrac{1}{5}\right)\left(-\dfrac{1}{125}\right)=\dfrac{1}{625}\Rightarrow b=\pm\dfrac{1}{25}$.}
+\end{bt}
+
+\begin{bt}
+	Cho cấp số nhân $(u_n)$, biết $u_1=2$, $u_3=18$.
+	\begin{enumerate}[label=\alph*)]
+		\item Tìm công bội.
+		\item Tính tổng $10$ số hạng đầu tiên của cấp số nhân đó.
+	\end{enumerate}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $q^2=\dfrac{u_3}{u_1}=9\Rightarrow q=3$ hoặc $q=-3$.
+			\item $q=3$: $S_{10}=\dfrac{2\left(3^{10}-1\right)}{3-1}=59048$; \quad $q=-3$: $S_{10}=\dfrac{2\left(1-(-3)^{10}\right)}{1+3}=-29524$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho một cấp số nhân $(u_n)$ có các số hạng đều không âm và thoả mãn $u_2=6$ và $u_4=24$. Tính tổng của $12$ số hạng đầu tiên của cấp số nhân đó.
+	\loigiai{$q^2=4$, các số hạng không âm nên $q=2$, $u_1=3$. $S_{12}=3\left(2^{12}-1\right)=12285$.}
+\end{bt}
+
+\begin{bt}
+	Tìm số hạng đầu $u_1$ và công bội $q$ của cấp số nhân trong các trường hợp sau:
+	\begin{center}
+		\begin{tabular}{p{0.45\linewidth}p{0.45\linewidth}}
+			a) $u_2=\dfrac{1}{4}$ và $u_5=16$. & b) $\heva{&u_1-u_3+u_5=65\\&u_1+u_7=325.}$
+		\end{tabular}
+	\end{center}
+	\loigiai{
+		\begin{enumerate}[label=\alph*)]
+			\item $q^3=\dfrac{u_5}{u_2}=64\Rightarrow q=4$, $u_1=\dfrac{u_2}{q}=\dfrac{1}{16}$.
+			\item $\heva{&u_1\left(1-q^2+q^4\right)=65\\&u_1\left(1+q^6\right)=325}$. Vì $1+q^6=(1+q^2)(1-q^2+q^4)$ nên chia vế theo vế: $1+q^2=5\Rightarrow q=\pm 2$, $u_1=\dfrac{65}{13}=5$.
+		\end{enumerate}
+	}
+\end{bt}
+
+\begin{bt}
+	Cho ba số khác nhau lập thành cấp số cộng, bình phương của các số đó lập thành cấp số nhân. Tìm các số đó.
+	\loigiai{
+		Gọi ba số là $a-d$, $a$, $a+d$ ($d\ne 0$). Điều kiện: $a^4=(a-d)^2(a+d)^2\Leftrightarrow a^2=\left|a^2-d^2\right|$.
+		\begin{itemize}
+			\item $a^2=a^2-d^2\Rightarrow d=0$ (loại).
+			\item $a^2=d^2-a^2\Rightarrow d^2=2a^2\Rightarrow d=\pm a\sqrt{2}$ ($a\ne 0$).
+		\end{itemize}
+		Vậy ba số là $\left(1-\sqrt{2}\right)a$; $a$; $\left(1+\sqrt{2}\right)a$ với $a\ne 0$ tùy ý (hoặc theo thứ tự ngược lại).
+	}
+\end{bt}
+
+\begin{bt}
+	Tìm số đo bốn góc của một tứ giác, biết số đo các góc đó lập thành một cấp số nhân có số hạng cuối gấp tám lần số hạng đầu tiên.
+	\loigiai{
+		$u_4=8u_1\Rightarrow q^3=8\Rightarrow q=2$. Tổng bốn góc: $u_1(1+2+4+8)=360^\circ\Rightarrow u_1=24^\circ$.\\
+		Vậy bốn góc là $24^\circ$, $48^\circ$, $96^\circ$, $192^\circ$.\\
+		\textbf{Ghi chú:} Góc $192^\circ>180^\circ$ nên tứ giác này là tứ giác lõm.
+	}
+\end{bt}
+
+\begin{bt}
+	Số đo ba kích thước của hình hộp chữ nhật lập thành một cấp số nhân. Biết thể tích của khối hộp là $125$ cm$^3$ và diện tích toàn phần là $175$ cm$^2$. Tính tổng số đo ba kích thước của hình hộp chữ nhật đó.
+	\loigiai{
+		Gọi ba kích thước là $\dfrac{a}{q}$, $a$, $aq$. Thể tích $a^3=125\Rightarrow a=5$.\\
+		Diện tích toàn phần: $2\left(\dfrac{25}{q}+25q+25\right)=175\Leftrightarrow q+\dfrac{1}{q}=\dfrac{5}{2}\Leftrightarrow q=2$ hoặc $q=\dfrac{1}{2}$.\\
+		Ba kích thước là $2{,}5$; $5$; $10$ (cm). Tổng: $17{,}5$ cm.
+	}
+\end{bt}
+
+\begin{bt}
+	Bác Năm gửi tiết kiệm vào ngân hàng $100$ triệu đồng với hình thức lãi kép, kì hạn một năm với lãi suất $8\%$/ năm. Tính số tiền cả gốc và lãi bác Năm nhận được sau $10$ năm (Giả sử lãi suất không thay đổi trong suốt thời gian gửi tiền).
+	\loigiai{$A_{10}=100\cdot 1{,}08^{10}\approx 215{,}892$ (triệu đồng).}
+\end{bt}
+
+\begin{bt}
+	Một người gửi tiết kiệm vào ngân hàng theo hình thức như sau: Hàng tháng từ đầu mỗi tháng người đó sẽ gửi cố định số tiền $5$ triệu đồng với lãi suất $0{,}6\%$ trên tháng. Biết rằng lãi suất không thay đổi trong quá trình gửi, thì sau $10$ năm số tiền mà người đó nhận được cả vốn lẫn lãi khoảng bao nhiêu?
+	\loigiai{
+		$10$ năm $=120$ tháng. Khoản gửi ở đầu tháng thứ $k$ được hưởng lãi $121-k$ tháng. Tổng số tiền:
+		\[T=5\left(1{,}006+1{,}006^2+\cdots+1{,}006^{120}\right)=5\cdot 1{,}006\cdot\dfrac{1{,}006^{120}-1}{0{,}006}\approx 880{,}27\text{ (triệu đồng)}.\]
+	}
+\end{bt}
+
+\begin{bt}
+	Năm 2020, một hãng xe ô tô niêm yết giá bán loại xe X là $900.000.000$ đồng và dự định trong $10$ năm tiếp theo, mỗi năm giảm $2\%$ giá bán so với giá bán của năm liền trước. Theo dự định đó, năm 2025 hãng xe ô tô niêm yết giá bán loại xe X là bao nhiêu (kết quả làm tròn đến hàng phần nghìn)?
+	\loigiai{
+		Giá năm 2025 (sau $5$ năm): $900\,000\,000\cdot 0{,}98^5\approx 813\,528\,717$ (đồng). Làm tròn đến hàng nghìn: khoảng $813\,529\,000$ đồng.\\
+		\textbf{Ghi chú:} Đề ghi ``làm tròn đến hàng phần nghìn''; với đơn vị đồng, ở đây hiểu là làm tròn đến hàng nghìn đồng (tương ứng $813{,}529$ triệu đồng).
+	}
+\end{bt}
+
+\begin{bt}
+	Tế bào E. Coli trong điều kiện nuôi cấy thích hợp cứ $20$ phút lại nhân đôi một lần. Nếu lúc đầu có $10^{12}$ tế bào thì sau $3$ giờ sẽ phân chia thành bao nhiêu tế bào?
+	\loigiai{$3$ giờ $=180$ phút $=9$ lần nhân đôi. Số tế bào: $10^{12}\cdot 2^9=512\cdot 10^{12}$ tế bào.}
+\end{bt}
+
+\begin{bt}
+	Người ta thiết kế một cái tháp gồm $11$ tầng theo cách: Diện tích bề mặt trên của mỗi tầng bằng nửa diện tích mặt trên của tầng ngay bên dưới và diện tích bề mặt trên của tầng $1$ bằng nửa diện tích đế tháp. Biết diện tích đế tháp là $12\,288$ m$^2$, tính diện tích mặt trên cùng.
+	\loigiai{Diện tích mặt trên các tầng lập thành cấp số nhân $u_1=6144$, $q=\dfrac{1}{2}$. Mặt trên cùng: $u_{11}=6144\cdot\left(\dfrac{1}{2}\right)^{10}=6$ (m$^2$).}
+\end{bt}
+
+\begin{bt}
+	Ông An vay ngân hàng $1$ tỉ đồng với lãi suất $12\%$/năm. Ông đã trả nợ theo cách: Bắt đầu từ tháng thứ nhất sau khi vay, cuối mỗi tháng ông trả ngân hàng cùng số tiền là $a$ (đồng) và đã trả hết nợ sau đúng $2$ năm kể từ ngày vay. Hỏi số tiền mỗi tháng mà ông An phải trả là bao nhiêu đồng (làm tròn kết quả đến hàng nghìn)?
+	\loigiai{
+		Lãi suất tháng $r=1\%$; $A=10^9$. Số nợ sau $n$ tháng: $A_n=A(1+r)^n-a\dfrac{(1+r)^n-1}{r}$.\\
+		Trả hết sau $24$ tháng: $A_{24}=0\Leftrightarrow a=\dfrac{A\,r(1+r)^{24}}{(1+r)^{24}-1}=\dfrac{10^9\cdot 0{,}01\cdot 1{,}01^{24}}{1{,}01^{24}-1}\approx 47\,073\,472$.\\
+		Vậy mỗi tháng ông An trả khoảng $47\,073\,000$ đồng.
+	}
+\end{bt}
+%=====================================================================
+\subsection{Bài tập trắc nghiệm}
+
+\cautn\par
+\noindent Mỗi câu hỏi học sinh chỉ chọn một phương án.
+
+\begin{ex}
+	Trong các dãy số hữu hạn sau, dãy số nào là cấp số nhân?
+	\choice
+	{$2;4;8;16;32;63$}
+	{\True $1;-2;4;-8;16;-32$}
+	{$1;3;9;27;54;162$}
+	{$4;2;1;\dfrac{1}{2};\dfrac{1}{4};\dfrac{1}{16}$}
+	\loigiai{Dãy B có mỗi số hạng bằng số hạng trước nhân $-2$ nên là cấp số nhân. Dãy A ($63\ne 64$), C ($54\ne 81$), D ($\dfrac{1}{16}\ne\dfrac{1}{8}$) không phải.}
+\end{ex}
+
+\begin{ex}
+	Trong các đãy $(u_n)$ cho bởi số hạng tổng quát dưới đây, dãy nào là một cấp số nhân có công bội bằng $2$?
+	\choice
+	{$u_n=2n+3$}
+	{\True $u_n=2^n$}
+	{$u_n=2^n+3$}
+	{$u_n=n+2$}
+	\loigiai{$\dfrac{u_{n+1}}{u_n}=\dfrac{2^{n+1}}{2^n}=2$ nên $u_n=2^n$ là cấp số nhân công bội $2$.}
+\end{ex}
+
+\begin{ex}
+	Tìm công bội của cấp số nhân $(u_n)$ biết số hạng tổng quát $u_n=3^{2n}$.
+	\choice
+	{\True $q=9$}
+	{$q=2$}
+	{$q=3$}
+	{$q=6$}
+	\loigiai{$u_n=9^n\Rightarrow q=\dfrac{u_{n+1}}{u_n}=9$.}
+\end{ex}
+
+\begin{ex}
+	Cấp số nhân $(u_n)$ có $u_1=3$, $q=2$. Tìm $u_2$.
+	\choice
+	{\True $u_2=6$}
+	{$u_2=5$}
+	{$u_2=-6$}
+	{$u_2=1$}
+	\loigiai{$u_2=u_1q=6$.}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số nhân $(u_n)$ biết $u_1=3$ và công bội $q=-2$. Tìm $u_7$.
+	\choice
+	{\True $u_7=192$}
+	{$u_7=-9$}
+	{$u_7=-192$}
+	{$u_7=384$}
+	\loigiai{$u_7=3\cdot(-2)^6=192$.}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số nhân $(u_n)$, biết $u_1=2,q=\dfrac{1}{3}$. Tìm $u_{10}$.
+	\choice
+	{$\dfrac{2}{3^8}$}
+	{$\dfrac{2}{3^{10}}$}
+	{$\dfrac{3}{2^9}$}
+	{\True $\dfrac{2}{3^9}$}
+	\loigiai{$u_{10}=2\cdot\left(\dfrac{1}{3}\right)^9=\dfrac{2}{3^9}$.}
+\end{ex}
+
+\begin{ex}
+	Tính tổng $10$ số hạng đầu tiên của cấp số nhân $(u_n)$, biết $u_1=-3$ và công bội $q=-2$.
+	\choice
+	{$S_{10}=-1023$}
+	{$S_{10}=1025$}
+	{$S_{10}=-1025$}
+	{\True $S_{10}=1023$}
+	\loigiai{$S_{10}=\dfrac{-3\left(1-(-2)^{10}\right)}{1-(-2)}=\dfrac{-3\cdot(-1023)}{3}=1023$.}
+\end{ex}
+
+\begin{ex}
+	Một cấp số nhân $(u_n)$ có $u_1=-5$, $u_2=10$. Tổng của $15$ số hạng đầu của cấp số nhân đó là
+	\choice
+	{$2$}
+	{$\dfrac{4}{3}$}
+	{$\dfrac{2}{3}$}
+	{$0$}
+	\loigiai{
+		$q=\dfrac{u_2}{u_1}=-2$. $S_{15}=\dfrac{-5\left(1-(-2)^{15}\right)}{1-(-2)}=\dfrac{-5\cdot 32769}{3}=-54615$.\\
+		\textbf{Ghi chú:} Kết quả $-54615$ không trùng với phương án nào; đề gốc có thể bị sai dữ kiện. Bảng đáp án của đề gốc chọn A.
+	}
+\end{ex}
+
+\begin{ex}
+	Dãy số $(u_n)$ xác định bởi $\heva{&u_1=1\\&u_{n+1}=\dfrac{1}{2}u_n}$ với $n\ge 1$. Tính tổng $S=u_1+u_2+\ldots+u_{10}$.
+	\choice
+	{$S=\dfrac{5}{2}$}
+	{$S=\dfrac{1023}{2048}$}
+	{$S=2$}
+	{\True $\dfrac{1023}{512}$}
+	\loigiai{$(u_n)$ là cấp số nhân $u_1=1$, $q=\dfrac{1}{2}$. $S=\dfrac{1-\left(\frac{1}{2}\right)^{10}}{1-\frac{1}{2}}=2\cdot\dfrac{1023}{1024}=\dfrac{1023}{512}$.}
+\end{ex}
+
+\begin{ex}
+	Giá trị của tổng $S=1+3+3^2+\cdots+3^{2018}$ bằng
+	\choice
+	{\True $S=\dfrac{3^{2019}-1}{2}$}
+	{$S=\dfrac{3^{2018}-1}{2}$}
+	{$S=\dfrac{3^{2020}-1}{2}$}
+	{$S=\dfrac{3^{2018}-1}{2}$}
+	\loigiai{Tổng $2019$ số hạng của cấp số nhân $u_1=1$, $q=3$: $S=\dfrac{3^{2019}-1}{3-1}$.}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số nhân $(u_n)$ có $u_5=15$ và $u_8=-1875$. Công bội của cấp số nhân là
+	\choice
+	{$q=3$}
+	{$q=-3$}
+	{\True $q=-5$}
+	{$q=5$}
+	\loigiai{$q^3=\dfrac{u_8}{u_5}=-125\Rightarrow q=-5$.}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số nhân $(u_n)$ có $\heva{&u_{10}=8u_7\\&u_1+u_4=144}$. Công bội $q$ của cấp số nhân là
+	\choice
+	{\True $q=2$}
+	{$q=-3$}
+	{$q=3$}
+	{$q=-2$}
+	\loigiai{
+		$u_{10}=8u_7\Leftrightarrow u_7q^3=8u_7\Rightarrow q^3=8\Rightarrow q=2$ (với $u_7\ne 0$; nếu $u_7=0$ thì $u_1=0$, mâu thuẫn $u_1+u_4=144$). Khi đó $u_1(1+8)=144\Rightarrow u_1=16$.\\
+		\textbf{Ghi chú:} Bảng đáp án của đề gốc chọn C ($q=3$); theo tính toán, $q=2$ (phương án A).
+	}
+\end{ex}
+
+\begin{ex}
+	Cho cấp số nhân với $u_1=3,q=-2$. Số $192$ là số hạng thứ mấy của cấp số nhân?
+	\choice
+	{$u_5$}
+	{$u_6$}
+	{\True $u_7$}
+	{$u_8$}
+	\loigiai{$3\cdot(-2)^{n-1}=192\Leftrightarrow(-2)^{n-1}=64=(-2)^6\Leftrightarrow n=7$.}
+\end{ex}
+
+\begin{ex}
+	Xác định $x$ để $3$ số $2x-1;2x;2x+3$ theo thứ tự đó lập thành một cấp số nhân.
+	\choice
+	{$x=-\dfrac{3}{4}$}
+	{$x=-\dfrac{4}{3}$}
+	{\True $x=\dfrac{3}{4}$}
+	{$x=\dfrac{4}{3}$}
+	\loigiai{$(2x)^2=(2x-1)(2x+3)\Leftrightarrow 4x^2=4x^2+4x-3\Leftrightarrow x=\dfrac{3}{4}$.}
+\end{ex}
+
+\begin{ex}
+	Cho tam giác $ABC$ có ba góc $A,B,C$ theo thứ tự lập thành một cấp số nhân với công bội $q=2$. Tính số đo góc $A$.
+	\choice
+	{$\dfrac{\pi}{2}$}
+	{\True $\dfrac{\pi}{7}$}
+	{$\dfrac{2\pi}{7}$}
+	{$\dfrac{4\pi}{7}$}
+	\loigiai{
+		$B=2A$, $C=4A$. $A+B+C=7A=\pi\Rightarrow A=\dfrac{\pi}{7}$.\\
+		\textbf{Ghi chú:} Bảng đáp án của đề gốc chọn C ($\dfrac{2\pi}{7}$ là số đo góc $B$); theo tính toán, $A=\dfrac{\pi}{7}$ (phương án B).
+	}
+\end{ex}
+
+\begin{ex}
+	Một thợ thủ công muốn vẽ trang trí một hình vuông kích thước $4\,\text{m}\times 4\,\text{m}$ bằng cách vẽ một hình vuông mới với các đỉnh là trung điểm các cạnh của hình vuông ban đầu, và tô kín màu lên hai tam giác đối diện (như hình vẽ). Quá trình vẽ và tô theo quy luật đó được lặp lại $5$ lần. Tính số tiền nước sơn để người thợ đó hoàn thành trang trí hình vuông trên? Biết tiền nước sơn $1\,\text{m}^2$ là $60\,000$ đồng.
+	\begin{center}
+		\begin{tikzpicture}[scale=0.5]
+			\foreach \k in {0,1,2,3}{
+				\begin{scope}[xshift=\k*5.2 cm]
+					\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,4); \coordinate (D) at (0,4);
+					\foreach \j in {0,...,\k}{
+						\coordinate (M) at ($(A)!0.5!(B)$); \coordinate (N) at ($(B)!0.5!(C)$);
+						\coordinate (P) at ($(C)!0.5!(D)$); \coordinate (Q) at ($(D)!0.5!(A)$);
+						\ifodd\j
+						\fill[blue!35] (B)--(N)--(M)--cycle; \fill[red!30] (D)--(Q)--(P)--cycle;
+						\else
+						\fill[blue!35] (C)--(P)--(N)--cycle; \fill[red!30] (A)--(M)--(Q)--cycle;
+						\fi
+						\draw (A)--(B)--(C)--(D)--cycle; \draw (M)--(N)--(P)--(Q)--cycle;
+						\coordinate (A) at (M); \coordinate (B) at (N); \coordinate (C) at (P); \coordinate (D) at (Q);
+					}
+				\end{scope}
+			}
+		\end{tikzpicture}
+	\end{center}
+	\choice
+	{$575\,000$ đồng}
+	{$387\,500$ đồng}
+	{\True $465\,000$ đồng}
+	{$232\,500$ đồng}
+	\loigiai{
+		Mỗi lần vẽ, hình vuông mới có diện tích bằng nửa hình vuông trước; mỗi tam giác góc có diện tích bằng $\dfrac{1}{8}$ diện tích hình vuông đang xét, nên hai tam giác được tô có diện tích bằng $\dfrac{1}{4}$ diện tích hình vuông đó.\\
+		Diện tích tô ở các lần lập thành cấp số nhân $u_1=\dfrac{16}{4}=4$, $q=\dfrac{1}{2}$. Tổng diện tích tô sau $5$ lần:
+		\[S_5=\dfrac{4\left(1-\frac{1}{32}\right)}{1-\frac{1}{2}}=7{,}75\ (\text{m}^2).\]
+		Số tiền sơn: $7{,}75\cdot 60\,000=465\,000$ (đồng).
+	}
+\end{ex}
+
+\cauds\par
+\noindent Trong mỗi ý a), b), c), d) ở mỗi câu, học sinh chọn đúng hoặc sai.
+
+\begin{ex}
+	Cho cấp số nhân $(u_n)$ với số hạng đầu $u_1=-5$, công bội $q=2$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{$u_9=1280$}
+	{$u_n=-5\cdot 2^n$}
+	{$160$ là một số hạng của cấp số nhân trên}
+	{\True Tổng của $10$ số hạng đầu bằng $-5115$}
+	\loigiai{
+		$u_n=-5\cdot 2^{n-1}<0,\ \forall n$.
+		\begin{itemchoice}
+			\itemch Sai. $u_9=-5\cdot 2^8=-1280$.
+			\itemch Sai. $u_n=-5\cdot 2^{n-1}$.
+			\itemch Sai. Mọi số hạng đều âm nên $160$ không là số hạng của cấp số nhân.
+			\itemch Đúng. $S_{10}=\dfrac{-5\left(1-2^{10}\right)}{1-2}=-5115$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho một cấp số nhân $(u_n)$ có các số hạng đều không âm và thoả mãn $u_2=6$ và $u_4=24$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{Công bội của cấp số nhân là $q=\pm 2$}
+	{\True Số hạng thứ ba của cấp số nhân bằng $12$}
+	{\True $S_{12}=12285$}
+	{\True $3072$ là một số hạng của cấp số nhân}
+	\loigiai{
+		$q^2=\dfrac{u_4}{u_2}=4$; các số hạng không âm nên $q=2$, $u_1=3$.
+		\begin{itemchoice}
+			\itemch Sai. $q=2$.
+			\itemch Đúng. $u_3=u_2q=12$.
+			\itemch Đúng. $S_{12}=3\left(2^{12}-1\right)=12285$.
+			\itemch Đúng. $3\cdot 2^{n-1}=3072\Leftrightarrow 2^{n-1}=1024\Leftrightarrow n=11$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$, biết $u_1=8$, $u_{n+1}=4u_n-9$ với $n\in\mathbb{N}^*$. Đặt $v_n=u_n-3$ với $n\in\mathbb{N}^*$.
+	\choiceTF
+	{\True $v_1=5$}
+	{Dãy số $(v_n)$ là một cấp số nhân có công bội $q=-3$}
+	{Công thức của số hạng tổng quát $v_n$ là $v_n=5\cdot(-3)^{n-1}$}
+	{Công thức của số hạng tổng quát $u_n$ là $u_n=3+5\cdot(-3)^{n-1}$}
+	\loigiai{
+		$v_{n+1}=u_{n+1}-3=4u_n-12=4v_n$ nên $(v_n)$ là cấp số nhân với $v_1=5$, $q=4$.
+		\begin{itemchoice}
+			\itemch Đúng. $v_1=u_1-3=5$.
+			\itemch Sai. Công bội $q=4$.
+			\itemch Sai. $v_n=5\cdot 4^{n-1}$.
+			\itemch Sai. $u_n=3+5\cdot 4^{n-1}$.
+		\end{itemchoice}
+		\textbf{Ghi chú:} Bảng đáp án của đề gốc ghi ý a) là Sai; theo tính toán $v_1=8-3=5$ nên ý a) Đúng.
+	}
+\end{ex}
+
+\begin{ex}
+	Cho dãy số $(u_n)$ có tổng $n$ số hạng đầu được tính bởi công thức $S_n=\dfrac{1-3^n}{2\cdot 3^{n-2}}$ với $n\in\mathbb{N}^*$. Xét tính đúng sai của các khẳng định sau:
+	\choiceTF
+	{\True Số hạng thứ nhất của dãy là $u_1=-3$}
+	{Số hạng thứ hai của dãy là $u_2=-4$}
+	{Số hạng tổng quát của dãy số là $u_n=\dfrac{1}{3^{n-2}}$}
+	{Dãy số $(u_n)$ là một cấp số nhân có công bội là $-\dfrac{1}{3}$}
+	\loigiai{
+		$S_n=\dfrac{3^{2-n}-9}{2}$. Với $n\ge 2$: $u_n=S_n-S_{n-1}=\dfrac{3^{2-n}-3^{3-n}}{2}=-3^{2-n}=-\dfrac{1}{3^{n-2}}$; công thức này cũng đúng với $n=1$.
+		\begin{itemchoice}
+			\itemch Đúng. $u_1=S_1=\dfrac{1-3}{2\cdot 3^{-1}}=-3$.
+			\itemch Sai. $u_2=S_2-S_1=-4-(-3)=-1$.
+			\itemch Sai. $u_n=-\dfrac{1}{3^{n-2}}$.
+			\itemch Sai. $\dfrac{u_{n+1}}{u_n}=\dfrac{1}{3}$ nên công bội là $\dfrac{1}{3}$.
+		\end{itemchoice}
+	}
+\end{ex}
+
+\cautln\par
+
+\begin{ex}
+	Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1=2$ và công bội $q=-2$. Giá trị $u_5$ bằng bao nhiêu?
+	\shortans{32}
+	\loigiai{$u_5=2\cdot(-2)^4=32$.}
+\end{ex}
+
+\begin{ex}
+	Một cấp số nhân có số hạng đầu $u_1=3$ và công bội $q=2$. Tổng $8$ số hạng đầu tiên của cấp số nhân bằng bao nhiêu?
+	\shortans{765}
+	\loigiai{$S_8=\dfrac{3\left(2^8-1\right)}{2-1}=765$.}
+\end{ex}
+
+\begin{ex}
+	Ba số phân biệt tạo thành một cấp số nhân có tổng bằng $78$; đồng thời chúng là số hạng thứ nhất, thứ ba và thứ chín của một cấp số cộng. Tính tổng của ba số đó.
+	\shortans{78}
+	\loigiai{
+		Gọi ba số là $u_1$, $u_1+2d$, $u_1+8d$ ($d\ne 0$). Điều kiện cấp số nhân: $(u_1+2d)^2=u_1(u_1+8d)\Leftrightarrow 4d^2=4u_1d\Leftrightarrow d=u_1$.\\
+		Ba số là $u_1$, $3u_1$, $9u_1$; tổng $13u_1=78\Rightarrow u_1=6$: ba số là $6;18;54$ và tổng của chúng bằng $78$.\\
+		\textbf{Ghi chú:} Đề cho tổng bằng $78$ rồi lại hỏi tổng ba số; đáp số là $78$ (khớp với bảng đáp án gốc).
+	}
+\end{ex}
+
+\begin{ex}
+	Một quả bóng được thả thẳng đứng từ độ cao $10$m rơi xuống đất và nảy lên. Giả sử sau mối một lần rơi xuống, nó nảy lên được một độ cao bằng $75\%$ độ cao vừa rơi xuống. Tính tổng quãng đường quả bóng di chuyển được kể từ lúc thả xuống đến khi quả bóng chạm đất lần thứ $10$ (làm tròn kết quả đến hàng phần mười của mét).
+	\shortans{65,5}
+	\loigiai{
+		Đến lần chạm đất thứ $10$, bóng rơi $10$ lần và nảy lên $9$ lần. Độ cao các lần nảy: $10\cdot 0{,}75$; $10\cdot 0{,}75^2$; \ldots; $10\cdot 0{,}75^9$ (mỗi lần nảy lên rồi rơi xuống cùng độ cao).
+		\[S=10+2\cdot\dfrac{7{,}5\left(1-0{,}75^9\right)}{1-0{,}75}=10+60\left(1-0{,}75^9\right)\approx 65{,}5\text{ (m)}.\]
+	}
+\end{ex}
+
+\begin{ex}
+	Anh Dũng kí hợp đồng lao động trong $10$ năm với phương án trả lương như sau: Năm thứ nhất, tiền lương của anh Dũng là $120$ triệu đồng. Kể từ năm thứ hai trở đi, mỗi năm tiền lương của anh Dũng được tăng lên $10\%$. Tính tổng số tiền lương anh Dũng lĩnh được trong $10$ năm đầu đi làm (làm tròn kết quả đến hàng đơn vị theo đơn vị triệu đồng).
+	\shortans{1912}
+	\loigiai{Lương các năm lập thành cấp số nhân $u_1=120$, $q=1{,}1$. $S_{10}=\dfrac{120\left(1{,}1^{10}-1\right)}{1{,}1-1}\approx 1912$ (triệu đồng).}
+\end{ex}
